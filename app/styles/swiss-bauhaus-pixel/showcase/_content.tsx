@@ -115,6 +115,52 @@ function weaveStyle(weave: WeaveId, bg: string): CSSProperties {
   };
 }
 
+const AVATAR_PALETTE: Record<string, string> = {
+  K: "#0A0A0A",
+  P: "#F3ACF0",
+  L: "#FBD8E6",
+  R: "#D2263A",
+  W: "#FAF9F5",
+  D: "#FFFFFF",
+};
+
+/** 20x20 pixel portrait of subject 02: pink hair, red horns, red eyes, white pilot suit. */
+const AVATAR_ROWS = [
+  ".....R........R.....",
+  "......RR....RR......",
+  "...KKKKRRKKRRKKKK...",
+  "...PPPPPPPPPPPPPP...",
+  "...PPPLLLPPLLPPPP...",
+  "...PPPLPPPPPLPPPP...",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPWWWWWWWWPPPPK.",
+  ".KPPWWKKKWWKKKWWPPK.",
+  ".KPPWWKWKWWKWKWWPPK.",
+  ".KPPWWKKKWWKKKWWPPK.",
+  ".KPPLLWWWWWWWWLLPPK.",
+  ".KPPWWWWWKKWWWWWPPK.",
+  ".KPPWWWWWWWWWWWWPPK.",
+  ".KPPWWWWWWWWWWWWPPK.",
+  ".KPPPKKKKKKKKKKPPPK.",
+  "..KPRRRRRRRRRRRRPK..",
+  "..PPDDDDDRRDDDDDPP..",
+  "..KPDDDDDRRDDDDDPK..",
+];
+
+const AVATAR_RECTS = AVATAR_ROWS.flatMap((row, y) => {
+  const rects: Array<{ x: number; y: number; width: number; fill: string }> = [];
+  let x = 0;
+  while (x < row.length) {
+    const fill = AVATAR_PALETTE[row[x]];
+    let width = 1;
+    while (x + width < row.length && row[x + width] === row[x]) width += 1;
+    if (fill) rects.push({ x, y, width, fill });
+    x += width;
+  }
+  return rects;
+});
+
 export default function SwissBauhausPixelShowcase() {
   const { locale } = useI18n();
   const zh = locale === "zh";
@@ -250,18 +296,22 @@ export default function SwissBauhausPixelShowcase() {
               style={weaveStyle(selectedWeave, dark ? "#14243A" : "#7CC4FA")}
             >
               <div className={`border-2 ${ruleColor} ${dark ? "bg-[#16181F]" : "bg-white"} p-3 ${hardShadow}`}>
-                <svg width="96" height="96" viewBox="0 0 16 16" shapeRendering="crispEdges" role="img" aria-label="Pixel avatar portrait">
-                  <rect width="16" height="16" fill={dark ? "#101115" : "#FAF9F5"} />
-                  <rect x="3" y="2" width="10" height="3" fill="#2370E8" />
-                  <rect x="2" y="5" width="12" height="5" fill="#0A0A0A" />
-                  <rect x="4" y="6" width="2" height="2" fill="#7CC4FA" />
-                  <rect x="10" y="6" width="2" height="2" fill="#7CC4FA" />
-                  <rect x="3" y="10" width="10" height="4" fill="#2BA676" />
-                  <rect x="6" y="11" width="4" height="2" fill="#FAF9F5" />
+                <svg width="128" height="128" viewBox="0 0 20 20" shapeRendering="crispEdges" role="img" aria-label="Pixel portrait of subject 02">
+                  <rect width="20" height="20" fill={dark ? "#101115" : "#FAF9F5"} />
+                  {AVATAR_RECTS.map((rect) => (
+                    <rect
+                      key={`${rect.x}-${rect.y}`}
+                      x={rect.x}
+                      y={rect.y}
+                      width={rect.width}
+                      height={1}
+                      fill={rect.fill}
+                    />
+                  ))}
                 </svg>
               </div>
               <span className="border border-[#0A0A0A] bg-[#0A0A0A] px-2.5 py-1 font-mono text-[11px] font-bold text-white">
-                28x28 PIXEL PORTRAIT
+                PIXEL PORTRAIT · SUBJECT 02
               </span>
             </div>
           </div>

@@ -68,6 +68,30 @@ const TMUX_PANES = [
   },
 ];
 
+/** 20x20 pixel portrait of subject 02, rendered in the active terminal palette. */
+const AVATAR_ROWS = [
+  ".....R........R.....",
+  "......RR....RR......",
+  "...KKKKRRKKRRKKKK...",
+  "...PPPPPPPPPPPPPP...",
+  "...PPPLLLPPLLPPPP...",
+  "...PPPLPPPPPLPPPP...",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPWWWWWWWWPPPPK.",
+  ".KPPWWKKKWWKKKWWPPK.",
+  ".KPPWWKWKWWKWKWWPPK.",
+  ".KPPWWKKKWWKKKWWPPK.",
+  ".KPPLLWWWWWWWWLLPPK.",
+  ".KPPWWWWWKKWWWWWPPK.",
+  ".KPPWWWWWWWWWWWWPPK.",
+  ".KPPWWWWWWWWWWWWPPK.",
+  ".KPPPKKKKKKKKKKPPPK.",
+  "..KPRRRRRRRRRRRRPK..",
+  "..PPDDDDDRRDDDDDPP..",
+  "..KPDDDDDRRDDDDDPK..",
+];
+
 export default function CrtTerminalShowcase() {
   const { locale } = useI18n();
   const zh = locale === "zh";
@@ -79,8 +103,29 @@ export default function CrtTerminalShowcase() {
   const [grepQuery, setGrepQuery] = useState("");
   const [shellMode, setShellMode] = useState<"zsh" | "bash">("zsh");
   const [cmdOutput, setCmdOutput] = useState<string | null>(null);
-
   const dark = theme === "phosphor";
+
+  const avatarPalette: Record<string, string> = {
+    K: dark ? "#0A0F12" : "#182026",
+    P: dark ? "#F472B6" : "#BE185D",
+    L: dark ? "#FBCFE8" : "#F472B6",
+    R: dark ? "#FBBF24" : "#B45309",
+    W: dark ? "#E6F1F5" : "#F7F5EE",
+    D: dark ? "#0E151A" : "#EAE5D8",
+  };
+
+  const avatarRects = AVATAR_ROWS.flatMap((row, y) => {
+    const rects: Array<{ x: number; y: number; width: number; fill: string }> = [];
+    let x = 0;
+    while (x < row.length) {
+      const fill = avatarPalette[row[x]];
+      let width = 1;
+      while (x + width < row.length && row[x + width] === row[x]) width += 1;
+      if (fill) rects.push({ x, y, width, fill });
+      x += width;
+    }
+    return rects;
+  });
   const rootBg = dark ? "bg-[#0A0F12] text-[#E6F1F5]" : "bg-[#F7F5EE] text-[#182026]";
   const paneBg = dark ? "bg-[#0E151A] border-[#22313D]" : "bg-[#FCFBF7] border-[#C5BFAF]";
   const chromeBg = dark ? "bg-[#11181E] border-[#22313D]" : "bg-[#EAE5D8] border-[#C5BFAF]";
@@ -183,10 +228,18 @@ export default function CrtTerminalShowcase() {
             <div className={`border-b ${borderCol} p-6 md:border-b-0 md:border-r`}>
               <p className={`text-[11px] ${mutedText}`}>[pane 0: identity]</p>
               <div className="mt-4 flex items-center gap-4">
-                <svg width="72" height="72" viewBox="0 0 12 12" shapeRendering="crispEdges" role="img" aria-label="Pixel terminal sigil">
-                  <rect width="12" height="12" fill={dark ? "#11181E" : "#EAE5D8"} />
-                  <path fill={dark ? "#38BDF8" : "#0274A6"} d="M1 1h10v1H1zM1 2h1v8H1zM10 2h1v8h-1zM3 4h2v2H3zM7 4h2v2H7zM3 7h6v2H3zM1 10h10v1H1z" />
-                  <rect x="4" y="8" width="4" height="1" fill={dark ? "#34D399" : "#0E7C5B"} />
+                <svg width="96" height="96" viewBox="0 0 20 20" shapeRendering="crispEdges" role="img" aria-label="Pixel portrait of subject 02">
+                  <rect width="20" height="20" fill={dark ? "#0E151A" : "#EAE5D8"} />
+                  {avatarRects.map((rect) => (
+                    <rect
+                      key={`${rect.x}-${rect.y}`}
+                      x={rect.x}
+                      y={rect.y}
+                      width={rect.width}
+                      height={1}
+                      fill={rect.fill}
+                    />
+                  ))}
                 </svg>
                 <div>
                   <h1 className="text-2xl font-extrabold tracking-tight">CRT-TUI</h1>

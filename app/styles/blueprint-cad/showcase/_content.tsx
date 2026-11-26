@@ -60,6 +60,52 @@ const SCHEMATIC_SHEETS = [
 const CHAMFER_STYLE: CSSProperties = {
   clipPath: "polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%)",
 };
+const PORTRAIT_PALETTE: Record<string, string> = {
+  K: "#4A1226",
+  P: "#F49AC1",
+  L: "#FBD8E6",
+  R: "#D2263A",
+  W: "#FBEDE7",
+  D: "#FFFFFF",
+};
+
+/** 20x20 pixel portrait of subject 02: pink hair, red horns, red eyes, white pilot suit. */
+const PORTRAIT_ROWS = [
+  ".....R........R.....",
+  "......RR....RR......",
+  "...KKKKRRKKRRKKKK...",
+  "...PPPPPPPPPPPPPP...",
+  "...PPPLLLPPLLPPPP...",
+  "...PPPLPPPPPLPPPP...",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPPPPPPPPPPPPPK.",
+  ".KPPPPWWWWWWWWPPPPK.",
+  ".KPPWWKKKWWKKKWWPPK.",
+  ".KPPWWKWKWWKWKWWPPK.",
+  ".KPPWWKKKWWKKKWWPPK.",
+  ".KPPLLWWWWWWWWLLPPK.",
+  ".KPPWWWWWKKWWWWWPPK.",
+  ".KPPWWWWWWWWWWWWPPK.",
+  ".KPPWWWWWWWWWWWWPPK.",
+  ".KPPPKKKKKKKKKKPPPK.",
+  "..KPRRRRRRRRRRRRPK..",
+  "..PPDDDDDRRDDDDDPP..",
+  "..KPDDDDDRRDDDDDPK..",
+];
+
+const PORTRAIT_RECTS = PORTRAIT_ROWS.flatMap((row, y) => {
+  const rects: Array<{ x: number; y: number; width: number; fill: string }> = [];
+  let x = 0;
+  while (x < row.length) {
+    const fill = PORTRAIT_PALETTE[row[x]];
+    let width = 1;
+    while (x + width < row.length && row[x + width] === row[x]) width += 1;
+    if (fill) rects.push({ x, y, width, fill });
+    x += width;
+  }
+  return rects;
+});
+
 
 export default function BlueprintCadShowcase() {
   const { locale } = useI18n();
@@ -205,51 +251,69 @@ export default function BlueprintCadShowcase() {
 
               <div className={`flex flex-col items-center justify-center p-6 ${insetBg}`}>
                 <svg
-                  viewBox="0 0 240 200"
+                  viewBox="0 0 240 210"
                   className={`h-auto w-full max-w-[260px] ${prussian ? "text-[#9CC7F5]" : "text-[#3E6FA8]"}`}
                   role="img"
-                  aria-label="Isometric CAD schematic with dimension rails"
+                  aria-label="Pixel portrait of subject 02 framed by drafting dimension rails"
                 >
                   <g stroke="currentColor" strokeWidth="0.9">
-                    <line x1="40" y1="16" x2="200" y2="16" />
-                    <line x1="40" y1="11" x2="40" y2="21" />
-                    <line x1="200" y1="11" x2="200" y2="21" />
-                    <line x1="16" y1="44" x2="16" y2="152" />
-                    <line x1="11" y1="44" x2="21" y2="44" />
-                    <line x1="11" y1="152" x2="21" y2="152" />
+                    <line x1="40" y1="14" x2="200" y2="14" />
+                    <line x1="40" y1="9" x2="40" y2="19" />
+                    <line x1="200" y1="9" x2="200" y2="19" />
+                    <line x1="14" y1="40" x2="14" y2="180" />
+                    <line x1="9" y1="40" x2="19" y2="40" />
+                    <line x1="9" y1="180" x2="19" y2="180" />
                   </g>
-                  <text x="120" y="10" textAnchor="middle" fontSize="8" letterSpacing="0.12em" fill="currentColor" className="font-mono">
+                  <text x="120" y="8" textAnchor="middle" fontSize="8" letterSpacing="0.12em" fill="currentColor" className="font-mono">
                     SHEET 846 PX
                   </text>
-                  <text x="8" y="98" textAnchor="middle" fontSize="8" letterSpacing="0.12em" fill="currentColor" transform="rotate(-90 8 98)" className="font-mono">
+                  <text x="8" y="110" textAnchor="middle" fontSize="8" letterSpacing="0.12em" fill="currentColor" transform="rotate(-90 8 110)" className="font-mono">
                     HEIGHT 512
                   </text>
-                  <g fill="none" stroke={prussian ? "#EAF4FF" : "#0E2A4D"} strokeWidth="1.4">
-                    <polygon points="120,42 172,68 120,94 68,68" />
-                    <polygon points="68,68 120,94 120,156 68,130" />
-                    <polygon points="172,68 120,94 120,156 172,130" />
-                  </g>
-                  <g stroke={prussian ? "#38BDF8" : "#1D5BB8"} strokeWidth="1" strokeDasharray="3 2">
-                    <line x1="120" y1="94" x2="120" y2="156" />
-                    <line x1="68" y1="68" x2="120" y2="42" strokeDasharray="0" />
-                    <line x1="172" y1="68" x2="120" y2="42" strokeDasharray="0" />
-                  </g>
-                  <g fill="currentColor" className="font-mono" fontSize="8" letterSpacing="0.1em">
-                    <text x="120" y="190" textAnchor="middle">04 SYSTEMS · 20+ AGENTS · 13 REPOS</text>
-                  </g>
                   <circle
                     cx="120"
-                    cy="99"
-                    r="78"
+                    cy="110"
+                    r="86"
                     fill="none"
                     stroke={prussian ? "#28558A" : "#94B3D8"}
                     strokeWidth="0.9"
                     strokeDasharray="2 6"
                     className={orbitActive ? "animate-spin motion-reduce:animate-none" : ""}
-                    style={{ transformOrigin: "120px 99px", animationDuration: "48s" }}
+                    style={{ transformOrigin: "120px 110px", animationDuration: "48s" }}
                   />
+                  <g transform="translate(60 50) scale(6)">
+                    <rect width="20" height="20" fill={prussian ? "#0A1E38" : "#F4F7FB"} />
+                    {PORTRAIT_RECTS.map((rect) => (
+                      <rect
+                        key={`${rect.x}-${rect.y}`}
+                        x={rect.x}
+                        y={rect.y}
+                        width={rect.width}
+                        height={1}
+                        fill={rect.fill}
+                      />
+                    ))}
+                  </g>
+                  <rect
+                    x="60"
+                    y="50"
+                    width="120"
+                    height="120"
+                    fill="none"
+                    stroke={prussian ? "#EAF4FF" : "#0E2A4D"}
+                    strokeWidth="1.4"
+                  />
+                  <g stroke={prussian ? "#38BDF8" : "#1D5BB8"} strokeWidth="0.9">
+                    <line x1="90" y1="50" x2="64" y2="36" />
+                    <line x1="64" y1="36" x2="50" y2="36" />
+                  </g>
+                  <text x="48" y="33" textAnchor="end" fontSize="8" letterSpacing="0.1em" fill="currentColor" className="font-mono">
+                    HORN 02
+                  </text>
                 </svg>
-                <p className={`mt-1 font-mono text-[11px] font-bold ${accentText}`}>AZIMUTH 0° / 90° / 180° / 270°</p>
+                <p className={`mt-1 font-mono text-[11px] font-bold ${accentText}`}>
+                  {zh ? "正立面 · 02 号对象" : "FRONT ELEVATION · SUBJECT 02"}
+                </p>
               </div>
             </div>
 
