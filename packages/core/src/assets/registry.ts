@@ -704,7 +704,7 @@ function searchScore(metadata: AssetSummary, query: string): number {
   return 0;
 }
 function clone<T>(value: T): T {
-  return JSON.parse(JSON.stringify(value)) as T;
+  return structuredClone(value);
 }
 
 const searchable = assets.map((detail) => ({

@@ -188,7 +188,7 @@ export default function DataDenseShowcaseContent() {
     }
   };
 
-  const sortedData = [...tableData].sort((a, b) => {
+  const sortedData = tableData.toSorted((a, b) => {
     if (!sortCol || !sortDir) return 0;
     const aVal = a[sortCol as keyof TableRow];
     const bVal = b[sortCol as keyof TableRow];

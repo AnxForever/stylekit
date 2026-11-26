@@ -202,8 +202,7 @@ export function TypeScaleContent() {
         {/* Scale preview — largest first */}
         <div className="rounded-xl border border-border divide-y divide-border overflow-hidden">
           {(fluid ? fluidScale : staticScale)
-            .slice()
-            .reverse()
+            .toReversed()
             .map((s) => {
               const size = fluid
                 ? (s as { clamp: string }).clamp

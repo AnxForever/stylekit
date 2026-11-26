@@ -135,7 +135,7 @@ export function generateWorkspaceProject(input: WorkspaceProjectInput & {
     manifest.generatedAt = input.generatedAt;
     return { ...file, content: JSON.stringify(manifest, null, 2) };
   });
-  files = [...files].sort((left, right) => left.name.localeCompare(right.name));
+  files = files.toSorted((left, right) => left.name.localeCompare(right.name));
   const quality = evaluateGeneratedFiles(config, files);
   if (quality.errors.length > 0) {
     throw new WorkspaceGenerationError("GENERATION_QUALITY_FAILED", quality.errors.join(" "));

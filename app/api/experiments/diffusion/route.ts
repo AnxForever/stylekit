@@ -147,8 +147,7 @@ export async function POST(request: Request) {
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), UPSTREAM_TIMEOUT_MS);
+      const signal = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
       const push = (payload: unknown) => {
         controller.enqueue(encoder.encode(`${JSON.stringify(payload)}\n`));
       };
@@ -185,7 +184,7 @@ export async function POST(request: Request) {
                 { role: "user", content: prompt },
               ],
             }),
-            signal: abort.signal,
+            signal,
           });
 
           if (!upstream.ok || !upstream.body) {
@@ -235,14 +234,13 @@ export async function POST(request: Request) {
             : { error: "The model returned no denoising frames." }
         );
       } catch (error) {
-        const message = abort.signal.aborted
+        const message = signal.aborted
           ? "The model took too long to answer."
           : error instanceof Error
             ? error.message
             : "Diffusion request failed.";
         push({ error: message });
       } finally {
-        clearTimeout(timer);
         controller.close();
       }
     },

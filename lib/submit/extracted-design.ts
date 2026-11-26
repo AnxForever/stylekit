@@ -109,7 +109,7 @@ export function selectComponentSamples(components: ExtractedComponents | undefin
       .sort((a, b) => Number(Boolean(b.sample.inViewport)) - Number(Boolean(a.sample.inViewport)) || b.count - a.count)[0]?.sample;
   };
   return {
-    button: [...buttons].sort((a, b) => scoreButton(b) - scoreButton(a))[0],
+    button: buttons.toSorted((a, b) => scoreButton(b) - scoreButton(a))[0],
     card: representative(components?.card),
     input: representative(components?.input),
     heading: visibleComponents(components?.heading, background).sort((a, b) =>

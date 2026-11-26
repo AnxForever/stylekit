@@ -128,7 +128,7 @@ export function CommunityCatalog({ styles, locale, copy }: Props) {
 
   const ordered = useMemo(() => {
     if (sort === "newest") {
-      return [...filtered].sort((left, right) =>
+      return filtered.toSorted((left, right) =>
         (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "")
       );
     }

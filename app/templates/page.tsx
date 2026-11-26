@@ -305,7 +305,7 @@ export default function TemplatesPage() {
 
     if (deferredActiveSort === "recommended") return matchedTemplates;
 
-    const sortedTemplates = [...matchedTemplates].sort((left, right) => {
+    const sortedTemplates = matchedTemplates.toSorted((left, right) => {
       const leftName = pickLocale(locale, left.name).toLowerCase();
       const rightName = pickLocale(locale, right.name).toLowerCase();
       return leftName.localeCompare(rightName);
