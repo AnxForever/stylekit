@@ -174,7 +174,7 @@ export default function BlueprintCadShowcase() {
                 <p className={`font-mono text-xs font-bold tracking-widest ${accentText}`}>
                   SPECIFICATION // ARCHITECTURAL DRAFTING
                 </p>
-                <h1 className="mt-3 font-mono text-3xl font-extrabold tracking-tight sm:text-5xl">
+                <h1 className="mt-3 font-mono text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
                   BLUEPRINT CAD
                 </h1>
                 <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${mutedText}`}>
@@ -204,15 +204,52 @@ export default function BlueprintCadShowcase() {
               </div>
 
               <div className={`flex flex-col items-center justify-center p-6 ${insetBg}`}>
-                <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Isometric CAD reticle">
-                  <circle cx="80" cy="80" r="64" fill="none" stroke={prussian ? "#28558A" : "#94B3D8"} strokeWidth="1" />
-                  <circle cx="80" cy="80" r="42" fill="none" stroke={prussian ? "#38BDF8" : "#1D5BB8"} strokeWidth="1.2" strokeDasharray="4 3" className={orbitActive ? "animate-spin motion-reduce:animate-none" : ""} style={{ transformOrigin: "80px 80px", animationDuration: "24s" }} />
-                  <line x1="12" y1="80" x2="148" y2="80" stroke={prussian ? "#28558A" : "#94B3D8"} strokeWidth="0.9" />
-                  <line x1="80" y1="12" x2="80" y2="148" stroke={prussian ? "#28558A" : "#94B3D8"} strokeWidth="0.9" />
-                  <polygon points="80,52 104,66 104,94 80,108 56,94 56,66" fill="none" stroke={prussian ? "#EAF4FF" : "#0E2A4D"} strokeWidth="1.5" />
-                  <line x1="80" y1="52" x2="80" y2="108" stroke={prussian ? "#38BDF8" : "#1D5BB8"} strokeWidth="1" />
+                <svg
+                  viewBox="0 0 240 200"
+                  className={`h-auto w-full max-w-[260px] ${prussian ? "text-[#9CC7F5]" : "text-[#3E6FA8]"}`}
+                  role="img"
+                  aria-label="Isometric CAD schematic with dimension rails"
+                >
+                  <g stroke="currentColor" strokeWidth="0.9">
+                    <line x1="40" y1="16" x2="200" y2="16" />
+                    <line x1="40" y1="11" x2="40" y2="21" />
+                    <line x1="200" y1="11" x2="200" y2="21" />
+                    <line x1="16" y1="44" x2="16" y2="152" />
+                    <line x1="11" y1="44" x2="21" y2="44" />
+                    <line x1="11" y1="152" x2="21" y2="152" />
+                  </g>
+                  <text x="120" y="10" textAnchor="middle" fontSize="8" letterSpacing="0.12em" fill="currentColor" className="font-mono">
+                    SHEET 846 PX
+                  </text>
+                  <text x="8" y="98" textAnchor="middle" fontSize="8" letterSpacing="0.12em" fill="currentColor" transform="rotate(-90 8 98)" className="font-mono">
+                    HEIGHT 512
+                  </text>
+                  <g fill="none" stroke={prussian ? "#EAF4FF" : "#0E2A4D"} strokeWidth="1.4">
+                    <polygon points="120,42 172,68 120,94 68,68" />
+                    <polygon points="68,68 120,94 120,156 68,130" />
+                    <polygon points="172,68 120,94 120,156 172,130" />
+                  </g>
+                  <g stroke={prussian ? "#38BDF8" : "#1D5BB8"} strokeWidth="1" strokeDasharray="3 2">
+                    <line x1="120" y1="94" x2="120" y2="156" />
+                    <line x1="68" y1="68" x2="120" y2="42" strokeDasharray="0" />
+                    <line x1="172" y1="68" x2="120" y2="42" strokeDasharray="0" />
+                  </g>
+                  <g fill="currentColor" className="font-mono" fontSize="8" letterSpacing="0.1em">
+                    <text x="120" y="190" textAnchor="middle">04 SYSTEMS · 20+ AGENTS · 13 REPOS</text>
+                  </g>
+                  <circle
+                    cx="120"
+                    cy="99"
+                    r="78"
+                    fill="none"
+                    stroke={prussian ? "#28558A" : "#94B3D8"}
+                    strokeWidth="0.9"
+                    strokeDasharray="2 6"
+                    className={orbitActive ? "animate-spin motion-reduce:animate-none" : ""}
+                    style={{ transformOrigin: "120px 99px", animationDuration: "48s" }}
+                  />
                 </svg>
-                <p className={`mt-2 font-mono text-[11px] font-bold ${accentText}`}>AZIMUTH 0° / 90° / 180° / 270°</p>
+                <p className={`mt-1 font-mono text-[11px] font-bold ${accentText}`}>AZIMUTH 0° / 90° / 180° / 270°</p>
               </div>
             </div>
 
