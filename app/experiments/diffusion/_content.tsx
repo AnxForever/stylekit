@@ -352,7 +352,10 @@ export function DiffusionLab() {
               maxLength={MAX_PROMPT}
               onChange={(event) => setPrompt(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === "Enter" && !busy) void run(prompt);
+                if (event.key !== "Enter" || busy) return;
+                if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+                event.preventDefault();
+                void run(prompt);
               }}
               placeholder="想让它写点什么？"
               className="flex-1"

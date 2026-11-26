@@ -459,10 +459,10 @@ export function SubmitConsole({
                 disabled={extracting || phase === "checking" || phase === "submitting"}
                 onChange={(event) => setExtractUrl(event.target.value)}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    void extractFromUrl();
-                  }
+                  if (event.key !== "Enter") return;
+                  if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+                  event.preventDefault();
+                  void extractFromUrl();
                 }}
                 placeholder={t.extractPlaceholder}
                 aria-label={t.extractTitle}

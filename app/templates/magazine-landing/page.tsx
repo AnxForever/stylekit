@@ -489,7 +489,9 @@ function NewsletterSection() {
                     if (emailError) setEmailError(validateEmail(e.target.value));
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter") handleSubscribe();
+                    if (e.key !== "Enter") return;
+                    if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
+                    handleSubscribe();
                   }}
                   placeholder="your@email.com"
                   aria-label="Email address"
