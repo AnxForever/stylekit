@@ -36,12 +36,16 @@ describe("approved preview baseline", () => {
       .filter((slug) => !approved.has(slug));
 
     expect(pending.sort()).toEqual([
+      "blueprint-cad",
+      "crt-terminal",
       "diffraction-foil",
       "e-ink",
+      "editorial-zine",
       "mobile-editorial",
       "pastel-ui",
       "quantized-line-field",
       "soft-utility",
+      "swiss-bauhaus-pixel",
     ]);
     for (const slug of pending) {
       expect(isPendingStyleSlug(slug)).toBe(true);

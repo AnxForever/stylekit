@@ -177,6 +177,10 @@ import { softUtility } from "./soft-utility";
 import { quantizedLineField } from "./quantized-line-field";
 import { diffractionFoil } from "./diffraction-foil";
 import { eInk } from "./e-ink";
+import { swissBauhausPixel } from "./swiss-bauhaus-pixel";
+import { blueprintCad } from "./blueprint-cad";
+import { editorialZine } from "./editorial-zine";
+import { crtTerminal } from "./crt-terminal";
 
 
 
@@ -364,6 +368,10 @@ export const rawStyles: DesignStyle[] = [
   quantizedLineField,
   diffractionFoil,
   eInk,
+  swissBauhausPixel,
+  blueprintCad,
+  editorialZine,
+  crtTerminal,
 ];
 
 export const styles: DesignStyle[] = rawStyles.map((style) => normalizeStyleRules(style));

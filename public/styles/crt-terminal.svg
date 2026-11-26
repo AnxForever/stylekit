@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="crt-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#FFFFFF" fill-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0A0F12"/>
+  <rect width="1200" height="630" fill="url(#crt-scan)"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#22313D" stroke-width="2"/>
+
+  <!-- Top-left: Numbered tmux Pane Card -->
+  <g transform="translate(52 46)">
+    <rect width="346" height="196" fill="#0E151A" stroke="#22313D" stroke-width="1.5"/>
+    <rect x="1" y="1" width="344" height="30" fill="#11181E"/>
+    <line x1="0" y1="31" x2="346" y2="31" stroke="#22313D"/>
+    <rect x="1" y="1" width="5" height="30" fill="#38BDF8"/>
+    <text x="16" y="21" fill="#E6F1F5" font-family="monospace" font-size="11" font-weight="700">[1] cloudlink.rs</text>
+    <text x="330" y="21" text-anchor="end" fill="#34D399" font-family="monospace" font-size="11">v0.6.0</text>
+    <text x="18" y="66" fill="#E6F1F5" font-family="monospace" font-size="20" font-weight="700">CloudLink</text>
+    <text x="18" y="96" fill="#9CB3C2" font-family="monospace" font-size="12">&gt; Local infra switchboard for</text>
+    <text x="18" y="116" fill="#9CB3C2" font-family="monospace" font-size="12">&gt; AI agents + SSH approvals.</text>
+    <line x1="18" y1="148" x2="328" y2="148" stroke="#22313D" stroke-dasharray="3 3"/>
+    <rect x="18" y="164" width="8" height="8" fill="#38BDF8"/>
+    <text x="34" y="172" fill="#9CB3C2" font-family="monospace" font-size="11">Rust · Tauri · MIT</text>
+  </g>
+
+  <!-- Top-right: neofetch + ANSI 8-Swatch Bar -->
+  <g transform="translate(802 46)">
+    <rect width="346" height="196" fill="#0E151A" stroke="#22313D" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#9CB3C2" font-family="monospace" font-size="11">[pane 1: neofetch]</text>
+    <line x1="18" y1="42" x2="328" y2="42" stroke="#22313D"/>
+    <text x="18" y="68" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">role</text>
+    <text x="96" y="68" fill="#E6F1F5" font-family="monospace" font-size="12">CLI &amp; Systems Dev</text>
+    <text x="18" y="92" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">shell</text>
+    <text x="96" y="92" fill="#E6F1F5" font-family="monospace" font-size="12">zsh · tmux 3.4</text>
+    <text x="18" y="116" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="700">theme</text>
+    <text x="96" y="116" fill="#34D399" font-family="monospace" font-size="12">Phosphor / Solarized</text>
+    <!-- ANSI 8-color blocks -->
+    <rect x="18" y="142" width="36" height="22" fill="#182026"/>
+    <rect x="56" y="142" width="36" height="22" fill="#F87171"/>
+    <rect x="94" y="142" width="36" height="22" fill="#34D399"/>
+    <rect x="132" y="142" width="36" height="22" fill="#FBBF24"/>
+    <rect x="170" y="142" width="36" height="22" fill="#38BDF8"/>
+    <rect x="208" y="142" width="36" height="22" fill="#F472B6"/>
+    <rect x="246" y="142" width="36" height="22" fill="#2DD4BF"/>
+    <rect x="284" y="142" width="36" height="22" fill="#E6F1F5"/>
+  </g>
+
+  <!-- Bottom-left: CLI Action Buttons & Prompt Input -->
+  <g transform="translate(52 388)">
+    <rect width="346" height="196" fill="#0E151A" stroke="#22313D" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#9CB3C2" font-family="monospace" font-size="11">~/dev $ actions</text>
+    <rect x="18" y="46" width="152" height="44" fill="#34D399"/>
+    <text x="94" y="73" text-anchor="middle" fill="#0A0F12" font-family="monospace" font-size="12" font-weight="700">$ open tui</text>
+    <rect x="180" y="46" width="148" height="44" fill="#11181E" stroke="#22313D" stroke-width="1.5"/>
+    <text x="254" y="73" text-anchor="middle" fill="#E6F1F5" font-family="monospace" font-size="12">$ gh status</text>
+    <rect x="18" y="112" width="310" height="44" fill="#0A0F12" stroke="#34D399" stroke-width="1.5"/>
+    <text x="30" y="139" fill="#9CB3C2" font-family="monospace" font-size="12">$ grep --pane tmux-tui_</text>
+  </g>
+
+  <!-- Bottom-right: Solarized Paper Light Mode Card -->
+  <g transform="translate(802 388)">
+    <rect width="346" height="196" fill="#F7F5EE" stroke="#C5BFAF" stroke-width="1.5"/>
+    <rect x="1" y="1" width="344" height="30" fill="#EAE5D8"/>
+    <line x1="0" y1="31" x2="346" y2="31" stroke="#C5BFAF"/>
+    <rect x="1" y="1" width="5" height="30" fill="#0E7C5B"/>
+    <text x="16" y="21" fill="#182026" font-family="monospace" font-size="11" font-weight="700">[2] solarized-paper.tty</text>
+    <text x="18" y="68" fill="#182026" font-family="monospace" font-size="18" font-weight="700">Daylight Mode</text>
+    <text x="18" y="96" fill="#44515C" font-family="monospace" font-size="12">&gt; Crisp #F7F5EE paper ground</text>
+    <text x="18" y="116" fill="#44515C" font-family="monospace" font-size="12">&gt; with pine emerald accents.</text>
+    <rect x="18" y="142" width="124" height="32" fill="#0E7C5B"/>
+    <text x="80" y="162" text-anchor="middle" fill="#F7F5EE" font-family="monospace" font-size="11" font-weight="700">$ mode light</text>
+  </g>
+
+  <!-- Central tmux Session Box -->
+  <g transform="translate(426 238)">
+    <rect width="348" height="154" fill="#0E151A" stroke="#34D399" stroke-width="2"/>
+    <rect x="1" y="1" width="346" height="28" fill="#11181E"/>
+    <rect x="14" y="10" width="8" height="8" fill="#F87171"/>
+    <rect x="28" y="10" width="8" height="8" fill="#FBBF24"/>
+    <rect x="42" y="10" width="8" height="8" fill="#34D399"/>
+    <text x="186" y="19" text-anchor="middle" fill="#9CB3C2" font-family="monospace" font-size="11">tmux 3.4 · ~/profile</text>
+    <text x="174" y="76" text-anchor="middle" fill="#E6F1F5" font-family="monospace" font-size="24" font-weight="800">CRT TERMINAL</text>
+    <text x="174" y="104" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="14" font-weight="700">$ tmux attach -t tui</text>
+    <rect x="16" y="122" width="76" height="20" fill="#34D399"/>
+    <text x="54" y="136" text-anchor="middle" fill="#0A0F12" font-family="monospace" font-size="10" font-weight="700">[NORMAL]</text>
+    <text x="330" y="136" text-anchor="end" fill="#9CB3C2" font-family="monospace" font-size="10">0:profile*  1:panes</text>
+  </g>
+</svg>

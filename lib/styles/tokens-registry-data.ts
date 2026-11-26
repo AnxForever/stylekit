@@ -167,6 +167,10 @@ import { softUtilityTokens } from "./soft-utility-tokens";
 import { quantizedLineFieldTokens } from "./quantized-line-field-tokens";
 import { diffractionFoilTokens } from "./diffraction-foil-tokens";
 import { eInkTokens } from "./e-ink-tokens";
+import { swissBauhausPixelTokens } from "./swiss-bauhaus-pixel-tokens";
+import { blueprintCadTokens } from "./blueprint-cad-tokens";
+import { editorialZineTokens } from "./editorial-zine-tokens";
+import { crtTerminalTokens } from "./crt-terminal-tokens";
 
 
 
@@ -338,4 +342,8 @@ export const styleTokensRegistry: Record<string, StyleTokens> = {
   "quantized-line-field": quantizedLineFieldTokens,
   "diffraction-foil": diffractionFoilTokens,
   "e-ink": eInkTokens,
+  "swiss-bauhaus-pixel": swissBauhausPixelTokens,
+  "blueprint-cad": blueprintCadTokens,
+  "editorial-zine": editorialZineTokens,
+  "crt-terminal": crtTerminalTokens,
 };

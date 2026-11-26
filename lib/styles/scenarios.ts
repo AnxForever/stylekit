@@ -236,6 +236,10 @@ const SCENARIO_ASSIGNMENTS: Record<string, StyleScenario[]> = {
   "kinetic-constructivism": ["creative", "marketing", "portfolio"],
   "broadcast-glitch": ["creative", "portfolio", "marketing"],
   "e-ink": ["dashboard", "docs", "blog"],
+  "swiss-bauhaus-pixel": ["portfolio", "creative", "marketing"],
+  "blueprint-cad": ["docs", "dashboard", "portfolio"],
+  "editorial-zine": ["editorial", "blog", "docs"],
+  "crt-terminal": ["dashboard", "docs", "portfolio"],
 };
 
 // Safety net for styles created outside the registry (e.g. runtime-generated

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F7F3EA"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#D9D1C1" stroke-width="2"/>
+  <!-- Top Double-Rule Masthead -->
+  <rect x="48" y="20" width="1104" height="3" fill="#141311"/>
+  <line x1="48" y1="27" x2="1152" y2="27" stroke="#141311" stroke-width="1"/>
+
+  <!-- Top-left: PLATE I Feature Card -->
+  <g transform="translate(52 48)">
+    <rect width="346" height="196" fill="#FBF8F1" stroke="#D9D1C1" stroke-width="1.5"/>
+    <rect width="346" height="4" fill="#C93B2B"/>
+    <text x="18" y="30" fill="#C93B2B" font-family="monospace" font-size="11" font-weight="700">PLATE I</text>
+    <text x="86" y="30" fill="#59544B" font-family="monospace" font-size="10">/ AGENT GUARDRAIL</text>
+    <line x1="18" y1="44" x2="328" y2="44" stroke="#D9D1C1"/>
+    <text x="18" y="80" fill="#141311" font-family="Georgia, serif" font-size="24" font-weight="700">CloudLink</text>
+    <text x="18" y="108" fill="#3B3832" font-family="sans-serif" font-size="13">Local switchboard &amp; command</text>
+    <text x="18" y="128" fill="#3B3832" font-family="sans-serif" font-size="13">guardrail for coding agents.</text>
+    <line x1="18" y1="156" x2="328" y2="156" stroke="#D9D1C1"/>
+    <rect x="18" y="170" width="6" height="6" fill="#C93B2B"/>
+    <text x="32" y="177" fill="#59544B" font-family="monospace" font-size="10">RUST · TAURI · MIT</text>
+  </g>
+
+  <!-- Top-right: Colophon & Folio Ledger -->
+  <g transform="translate(802 48)">
+    <rect width="346" height="196" fill="#FBF8F1" stroke="#D9D1C1" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#C93B2B" font-family="monospace" font-size="11" font-weight="700">COLOPHON &amp; FOLIO</text>
+    <line x1="18" y1="42" x2="328" y2="42" stroke="#141311" stroke-width="1.2"/>
+    <text x="18" y="68" fill="#59544B" font-family="monospace" font-size="11">PRESS</text>
+    <text x="328" y="68" text-anchor="end" fill="#141311" font-family="monospace" font-size="11" font-weight="700">ARCHIVAL / OBSIDIAN</text>
+    <line x1="18" y1="80" x2="328" y2="80" stroke="#D9D1C1"/>
+    <text x="18" y="104" fill="#59544B" font-family="monospace" font-size="11">PLATES</text>
+    <text x="328" y="104" text-anchor="end" fill="#141311" font-family="monospace" font-size="11" font-weight="700">I — IV MONOGRAPH</text>
+    <line x1="18" y1="116" x2="328" y2="116" stroke="#D9D1C1"/>
+    <text x="18" y="140" fill="#59544B" font-family="monospace" font-size="11">INKS</text>
+    <text x="328" y="140" text-anchor="end" fill="#C93B2B" font-family="monospace" font-size="11" font-weight="700">VERMILION · COBALT</text>
+    <line x1="18" y1="152" x2="328" y2="152" stroke="#D9D1C1"/>
+    <text x="18" y="176" fill="#59544B" font-family="monospace" font-size="11">EDITION</text>
+    <text x="328" y="176" text-anchor="end" fill="#141311" font-family="monospace" font-size="11" font-weight="700">VOL. IV · NO. 12</text>
+  </g>
+
+  <!-- Bottom-left: Roman Folio Buttons & Archive Input -->
+  <g transform="translate(52 388)">
+    <rect width="346" height="196" fill="#FBF8F1" stroke="#D9D1C1" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#59544B" font-family="monospace" font-size="11" font-weight="700">FOLIO INDEX</text>
+    <rect x="18" y="46" width="150" height="44" fill="#141311"/>
+    <text x="32" y="73" fill="#C93B2B" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700">I.</text>
+    <text x="52" y="73" fill="#F7F3EA" font-family="monospace" font-size="11" font-weight="700">MONOGRAPH</text>
+    <rect x="178" y="46" width="150" height="44" fill="#F7F3EA" stroke="#141311" stroke-width="1.5"/>
+    <text x="192" y="73" fill="#1F4E79" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="700">II.</text>
+    <text x="216" y="73" fill="#141311" font-family="monospace" font-size="11" font-weight="700">DISPATCHES</text>
+    <rect x="18" y="112" width="310" height="44" fill="#FFFFFF" stroke="#141311" stroke-width="1.5"/>
+    <text x="30" y="139" fill="#59544B" font-family="monospace" font-size="12">Search plates or issues...</text>
+  </g>
+
+  <!-- Bottom-right: Obsidian Dark Press & 4 Print-Ink Swatches -->
+  <g transform="translate(802 388)">
+    <rect width="346" height="196" fill="#131210" stroke="#33302B" stroke-width="1.5"/>
+    <rect width="346" height="4" fill="#E45847"/>
+    <text x="18" y="32" fill="#E45847" font-family="monospace" font-size="11" font-weight="700">PLATE II · OBSIDIAN PRESS</text>
+    <text x="18" y="72" fill="#F0EBE1" font-family="Georgia, serif" font-size="22" font-weight="700">Night Edition<tspan fill="#E45847">.</tspan></text>
+    <text x="18" y="100" fill="#C2BBB0" font-family="Georgia, serif" font-size="13" font-style="italic">Bone ivory typography on warm obsidian.</text>
+    <rect x="18" y="128" width="70" height="40" fill="#C93B2B"/>
+    <rect x="98" y="128" width="70" height="40" fill="#1F4E79"/>
+    <rect x="178" y="128" width="70" height="40" fill="#2D6A4F"/>
+    <rect x="258" y="128" width="70" height="40" fill="#B07D2B"/>
+  </g>
+
+  <!-- Central Broadsheet Masthead Specimen -->
+  <g transform="translate(426 238)">
+    <rect width="348" height="154" fill="#FBF8F1" stroke="#141311" stroke-width="1.5"/>
+    <rect x="16" y="16" width="316" height="2.5" fill="#141311"/>
+    <line x1="16" y1="22" x2="332" y2="22" stroke="#141311" stroke-width="0.8"/>
+    <text x="174" y="42" text-anchor="middle" fill="#59544B" font-family="monospace" font-size="10" letter-spacing="2">VOL. IV · OPEN-SOURCE MONOGRAPH</text>
+    <text x="174" y="92" text-anchor="middle" fill="#141311" font-family="Georgia, serif" font-size="34" font-weight="700">Editorial Zine<tspan fill="#C93B2B">.</tspan></text>
+    <text x="174" y="126" text-anchor="middle" fill="#59544B" font-family="Georgia, serif" font-size="13" font-style="italic">Swiss broadsheet rules &amp; archival press</text>
+  </g>
+</svg>
