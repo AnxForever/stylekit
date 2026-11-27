@@ -1,43 +1,87 @@
 import type { StylePreviewComponents } from "../types";
+import { previewCopy } from "../copy";
 
 const preview = {
   button: () => (
-    <button className="px-5 py-3 rounded-2xl bg-[#66508f] text-white text-sm font-semibold shadow-lg shadow-[#66508f]/20 hover:-translate-y-0.5 transition-all">
-      Use this style
-    </button>
+    <div className="flex flex-wrap items-center gap-3">
+      <button className="px-5 py-2.5 rounded-xl bg-[#66508f] text-white text-sm font-medium hover:bg-[#57427e] active:scale-[0.98] transition-all">
+        Add block
+      </button>
+      <button className="px-4 py-2.5 rounded-xl bg-[#cbefdf]/75 text-[#264b3b] text-sm font-medium hover:bg-[#cbefdf] transition-colors">
+        Save
+      </button>
+    </div>
   ),
   card: () => (
-    <div className="p-5 rounded-3xl bg-[#cbefdf] border border-[#66508f]/10 shadow-sm">
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs tracking-[0.16em] uppercase text-[#66508f]/70">Featured</span>
-        <span className="h-2 w-2 rounded-full bg-[#ffb5a7]" />
+    <div className="p-4 rounded-2xl bg-[#fff8f0] border border-[#332d3d]/10">
+      <div className="rounded-xl border-l-2 border-[#66508f] bg-[#d9c7ff]/35 px-3.5 py-2.5">
+        <div className="flex items-center justify-between text-xs text-[#5b5364]">
+          <span>11:00 — 12:00</span>
+          <span className="h-2 w-2 rounded-full bg-[#ffb5a7]" />
+        </div>
+        <h3 className="mt-1 text-sm font-semibold text-[#332d3d]">
+          Studio Focus Block
+        </h3>
       </div>
-      <h3 className="text-lg font-semibold text-[Pastel App] mb-2">Pastel App</h3>
-      <p className="text-sm leading-relaxed text-[#5b5364]">A mobile-first card with clear hierarchy and a gentle tactile rhythm.</p>
     </div>
   ),
   input: () => (
     <input
       type="text"
-      placeholder="Search styles"
-      className="w-full px-4 py-3 rounded-2xl bg-[#fff8f0] border border-[#66508f]/20 text-[Pastel App] placeholder:text-[#5b5364]/60 focus:outline-none focus:ring-4 focus:ring-[#ffb5a7]/30"
+      placeholder="Schedule a quiet block..."
+      className="w-full px-4 py-2.5 rounded-xl bg-[#fff8f0] border border-[#332d3d]/15 text-[#332d3d] placeholder:text-[#5b5364]/65 focus:outline-none focus:border-[#66508f] transition-all"
     />
   ),
-  coverPreview: () => (
-    <div className="w-full h-full bg-[#fff8f0] p-4 flex items-center justify-center overflow-hidden">
-      <div className="w-full max-w-[220px] rounded-[28px] bg-white/90 border border-[#66508f]/10 p-4 shadow-lg shadow-[#66508f]/10">
-        <div className="flex items-center justify-between mb-4">
-          <div className="h-2 w-16 rounded-full bg-[#66508f]" />
-          <div className="h-7 w-7 rounded-full bg-[#ffb5a7]/60" />
+  // Cover archetype: soft community feed. Big lilac promise, then one real post
+  // card — avatar, caption, image, like row and a Save pill — nothing decorative.
+  coverPreview: ({ locale } = {}) => (
+    <div className="flex h-full w-full flex-col bg-[#fff8f0] p-4 text-[#3d3346]">
+      <div className="flex items-baseline justify-between">
+        <span className="font-mono text-[6.5px] font-semibold tracking-[0.22em] text-[#9d8bbd]">
+          {previewCopy(locale, "粉彩应用风", "PASTEL APP UI")}
+        </span>
+        <span className="font-mono text-[6.5px] text-[#b5a6c4]">
+          {previewCopy(locale, "奶油 / 淡紫", "CREAM / LILAC")}
+        </span>
+      </div>
+
+      <h3 className="mt-1.5 text-[21px] font-bold leading-[1.05] tracking-tight text-[#66508f]">
+        {previewCopy(locale, "柔和的颜色，", "Soft color,")}
+        <br />
+        {previewCopy(locale, "明确的心情。", "clear mood.")}
+      </h3>
+
+      <div className="mt-2.5 flex min-h-0 flex-1 flex-col rounded-2xl border border-[#332d3d]/10 bg-white p-2.5">
+        <div className="flex items-center gap-2">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#ffe49a] text-[6.5px] font-bold text-[#7b6420]">
+            MC
+          </span>
+          <div className="min-w-0">
+            <p className="text-[8.5px] font-semibold text-[#3d3346]">
+              Mia Chen
+            </p>
+            <p className="text-[6.5px] text-[#a396ae]">
+              {previewCopy(locale, "2 分钟前 · 烘焙", "2m ago · baking")}
+            </p>
+          </div>
         </div>
-        <div className="rounded-2xl bg-[#cbefdf] p-4 mb-3">
-          <div className="h-20 rounded-xl bg-[#ffb5a7]/60 mb-3" />
-          <div className="h-3 w-3/4 rounded-full bg-[Pastel App]/80 mb-2" />
-          <div className="h-2 w-1/2 rounded-full bg-[#5b5364]/40" />
+
+        <div className="relative mt-2 min-h-[54px] flex-1 overflow-hidden rounded-xl bg-gradient-to-br from-[#cbefdf] to-[#ffe49a]">
+          <span className="absolute bottom-[-14px] left-4 h-14 w-14 rounded-full bg-[#ffb5a7]" />
+          <span className="absolute right-3 top-3 h-5 w-5 rounded-full bg-white/85" />
         </div>
-        <div className="flex gap-2">
-          <div className="h-7 flex-1 rounded-full bg-[#66508f]" />
-          <div className="h-7 w-7 rounded-full bg-[#ffb5a7]" />
+
+        <div className="mt-2 flex items-center justify-between">
+          <p className="text-[7.5px] font-semibold text-[#66508f]">
+            {previewCopy(
+              locale,
+              "128 喜欢 · 12 评论",
+              "128 likes · 12 comments",
+            )}
+          </p>
+          <span className="rounded-full bg-[#66508f] px-2.5 py-1 text-[7px] font-semibold text-white">
+            {previewCopy(locale, "收藏", "Save")}
+          </span>
         </div>
       </div>
     </div>
