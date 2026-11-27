@@ -3,11 +3,15 @@ import { describe, expect, it, vi } from "vitest";
 import { BailianClientError } from "@/lib/bailian/client";
 import { requestWorkspaceContent } from "@/lib/bailian/workspace-content";
 
+const FAKE_DEEPSEEK_API_KEY = "test-key";
+const FAKE_DEEPSEEK_API_KEY_2 = "deepseek-key";
+const FAKE_DEEPSEEK_API_KEY_3 = "  ";
+
 function chatResponse(content: string) {
-  return new Response(
-    JSON.stringify({ choices: [{ message: { content } }] }),
-    { status: 200, headers: { "content-type": "application/json" } }
-  );
+  return new Response(JSON.stringify({ choices: [{ message: { content } }] }), {
+    status: 200,
+    headers: { "content-type": "application/json" },
+  });
 }
 
 const project = {
@@ -21,13 +25,13 @@ describe("requestWorkspaceContent", () => {
   it("parses a fenced JSON copy plan from the chat completion", async () => {
     const fetchImpl = vi.fn(async () =>
       chatResponse(
-        '```json\n{"sections":{"kpi":{"sectionTitle":"本季度收入概览"}},"note":"copy"}\n```'
-      )
+        '```json\n{"sections":{"kpi":{"sectionTitle":"本季度收入概览"}},"note":"copy"}\n```',
+      ),
     );
 
     const plan = await requestWorkspaceContent({
       project,
-      apiKey: "test-key",
+      apiKey: FAKE_DEEPSEEK_API_KEY,
       fetchImpl: fetchImpl as unknown as typeof fetch,
     });
 
@@ -37,20 +41,25 @@ describe("requestWorkspaceContent", () => {
 
   it("sends the project brief to the configured provider", async () => {
     const fetchImpl = vi.fn(async () =>
-      chatResponse('{"sections":{"kpi":{"sectionTitle":"X"}}}')
+      chatResponse('{"sections":{"kpi":{"sectionTitle":"X"}}}'),
     );
 
     await requestWorkspaceContent({
       project,
-      apiKey: "deepseek-key",
+      apiKey: FAKE_DEEPSEEK_API_KEY_2,
       provider: "deepseek",
       model: "deepseek-chat",
       fetchImpl: fetchImpl as unknown as typeof fetch,
     });
 
-    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
     expect(url).toBe("https://api.deepseek.com/chat/completions");
-    expect((init.headers as Record<string, string>).Authorization).toBe("Bearer deepseek-key");
+    expect((init.headers as Record<string, string>).Authorization).toBe(
+      "Bearer deepseek-key",
+    );
     const body = JSON.parse(String(init.body)) as {
       model: string;
       messages: Array<{ role: string; content: string }>;
@@ -62,25 +71,27 @@ describe("requestWorkspaceContent", () => {
   });
 
   it("refuses text that is not JSON", async () => {
-    const fetchImpl = vi.fn(async () => chatResponse("这里是一段文案，不是 JSON。"));
+    const fetchImpl = vi.fn(async () =>
+      chatResponse("这里是一段文案，不是 JSON。"),
+    );
 
     await expect(
       requestWorkspaceContent({
         project,
-        apiKey: "test-key",
+        apiKey: FAKE_DEEPSEEK_API_KEY,
         fetchImpl: fetchImpl as unknown as typeof fetch,
-      })
+      }),
     ).rejects.toMatchObject({ code: "INVALID_MODEL_OUTPUT" });
   });
 
   it("refuses a payload outside the wrapper shape", async () => {
     const fetchImpl = vi.fn(async () =>
-      chatResponse('{"sections":{"kpi":{"sectionTitle":"X"}},"steps":[]}')
+      chatResponse('{"sections":{"kpi":{"sectionTitle":"X"}},"steps":[]}'),
     );
 
     const error = await requestWorkspaceContent({
       project,
-      apiKey: "test-key",
+      apiKey: FAKE_DEEPSEEK_API_KEY,
       fetchImpl: fetchImpl as unknown as typeof fetch,
     }).catch((thrown: unknown) => thrown);
 
@@ -94,15 +105,15 @@ describe("requestWorkspaceContent", () => {
     await expect(
       requestWorkspaceContent({
         project,
-        apiKey: "test-key",
+        apiKey: FAKE_DEEPSEEK_API_KEY,
         fetchImpl: fetchImpl as unknown as typeof fetch,
-      })
+      }),
     ).rejects.toMatchObject({ code: "UPSTREAM_ERROR", status: 502 });
   });
 
   it("refuses to run without a key", async () => {
     await expect(
-      requestWorkspaceContent({ project, apiKey: "  " })
+      requestWorkspaceContent({ project, apiKey: FAKE_DEEPSEEK_API_KEY_3 }),
     ).rejects.toMatchObject({ code: "CONFIGURATION_ERROR", status: 503 });
   });
 
@@ -114,9 +125,9 @@ describe("requestWorkspaceContent", () => {
     await expect(
       requestWorkspaceContent({
         project,
-        apiKey: "test-key",
+        apiKey: FAKE_DEEPSEEK_API_KEY,
         fetchImpl: fetchImpl as unknown as typeof fetch,
-      })
+      }),
     ).rejects.toMatchObject({ code: "UPSTREAM_ERROR", status: 504 });
   });
 });
