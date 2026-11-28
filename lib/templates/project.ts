@@ -169,6 +169,19 @@ function getDevDependencies(scaffold: Record<string, string>): Record<string, st
   return pkg.devDependencies ?? {};
 }
 
+/**
+ * Public paths the exported app serves, derived from the template's route
+ * files. The home route comes first; dynamic segments stay in `[param]` form.
+ */
+function exportedRoutes(slug: string, files: SourceFile[]): string[] {
+  const base = `/templates/${slug}`;
+  const nested = files
+    .filter((file) => /^(?:[^/]+\/)+page\.tsx$/.test(file.relativePath))
+    .map((file) => `${base}/${path.posix.dirname(file.relativePath)}`)
+    .sort((left, right) => left.localeCompare(right));
+  return [base, ...nested];
+}
+
 function licenseFromSource(
   sources: SourceFile[],
   rootLicenseText: string
@@ -248,9 +261,11 @@ export async function getTemplateProject(
         MAX_PROJECT_BYTES) return null;
 
     const dependencies = packageDependencies(slug);
+    const routes = exportedRoutes(slug, sourceFiles);
     const scaffold = buildScaffoldFiles({
       ...projectMeta(entry, slug),
       hasCustomizationGuide: sourceFiles.some((file) => file.relativePath === "CUSTOMIZE.md"),
+      routes,
     });
     const files = withDependencies(scaffold, dependencies);
     const binaryFiles: string[] = [];

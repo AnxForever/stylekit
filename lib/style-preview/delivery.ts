@@ -156,6 +156,10 @@ const stylePreviewLoaders: Record<string, StylePreviewLoader> = {
   "quantized-line-field": () => import("./styles/quantized-line-field").then((module) => module.default),
   "diffraction-foil": () => import("./styles/diffraction-foil").then((module) => module.default),
   "e-ink": () => import("./styles/e-ink").then((module) => module.default),
+  "swiss-bauhaus-pixel": () => import("./styles/swiss-bauhaus-pixel").then((module) => module.default),
+  "blueprint-cad": () => import("./styles/blueprint-cad").then((module) => module.default),
+  "editorial-zine": () => import("./styles/editorial-zine").then((module) => module.default),
+  "crt-terminal": () => import("./styles/crt-terminal").then((module) => module.default),
 };
 
 const previewPromises = new Map<string, Promise<StylePreviewComponents>>();
@@ -315,6 +319,10 @@ export const stylePreviewSlugs = Object.freeze([
   "quantized-line-field",
   "diffraction-foil",
   "e-ink",
+  "swiss-bauhaus-pixel",
+  "blueprint-cad",
+  "editorial-zine",
+  "crt-terminal",
 ]);
 
 export function loadStylePreview(

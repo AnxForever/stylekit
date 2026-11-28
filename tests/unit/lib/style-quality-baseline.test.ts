@@ -28,6 +28,15 @@ import { hasLintableRules } from "@/lib/styles/style-linter";
  * measured token score rises from 60 to 97; p75 becomes 70, with the other
  * percentiles and the sub-60 count unchanged. Submission gates are unchanged.
  *
+ * Re-measured 2026-11 across 155 styles after the library-wide contrast pass:
+ * accent backgrounds became pale tints and muted text moved up a step, so text
+ * set on an accent now clears AA. This is the first change that moved the whole
+ * distribution rather than one style at a time. min 27 -> 60, p25 51 -> 72,
+ * p50 59 -> 87, p75 70 -> 91, max stays 97, and the sub-60 count falls from 78
+ * to 0. The soft-gate rationale in the paragraph above is now historical: no
+ * curated style trips an a11y >= 60 gate, and this baseline is what keeps it
+ * that way. Re-derive the submission thresholds before loosening any value here.
+ *
  * If a refactor moves these numbers, the gate thresholds derived from them are
  * no longer valid and must be re-derived rather than nudged back.
  */
@@ -40,25 +49,27 @@ describe("style library quality baseline", () => {
   const percentile = (p: number) => scores[Math.floor((scores.length - 1) * p)];
 
   it("covers every registered style", () => {
-    expect(styles.length).toBe(151);
+    expect(styles.length).toBe(155);
     expect(scores.length).toBe(styles.length);
   });
 
   it("holds the measured a11y distribution", () => {
-    expect(scores[0]).toBe(27);
-    expect(percentile(0.25)).toBe(51);
-    expect(percentile(0.5)).toBe(59);
-    expect(percentile(0.75)).toBe(70);
+    expect(scores[0]).toBe(60);
+    expect(percentile(0.25)).toBe(72);
+    expect(percentile(0.5)).toBe(87);
+    expect(percentile(0.75)).toBe(91);
     expect(scores[scores.length - 1]).toBe(97);
   });
 
   it("keeps the count of curated styles that would fail an a11y >= 60 gate", () => {
-    // The reason a11y is a soft signal, not a hard gate.
-    expect(scores.filter((value) => value < 60).length).toBe(78);
+    // Was 78 before the 2026-11 contrast pass, which is why a11y started as a
+    // soft signal. Nothing in the curated library trips the gate today, and
+    // this is the assertion that keeps it true for new work.
+    expect(scores.filter((value) => value < 60).length).toBe(0);
   });
 
   it("has complete component code for every style", () => {
-    // This one IS a hard gate for submissions: the curated library meets it 151/151.
+    // This one IS a hard gate for submissions: the curated library meets it.
     const complete = styles.filter(
       (style) => getStyleQuality(style).capabilities.componentCode === "complete",
     );

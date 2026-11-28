@@ -57,23 +57,23 @@ export const africanTextileTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#2c1810]",
-      secondary: "bg-[#e8d5b5]",
+      secondary: "bg-[#3d2318]",
       accent: [
-        "bg-[#c4501f]",
-        "bg-[#f0c75e]",
-        "bg-[#1a5632]",
+        "bg-[#4a1e0b]",
+        "bg-[#3b2f0f]",
+        "bg-[#12331f]",
       ],
     },
     text: {
-      primary: "text-[#2c1810]",
-      secondary: "text-[#e8d5b5]",
-      muted: "text-[#2c1810]/60",
+      primary: "text-[#f5e7ce]",
+      secondary: "text-[#f0c75e]",
+      muted: "text-[#d9c3a0]",
     },
     button: {
-      primary: "bg-[#c4501f] text-[#e8d5b5] border-2 border-[#f0c75e]",
+      primary: "bg-[#9e3a10] text-[#f5e7ce] border-2 border-[#f0c75e]",
       secondary:
         "bg-[#e8d5b5] text-[#2c1810] border-2 border-[#2c1810]",
-      danger: "bg-[#1a5632] text-[#e8d5b5]",
+      danger: "bg-[#1a5632] text-[#f5e7ce]",
     },
   },
 

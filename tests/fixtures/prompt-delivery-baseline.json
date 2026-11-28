@@ -1,7 +1,7 @@
 {
   "neo-brutalist": {
-    "zh": 16623,
-    "en": 19180,
+    "zh": 16323,
+    "en": 18993,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 72,
@@ -12,8 +12,8 @@
     "enBullets": 104
   },
   "editorial": {
-    "zh": 12936,
-    "en": 16074,
+    "zh": 13302,
+    "en": 16640,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -24,8 +24,8 @@
     "enBullets": 147
   },
   "neumorphism": {
-    "zh": 14186,
-    "en": 16921,
+    "zh": 13394,
+    "en": 16129,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 60,
@@ -36,8 +36,8 @@
     "enBullets": 109
   },
   "glassmorphism": {
-    "zh": 23530,
-    "en": 27565,
+    "zh": 21137,
+    "en": 25172,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 74,
@@ -48,8 +48,8 @@
     "enBullets": 134
   },
   "bento-grid": {
-    "zh": 11267,
-    "en": 13837,
+    "zh": 10759,
+    "en": 13329,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -60,8 +60,8 @@
     "enBullets": 102
   },
   "corporate-clean": {
-    "zh": 11387,
-    "en": 14266,
+    "zh": 11307,
+    "en": 14186,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -72,8 +72,8 @@
     "enBullets": 115
   },
   "minimalist-flat": {
-    "zh": 13955,
-    "en": 17235,
+    "zh": 13827,
+    "en": 17107,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 74,
@@ -84,8 +84,8 @@
     "enBullets": 118
   },
   "soft-ui": {
-    "zh": 10782,
-    "en": 12201,
+    "zh": 10502,
+    "en": 11921,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -96,8 +96,8 @@
     "enBullets": 97
   },
   "natural-organic": {
-    "zh": 10434,
-    "en": 12043,
+    "zh": 10357,
+    "en": 11966,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -108,8 +108,8 @@
     "enBullets": 103
   },
   "modern-gradient": {
-    "zh": 10097,
-    "en": 12529,
+    "zh": 10053,
+    "en": 12485,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -120,8 +120,8 @@
     "enBullets": 102
   },
   "retro-vintage": {
-    "zh": 11360,
-    "en": 13157,
+    "zh": 11438,
+    "en": 13235,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -144,8 +144,8 @@
     "enBullets": 107
   },
   "macos-vibrancy": {
-    "zh": 12362,
-    "en": 13928,
+    "zh": 12266,
+    "en": 13832,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -156,8 +156,8 @@
     "enBullets": 123
   },
   "geometric-bold": {
-    "zh": 10639,
-    "en": 12222,
+    "zh": 10715,
+    "en": 12298,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -168,8 +168,8 @@
     "enBullets": 115
   },
   "masonry-flow": {
-    "zh": 11308,
-    "en": 13621,
+    "zh": 11276,
+    "en": 13589,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -180,8 +180,8 @@
     "enBullets": 117
   },
   "split-screen": {
-    "zh": 9764,
-    "en": 13056,
+    "zh": 9608,
+    "en": 12900,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -192,8 +192,8 @@
     "enBullets": 116
   },
   "full-page-scroll": {
-    "zh": 11723,
-    "en": 15487,
+    "zh": 11467,
+    "en": 15231,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -204,8 +204,8 @@
     "enBullets": 123
   },
   "timeline-vertical": {
-    "zh": 10490,
-    "en": 13330,
+    "zh": 10330,
+    "en": 13170,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -216,8 +216,8 @@
     "enBullets": 127
   },
   "card-stack": {
-    "zh": 10364,
-    "en": 13570,
+    "zh": 10284,
+    "en": 13490,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -228,8 +228,8 @@
     "enBullets": 112
   },
   "sidebar-fixed": {
-    "zh": 10688,
-    "en": 13267,
+    "zh": 10616,
+    "en": 13195,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -240,8 +240,8 @@
     "enBullets": 131
   },
   "magazine-grid": {
-    "zh": 10427,
-    "en": 12940,
+    "zh": 10363,
+    "en": 12876,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -252,8 +252,8 @@
     "enBullets": 121
   },
   "hero-fullscreen": {
-    "zh": 11274,
-    "en": 14554,
+    "zh": 11106,
+    "en": 14386,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -264,8 +264,8 @@
     "enBullets": 146
   },
   "claymorphism": {
-    "zh": 12520,
-    "en": 15305,
+    "zh": 11656,
+    "en": 14441,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -276,8 +276,8 @@
     "enBullets": 96
   },
   "notion-style": {
-    "zh": 10171,
-    "en": 12568,
+    "zh": 9895,
+    "en": 12292,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -288,8 +288,8 @@
     "enBullets": 96
   },
   "stripe-style": {
-    "zh": 12066,
-    "en": 13898,
+    "zh": 11114,
+    "en": 12946,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -300,8 +300,8 @@
     "enBullets": 88
   },
   "apple-style": {
-    "zh": 9421,
-    "en": 11996,
+    "zh": 9061,
+    "en": 11636,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -312,8 +312,8 @@
     "enBullets": 95
   },
   "pixel-art": {
-    "zh": 11733,
-    "en": 13735,
+    "zh": 11537,
+    "en": 13539,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -324,8 +324,8 @@
     "enBullets": 103
   },
   "vaporwave": {
-    "zh": 14305,
-    "en": 17588,
+    "zh": 13820,
+    "en": 17103,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 66,
@@ -336,8 +336,8 @@
     "enBullets": 101
   },
   "y2k": {
-    "zh": 11008,
-    "en": 12864,
+    "zh": 10641,
+    "en": 12497,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -348,8 +348,8 @@
     "enBullets": 95
   },
   "memphis": {
-    "zh": 10587,
-    "en": 13247,
+    "zh": 10195,
+    "en": 12855,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -360,8 +360,8 @@
     "enBullets": 101
   },
   "art-deco": {
-    "zh": 10793,
-    "en": 12664,
+    "zh": 10425,
+    "en": 12296,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -372,8 +372,8 @@
     "enBullets": 96
   },
   "bauhaus": {
-    "zh": 9713,
-    "en": 12226,
+    "zh": 9805,
+    "en": 12318,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -384,8 +384,8 @@
     "enBullets": 109
   },
   "skeuomorphism": {
-    "zh": 11211,
-    "en": 13099,
+    "zh": 11115,
+    "en": 13003,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -396,8 +396,8 @@
     "enBullets": 89
   },
   "swiss-style": {
-    "zh": 10701,
-    "en": 12718,
+    "zh": 10749,
+    "en": 12766,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -408,8 +408,8 @@
     "enBullets": 108
   },
   "ghibli-style": {
-    "zh": 10823,
-    "en": 12726,
+    "zh": 10247,
+    "en": 12150,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -420,8 +420,8 @@
     "enBullets": 100
   },
   "material-design": {
-    "zh": 10891,
-    "en": 14439,
+    "zh": 10075,
+    "en": 13623,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -444,8 +444,8 @@
     "enBullets": 107
   },
   "comic-style": {
-    "zh": 11973,
-    "en": 14761,
+    "zh": 11805,
+    "en": 14593,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -468,8 +468,8 @@
     "enBullets": 109
   },
   "watercolor-style": {
-    "zh": 10588,
-    "en": 13767,
+    "zh": 10564,
+    "en": 13743,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -480,8 +480,8 @@
     "enBullets": 102
   },
   "f-pattern-layout": {
-    "zh": 9827,
-    "en": 12081,
+    "zh": 9751,
+    "en": 12005,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -492,8 +492,8 @@
     "enBullets": 86
   },
   "z-pattern-layout": {
-    "zh": 9338,
-    "en": 12347,
+    "zh": 9274,
+    "en": 12283,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -504,8 +504,8 @@
     "enBullets": 81
   },
   "holy-grail-layout": {
-    "zh": 10615,
-    "en": 12766,
+    "zh": 10543,
+    "en": 12694,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -516,8 +516,8 @@
     "enBullets": 99
   },
   "dashboard-layout": {
-    "zh": 9544,
-    "en": 12230,
+    "zh": 9512,
+    "en": 12198,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -528,8 +528,8 @@
     "enBullets": 95
   },
   "cyberpunk-neon": {
-    "zh": 10916,
-    "en": 13559,
+    "zh": 10876,
+    "en": 13519,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -540,8 +540,8 @@
     "enBullets": 111
   },
   "synthwave": {
-    "zh": 11992,
-    "en": 13803,
+    "zh": 11738,
+    "en": 13549,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -552,8 +552,8 @@
     "enBullets": 102
   },
   "neo-brutalist-soft": {
-    "zh": 11521,
-    "en": 12999,
+    "zh": 11207,
+    "en": 12685,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -576,8 +576,8 @@
     "enBullets": 112
   },
   "art-nouveau": {
-    "zh": 10694,
-    "en": 12683,
+    "zh": 10620,
+    "en": 12609,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -588,8 +588,8 @@
     "enBullets": 99
   },
   "surrealism": {
-    "zh": 11393,
-    "en": 13137,
+    "zh": 11251,
+    "en": 12995,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -600,8 +600,8 @@
     "enBullets": 94
   },
   "ukiyo-e-digital": {
-    "zh": 10699,
-    "en": 12845,
+    "zh": 10577,
+    "en": 12723,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -612,8 +612,8 @@
     "enBullets": 97
   },
   "gothic": {
-    "zh": 10259,
-    "en": 12335,
+    "zh": 10173,
+    "en": 12249,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -624,8 +624,8 @@
     "enBullets": 95
   },
   "outrun": {
-    "zh": 11238,
-    "en": 12997,
+    "zh": 10984,
+    "en": 12743,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -636,8 +636,8 @@
     "enBullets": 100
   },
   "dark-academia": {
-    "zh": 10088,
-    "en": 12064,
+    "zh": 9962,
+    "en": 11938,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -648,8 +648,8 @@
     "enBullets": 92
   },
   "cottagecore": {
-    "zh": 10406,
-    "en": 12038,
+    "zh": 10631,
+    "en": 12263,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -660,8 +660,8 @@
     "enBullets": 93
   },
   "risograph": {
-    "zh": 11164,
-    "en": 13408,
+    "zh": 11280,
+    "en": 13524,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -672,8 +672,8 @@
     "enBullets": 106
   },
   "mecha": {
-    "zh": 11066,
-    "en": 12721,
+    "zh": 11328,
+    "en": 12983,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -684,8 +684,8 @@
     "enBullets": 100
   },
   "gothic-lolita": {
-    "zh": 10650,
-    "en": 12398,
+    "zh": 10570,
+    "en": 12318,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -696,8 +696,8 @@
     "enBullets": 99
   },
   "cyber-chinese": {
-    "zh": 11048,
-    "en": 13098,
+    "zh": 10816,
+    "en": 12866,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -708,8 +708,8 @@
     "enBullets": 103
   },
   "acid-graphics": {
-    "zh": 11200,
-    "en": 14032,
+    "zh": 11310,
+    "en": 14142,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -720,8 +720,8 @@
     "enBullets": 119
   },
   "hand-drawn-doodle": {
-    "zh": 11259,
-    "en": 13885,
+    "zh": 11491,
+    "en": 14117,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -732,8 +732,8 @@
     "enBullets": 117
   },
   "swiss-poster": {
-    "zh": 12507,
-    "en": 15275,
+    "zh": 12531,
+    "en": 15299,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -744,8 +744,8 @@
     "enBullets": 136
   },
   "watercolor-art": {
-    "zh": 10793,
-    "en": 13558,
+    "zh": 11077,
+    "en": 13842,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -756,8 +756,8 @@
     "enBullets": 108
   },
   "impressionist-oil": {
-    "zh": 11644,
-    "en": 14443,
+    "zh": 11974,
+    "en": 14773,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -768,8 +768,8 @@
     "enBullets": 117
   },
   "immersive-photo": {
-    "zh": 14339,
-    "en": 18635,
+    "zh": 13927,
+    "en": 18223,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 50,
@@ -780,8 +780,8 @@
     "enBullets": 114
   },
   "collage-art": {
-    "zh": 12418,
-    "en": 16045,
+    "zh": 12644,
+    "en": 16271,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -792,8 +792,8 @@
     "enBullets": 121
   },
   "glitch-art": {
-    "zh": 13609,
-    "en": 16545,
+    "zh": 13789,
+    "en": 16725,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -804,8 +804,8 @@
     "enBullets": 144
   },
   "visual-novel": {
-    "zh": 11519,
-    "en": 14674,
+    "zh": 11744,
+    "en": 14899,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -816,8 +816,8 @@
     "enBullets": 117
   },
   "shoujo-manga": {
-    "zh": 11777,
-    "en": 14591,
+    "zh": 11879,
+    "en": 14693,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -828,8 +828,8 @@
     "enBullets": 120
   },
   "cyber-anime": {
-    "zh": 12718,
-    "en": 14417,
+    "zh": 12971,
+    "en": 14670,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -840,8 +840,8 @@
     "enBullets": 114
   },
   "pixel-anime": {
-    "zh": 13696,
-    "en": 14438,
+    "zh": 13922,
+    "en": 14664,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -852,8 +852,8 @@
     "enBullets": 118
   },
   "japanese-fresh": {
-    "zh": 13425,
-    "en": 14823,
+    "zh": 13516,
+    "en": 14914,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -864,8 +864,8 @@
     "enBullets": 128
   },
   "neon-samurai": {
-    "zh": 11631,
-    "en": 13289,
+    "zh": 11769,
+    "en": 13427,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -876,8 +876,8 @@
     "enBullets": 109
   },
   "magic-circle": {
-    "zh": 12257,
-    "en": 13368,
+    "zh": 12545,
+    "en": 13656,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -888,8 +888,8 @@
     "enBullets": 108
   },
   "cyber-wafuu": {
-    "zh": 11807,
-    "en": 13140,
+    "zh": 12091,
+    "en": 13424,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -900,8 +900,8 @@
     "enBullets": 111
   },
   "steampunk": {
-    "zh": 10094,
-    "en": 12751,
+    "zh": 9952,
+    "en": 12609,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -912,8 +912,8 @@
     "enBullets": 107
   },
   "pop-art": {
-    "zh": 11633,
-    "en": 13080,
+    "zh": 11593,
+    "en": 13040,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -924,8 +924,8 @@
     "enBullets": 105
   },
   "solarpunk": {
-    "zh": 9666,
-    "en": 11989,
+    "zh": 9626,
+    "en": 11949,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -936,8 +936,8 @@
     "enBullets": 99
   },
   "jrpg": {
-    "zh": 10586,
-    "en": 14569,
+    "zh": 10546,
+    "en": 14529,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -960,8 +960,8 @@
     "enBullets": 81
   },
   "parallax-sections": {
-    "zh": 8867,
-    "en": 11570,
+    "zh": 8871,
+    "en": 11574,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -972,8 +972,8 @@
     "enBullets": 81
   },
   "warm-dashboard": {
-    "zh": 11826,
-    "en": 13810,
+    "zh": 11366,
+    "en": 13350,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -984,8 +984,8 @@
     "enBullets": 108
   },
   "neon-gradient": {
-    "zh": 13562,
-    "en": 15232,
+    "zh": 12322,
+    "en": 13992,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -996,8 +996,8 @@
     "enBullets": 116
   },
   "liquid-glass": {
-    "zh": 13169,
-    "en": 17847,
+    "zh": 13182,
+    "en": 17915,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1008,8 +1008,8 @@
     "enBullets": 88
   },
   "scandinavian": {
-    "zh": 8996,
-    "en": 11163,
+    "zh": 9176,
+    "en": 11343,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1020,8 +1020,8 @@
     "enBullets": 93
   },
   "cel-shading": {
-    "zh": 10053,
-    "en": 11744,
+    "zh": 9541,
+    "en": 11792,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1044,8 +1044,8 @@
     "enBullets": 110
   },
   "wabi-sabi": {
-    "zh": 9305,
-    "en": 11529,
+    "zh": 9709,
+    "en": 11933,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1056,8 +1056,8 @@
     "enBullets": 97
   },
   "zen-garden": {
-    "zh": 9593,
-    "en": 11996,
+    "zh": 9733,
+    "en": 12136,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1068,8 +1068,8 @@
     "enBullets": 101
   },
   "sci-fi-hud": {
-    "zh": 9980,
-    "en": 11786,
+    "zh": 10356,
+    "en": 12162,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1080,8 +1080,8 @@
     "enBullets": 99
   },
   "scrollytelling": {
-    "zh": 14949,
-    "en": 19440,
+    "zh": 14777,
+    "en": 19268,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 52,
@@ -1092,8 +1092,8 @@
     "enBullets": 117
   },
   "kawaii-minimal": {
-    "zh": 9080,
-    "en": 10997,
+    "zh": 9310,
+    "en": 11227,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1104,8 +1104,8 @@
     "enBullets": 94
   },
   "kinetic-constructivism": {
-    "zh": 15792,
-    "en": 21473,
+    "zh": 15840,
+    "en": 21521,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 54,
@@ -1128,8 +1128,8 @@
     "enBullets": 120
   },
   "kinetic-typography": {
-    "zh": 16583,
-    "en": 20376,
+    "zh": 16443,
+    "en": 20236,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 60,
@@ -1140,20 +1140,20 @@
     "enBullets": 123
   },
   "film-noir": {
-    "zh": 12008,
-    "en": 14350,
+    "zh": 10886,
+    "en": 14294,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
     "enFences": 44,
-    "zhHeadings": 47,
+    "zhHeadings": 48,
     "enHeadings": 43,
     "zhBullets": 137,
     "enBullets": 129
   },
   "arcade-crt": {
-    "zh": 10807,
-    "en": 12193,
+    "zh": 10795,
+    "en": 12181,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1164,8 +1164,8 @@
     "enBullets": 100
   },
   "frutiger-aero": {
-    "zh": 14743,
-    "en": 17505,
+    "zh": 14483,
+    "en": 17245,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1176,8 +1176,8 @@
     "enBullets": 128
   },
   "anti-design": {
-    "zh": 12262,
-    "en": 14215,
+    "zh": 11958,
+    "en": 13911,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1188,8 +1188,8 @@
     "enBullets": 134
   },
   "brutalist-web": {
-    "zh": 12597,
-    "en": 14752,
+    "zh": 12665,
+    "en": 14820,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1200,8 +1200,8 @@
     "enBullets": 149
   },
   "holographic": {
-    "zh": 11731,
-    "en": 12913,
+    "zh": 11267,
+    "en": 12449,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1212,8 +1212,8 @@
     "enBullets": 101
   },
   "generative-art": {
-    "zh": 10627,
-    "en": 12879,
+    "zh": 10215,
+    "en": 12467,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1224,8 +1224,8 @@
     "enBullets": 98
   },
   "particle": {
-    "zh": 11732,
-    "en": 12208,
+    "zh": 11608,
+    "en": 12084,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1236,8 +1236,8 @@
     "enBullets": 94
   },
   "parallax-editorial": {
-    "zh": 13990,
-    "en": 18603,
+    "zh": 13906,
+    "en": 18519,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 56,
@@ -1248,8 +1248,8 @@
     "enBullets": 118
   },
   "vhs-aesthetic": {
-    "zh": 11273,
-    "en": 12542,
+    "zh": 11234,
+    "en": 12503,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1260,8 +1260,8 @@
     "enBullets": 103
   },
   "terracotta": {
-    "zh": 10304,
-    "en": 12327,
+    "zh": 10126,
+    "en": 12149,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1272,8 +1272,8 @@
     "enBullets": 95
   },
   "monochrome": {
-    "zh": 9644,
-    "en": 11653,
+    "zh": 9696,
+    "en": 11705,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1284,8 +1284,8 @@
     "enBullets": 96
   },
   "ink-wash": {
-    "zh": 9750,
-    "en": 12617,
+    "zh": 9910,
+    "en": 12777,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1296,8 +1296,8 @@
     "enBullets": 102
   },
   "mid-century-modern": {
-    "zh": 11159,
-    "en": 13766,
+    "zh": 10863,
+    "en": 13470,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1308,8 +1308,8 @@
     "enBullets": 96
   },
   "constructivism": {
-    "zh": 11694,
-    "en": 15026,
+    "zh": 11314,
+    "en": 14646,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1320,8 +1320,8 @@
     "enBullets": 104
   },
   "op-art": {
-    "zh": 11552,
-    "en": 14778,
+    "zh": 11532,
+    "en": 14758,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1332,8 +1332,8 @@
     "enBullets": 112
   },
   "islamic-geometric": {
-    "zh": 11404,
-    "en": 14353,
+    "zh": 11210,
+    "en": 14159,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1344,8 +1344,8 @@
     "enBullets": 103
   },
   "indian-festive": {
-    "zh": 12866,
-    "en": 15141,
+    "zh": 11827,
+    "en": 14753,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1356,8 +1356,8 @@
     "enBullets": 114
   },
   "african-textile": {
-    "zh": 11501,
-    "en": 14460,
+    "zh": 10761,
+    "en": 14214,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1368,8 +1368,8 @@
     "enBullets": 105
   },
   "korean-minimal": {
-    "zh": 11174,
-    "en": 14622,
+    "zh": 11134,
+    "en": 14582,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1380,8 +1380,8 @@
     "enBullets": 117
   },
   "pastel-goth": {
-    "zh": 12107,
-    "en": 15150,
+    "zh": 11701,
+    "en": 14744,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1392,8 +1392,8 @@
     "enBullets": 108
   },
   "maximalism": {
-    "zh": 11952,
-    "en": 15343,
+    "zh": 12174,
+    "en": 15565,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1404,8 +1404,8 @@
     "enBullets": 106
   },
   "medieval-manuscript": {
-    "zh": 12762,
-    "en": 15461,
+    "zh": 12484,
+    "en": 15183,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1416,8 +1416,8 @@
     "enBullets": 109
   },
   "graffiti-street": {
-    "zh": 11383,
-    "en": 14320,
+    "zh": 11553,
+    "en": 14490,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1428,8 +1428,8 @@
     "enBullets": 108
   },
   "marble-luxury": {
-    "zh": 11851,
-    "en": 15124,
+    "zh": 11691,
+    "en": 14964,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1440,8 +1440,8 @@
     "enBullets": 113
   },
   "victorian-botanical": {
-    "zh": 10376,
-    "en": 14255,
+    "zh": 10146,
+    "en": 14025,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1452,8 +1452,8 @@
     "enBullets": 103
   },
   "cubism": {
-    "zh": 11172,
-    "en": 14120,
+    "zh": 10954,
+    "en": 13902,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1464,8 +1464,8 @@
     "enBullets": 108
   },
   "tropical-paradise": {
-    "zh": 10122,
-    "en": 13190,
+    "zh": 9858,
+    "en": 12926,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1476,8 +1476,8 @@
     "enBullets": 94
   },
   "github-style": {
-    "zh": 10354,
-    "en": 13925,
+    "zh": 10154,
+    "en": 13725,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1488,32 +1488,32 @@
     "enBullets": 117
   },
   "witchcore": {
-    "zh": 10860,
-    "en": 13701,
+    "zh": 10135,
+    "en": 13595,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
     "enFences": 42,
-    "zhHeadings": 45,
+    "zhHeadings": 48,
     "enHeadings": 39,
     "zhBullets": 111,
     "enBullets": 106
   },
   "neon-tokyo": {
-    "zh": 10470,
-    "en": 13178,
+    "zh": 9858,
+    "en": 13084,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
     "enFences": 42,
-    "zhHeadings": 46,
+    "zhHeadings": 48,
     "enHeadings": 40,
     "zhBullets": 103,
     "enBullets": 100
   },
   "paper-craft": {
-    "zh": 10010,
-    "en": 12865,
+    "zh": 9734,
+    "en": 12589,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1524,8 +1524,8 @@
     "enBullets": 101
   },
   "blueprint": {
-    "zh": 10018,
-    "en": 13453,
+    "zh": 9946,
+    "en": 13381,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1536,8 +1536,8 @@
     "enBullets": 112
   },
   "dopamine-design": {
-    "zh": 13379,
-    "en": 14327,
+    "zh": 12167,
+    "en": 14781,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1548,8 +1548,8 @@
     "enBullets": 133
   },
   "linear-style": {
-    "zh": 10607,
-    "en": 11794,
+    "zh": 10358,
+    "en": 12231,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1560,8 +1560,8 @@
     "enBullets": 104
   },
   "shopify-clean": {
-    "zh": 9996,
-    "en": 11697,
+    "zh": 9257,
+    "en": 11617,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1572,8 +1572,8 @@
     "enBullets": 88
   },
   "luxury-retail": {
-    "zh": 10869,
-    "en": 12636,
+    "zh": 10028,
+    "en": 12410,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1584,8 +1584,8 @@
     "enBullets": 95
   },
   "fresh-market": {
-    "zh": 10175,
-    "en": 12033,
+    "zh": 9477,
+    "en": 11953,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1596,8 +1596,8 @@
     "enBullets": 96
   },
   "data-dense": {
-    "zh": 9267,
-    "en": 10929,
+    "zh": 8852,
+    "en": 10761,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1620,8 +1620,8 @@
     "enBullets": 100
   },
   "developer-terminal": {
-    "zh": 11136,
-    "en": 14493,
+    "zh": 11104,
+    "en": 14461,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1632,7 +1632,7 @@
     "enBullets": 111
   },
   "horizontal-gallery": {
-    "zh": 13756,
+    "zh": 12945,
     "en": 16404,
     "zhTokens": true,
     "enTokens": true,
@@ -1644,8 +1644,8 @@
     "enBullets": 126
   },
   "latex-paper": {
-    "zh": 14904,
-    "en": 17761,
+    "zh": 13717,
+    "en": 17665,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1656,8 +1656,8 @@
     "enBullets": 133
   },
   "distill-style": {
-    "zh": 13403,
-    "en": 14796,
+    "zh": 12307,
+    "en": 14764,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1668,8 +1668,8 @@
     "enBullets": 103
   },
   "studio-bold": {
-    "zh": 15713,
-    "en": 18998,
+    "zh": 14682,
+    "en": 19012,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1680,8 +1680,8 @@
     "enBullets": 117
   },
   "gallery-dark": {
-    "zh": 14464,
-    "en": 17953,
+    "zh": 14000,
+    "en": 17489,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1692,8 +1692,8 @@
     "enBullets": 118
   },
   "warm-organic": {
-    "zh": 13936,
-    "en": 17417,
+    "zh": 13052,
+    "en": 17385,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1740,44 +1740,44 @@
     "enBullets": 106
   },
   "pastel-ui": {
-    "zh": 7255,
-    "en": 8936,
+    "zh": 7265,
+    "en": 11036,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 42,
     "enFences": 42,
-    "zhHeadings": 41,
-    "enHeadings": 38,
+    "zhHeadings": 43,
+    "enHeadings": 39,
     "zhBullets": 70,
-    "enBullets": 46
+    "enBullets": 69
   },
   "mobile-editorial": {
-    "zh": 7227,
-    "en": 8900,
+    "zh": 7367,
+    "en": 11008,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 42,
     "enFences": 42,
     "zhHeadings": 39,
-    "enHeadings": 38,
+    "enHeadings": 39,
     "zhBullets": 79,
-    "enBullets": 45
+    "enBullets": 68
   },
   "soft-utility": {
-    "zh": 7292,
-    "en": 8953,
+    "zh": 7276,
+    "en": 11082,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 42,
     "enFences": 42,
-    "zhHeadings": 41,
-    "enHeadings": 38,
+    "zhHeadings": 43,
+    "enHeadings": 39,
     "zhBullets": 71,
-    "enBullets": 47
+    "enBullets": 70
   },
   "quantized-line-field": {
-    "zh": 19914,
-    "en": 23075,
+    "zh": 19906,
+    "en": 23067,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1788,8 +1788,8 @@
     "enBullets": 56
   },
   "diffraction-foil": {
-    "zh": 15292,
-    "en": 20055,
+    "zh": 15325,
+    "en": 20116,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 48,
@@ -1800,8 +1800,8 @@
     "enBullets": 99
   },
   "e-ink": {
-    "zh": 8930,
-    "en": 12231,
+    "zh": 8946,
+    "en": 12267,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1810,5 +1810,53 @@
     "enHeadings": 39,
     "zhBullets": 93,
     "enBullets": 81
+  },
+  "swiss-bauhaus-pixel": {
+    "zh": 9945,
+    "en": 12566,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 89,
+    "enBullets": 81
+  },
+  "blueprint-cad": {
+    "zh": 9788,
+    "en": 12175,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 91,
+    "enBullets": 79
+  },
+  "editorial-zine": {
+    "zh": 9708,
+    "en": 12064,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 90,
+    "enBullets": 78
+  },
+  "crt-terminal": {
+    "zh": 9986,
+    "en": 12268,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 90,
+    "enBullets": 78
   }
 }

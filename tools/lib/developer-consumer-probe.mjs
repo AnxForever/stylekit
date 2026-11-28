@@ -149,8 +149,8 @@ const coreFirstPage = listPublicAssets({ offset: 0, limit: assetPageSize });
 check("Core paginates the complete namespaced public asset catalogue", () => {
   assert.ok(coreCatalog.total > 0);
   assert.equal(new Set(sortedAssetKeys(coreCatalog.assets)).size, coreCatalog.total);
-  assert.deepEqual(Object.keys(coreFirstPage.kindCounts).sort(), [...ASSET_KINDS].sort());
-  assert.deepEqual(Object.keys(coreKindCounts).sort(), [...ASSET_KINDS].sort());
+  assert.deepEqual(Object.keys(coreFirstPage.kindCounts).sort(), ASSET_KINDS.toSorted());
+  assert.deepEqual(Object.keys(coreKindCounts).sort(), ASSET_KINDS.toSorted());
   assert.ok(Object.values(coreKindCounts).every((count) => count > 0));
 });
 check("every Core summary resolves to a matching, attributable detail record", () => {

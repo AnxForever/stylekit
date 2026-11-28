@@ -46,7 +46,7 @@ export const softUtilityTokens: StyleTokens = {
   "colors": {
     "background": {
       "primary": "bg-[#f4f8f6]",
-      "secondary": "bg-[#2d5b63]",
+      "secondary": "bg-[#e3f1ed]",
       "accent": [
         "bg-[#a9d8cc]",
         "bg-[#f3c98b]",
@@ -55,14 +55,14 @@ export const softUtilityTokens: StyleTokens = {
       ]
     },
     "text": {
-      "primary": "text-[#2d5b63]",
-      "secondary": "text-[#a9d8cc]",
-      "muted": "text-zinc-500"
+      "primary": "text-[#203b40]",
+      "secondary": "text-[#2d5b63]",
+      "muted": "text-[#4b656b]"
     },
     "button": {
       "primary": "bg-[#2d5b63] text-white",
-      "secondary": "bg-[#f4f8f6] text-[#2d5b63]",
-      "danger": "bg-red-500 text-white"
+      "secondary": "bg-[#f4f8f6] text-[#203b40]",
+      "danger": "bg-[#b42318] text-white"
     }
   },
   "forbidden": {

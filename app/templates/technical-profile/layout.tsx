@@ -54,7 +54,9 @@ export default function TechnicalProfileLayout({
 
   return (
     <>
-      <TemplateBackButton />
+      <div className="px-4 py-3">
+        <TemplateBackButton position="inline" />
+      </div>
       <div id="top" className={`${styles.sheet} ${isDark ? styles.dark : ""}`}>
       <header className={`${styles.masthead} ${styles.crosslineBottom}`}>
         <div className={styles.rail}>

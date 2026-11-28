@@ -1,1 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630"><defs><linearGradient id="a" x1="0" x2="1200" y1="0" y2="630" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#e9d5ff"/></linearGradient><filter id="b"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dx="4" dy="4" result="offsetblur"/><feFlood flood-color="#fff" flood-opacity=".6"/><feComposite in2="offsetblur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path fill="url(#a)" d="M0 0h1200v630H0z"/><g filter="url(#b)"><rect width="400" height="330" x="100" y="150" fill="#fbbf24" opacity=".9" rx="48"/><rect width="550" height="150" x="550" y="150" fill="#f472b6" opacity=".9" rx="48"/><rect width="260" height="150" x="550" y="330" fill="#a7f3d0" opacity=".9" rx="48"/><rect width="260" height="150" x="840" y="330" fill="#c4b5fd" opacity=".9" rx="48"/></g><text x="600" y="560" fill="#ec4899" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" text-anchor="middle">Claymorphism</text><text x="600" y="600" fill="#a855f7" font-family="system-ui, -apple-system, sans-serif" font-size="28" text-anchor="middle">Soft 3D Clay Effects</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="clay-bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#fce7f3"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <filter id="clay-shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#9d174d" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#clay-bg)"/>
+  <circle cx="150" cy="110" r="140" fill="#fde68a" opacity="0.45"/>
+  <circle cx="1060" cy="520" r="170" fill="#fbcfe8" opacity="0.5"/>
+
+  <!-- Top-left Puffy Stat Widget -->
+  <g filter="url(#clay-shadow)">
+    <rect x="64" y="64" width="270" height="206" rx="40" fill="#fbbf24"/>
+    <rect x="74" y="72" width="250" height="24" rx="12" fill="#ffffff" opacity="0.35"/>
+    <circle cx="112" cy="124" r="24" fill="#ffffff" opacity="0.9"/>
+    <circle cx="112" cy="124" r="11" fill="#ec4899"/>
+    <rect x="150" y="110" width="136" height="14" rx="7" fill="#78350f" opacity="0.8"/>
+    <rect x="150" y="134" width="96" height="10" rx="5" fill="#78350f" opacity="0.45"/>
+    <rect x="92" y="176" width="214" height="58" rx="26" fill="#fef3c7" opacity="0.9"/>
+    <text x="199" y="213" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#78350f">+128% Tactile</text>
+  </g>
+
+  <!-- Top-right Soft Toggle & Pills -->
+  <g filter="url(#clay-shadow)">
+    <rect x="866" y="64" width="270" height="206" rx="40" fill="#a7f3d0"/>
+    <rect x="876" y="72" width="250" height="22" rx="11" fill="#ffffff" opacity="0.4"/>
+    <rect x="896" y="106" width="98" height="36" rx="18" fill="#ffffff"/>
+    <circle cx="964" cy="124" r="13" fill="#10b981"/>
+    <rect x="1008" y="106" width="98" height="36" rx="18" fill="#065f46" opacity="0.16"/>
+    <rect x="896" y="164" width="210" height="20" rx="10" fill="#065f46" opacity="0.25"/>
+    <rect x="896" y="200" width="150" height="38" rx="19" fill="#059669"/>
+    <text x="971" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">Enabled</text>
+  </g>
+
+  <!-- Bottom-left Puffy Button Cluster -->
+  <g filter="url(#clay-shadow)">
+    <rect x="64" y="378" width="270" height="188" rx="40" fill="#f472b6"/>
+    <rect x="74" y="386" width="250" height="22" rx="11" fill="#ffffff" opacity="0.35"/>
+    <rect x="92" y="422" width="214" height="52" rx="26" fill="#ffffff"/>
+    <text x="199" y="454" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#be185d">Press Clay CTA</text>
+    <rect x="92" y="492" width="100" height="44" rx="22" fill="#be185d"/>
+    <rect x="206" y="492" width="100" height="44" rx="22" fill="#fbcfe8"/>
+  </g>
+
+  <!-- Bottom-right Soft Search & Avatar Dock -->
+  <g filter="url(#clay-shadow)">
+    <rect x="866" y="378" width="270" height="188" rx="40" fill="#c4b5fd"/>
+    <rect x="876" y="386" width="250" height="22" rx="11" fill="#ffffff" opacity="0.4"/>
+    <rect x="896" y="422" width="210" height="46" rx="23" fill="#ffffff"/>
+    <circle cx="924" cy="445" r="9" fill="#8b5cf6"/>
+    <rect x="944" y="439" width="118" height="12" rx="6" fill="#6d28d9" opacity="0.35"/>
+    <circle cx="926" cy="512" r="24" fill="#fde68a"/>
+    <circle cx="988" cy="512" r="24" fill="#f9a8d4"/>
+    <circle cx="1050" cy="512" r="24" fill="#a7f3d0"/>
+  </g>
+
+  <!-- Center Hero Card -->
+  <g filter="url(#clay-shadow)">
+    <rect x="364" y="182" width="472" height="266" rx="52" fill="#ffffff"/>
+    <rect x="380" y="194" width="440" height="30" rx="15" fill="#fce7f3" opacity="0.7"/>
+    <rect x="518" y="232" width="164" height="30" rx="15" fill="#f3e8ff"/>
+    <text x="600" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="2" text-anchor="middle" fill="#7c3aed">SOFT 3D VOLUME</text>
+    <text x="600" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#831843">Claymorphism</text>
+    <text x="600" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#7c3aed">Inner Highlight · Pill Geometry</text>
+    <rect x="490" y="394" width="220" height="14" rx="7" fill="#fbcfe8"/>
+    <rect x="490" y="394" width="132" height="14" rx="7" fill="#ec4899"/>
+  </g>
+</svg>

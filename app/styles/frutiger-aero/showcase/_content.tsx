@@ -50,6 +50,27 @@ function RevealBlock({
   );
 }
 
+// ─── Frosted title panel ─────────────────────────────────────────────────────
+// White type on the sky gradient measures under 3:1, so section titles sit on a
+// frosted glass pane with navy ink instead — the Vista toolbar reading, and the
+// only way this copy clears AA against sky-300..500.
+function GlassPanel({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative overflow-hidden rounded-3xl border border-white/60 bg-white/55 backdrop-blur-md shadow-[0_20px_50px_-24px_rgba(2,132,199,0.55)] ${className}`}
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/70 to-transparent" />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
 // ─── Rising bubble decoration ─────────────────────────────────────────────────
 function Bubble({
   size,
@@ -331,7 +352,8 @@ export default function FrutigerAeroShowcase() {
         <Bubble size={28} left="90%" delay="4.2s" />
 
         {/* Hero text */}
-        <div className="text-center mb-10 relative z-10">
+        <GlassPanel className="relative z-10 mb-10 w-full max-w-2xl px-8 py-10 md:px-12">
+        <div className="text-center">
           <h1 className="font-bold leading-tight mb-4">
             <span
               style={{
@@ -341,8 +363,7 @@ export default function FrutigerAeroShowcase() {
                 transform: heroRevealed ? "translateY(0)" : "translateY(48px)",
                 transition:
                   "opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1)",
-                color: "#ffffff",
-                textShadow: "0 4px 24px rgba(2,132,199,0.4)",
+                color: "#082f49",
               }}
             >
               Frutiger Aero
@@ -355,7 +376,7 @@ export default function FrutigerAeroShowcase() {
                 transform: heroRevealed ? "translateY(0)" : "translateY(32px)",
                 transition:
                   "opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.12s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.12s",
-                color: "rgba(255,255,255,0.82)",
+                color: "#0369a1",
               }}
             >
               Nature Meets Technology
@@ -369,13 +390,14 @@ export default function FrutigerAeroShowcase() {
               transition:
                 "opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.26s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.26s",
             }}
-            className="max-w-xl mx-auto text-white/80 text-lg leading-relaxed"
+            className="max-w-xl mx-auto text-sky-900/85 text-lg leading-relaxed"
           >
             Windows Vista&rsquo;s glass aesthetic reborn &mdash; sky-blue gradients,
             frosted panels, aurora orbs, and glossy top-half reflections from the
             early 2010s.
           </p>
         </div>
+        </GlassPanel>
 
         {/* Central floating glass hero card */}
         <div
@@ -477,17 +499,19 @@ export default function FrutigerAeroShowcase() {
         <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-sky-200/25 blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
-          <RevealBlock className="text-center mb-12">
-            <p className="text-white/60 text-sm font-semibold uppercase tracking-widest mb-3">
-              Components
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white drop-shadow-lg mb-4">
-              Component Showcase
-            </h2>
-            <p className="text-white/75 text-lg max-w-xl mx-auto">
-              Every component demonstrates core Aero techniques: glossy overlays,
-              aurora orbs, and jelly bounce physics.
-            </p>
+          <RevealBlock className="mb-12">
+            <GlassPanel className="mx-auto max-w-2xl px-8 py-9 text-center">
+              <p className="text-sky-700 text-sm font-semibold uppercase tracking-widest mb-3">
+                Components
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-sky-950 mb-4">
+                Component Showcase
+              </h2>
+              <p className="text-sky-900/85 text-lg max-w-xl mx-auto">
+                Every component demonstrates core Aero techniques: glossy overlays,
+                aurora orbs, and jelly bounce physics.
+              </p>
+            </GlassPanel>
           </RevealBlock>
 
           {/* Tab switcher */}
@@ -761,16 +785,18 @@ export default function FrutigerAeroShowcase() {
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10">
-          <RevealBlock className="text-center mb-14">
-            <p className="text-white/60 text-sm font-semibold uppercase tracking-widest mb-3">
-              Principles
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white drop-shadow-lg mb-4">
-              Six Core Pillars
-            </h2>
-            <p className="text-white/75 text-lg max-w-xl mx-auto">
-              What defines Aero&rsquo;s visual DNA and separates it from every other glass aesthetic.
-            </p>
+          <RevealBlock className="mb-14">
+            <GlassPanel className="mx-auto max-w-2xl px-8 py-9 text-center">
+              <p className="text-sky-700 text-sm font-semibold uppercase tracking-widest mb-3">
+                Principles
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-sky-950 mb-4">
+                Six Core Pillars
+              </h2>
+              <p className="text-sky-900/85 text-lg max-w-xl mx-auto">
+                What defines Aero&rsquo;s visual DNA and separates it from every other glass aesthetic.
+              </p>
+            </GlassPanel>
           </RevealBlock>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -855,17 +881,19 @@ export default function FrutigerAeroShowcase() {
         <div className="absolute bottom-12 left-12 w-80 h-80 rounded-full bg-sky-200/25 blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
-          <RevealBlock className="text-center mb-14">
-            <p className="text-white/60 text-sm font-semibold uppercase tracking-widest mb-3">
-              Transparency
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white drop-shadow-lg mb-4">
-              Glass Effect Spectrum
-            </h2>
-            <p className="text-white/75 text-lg max-w-xl mx-auto">
-              Four levels of frosted glass — from barely-there to near-opaque.
-              Each serves a distinct hierarchy role.
-            </p>
+          <RevealBlock className="mb-14">
+            <GlassPanel className="mx-auto max-w-2xl px-8 py-9 text-center">
+              <p className="text-sky-700 text-sm font-semibold uppercase tracking-widest mb-3">
+                Transparency
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-sky-950 mb-4">
+                Glass Effect Spectrum
+              </h2>
+              <p className="text-sky-900/85 text-lg max-w-xl mx-auto">
+                Four levels of frosted glass — from barely-there to near-opaque.
+                Each serves a distinct hierarchy role.
+              </p>
+            </GlassPanel>
           </RevealBlock>
 
           {/* Glass levels */}
@@ -1008,16 +1036,18 @@ export default function FrutigerAeroShowcase() {
         <div className="absolute top-1/2 right-10 w-16 h-16 rounded-full bg-emerald-200/30 blur-2xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
-          <RevealBlock className="text-center mb-14">
-            <p className="text-white/60 text-sm font-semibold uppercase tracking-widest mb-3">
-              Palette
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white drop-shadow-lg mb-4">
-              Color System
-            </h2>
-            <p className="text-white/75 text-lg max-w-xl mx-auto">
-              Sky gradients, glass tints, and aurora accents &mdash; the full Aero palette story.
-            </p>
+          <RevealBlock className="mb-14">
+            <GlassPanel className="mx-auto max-w-2xl px-8 py-9 text-center">
+              <p className="text-sky-700 text-sm font-semibold uppercase tracking-widest mb-3">
+                Palette
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-sky-950 mb-4">
+                Color System
+              </h2>
+              <p className="text-sky-900/85 text-lg max-w-xl mx-auto">
+                Sky gradients, glass tints, and aurora accents &mdash; the full Aero palette story.
+              </p>
+            </GlassPanel>
           </RevealBlock>
 
           {/* Swatch grid */}

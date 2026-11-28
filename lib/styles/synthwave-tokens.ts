@@ -58,17 +58,17 @@ export const synthwaveTokens = createStyleTokens({
     background: {
       primary: "bg-[#0a0a1a]",
       secondary: "bg-[#1a0a2e]",
-      accent: ["bg-[#ff00ff]", "bg-[#00ffff]", "bg-[#a020f0]", "bg-[#ff1493]"],
+      accent: ["bg-[#2e0b2e]", "bg-[#0b2933]", "bg-[#230c3b]", "bg-[#300b22]"],
     },
     text: {
-      primary: "text-[#ff00ff]",
+      primary: "text-[#ff66ff]",
       secondary: "text-[#00ffff]",
-      muted: "text-[#a020f0]/70",
+      muted: "text-[#c084fc]",
     },
     button: {
-      primary: "bg-gradient-to-r from-[#ff00ff] to-[#a020f0] text-white",
+      primary: "bg-[#9d1785] text-white",
       secondary: "bg-[#00ffff]/10 text-[#00ffff] border border-[#00ffff]/50",
-      danger: "bg-[#ff1493] text-white",
+      danger: "bg-[#b80e65] text-white",
     },
   },
 

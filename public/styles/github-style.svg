@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#ffffff"/>
-  <g transform="scale(1.5, 1.575)">
+  <g transform="translate(0, 15) scale(1.5)">
   <!-- Top nav bar -->
-  <rect x="0" y="0" width="1200" height="48" fill="#24292f"/>
+  <rect x="0" y="-10" width="800" height="58" fill="#24292f"/>
   <circle cx="30" cy="24" r="14" fill="#ffffff" opacity="0.15"/>
   <rect x="60" y="16" width="60" height="16" rx="3" fill="#ffffff" opacity="0.1"/>
   <rect x="130" y="16" width="50" height="16" rx="3" fill="#ffffff" opacity="0.1"/>

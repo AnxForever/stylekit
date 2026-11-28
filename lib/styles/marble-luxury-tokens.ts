@@ -52,17 +52,17 @@ export const marbleLuxuryTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#f8f6f3]",
-      secondary: "bg-[#1a1a1a]",
+      secondary: "bg-[#eee8df]",
       accent: [
-        "bg-[#c9a96e]",
-        "bg-[#8a7968]",
+        "bg-[#f2ead9]",
+        "bg-[#eae1d5]",
         "bg-[#e8e0d6]",
       ],
     },
     text: {
       primary: "text-[#1a1a1a]",
-      secondary: "text-[#c9a96e]",
-      muted: "text-[#8a7968]",
+      secondary: "text-[#634c29]",
+      muted: "text-[#5c5044]",
     },
     button: {
       primary:

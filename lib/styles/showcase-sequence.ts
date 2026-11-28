@@ -169,6 +169,10 @@ export const SHOWCASE_SEQUENCE: readonly ShowcaseSequenceEntry[] = [
   ["quantized-line-field", "Quantized Line Field"],
   ["diffraction-foil", "Diffraction Foil"],
   ["e-ink", "E-Ink"],
+  ["swiss-bauhaus-pixel", "Swiss-Bauhaus Pixel Poster"],
+  ["blueprint-cad", "Architectural Blueprint CAD"],
+  ["editorial-zine", "Editorial Broadsheet Zine"],
+  ["crt-terminal", "Retro CRT Terminal TUI"],
 ];
 
 export function getShowcaseNeighbors(slug: string): ShowcaseNeighbors | null {

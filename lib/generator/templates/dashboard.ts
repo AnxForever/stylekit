@@ -470,6 +470,15 @@ ${kpiCards}
 `;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 /**
  * Generate HTML for dashboard charts section
  */
@@ -506,8 +515,8 @@ export function generateDashboardChartsHtml(content: Record<string, string>): st
 
       return `            <div class="dashboard-chart-group">
               <div class="dashboard-chart-group-bars">
-                <span class="dashboard-chart-bar dashboard-chart-bar--secondary" style="height: ${secondaryHeight}%;" aria-label="${secondarySeriesLabel} ${secondarySeries[index]}"></span>
-                <span class="dashboard-chart-bar dashboard-chart-bar--primary" style="height: ${primaryHeight}%;" aria-label="${primarySeriesLabel} ${primarySeries[index]}"></span>
+                <span class="dashboard-chart-bar dashboard-chart-bar--secondary" style="height: ${secondaryHeight}%;" aria-label="${escapeHtml(secondarySeriesLabel)} ${secondarySeries[index]}"></span>
+                <span class="dashboard-chart-bar dashboard-chart-bar--primary" style="height: ${primaryHeight}%;" aria-label="${escapeHtml(primarySeriesLabel)} ${primarySeries[index]}"></span>
               </div>
               <span class="dashboard-chart-xlabel">${label}</span>
             </div>`;
@@ -600,7 +609,7 @@ export function generateDashboardChartsHtml(content: Record<string, string>): st
 
   const chartBody = chartType === "line"
     ? `          <div class="dashboard-line-chart">
-            <svg viewBox="0 0 320 160" class="dashboard-line-chart-svg" aria-label="${chartTitle}">
+            <svg viewBox="0 0 320 160" class="dashboard-line-chart-svg" aria-label="${escapeHtml(chartTitle)}">
               <line x1="8" y1="128" x2="312" y2="128" stroke="rgba(120,120,120,0.35)" stroke-width="1" />
               <line x1="8" y1="88" x2="312" y2="88" stroke="rgba(120,120,120,0.22)" stroke-width="1" />
               <line x1="8" y1="48" x2="312" y2="48" stroke="rgba(120,120,120,0.14)" stroke-width="1" />

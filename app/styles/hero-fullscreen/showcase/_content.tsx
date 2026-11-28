@@ -822,7 +822,7 @@ export default function ShowcaseContent() {
 
           <RevealBlock delay={0.1}>
             <div className="space-y-3 max-w-2xl">
-              {[...layerStack].reverse().map((layer, i) => (
+              {layerStack.toReversed().map((layer, i) => (
                 <div
                   key={layer.z}
                   className="group flex items-center gap-4 p-4 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.07] hover:border-white/20 transition-all duration-200 cursor-default"

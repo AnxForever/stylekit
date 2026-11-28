@@ -39,7 +39,7 @@ async function readJson<T>(relativePath: string): Promise<T> {
 
 async function hashes(relativePaths: readonly string[]): Promise<Record<string, string>> {
   const result: Record<string, string> = {};
-  for (const relativePath of [...relativePaths].sort()) {
+  for (const relativePath of relativePaths.toSorted()) {
     const filename = path.join(ROOT, relativePath);
     if (!(await lstat(filename)).isFile()) throw new Error(`Expected a regular file: ${relativePath}`);
     result[relativePath] = createHash("sha256").update(await readFile(filename)).digest("hex");
@@ -71,7 +71,7 @@ async function main(): Promise<void> {
   if (!boundaryFile || !path.isAbsolute(boundaryFile)) {
     throw new Error("STYLEKIT_BASELINE_GUARD_FILE must be an absolute temporary path");
   }
-  const pendingSlugs = [...PENDING_STYLE_SLUGS].sort();
+  const pendingSlugs = PENDING_STYLE_SLUGS.toSorted();
   const pending = new Set<string>(pendingSlugs);
   const approvedSlugs = stylesMeta.map((style) => style.slug)
     .filter((slug) => !pending.has(slug)).sort();

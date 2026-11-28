@@ -1,1 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f9fafb" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><rect width="340" height="170" x="30" y="20" fill="#111827" rx="8"/><rect width="340" height="70" x="30" y="120" fill="url(#a)" rx="0"/><defs><linearGradient id="a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#111827" stop-opacity="0"/><stop offset="1" stop-color="#111827" stop-opacity=".8"/></linearGradient></defs><rect width="140" height="14" x="60" y="80" fill="#fff" fill-opacity=".9" rx="3"/><rect width="200" height="8" x="60" y="102" fill="#fff" fill-opacity=".3" rx="2"/><rect width="160" height="8" x="60" y="116" fill="#fff" fill-opacity=".2" rx="2"/><rect width="80" height="28" x="60" y="140" fill="#6366f1" rx="6"/><text x="100" y="158" fill="#fff" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Get Started</text><g transform="translate(30 200)"><rect width="105" height="55" fill="#fff" stroke="#e5e7eb" rx="6"/><rect width="50" height="8" x="10" y="12" fill="#18181b" rx="2"/><rect width="80" height="5" x="10" y="28" fill="#d4d4d8" rx="2"/><rect width="65" height="5" x="10" y="38" fill="#d4d4d8" rx="2"/></g><g transform="translate(148 200)"><rect width="105" height="55" fill="#fff" stroke="#e5e7eb" rx="6"/><rect width="50" height="8" x="10" y="12" fill="#18181b" rx="2"/><rect width="80" height="5" x="10" y="28" fill="#d4d4d8" rx="2"/><rect width="65" height="5" x="10" y="38" fill="#d4d4d8" rx="2"/></g><g transform="translate(265 200)"><rect width="105" height="55" fill="#fff" stroke="#e5e7eb" rx="6"/><rect width="50" height="8" x="10" y="12" fill="#18181b" rx="2"/><rect width="80" height="5" x="10" y="28" fill="#d4d4d8" rx="2"/><rect width="65" height="5" x="10" y="38" fill="#d4d4d8" rx="2"/></g><text x="200" y="280" fill="#18181b" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">HERO FULLSCREEN</text><text x="200" y="295" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Full viewport hero with content below</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#f8fafc"/>
+
+  <!-- Browser Viewport Frame -->
+  <rect width="1080" height="534" x="60" y="48" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" rx="20"/>
+
+  <!-- Full-Width Viewport Hero Stage -->
+  <rect width="1032" height="318" x="84" y="72" fill="url(#heroGrad)" rx="16"/>
+  <!-- Ambient Glow Orb -->
+  <circle cx="940" cy="190" r="108" fill="#6366f1" fill-opacity="0.28"/>
+  <circle cx="940" cy="190" r="62" fill="#38bdf8" fill-opacity="0.32"/>
+
+  <!-- Hero Navigation Strip -->
+  <rect width="92" height="14" x="122" y="102" fill="#ffffff" fill-opacity="0.85" rx="7"/>
+  <rect width="58" height="10" x="850" y="104" fill="#ffffff" fill-opacity="0.4" rx="5"/>
+  <rect width="58" height="10" x="924" y="104" fill="#ffffff" fill-opacity="0.4" rx="5"/>
+  <rect width="84" height="30" x="1000" y="94" fill="#4f46e5" rx="15"/>
+  <text x="1042" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SIGN IN</text>
+
+  <!-- Hero Content -->
+  <text x="122" y="198" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="800">Hero Fullscreen</text>
+  <text x="122" y="236" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="18">Full-viewport immersive stage anchoring clear primary call-to-action.</text>
+  <rect width="164" height="46" x="122" y="270" fill="#4f46e5" rx="10"/>
+  <text x="204" y="299" fill="#ffffff" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Get Started</text>
+  <rect width="144" height="46" x="302" y="270" stroke="#94a3b8" stroke-width="1.5" rx="10"/>
+  <text x="374" y="299" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Watch Reel</text>
+
+  <!-- Scroll Indicator Pill -->
+  <rect width="34" height="10" x="583" y="366" fill="#ffffff" fill-opacity="0.45" rx="5"/>
+
+  <!-- Below-the-fold Content Cards -->
+  <rect width="328" height="142" x="84" y="414" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="14"/>
+  <circle cx="122" cy="454" r="14" fill="#4f46e5"/>
+  <text x="150" y="459" fill="#0f172a" font-family="Inter, sans-serif" font-size="18" font-weight="700">100vh Immersion</text>
+  <rect width="264" height="10" x="112" y="488" fill="#cbd5e1" rx="5"/>
+  <rect width="210" height="10" x="112" y="510" fill="#e2e8f0" rx="5"/>
+
+  <rect width="328" height="142" x="436" y="414" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="14"/>
+  <circle cx="474" cy="454" r="14" fill="#0ea5e9"/>
+  <text x="502" y="459" fill="#0f172a" font-family="Inter, sans-serif" font-size="18" font-weight="700">Focal Headline</text>
+  <rect width="264" height="10" x="464" y="488" fill="#cbd5e1" rx="5"/>
+  <rect width="210" height="10" x="464" y="510" fill="#e2e8f0" rx="5"/>
+
+  <rect width="328" height="142" x="788" y="414" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="14"/>
+  <circle cx="826" cy="454" r="14" fill="#10b981"/>
+  <text x="854" y="459" fill="#0f172a" font-family="Inter, sans-serif" font-size="18" font-weight="700">Scroll Reveal</text>
+  <rect width="264" height="10" x="816" y="488" fill="#cbd5e1" rx="5"/>
+  <rect width="210" height="10" x="816" y="510" fill="#e2e8f0" rx="5"/>
+</svg>

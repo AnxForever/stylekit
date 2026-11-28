@@ -105,13 +105,6 @@ export function resolveEmbeddingsEndpoint(baseUrl: string): string {
   return trimmed.endsWith("/embeddings") ? trimmed : `${trimmed}/embeddings`;
 }
 
-function isAbortError(error: unknown): boolean {
-  return (
-    (error instanceof DOMException && error.name === "AbortError") ||
-    (error instanceof Error && error.name === "AbortError")
-  );
-}
-
 function chunkArray<T>(items: readonly T[], size: number): T[][] {
   const batches: T[][] = [];
   for (let index = 0; index < items.length; index += size) {
@@ -226,9 +219,6 @@ export function createDashScopeEmbeddingProvider(options: DashScopeEmbeddingOpti
   const endpoint = resolveEmbeddingsEndpoint(config.baseUrl);
 
   async function requestBatch(texts: readonly string[]): Promise<number[][]> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-
     try {
       const response = await fetchImpl(endpoint, {
         method: "POST",
@@ -241,7 +231,7 @@ export function createDashScopeEmbeddingProvider(options: DashScopeEmbeddingOpti
           input: [...texts],
           dimensions: config.dimensions,
         }),
-        signal: controller.signal,
+        signal: AbortSignal.timeout(timeoutMs),
       });
 
       if (!response.ok) {
@@ -258,12 +248,10 @@ export function createDashScopeEmbeddingProvider(options: DashScopeEmbeddingOpti
       return parseEmbeddingsResponse(await response.json(), texts.length, config.dimensions);
     } catch (error) {
       if (error instanceof EmbeddingError) throw error;
-      if (isAbortError(error)) {
+      if (error instanceof Error && (error.name === "AbortError" || error.name === "TimeoutError")) {
         throw new EmbeddingError("DashScope embeddings request timed out.", "UPSTREAM_ERROR", 504, true);
       }
       throw new EmbeddingError("DashScope embeddings request failed.", "UPSTREAM_ERROR", 502, true);
-    } finally {
-      clearTimeout(timer);
     }
   }
 

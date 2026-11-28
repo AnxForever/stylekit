@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f9fafb" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><rect width="165" height="230" x="30" y="20" fill="#0f0f0f" rx="8"/><rect width="100" height="12" x="55" y="70" fill="#fff" fill-opacity=".9" rx="3"/><rect width="120" height="6" x="55" y="92" fill="#fff" fill-opacity=".25" rx="2"/><rect width="100" height="6" x="55" y="106" fill="#fff" fill-opacity=".15" rx="2"/><rect width="80" height="6" x="55" y="120" fill="#fff" fill-opacity=".15" rx="2"/><rect width="80" height="28" x="55" y="150" fill="#fff" rx="6"/><text x="95" y="168" fill="#0f0f0f" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Sign Up</text><rect width="170" height="230" x="200" y="20" fill="#fff" stroke="#e5e7eb" rx="8"/><rect width="100" height="12" x="225" y="70" fill="#18181b" rx="3"/><rect width="120" height="6" x="225" y="92" fill="#d4d4d8" rx="2"/><rect width="100" height="6" x="225" y="106" fill="#e5e7eb" rx="2"/><rect width="80" height="6" x="225" y="120" fill="#e5e7eb" rx="2"/><rect width="80" height="28" x="225" y="150" fill="#18181b" rx="6"/><text x="265" y="168" fill="#fff" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Log In</text><path stroke="#6366f1" stroke-dasharray="4 4" stroke-width="2" d="M197 40v190"/><text x="200" y="272" fill="#18181b" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">SPLIT SCREEN</text><text x="200" y="290" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Dual-panel content layout</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+
+  <!-- Left Dark Half (50% Split) -->
+  <rect x="48" y="48" width="540" height="534" rx="28" fill="#0f172a"/>
+  <rect x="88" y="92" width="152" height="28" rx="14" fill="#1e293b"/>
+  <text x="164" y="111" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#38bdf8">50% DARK PANEL</text>
+  <text x="88" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#ffffff">Split</text>
+  <text x="88" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#38bdf8">Screen</text>
+  <rect x="88" y="286" width="380" height="12" rx="6" fill="#ffffff" opacity="0.3"/>
+  <rect x="88" y="312" width="310" height="12" rx="6" fill="#ffffff" opacity="0.2"/>
+  <rect x="88" y="370" width="460" height="92" rx="18" fill="#1e293b" stroke="#334155"/>
+  <rect x="114" y="396" width="160" height="12" rx="6" fill="#ffffff"/>
+  <rect x="114" y="422" width="240" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+  <rect x="88" y="490" width="164" height="48" rx="16" fill="#ffffff"/>
+  <text x="170" y="519" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Create Account</text>
+
+  <!-- Center Divider Spine -->
+  <line x1="600" y1="64" x2="600" y2="566" stroke="#6366f1" stroke-width="3" stroke-dasharray="8 8"/>
+  <circle cx="600" cy="315" r="20" fill="#6366f1"/>
+  <text x="600" y="320" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">50</text>
+
+  <!-- Right Light Half (50% Split) -->
+  <rect x="612" y="48" width="540" height="534" rx="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="652" y="92" width="160" height="28" rx="14" fill="#eef2ff"/>
+  <text x="732" y="111" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#4338ca">50% LIGHT PANEL</text>
+  <text x="652" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Sign in to workspace</text>
+  <text x="652" y="218" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#475569">Dual-pane comparison &amp; balanced contrast</text>
+  <rect x="652" y="256" width="460" height="52" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="676" y="287" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#64748b">alex@stylekit.top</text>
+  <rect x="652" y="326" width="460" height="52" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="676" y="357" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#64748b">••••••••••••</text>
+  <rect x="652" y="404" width="460" height="52" rx="16" fill="#0f172a"/>
+  <text x="882" y="435" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">Sign In</text>
+  <rect x="652" y="486" width="220" height="52" rx="16" fill="#eef2ff"/>
+  <text x="762" y="517" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#4338ca">60 / 40 Option</text>
+  <rect x="892" y="486" width="220" height="52" rx="16" fill="#f1f5f9"/>
+  <text x="1002" y="517" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#334155">50 / 50 Option</text>
+</svg>

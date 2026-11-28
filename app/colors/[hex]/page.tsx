@@ -258,7 +258,7 @@ export default async function ColorDetailPage({ params }: PageProps) {
               title="Tints and shades"
             />
             <div className="grid grid-cols-4 gap-3 md:grid-cols-8 md:gap-4">
-              {[...detail.tints].reverse().map((hex) => (
+              {detail.tints.toReversed().map((hex) => (
                 <Swatch key={`tint-${hex}`} hex={hex} />
               ))}
               {detail.shades.map((hex) => (

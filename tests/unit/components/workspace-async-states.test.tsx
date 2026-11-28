@@ -76,6 +76,54 @@ afterEach(() => {
 });
 
 describe("Workspace request recovery", () => {
+  it("ignores a content response after clearing and preserves the newer request", async () => {
+    const pending: Array<(response: Response) => void> = [];
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/content")) return new Promise<Response>((resolve) => pending.push(resolve));
+      if (url.endsWith(projectIdA)) return Promise.resolve(jsonResponse({
+        success: true,
+        project: { ...project(projectIdA, "Dashboard"), project_type: "dashboard", content: { sidebar: { appName: "Saved copy" } } },
+      }));
+      return Promise.resolve(detailResponse(url));
+    });
+    render(<WorkspaceProjectEditor projectId={projectIdA} styles={[]} supportedStyles={[]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "AI 填充内容" }));
+    await waitFor(() => expect(pending).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: "清空文案" }));
+    fireEvent.click(screen.getByRole("button", { name: "AI 填充内容" }));
+    await waitFor(() => expect(pending).toHaveLength(2));
+    await act(async () => pending[0](jsonResponse({ success: true, content: { sidebar: { appName: "Old result" } }, note: "Old note" })));
+    expect(screen.getByRole("button", { name: "正在撰写…" })).toBeDisabled();
+    expect(screen.queryByText("Old note")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "清空文案" })).not.toBeInTheDocument();
+    await act(async () => pending[1](jsonResponse({ success: true, content: { sidebar: { appName: "New result" } }, note: "Current note" })));
+    expect(await screen.findByText("Current note")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "AI 填充内容" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "清空文案" })).toBeInTheDocument();
+  });
+
+  it("does not apply content generated for a previous project", async () => {
+    let resolveContent: ((response: Response) => void) | undefined;
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/content")) return new Promise<Response>((resolve) => { resolveContent = resolve; });
+      if (url.endsWith(projectIdA) || url.endsWith(projectIdB)) return Promise.resolve(jsonResponse({
+        success: true,
+        project: { ...project(url.split("/").at(-1)!, "Dashboard"), project_type: "dashboard" },
+      }));
+      return Promise.resolve(detailResponse(url));
+    });
+    const view = render(<WorkspaceProjectEditor projectId={projectIdA} styles={[]} supportedStyles={[]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "AI 填充内容" }));
+    await waitFor(() => expect(resolveContent).toBeTypeOf("function"));
+    view.rerender(<WorkspaceProjectEditor projectId={projectIdB} styles={[]} supportedStyles={[]} />);
+    await screen.findByRole("button", { name: "AI 填充内容" });
+    await act(async () => resolveContent?.(jsonResponse({ success: true, content: { sidebar: { appName: "Project A copy" } }, note: "Stale project" })));
+    expect(screen.queryByText("Stale project")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "清空文案" })).not.toBeInTheDocument();
+  });
+
   it("unlocks create after a network rejection and permits retry after list reconciliation", async () => {
     fetchMock.mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
       const method = init?.method ?? "GET";

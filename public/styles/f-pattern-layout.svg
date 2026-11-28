@@ -1,1 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f8f9fa" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><g opacity=".15"><path stroke="#e63946" stroke-linecap="round" stroke-width="8" d="M50 50h300"/><circle cx="50" cy="50" r="6" fill="#e63946"/><circle cx="350" cy="50" r="6" fill="#e63946"/></g><g opacity=".15"><path stroke="#e63946" stroke-linecap="round" stroke-width="6" d="M50 100h200"/><circle cx="50" cy="100" r="5" fill="#e63946"/><circle cx="250" cy="100" r="5" fill="#e63946"/></g><g opacity=".15"><path stroke="#e63946" stroke-linecap="round" stroke-width="4" d="M50 50v200"/><circle cx="50" cy="250" r="4" fill="#e63946"/></g><rect width="300" height="35" x="50" y="30" fill="#fff" stroke="#e5e7eb" rx="4"/><rect width="60" height="12" x="60" y="42" fill="#1a1a2e" rx="2"/><rect width="30" height="8" y="-4" fill="#e5e7eb" rx="2" transform="translate(300 48)"/><rect width="200" height="50" x="50" y="80" fill="#fff" stroke="#e5e7eb" rx="6"/><rect width="40" height="8" x="60" y="92" fill="#e63946" rx="2"/><rect width="120" height="10" x="60" y="108" fill="#1a1a2e" rx="2"/><g transform="translate(50 145)"><rect width="200" height="40" fill="#fff" stroke="#e5e7eb" rx="6"/><rect width="25" height="20" x="10" y="10" fill="#e5e7eb" rx="4"/><rect width="80" height="8" x="45" y="12" fill="#1a1a2e" rx="2"/><rect width="100" height="6" x="45" y="24" fill="#e5e7eb" rx="2"/></g><g transform="translate(50 195)"><rect width="200" height="40" fill="#fff" stroke="#e5e7eb" rx="6"/><rect width="25" height="20" x="10" y="10" fill="#e5e7eb" rx="4"/><rect width="70" height="8" x="45" y="12" fill="#1a1a2e" rx="2"/><rect width="90" height="6" x="45" y="24" fill="#e5e7eb" rx="2"/></g><rect width="85" height="155" x="265" y="80" fill="#fff" stroke="#e5e7eb" rx="6"/><text x="275" y="100" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10">Sidebar</text><rect width="65" height="6" x="275" y="110" fill="#e5e7eb" rx="2"/><rect width="55" height="6" x="275" y="122" fill="#e5e7eb" rx="2"/><rect width="60" height="6" x="275" y="134" fill="#e5e7eb" rx="2"/><text x="25" y="160" fill="#e63946" fill-opacity=".1" font-family="Arial Black, sans-serif" font-size="80">F</text><text x="200" y="270" fill="#6b7280" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Eye-tracking optimized reading pattern</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+
+  <!-- Top F-Scan Bar (Header) -->
+  <rect x="64" y="48" width="1072" height="72" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="92" y="72" width="144" height="24" rx="8" fill="#0f172a"/>
+  <rect x="620" y="76" width="90" height="16" rx="8" fill="#cbd5e1"/>
+  <rect x="730" y="76" width="90" height="16" rx="8" fill="#cbd5e1"/>
+  <rect x="840" y="76" width="90" height="16" rx="8" fill="#cbd5e1"/>
+  <rect x="968" y="66" width="140" height="36" rx="12" fill="#e63946"/>
+  <text x="1038" y="89" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">Subscribe</text>
+
+  <!-- F-Pattern Heat Overlay (Subtle) -->
+  <path d="M96 84 H1038 M96 220 H740 M96 84 V530" stroke="#e63946" stroke-opacity="0.16" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- Second Horizontal Scan Band (Lead Story) -->
+  <rect x="64" y="144" width="736" height="154" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="94" y="172" width="136" height="26" rx="13" fill="#fee2e2"/>
+  <text x="162" y="190" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#b91c1c">TOP SCAN #1</text>
+  <text x="94" y="238" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#0f172a">F-Pattern Layout</text>
+  <text x="94" y="272" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#475569">Eye-tracking optimized hierarchy for content-heavy feeds</text>
+
+  <!-- Vertical Left-Spine Story Feed -->
+  <rect x="64" y="318" width="736" height="118" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="94" y="344" width="84" height="66" rx="12" fill="#e2e8f0"/>
+  <rect x="200" y="348" width="320" height="16" rx="8" fill="#1e293b"/>
+  <rect x="200" y="376" width="440" height="10" rx="5" fill="#94a3b8" opacity="0.6"/>
+  <rect x="200" y="396" width="340" height="10" rx="5" fill="#94a3b8" opacity="0.4"/>
+
+  <rect x="64" y="454" width="736" height="118" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="94" y="480" width="84" height="66" rx="12" fill="#fee2e2"/>
+  <rect x="200" y="484" width="290" height="16" rx="8" fill="#1e293b"/>
+  <rect x="200" y="512" width="420" height="10" rx="5" fill="#94a3b8" opacity="0.6"/>
+  <rect x="200" y="532" width="310" height="10" rx="5" fill="#94a3b8" opacity="0.4"/>
+
+  <!-- Right Rail Sidebar -->
+  <rect x="824" y="144" width="312" height="428" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="852" y="184" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#475569">SIDEBAR RAIL</text>
+  <rect x="852" y="206" width="256" height="44" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="872" y="233" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#64748b">Search articles...</text>
+  <rect x="852" y="274" width="256" height="12" rx="6" fill="#0f172a" opacity="0.75"/>
+  <rect x="852" y="302" width="210" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+  <rect x="852" y="324" width="230" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+  <rect x="852" y="346" width="180" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+  <rect x="852" y="392" width="256" height="148" rx="16" fill="#f1f5f9"/>
+  <text x="980" y="458" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#0f172a">3-Step Scan</text>
+  <text x="980" y="486" font-family="system-ui, -apple-system, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Top → Mid → Left Spine</text>
+</svg>

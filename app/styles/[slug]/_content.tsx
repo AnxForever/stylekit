@@ -1,7 +1,7 @@
 /// <reference types="react/canary" />
 "use client";
 
-import { Suspense, useEffect, useRef, useState, useCallback, ViewTransition, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, useCallback, ViewTransition, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { ScrollBackButton } from "@/components/scroll-back-button";
@@ -13,6 +13,8 @@ import { VersionBadge } from "@/components/styles/version-badge";
 import { StyleRating } from "@/components/styles/style-rating";
 import { StyleRatingBadge } from "@/components/styles/style-rating-badge";
 import { StyleComments } from "@/components/styles/style-comments";
+import { AddToKitButton } from "@/components/kit/add-to-kit-button";
+import { FavoriteButton } from "@/components/favorite-button";
 import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import { useI18n } from "@/lib/i18n/context";
 import { localizedString, localizedList } from "@/lib/styles/locale-content";
@@ -124,26 +126,29 @@ export function StyleDetailContent({
   const comparisonTagsThere = comparison
     ? comparison.tags.filter((tag) => !(style.tags ?? []).includes(tag))
     : [];
-  const detailSections = [
-    {
-      href: "#style-prompts",
-      label: locale === "zh" ? "AI 实现" : "AI Implementation",
-    },
-    {
-      href: "#style-feedback",
-      label: t("styleDetail.ratingsFeedback"),
-    },
-    {
-      href: "#style-components",
-      label: t("styleDetail.componentPreview"),
-    },
-    ...(pointerRoom
-      ? [{ href: "#style-pointer", label: locale === "zh" ? "指针交互" : "Pointer" }]
-      : []),
-    ...(faqSection
-      ? [{ href: "#style-faq", label: locale === "zh" ? "常见问题" : "FAQ" }]
-      : []),
-  ];
+  const detailSections = useMemo(
+    () => [
+      {
+        href: "#style-prompts",
+        label: locale === "zh" ? "AI 实现" : "AI Implementation",
+      },
+      {
+        href: "#style-feedback",
+        label: t("styleDetail.ratingsFeedback"),
+      },
+      {
+        href: "#style-components",
+        label: t("styleDetail.componentPreview"),
+      },
+      ...(pointerRoom
+        ? [{ href: "#style-pointer", label: locale === "zh" ? "指针交互" : "Pointer" }]
+        : []),
+      ...(faqSection
+        ? [{ href: "#style-faq", label: locale === "zh" ? "常见问题" : "FAQ" }]
+        : []),
+    ],
+    [faqSection, locale, pointerRoom, t]
+  );
   const summaryCards = [
     {
       label: locale === "zh" ? "适合场景" : "Best For",
@@ -161,6 +166,72 @@ export function StyleDetailContent({
       value: localizedDonts[0] ?? localizedDescription,
     },
   ];
+
+  // Highlight the section a reader is actually looking at. The nav is sticky,
+  // so without this the row reads as a set of decorative buttons.
+  const detailSectionKey = detailSections.map((section) => section.href).join("|");
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  // The site announcement banner is itself `sticky top-0`. Without this offset
+  // the section nav slides underneath it and disappears for as long as the
+  // announcement is showing.
+  const [stickyTop, setStickyTop] = useState(0);
+
+  useEffect(() => {
+    const elements = detailSectionKey
+      .split("|")
+      .map((href) => document.getElementById(href.slice(1)))
+      .filter((element): element is HTMLElement => element !== null);
+    if (elements.length === 0) return;
+
+    // The sticky nav is ~52px tall; treat anything above this line as "read".
+    const READING_LINE = 140;
+    let frame = 0;
+
+    const update = () => {
+      let current: HTMLElement | null = null;
+      for (const element of elements) {
+        if (element.getBoundingClientRect().top - READING_LINE <= 0) {
+          current = element;
+        }
+      }
+      setActiveSection(current ? `#${current.id}` : null);
+    };
+
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [detailSectionKey]);
+
+  useEffect(() => {
+    const measure = () => {
+      const banner = document.querySelector<HTMLElement>("[data-site-announcement]");
+      setStickyTop(banner?.offsetHeight ?? 0);
+    };
+    const frame = requestAnimationFrame(measure);
+    // Dismissing the banner changes the offset; the banner records the change
+    // on the document element, so watch that instead of the whole tree.
+    const observer = new MutationObserver(() => requestAnimationFrame(measure));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-site-announcement-dismissed"],
+    });
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   return (
     <>
@@ -184,6 +255,19 @@ export function StyleDetailContent({
                   <VersionBadge version={version} changelog={changelog} />
                 )}
                 <StyleRatingBadge slug={style.slug} />
+                <div className="ml-auto flex items-center gap-1.5">
+                  <AddToKitButton
+                    type="style"
+                    slug={style.slug}
+                    size="lg"
+                    className="border border-border"
+                  />
+                  <FavoriteButton
+                    slug={style.slug}
+                    size="lg"
+                    className="border border-border"
+                  />
+                </div>
               </div>
               <p className="text-lg text-muted leading-relaxed mb-6">
                 {localizedDescription}
@@ -304,21 +388,32 @@ export function StyleDetailContent({
         </div>
       </section>
 
-      <section className="sticky top-0 z-20 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/75 backdrop-blur">
+      <section
+        className="sticky z-20 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/75 backdrop-blur"
+        style={{ top: stickyTop }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-3">
           <nav
             aria-label={locale === "zh" ? "详情页导航" : "Detail page navigation"}
             className="flex gap-2 overflow-x-auto scrollbar-hide"
           >
-            {detailSections.map((section) => (
-              <LocalizedLink
-                key={section.href}
-                href={section.href}
-                className="inline-flex items-center px-3 py-1.5 md:px-4 md:py-2.5 min-h-[44px] sm:min-h-0 text-xs tracking-wide border border-border text-muted hover:text-foreground hover:border-foreground transition-colors whitespace-nowrap"
-              >
-                {section.label}
-              </LocalizedLink>
-            ))}
+            {detailSections.map((section) => {
+              const isActive = activeSection === section.href;
+              return (
+                <LocalizedLink
+                  key={section.href}
+                  href={section.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`inline-flex items-center px-3 py-1.5 md:px-4 md:py-2.5 min-h-[44px] sm:min-h-0 text-xs tracking-wide border transition-colors whitespace-nowrap ${
+                    isActive
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-muted hover:text-foreground hover:border-foreground"
+                  }`}
+                >
+                  {section.label}
+                </LocalizedLink>
+              );
+            })}
           </nav>
         </div>
       </section>

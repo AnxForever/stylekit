@@ -191,8 +191,9 @@ export const bauhausSpec: DesignSpec = {
     ],
   },
   similar: [
-    { name: "Geometric Bold", why: { zh: "同一套几何与三原色，但那边允许旋转与重叠", en: "Same geometry and primaries, though that one allows rotation and overlap" } },
-    { name: "Swiss Style", why: { zh: "同样的网格与左对齐，但瑞士风格用无衬线排版而非色块", en: "Same grid and flush-left rule, though Swiss leans on typography rather than blocks" } },
+    { name: "Geometric Bold", slug: "geometric-bold", why: { zh: "同一套几何与三原色；几何大胆允许图形大幅重叠、旋转与巨型叠字，包豪斯坚持 12 栏严格功能对齐与零投影", en: "Same geometry and primaries; Geometric Bold allows bold overlap, rotation, and oversized type while Bauhaus keeps strict 12-column functional grid order" } },
+    { name: "Swiss Style", slug: "swiss-style", why: { zh: "同样的网格与左对齐，但瑞士风格用无衬线排版而非色块", en: "Same grid and flush-left rule, though Swiss leans on typography rather than blocks" } },
+    { name: "Swiss-Bauhaus Pixel Poster", slug: "swiss-bauhaus-pixel", why: { zh: "在包豪斯原色与 0px 网格基础上融入 6px 正交像素编织纹、硬阴影与深浅双主题", en: "Extends Bauhaus primaries and 0px grids with 6px orthogonal pixel weaves, hard shadows, and Light/Dark parity" } },
   ],
   completeness: "full",
 };

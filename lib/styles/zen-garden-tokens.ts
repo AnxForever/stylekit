@@ -53,17 +53,17 @@ export const zenGardenTokens = createStyleTokens({
     background: {
       primary: "bg-[#f5f3ee]",
       secondary: "bg-[#ede9e1]",
-      accent: ["bg-[#8a9a7b]/10", "bg-[#c4bba8]/10", "bg-[#7a7062]/10"],
+      accent: ["bg-[#e4e8de]", "bg-[#eae5da]", "bg-[#e5e1d8]"],
     },
     text: {
       primary: "text-[#4a5548]",
-      secondary: "text-[#7a7062]",
-      muted: "text-[#c4bba8]",
+      secondary: "text-[#5f574b]",
+      muted: "text-[#6d6558]",
     },
     button: {
-      primary: "bg-transparent border-b border-[#4a5548]/25 text-[#4a5548]",
-      secondary: "bg-transparent border-b border-[#c4bba8] text-[#7a7062]",
-      danger: "bg-transparent border-b border-[#7a7062] text-[#7a7062]",
+      primary: "bg-transparent border-b border-[#4a5548]/35 text-[#4a5548]",
+      secondary: "bg-transparent border-b border-[#7a7062] text-[#5f574b]",
+      danger: "bg-transparent border-b border-[#5f574b] text-[#5f574b]",
     },
   },
 

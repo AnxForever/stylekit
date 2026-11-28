@@ -59,17 +59,17 @@ export const japaneseFreshTokens = createStyleTokens({
     background: {
       primary: "bg-[#fafaf8]",
       secondary: "bg-white",
-      accent: ["bg-[#64b5f6]", "bg-[#98d8c8]", "bg-[#ffb7c5]", "bg-[#b8d4e3]"],
+      accent: ["bg-[#e3f2fd]", "bg-[#e2f5ef]", "bg-[#fce8ed]", "bg-[#e8f1f6]"],
     },
     text: {
-      primary: "text-[#4a5568]",
-      secondary: "text-[#7a8a9e]",
-      muted: "text-[#b0b8c4]",
+      primary: "text-[#333c4d]",
+      secondary: "text-[#4e5b6e]",
+      muted: "text-[#5b6675]",
     },
     button: {
-      primary: "bg-[#64b5f6]/90 text-white",
-      secondary: "bg-white text-[#7a8a9e] border-[#d4d4cf]",
-      danger: "bg-[#ffb7c5]/80 text-white",
+      primary: "bg-[#1e6fb8] text-white",
+      secondary: "bg-white text-[#4e5b6e] border-[#d4d4cf]",
+      danger: "bg-[#b03052] text-white",
     },
   },
 

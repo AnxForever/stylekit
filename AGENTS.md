@@ -10,16 +10,23 @@ If instructions conflict, follow this order:
 2. `docs/CONTRIBUTING.md`
 3. `docs/STYLE_ADDITION_CHECKLIST.md`
 
-## Branch Workflow
+## Branch & Worktree Workflow
 
-- `dev` is the development branch. All feature, fix and experiment work goes
-  here.
-- `main` is the release branch. Do not commit, rebase or force-push `main`
-  unless the owner asks for a release.
-- The owner decides when dev is ready. Only then merge `dev` into `main` (or
-  open a PR from `dev`) and deploy the merged `main`.
+- Only two long-lived branches exist: `dev` (development) and `main` (release).
+- Keep `main` clean: do not commit, rebase, or force-push `main` unless the owner
+  asks for a release.
+- Start every new task from up-to-date `dev` using one short-lived topic branch:
+  `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, or `refactor/<topic>`. Do not
+  keep parallel date-stamped branches around after merging.
+- Open PRs against `dev`, enable GitHub auto-delete for merged head branches,
+  and run validation (`lint`, `typecheck`, `test`, `build`) before merging.
+- Worktrees are temporary: as soon as a topic branch merges, remove its
+  worktree (`git worktree remove <path>`) and delete the local branch
+  (`git switch dev && git pull && git fetch --prune && git branch -d <topic>`).
+- Only the owner triggers a release by promoting validated `dev` into `main`
+  (via PR or fast-forward merge) and deploying clean committed `main`.
 - Deploy from a clean, committed branch. Never rsync an uncommitted working
-  tree, and never push dev work to main early.
+  tree, and never push unvalidated dev work to `main` early.
 
 ## Tech Stack
 

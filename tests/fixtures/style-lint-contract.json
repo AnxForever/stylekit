@@ -712,75 +712,66 @@
         "required": {
           "button": {
             "classes": [
-              "backdrop-blur-2xl",
-              "backdrop-saturate-150",
+              "backdrop-blur-[40px]",
+              "backdrop-saturate-[180%]",
               "border",
-              "border-white/40",
               "rounded-2xl",
-              "text-white",
-              "hover:bg-white/35",
-              "hover:shadow-xl",
               "transition-all",
-              "duration-300",
-              "ease-out"
+              "duration-500",
+              "ease-[cubic-bezier(0.16,1,0.3,1)]"
             ],
             "source": "curated"
           },
           "card": {
             "classes": [
-              "bg-white/20",
-              "backdrop-blur-3xl",
-              "backdrop-saturate-150",
+              "bg-white/8",
+              "backdrop-blur-[60px]",
+              "backdrop-saturate-[180%]",
               "border",
-              "border-white/30",
+              "border-white/15",
               "rounded-3xl",
-              "shadow-xl",
-              "[background-image:linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent)]"
+              "transition-all",
+              "duration-500",
+              "ease-[cubic-bezier(0.16,1,0.3,1)]"
             ],
             "source": "curated"
           },
           "input": {
             "classes": [
-              "bg-white/15",
-              "backdrop-blur-2xl",
-              "backdrop-saturate-150",
+              "bg-white/6",
+              "backdrop-blur-[40px]",
+              "backdrop-saturate-[180%]",
               "border",
-              "border-white/30",
+              "border-white/15",
               "rounded-2xl",
               "text-white",
               "focus:outline-none",
-              "focus:border-white/50",
-              "focus:bg-white/25",
-              "focus:shadow-[0_0_20px_rgba(255,255,255,0.15)]",
+              "focus:border-white/35",
+              "focus:bg-white/10",
               "transition-all",
-              "duration-300",
-              "ease-out"
+              "duration-500",
+              "ease-[cubic-bezier(0.16,1,0.3,1)]"
             ],
             "source": "curated"
           }
         },
         "exempt": [
-          "backdrop-blur-2xl",
-          "backdrop-saturate-150",
+          "backdrop-blur-[40px]",
+          "backdrop-saturate-[180%]",
           "border",
-          "border-white/40",
           "rounded-2xl",
-          "text-white",
-          "bg-white/35",
-          "shadow-xl",
           "transition-all",
-          "duration-300",
-          "ease-out",
-          "bg-white/20",
-          "backdrop-blur-3xl",
-          "border-white/30",
+          "duration-500",
+          "ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "bg-white/8",
+          "backdrop-blur-[60px]",
+          "border-white/15",
           "rounded-3xl",
-          "[background-image:linear-gradient(to_bottom,rgba(255,255,255,0.15),transparent)]",
-          "bg-white/15",
+          "bg-white/6",
+          "text-white",
           "outline-none",
-          "border-white/50",
-          "bg-white/25",
-          "shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+          "border-white/35",
+          "bg-white/10"
         ],
         "unsupportedRules": [],
         "recommended": {

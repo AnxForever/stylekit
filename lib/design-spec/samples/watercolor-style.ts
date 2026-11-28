@@ -217,6 +217,7 @@ export const watercolorStyleSpec: DesignSpec = {
     ],
   },
   similar: [
+    { name: "Watercolor Art", slug: "watercolor-art", why: { zh: "同为水彩纸感体系；Watercolor Art 强调径向颜料池化、3% 纸纹噪点与轻微倾斜构图，本风格偏大半径模糊晕染圆与玻璃感渐变卡片", en: "Same watercolor root; Watercolor Art emphasizes radial pigment pooling, 3% paper grain, and slight tilts, whereas this uses large blurred wash circles and translucent gradient cards" } },
     { name: "Impressionist Oil", why: { zh: "同样以笔触与晕染为主要语言，但油画更厚更重", en: "Also speaks through strokes and washes, though oil paint is thicker and heavier" } },
     { name: "Natural Organic", why: { zh: "同样的纸感与暖调，但水彩更强调流动", en: "Same paper feel and warmth, though watercolor emphasises flow" } },
   ],

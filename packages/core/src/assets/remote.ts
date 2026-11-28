@@ -170,11 +170,9 @@ async function fetchJson<T>(
   }
 
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(`${baseUrl}${path}`, {
-      signal: controller.signal,
+      signal: AbortSignal.timeout(timeoutMs),
       headers: { accept: "application/json" },
     });
     if (!response.ok) {
@@ -187,11 +185,12 @@ async function fetchJson<T>(
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return {
-      error: /abort/i.test(message) ? `timed out after ${timeoutMs}ms` : message,
+      error:
+        error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")
+          ? `timed out after ${timeoutMs}ms`
+          : message,
       failureKind: "unavailable",
     };
-  } finally {
-    clearTimeout(timer);
   }
 }
 

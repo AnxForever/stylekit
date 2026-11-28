@@ -57,16 +57,16 @@ export const victorianBotanicalTokens = createStyleTokens({
     background: {
       primary: "bg-[#faf5ef]",
       secondary: "bg-[#f4ede3]",
-      accent: ["bg-[#2d4a2d]", "bg-[#8b6914]", "bg-[#6b3a3a]"],
+      accent: ["bg-[#e4ede4]", "bg-[#f5ebd6]", "bg-[#f3e2e2]"],
     },
     text: {
-      primary: "text-[#2d4a2d]",
-      secondary: "text-[#8b6914]",
-      muted: "text-[#2d4a2d]/50",
+      primary: "text-[#1e351e]",
+      secondary: "text-[#6b4f0f]",
+      muted: "text-[#4a5d4a]",
     },
     button: {
       primary: "bg-[#2d4a2d] text-[#faf5ef] border border-[#8b6914]/60",
-      secondary: "bg-[#faf5ef] text-[#2d4a2d] border border-[#2d4a2d]/20",
+      secondary: "bg-[#faf5ef] text-[#1e351e] border border-[#2d4a2d]/20",
     },
   },
 

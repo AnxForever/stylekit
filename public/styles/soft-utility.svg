@@ -1,12 +1,83 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soft Utility cover: a calm mobile task app with clear status colors">
+  <!-- canvas -->
   <rect width="1200" height="630" fill="#f4f8f6"/>
-  <rect x="96" y="96" width="1008" height="438" rx="36" fill="#a9d8cc" opacity="0.18"/>
-  <rect x="124" y="132" width="952" height="368" rx="28" fill="#f3c98b" opacity="0.14"/>
-  <rect x="156" y="168" width="888" height="296" rx="22" fill="#f4f8f6" stroke="#2d5b63" stroke-width="6"/>
-  <rect x="196" y="210" width="240" height="18" rx="9" fill="#2d5b63" opacity="0.9"/>
-  <rect x="196" y="248" width="140" height="14" rx="7" fill="#2d5b63" opacity="0.6"/>
-  <rect x="196" y="422" width="200" height="16" rx="8" fill="#2d5b63" opacity="0.35"/>
-  <rect x="420" y="406" width="400" height="44" rx="22" fill="#a9d8cc" opacity="0.25" stroke="#2d5b63" stroke-width="4"/>
-  <text x="600" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="72" text-anchor="middle" fill="#0f172a" font-weight="700">Soft Utility</text>
-  <text x="600" y="392" font-family="system-ui, -apple-system, sans-serif" font-size="22" text-anchor="middle" fill="#0f172a" opacity="0.75" letter-spacing="6">SOFT-UTILITY</text>
+  <circle cx="88" cy="46" r="210" fill="#eaf2ee"/>
+  <circle cx="1176" cy="600" r="190" fill="#eef4f1"/>
+
+  <!-- left: wordmark -->
+  <text x="96" y="150" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="13" font-weight="700" letter-spacing="3.2" fill="#5b7c81">SOFT UTILITY · DAILY TOOLS</text>
+
+  <text x="96" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="74" font-weight="700" letter-spacing="-2.4" fill="#1f3a3f">Calm tools,</text>
+  <text x="96" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="74" font-weight="700" letter-spacing="-2.4" fill="#1f3a3f">clear states.</text>
+
+  <text x="96" y="392" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="19" fill="#5b7c81">A task app that stays quiet until it matters.</text>
+  <text x="96" y="420" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="19" fill="#5b7c81">Status colors carry the weight, not decoration.</text>
+
+  <!-- left: status chips -->
+  <g font-family="-apple-system, ui-sans-serif, sans-serif" font-size="13" font-weight="700">
+    <rect x="96" y="466" width="126" height="40" rx="20" fill="#dff0e9"/>
+    <text x="118" y="492" fill="#245c53">62% done</text>
+
+    <rect x="234" y="466" width="122" height="40" rx="20" fill="#f8e7c9"/>
+    <text x="256" y="492" fill="#7a5a1c">2 overdue</text>
+
+    <rect x="368" y="466" width="104" height="40" rx="20" fill="#f6dee2"/>
+    <text x="390" y="492" fill="#7c4450">5 tasks</text>
+  </g>
+
+  <!-- right: app card -->
+  <rect x="636" y="96" width="492" height="500" rx="30" fill="#ffffff"/>
+  <rect x="636" y="96" width="492" height="500" rx="30" fill="none" stroke="#e2ece8" stroke-width="1.5"/>
+
+  <!-- card header -->
+  <text x="668" y="146" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1f3a3f">Today</text>
+  <text x="668" y="170" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="13" fill="#8aa3a8">Nov 27 · 5 tasks</text>
+  <circle cx="1092" cy="146" r="17" fill="#a9d8cc"/>
+  <text x="1092" y="151" text-anchor="middle" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#26564f">AX</text>
+
+  <!-- progress -->
+  <text x="668" y="210" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8aa3a8">PROGRESS</text>
+  <text x="1096" y="210" text-anchor="end" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#2d5b63">3 / 5</text>
+  <rect x="668" y="222" width="428" height="9" rx="4.5" fill="#eef4f1"/>
+  <rect x="668" y="222" width="265" height="9" rx="4.5" fill="#2d5b63"/>
+
+  <!-- task rows -->
+  <g font-family="-apple-system, ui-sans-serif, sans-serif">
+    <!-- row 1 done -->
+    <rect x="668" y="258" width="428" height="58" rx="14" fill="#f7fbf9"/>
+    <rect x="686" y="276" width="22" height="22" rx="7" fill="#2d5b63"/>
+    <path d="M692 287.5 L696.5 292 L703 283.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="722" y="284" font-size="16" font-weight="600" fill="#1f3a3f">Morning review</text>
+    <text x="722" y="302" font-size="12" fill="#8aa3a8">09:00 · 12 min</text>
+    <rect x="1006" y="276" width="70" height="26" rx="13" fill="#dff0e9"/>
+    <text x="1041" y="293" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245c53">Done</text>
+
+    <!-- row 2 due -->
+    <rect x="686" y="334" width="22" height="22" rx="7" fill="none" stroke="#c9d9d4" stroke-width="1.8"/>
+    <text x="722" y="342" font-size="16" font-weight="600" fill="#1f3a3f">Invoice #204</text>
+    <text x="722" y="360" font-size="12" fill="#8aa3a8">11:30 · finance</text>
+    <rect x="1006" y="334" width="70" height="26" rx="13" fill="#f8e7c9"/>
+    <text x="1041" y="351" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a5a1c">Due</text>
+
+    <!-- row 3 focus -->
+    <rect x="686" y="392" width="22" height="22" rx="7" fill="none" stroke="#c9d9d4" stroke-width="1.8"/>
+    <text x="722" y="400" font-size="16" font-weight="600" fill="#1f3a3f">Weekly plan</text>
+    <text x="722" y="418" font-size="12" fill="#8aa3a8">14:00 · 45 min</text>
+    <rect x="1006" y="392" width="70" height="26" rx="13" fill="#dde7f8"/>
+    <text x="1041" y="409" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3c527d">Focus</text>
+
+    <!-- row 4 done -->
+    <rect x="668" y="450" width="428" height="58" rx="14" fill="#f7fbf9"/>
+    <rect x="686" y="468" width="22" height="22" rx="7" fill="#2d5b63"/>
+    <path d="M692 479.5 L696.5 484 L703 475.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="722" y="476" font-size="16" font-weight="600" fill="#1f3a3f">Call dentist</text>
+    <text x="722" y="494" font-size="12" fill="#8aa3a8">17:00 · personal</text>
+    <rect x="1006" y="468" width="70" height="26" rx="13" fill="#dff0e9"/>
+    <text x="1041" y="485" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245c53">Done</text>
+  </g>
+
+  <!-- primary action -->
+  <rect x="668" y="534" width="176" height="44" rx="12" fill="#2d5b63"/>
+  <text x="756" y="562" text-anchor="middle" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">+ New task</text>
+  <text x="1096" y="562" text-anchor="end" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="11.5" fill="#9db3b7">Updated 2m ago</text>
 </svg>

@@ -1,37 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#2c1810"/>
-  <g transform="scale(1.5, 1.575)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
   <defs>
-    <pattern id="kente1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <pattern id="kenteCheck" width="40" height="40" patternUnits="userSpaceOnUse">
       <rect width="40" height="40" fill="#c4501f"/>
-      <rect x="0" y="0" width="20" height="20" fill="#f0c75e"/>
-      <rect x="20" y="20" width="20" height="20" fill="#f0c75e"/>
+      <rect width="20" height="20" fill="#f0c75e"/>
+      <rect width="20" height="20" x="20" y="20" fill="#f0c75e"/>
     </pattern>
-    <pattern id="kente2" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-      <rect width="40" height="40" fill="#1a5632"/>
-      <rect x="10" y="0" width="20" height="40" fill="#f0c75e" opacity="0.4"/>
-      <rect x="0" y="10" width="40" height="20" fill="#c4501f" opacity="0.4"/>
-    </pattern>
-    <pattern id="kente3" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-      <rect width="20" height="20" fill="#c4501f"/>
-      <line x1="0" y1="0" x2="20" y2="20" stroke="#f0c75e" stroke-width="2"/>
-      <line x1="20" y1="0" x2="0" y2="20" stroke="#f0c75e" stroke-width="2"/>
+    <pattern id="kenteCross" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#1a5632"/>
+      <line x1="0" y1="0" x2="32" y2="32" stroke="#f0c75e" stroke-width="3"/>
+      <line x1="32" y1="0" x2="0" y2="32" stroke="#f0c75e" stroke-width="3"/>
     </pattern>
   </defs>
-  <!-- Horizontal kente bands -->
-  <rect x="30" y="20" width="740" height="50" fill="url(#kente1)"/>
-  <rect x="30" y="75" width="740" height="10" fill="#f0c75e"/>
-  <rect x="30" y="90" width="740" height="60" fill="url(#kente2)"/>
-  <rect x="30" y="155" width="740" height="10" fill="#c4501f"/>
-  <rect x="30" y="170" width="740" height="50" fill="url(#kente3)"/>
-  <rect x="30" y="225" width="740" height="10" fill="#1a5632"/>
-  <rect x="30" y="240" width="740" height="50" fill="url(#kente1)"/>
-  <rect x="30" y="295" width="740" height="10" fill="#f0c75e"/>
-  <rect x="30" y="310" width="740" height="50" fill="url(#kente2)"/>
-  <!-- Side borders -->
-  <rect x="15" y="15" width="10" height="370" fill="#f0c75e"/>
-  <rect x="775" y="15" width="10" height="370" fill="#f0c75e"/>
-  <!-- Title -->
-  <text x="400" y="388" text-anchor="middle" font-family="'Arial Black', 'Impact', sans-serif" font-size="18" fill="#f0c75e" font-weight="bold" letter-spacing="3">AFRICAN TEXTILE</text>
-  </g>
+
+  <rect width="1200" height="630" fill="#2c1810"/>
+  <!-- Outer Woven Gold Trim -->
+  <rect width="1128" height="558" x="36" y="36" fill="#21120c" stroke="#f0c75e" stroke-width="6"/>
+
+  <!-- Left Woven Kente Pattern Column -->
+  <rect width="420" height="110" x="72" y="72" fill="url(#kenteCheck)"/>
+  <rect width="420" height="16" x="72" y="194" fill="#f0c75e"/>
+  <rect width="420" height="110" x="72" y="222" fill="url(#kenteCross)"/>
+  <rect width="420" height="16" x="72" y="344" fill="#c4501f"/>
+  <rect width="420" height="110" x="72" y="372" fill="url(#kenteCheck)"/>
+  <rect width="420" height="54" x="72" y="498" fill="#1a5632"/>
+  <polygon points="108,525 142,506 176,525 142,544" fill="#f0c75e"/>
+  <polygon points="248,525 282,506 316,525 282,544" fill="#f0c75e"/>
+  <polygon points="388,525 422,506 456,525 422,544" fill="#f0c75e"/>
+
+  <!-- Right Editorial Textile UI Panel -->
+  <rect width="600" height="480" x="528" y="72" fill="#3a2015" stroke="#f0c75e" stroke-width="3"/>
+  <rect width="176" height="32" x="568" y="112" fill="#c4501f"/>
+  <text x="656" y="133" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="13" letter-spacing="2" text-anchor="middle">KENTE HERITAGE</text>
+
+  <text x="568" y="218" fill="#fef0c7" font-family="Arial Black, sans-serif" font-size="48" letter-spacing="1">AFRICAN TEXTILE</text>
+  <text x="568" y="258" fill="#f0c75e" font-family="Georgia, serif" font-size="20">Woven geometry, terracotta earth, and ceremonial gold bands.</text>
+
+  <!-- Pattern Swatch Cards -->
+  <rect width="160" height="118" x="568" y="298" fill="#c4501f" stroke="#f0c75e" stroke-width="2"/>
+  <text x="588" y="340" fill="#fef0c7" font-family="monospace" font-size="12">EARTH CLAY</text>
+  <text x="588" y="388" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="22">#C4501F</text>
+
+  <rect width="160" height="118" x="748" y="298" fill="#1a5632" stroke="#f0c75e" stroke-width="2"/>
+  <text x="768" y="340" fill="#fef0c7" font-family="monospace" font-size="12">PALM LEAF</text>
+  <text x="768" y="388" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="22">#1A5632</text>
+
+  <rect width="160" height="118" x="928" y="298" fill="#705414" stroke="#f0c75e" stroke-width="2"/>
+  <text x="948" y="340" fill="#fef0c7" font-family="monospace" font-size="12">ROYAL GOLD</text>
+  <text x="948" y="388" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="22">#F0C75E</text>
+
+  <!-- Bottom CTA -->
+  <rect width="236" height="54" x="568" y="454" fill="#f0c75e"/>
+  <text x="686" y="487" fill="#2c1810" font-family="Arial Black, sans-serif" font-size="15" letter-spacing="1" text-anchor="middle">WEAVE COMPONENTS</text>
 </svg>

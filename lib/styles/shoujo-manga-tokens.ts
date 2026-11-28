@@ -57,17 +57,17 @@ export const shoujoMangaTokens = createStyleTokens({
     background: {
       primary: "bg-[#fff5f7]",
       secondary: "bg-white",
-      accent: ["bg-[#ffb7c5]", "bg-[#c4b5fd]", "bg-[#fde68a]", "bg-[#fecdd3]"],
+      accent: ["bg-[#ffe4e9]", "bg-[#ede9fe]", "bg-[#fef3c7]", "bg-[#fce7f3]"],
     },
     text: {
-      primary: "text-[#4a5568]",
-      secondary: "text-[#ffb7c5]",
-      muted: "text-[#4a5568]/40",
+      primary: "text-[#374151]",
+      secondary: "text-[#9d174d]",
+      muted: "text-[#6b4c57]",
     },
     button: {
-      primary: "bg-[#ffb7c5] text-white shadow-[0_4px_15px_#ffb7c560]",
-      secondary: "bg-[#c4b5fd] text-white shadow-[0_4px_15px_#c4b5fd60]",
-      danger: "bg-[#fde68a] text-[#4a5568] shadow-[0_4px_15px_#fde68a60]",
+      primary: "bg-[#be185d] text-white shadow-[0_4px_15px_#ffb7c560]",
+      secondary: "bg-[#6d28d9] text-white shadow-[0_4px_15px_#c4b5fd60]",
+      danger: "bg-[#fde68a] text-[#374151] shadow-[0_4px_15px_#fde68a60]",
     },
   },
 

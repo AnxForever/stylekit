@@ -57,27 +57,33 @@ const variantStyles: Record<TemplateBackButtonVariant, string> = {
 
 interface TemplateBackButtonProps {
   variant?: TemplateBackButtonVariant;
+  position?: "top-right" | "mobile-bottom" | "inline";
 }
 
 export function TemplateBackButton({
   variant = "default",
+  position = "top-right",
 }: TemplateBackButtonProps) {
   const { t } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const style = variantStyles[variant];
+  const placement = position === "inline"
+    ? "justify-end"
+    : `fixed right-4 z-[9999] ${position === "mobile-bottom" ? "bottom-[calc(1rem+env(safe-area-inset-bottom))] md:bottom-auto md:top-3" : "top-3"}`;
+  const targetSize = position !== "top-right" ? "min-h-11 min-w-11 justify-center" : "";
   // Template pages live at /templates/<slug> (locale prefix possible).
   const slug = pathname?.match(/\/templates\/([a-z0-9-]+)/)?.[1];
 
   return (
-    <div className="fixed top-3 right-4 z-[9999] flex items-center gap-2">
+    <div className={`flex items-center gap-2 ${placement}`}>
       {slug ? (
         <a
           href={`/api/templates/${slug}/download`}
           onClick={() => trackEvent("template_download", { slug, surface: "template_page" })}
           title={t("templates.download")}
           aria-label={t("templates.download")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 transition-all duration-200 ${style}`}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 transition-all duration-200 ${style} ${targetSize}`}
         >
           <Download className="w-4 h-4" />
           <span className="hidden md:inline">{t("templates.download")}</span>
@@ -93,7 +99,7 @@ export function TemplateBackButton({
             fallbackHref: "/templates",
           })
         }
-        className={`inline-flex items-center gap-2 px-4 py-2.5 transition-all duration-200 ${style}`}
+        className={`inline-flex items-center gap-2 px-4 py-2.5 transition-all duration-200 ${style} ${targetSize}`}
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="hidden sm:inline">{t("templates.backToList")}</span>

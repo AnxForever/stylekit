@@ -57,17 +57,17 @@ export const retroVintageTokens = createStyleTokens({
     background: {
       primary: "bg-[#f5e6d3]",
       secondary: "bg-[#e8d5c0]",
-      accent: ["bg-[#c94c4c]", "bg-[#2e4a3f]", "bg-[#d4a373]"],
+      accent: ["bg-[#f3dede]", "bg-[#e0e8e4]", "bg-[#efe2d0]"],
     },
     text: {
-      primary: "text-[#8b4513]",
-      secondary: "text-[#f5e6d3]",
-      muted: "text-[#8b4513]/60",
+      primary: "text-[#5c2c0c]",
+      secondary: "text-[#2e4a3f]",
+      muted: "text-[#6b4428]",
     },
     button: {
-      primary: "bg-[#8b4513] text-[#f5e6d3]",
-      secondary: "bg-transparent text-[#8b4513] border-2 border-[#8b4513]",
-      danger: "bg-[#c94c4c] text-[#f5e6d3]",
+      primary: "bg-[#7a3b10] text-[#f5e6d3]",
+      secondary: "bg-transparent text-[#5c2c0c] border-2 border-[#8b4513]",
+      danger: "bg-[#a33333] text-[#f5e6d3]",
     },
   },
 

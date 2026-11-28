@@ -46,16 +46,16 @@ export const acidGraphicsTokens = createStyleTokens({
     background: {
       primary: "bg-[#0a0a0a]",
       secondary: "bg-[#111111]",
-      accent: ["bg-[#39ff14]", "bg-[#e6ff00]", "bg-[#a020f0]", "bg-[#ff6ec7]", "bg-[#00ffff]"],
+      accent: ["bg-[#0f290a]", "bg-[#242906]", "bg-[#230b36]", "bg-[#2e1023]", "bg-[#072929]"],
     },
     text: {
       primary: "text-[#39ff14]",
-      secondary: "text-[#a020f0]",
-      muted: "text-[#39ff14]/40",
+      secondary: "text-[#d8b4fe]",
+      muted: "text-[#86efac]",
     },
     button: {
       primary: "bg-[#39ff14] text-[#0a0a0a] shadow-[4px_4px_0px_#a020f0]",
-      secondary: "bg-[#a020f0] text-[#39ff14] shadow-[4px_4px_0px_#e6ff00]",
+      secondary: "bg-[#230b36] text-[#39ff14] shadow-[4px_4px_0px_#e6ff00]",
       danger: "bg-[#ff6ec7] text-[#0a0a0a] shadow-[4px_4px_0px_#39ff14]",
     },
   },

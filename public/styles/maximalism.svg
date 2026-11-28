@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#1a0a2e"/>
-  <g transform="scale(1.5, 1.575)">
+  <g transform="translate(0, 15) scale(1.5)">
   <!-- Busy layered patterns -->
   <!-- Large background shapes -->
   <circle cx="150" cy="200" r="180" fill="#8338ec" opacity="0.2"/>

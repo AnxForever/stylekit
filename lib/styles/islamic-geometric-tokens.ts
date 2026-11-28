@@ -56,17 +56,17 @@ export const islamicGeometricTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1a3a5c]",
-      secondary: "bg-[#f5ecd7]",
-      accent: ["bg-[#c9a74e]", "bg-[#2d7d46]", "bg-[#8b2332]"],
+      secondary: "bg-[#132c47]",
+      accent: ["bg-[#5c4814]", "bg-[#194d2b]", "bg-[#6b1a26]"],
     },
     text: {
       primary: "text-[#f5ecd7]",
-      secondary: "text-[#1a3a5c]",
-      muted: "text-[#c9a74e]/60",
+      secondary: "text-[#ebd08a]",
+      muted: "text-[#d9c79c]",
     },
     button: {
-      primary: "bg-[#c9a74e] text-[#1a3a5c]",
-      secondary: "bg-transparent text-[#c9a74e] border-2 border-[#c9a74e]",
+      primary: "bg-[#d4b054] text-[#11263d]",
+      secondary: "bg-transparent text-[#ebd08a] border-2 border-[#c9a74e]",
       danger: "bg-[#8b2332] text-[#f5ecd7]",
     },
   },

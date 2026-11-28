@@ -58,17 +58,17 @@ export const softUITokens = createStyleTokens({
     background: {
       primary: "bg-slate-50",
       secondary: "bg-white",
-      accent: ["bg-indigo-500", "bg-pink-500", "bg-emerald-500"],
+      accent: ["bg-indigo-100", "bg-pink-100", "bg-emerald-100"],
     },
     text: {
       primary: "text-gray-800",
-      secondary: "text-gray-600",
-      muted: "text-gray-400",
+      secondary: "text-gray-700",
+      muted: "text-gray-600",
     },
     button: {
       // Using indigo-600 for better WCAG AA contrast (5.14:1 vs 4.47:1)
       primary: "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30",
-      secondary: "bg-white text-gray-700 shadow-lg shadow-gray-200/50",
+      secondary: "bg-white text-gray-800 shadow-lg shadow-gray-200/50",
       danger: "bg-red-600 text-white shadow-lg shadow-red-600/30",
     },
   },

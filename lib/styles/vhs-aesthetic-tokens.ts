@@ -61,17 +61,17 @@ export const vhsAestheticTokens = createStyleTokens({
     background: {
       primary: "bg-black",
       secondary: "bg-[#1a0a2e]",
-      accent: ["bg-[#ff00ff]/10", "bg-[#00ffff]/10", "bg-[#ffff00]/10"],
+      accent: ["bg-[#520a52]/40", "bg-[#0a4452]/40", "bg-[#3d3b08]/40"],
     },
     text: {
       primary: "text-white",
-      secondary: "text-[#00ffff]",
-      muted: "text-white/40",
+      secondary: "text-[#80ffff]",
+      muted: "text-[#d1d5db]",
     },
     button: {
-      primary: "bg-[#ff00ff]/20 text-[#ff00ff] border border-[#ff00ff]",
-      secondary: "bg-[#00ffff]/10 text-[#00ffff] border border-[#00ffff]/50",
-      danger: "bg-red-600/30 text-red-400 border border-red-500",
+      primary: "bg-[#3b083b] text-[#ff80ff] border border-[#ff00ff]",
+      secondary: "bg-[#00ffff]/10 text-[#80ffff] border border-[#00ffff]/50",
+      danger: "bg-red-700 text-white border border-red-500",
     },
   },
 

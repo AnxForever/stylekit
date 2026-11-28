@@ -136,7 +136,9 @@ describe("GET /api/styles/[slug]/brief", () => {
     expect(payload.dontList[0]).toContain("Mauve (#816d70)");
     expect(payload.dontList[0]).toContain("quote marks and selected states");
     expect(payload.dontList[0]).not.toContain("pure monochrome");
-    expect(payload.tokens.colors.background.accent).toEqual(["bg-[#816d70]"]);
+    // Mauve remains the documented accent; the background token is the pale
+    // surface that text sits on, tinted by the library-wide contrast pass.
+    expect(payload.tokens.colors.background.accent).toEqual(["bg-[#e8e3dc]"]);
     expect(payload.designDocument.content).toContain(
       "The only warm accent. Restricted to quote marks and selection states",
     );

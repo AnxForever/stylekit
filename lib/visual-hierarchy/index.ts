@@ -123,7 +123,7 @@ export interface RankedElement {
  */
 export function rankByWeight(elements: HierarchyElement[], active: LeverId[]): RankedElement[] {
   const scored = elements.map((el) => ({ id: el.id, score: visualWeight(el, active) }));
-  const sorted = [...scored].sort((a, b) => b.score - a.score);
+  const sorted = scored.toSorted((a, b) => b.score - a.score);
   return sorted.map((s, i) => ({ ...s, rank: i + 1 }));
 }
 

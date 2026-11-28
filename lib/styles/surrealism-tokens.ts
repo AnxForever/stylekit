@@ -58,16 +58,16 @@ export const surrealismTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#f0ece4]",
-      secondary: "bg-[#1a1a3e]",
-      accent: ["bg-[#d4a574]", "bg-[#c38d94]", "bg-[#4a3f6b]"],
+      secondary: "bg-[#e6dfd3]",
+      accent: ["bg-[#efe1cf]", "bg-[#eedddf]", "bg-[#e2dfed]"],
     },
     text: {
       primary: "text-[#1a1a3e]",
-      secondary: "text-[#d4a574]",
-      muted: "text-[#1a1a3e]/60",
+      secondary: "text-[#6b4423]",
+      muted: "text-[#4e4963]",
     },
     button: {
-      primary: "bg-gradient-to-r from-[#1a1a3e] to-[#c38d94] text-[#f0ece4]",
+      primary: "bg-[#1a1a3e] text-[#f0ece4]",
       secondary: "bg-[#d4a574]/20 text-[#1a1a3e] border border-[#1a1a3e]/30",
     },
   },

@@ -57,18 +57,18 @@ export const neonTokyoTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#0a0a1a]",
-      secondary: "bg-[#0a0a1a]/80",
-      accent: ["bg-[#ff1493]", "bg-[#00f0ff]", "bg-[#ff6b00]", "bg-[#bc13fe]"],
+      secondary: "bg-[#121226]",
+      accent: ["bg-[#7d0a48]", "bg-[#084c59]", "bg-[#732f04]", "bg-[#570978]"],
     },
     text: {
       primary: "text-white",
-      secondary: "text-[#ff1493]",
-      muted: "text-gray-400",
+      secondary: "text-[#ff99d6]",
+      muted: "text-[#cbd5e1]",
     },
     button: {
-      primary: "bg-transparent text-[#ff1493] border-2 border-[#ff1493]",
+      primary: "bg-[#0a0a1a] text-[#ff85c8] border-2 border-[#ff1493]",
       secondary: "bg-[#00f0ff] text-[#0a0a1a]",
-      danger: "bg-red-600 text-white shadow-[0_0_15px_rgba(255,0,0,0.5)]",
+      danger: "bg-red-700 text-white shadow-[0_0_15px_rgba(255,0,0,0.5)]",
     },
   },
 

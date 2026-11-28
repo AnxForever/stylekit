@@ -52,16 +52,16 @@ export const freshMarketTokens = createStyleTokens({
     background: {
       primary: "bg-[#fef9f0]",
       secondary: "bg-white",
-      accent: ["bg-[#e8722a]", "bg-[#f5c542]", "bg-[#2d5016]"],
+      accent: ["bg-[#fdebd6]", "bg-[#fef3c7]", "bg-[#e3efd3]"],
     },
     text: {
-      primary: "text-[#2d5016]",
-      secondary: "text-[#8b4513]",
-      muted: "text-[#8b7355]",
+      primary: "text-[#223d10]",
+      secondary: "text-[#6b340c]",
+      muted: "text-[#5e4d37]",
     },
     button: {
-      primary: "bg-[#e8722a] text-white",
-      secondary: "bg-[#d4e4bc] text-[#2d5016]",
+      primary: "bg-[#b84a0b] text-white",
+      secondary: "bg-[#d4e4bc] text-[#223d10]",
       danger: "bg-red-600 text-white",
     },
   },

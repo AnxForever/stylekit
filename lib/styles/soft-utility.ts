@@ -40,6 +40,14 @@ export const softUtility: DesignStyle = {
 - 控件有明确的默认、聚焦、完成和错误状态
 - 主要动作固定在拇指容易到达的位置
 - 信息密度适中，避免空洞的装饰`,
+  "philosophyEn": `Soft Utility is built for everyday productivity tools. It keeps calm surfaces and rounded tactility, while prioritizing clear task states, inputs, filters, and confirmations over decoration.
+
+Core principles:
+- Function leads first; visual warmth supports daily clarity
+- Color encodes semantic status alongside explicit labels or icons
+- Every interactive control defines default, focus, success, and error states
+- Primary actions stay anchored in thumb-reachable zones
+- Balanced density without decorative clutter`,
   "doList": [
     "使用深青色作为主行动色，保证按钮和正文可读",
     "用薄荷、杏色、蓝色区分状态和模块，而不是装饰性铺色",
@@ -48,12 +56,27 @@ export const softUtility: DesignStyle = {
     "使用 rounded-xl 到 rounded-2xl，保持密度而不过度可爱",
     "为常用操作提供一键完成和可撤销反馈"
   ],
+  "doListEn": [
+    "Use deep teal #2d5b63 as the primary action color for crisp contrast",
+    "Apply mint, apricot, and periwinkle strictly for semantic states and grouping",
+    "Anchor mobile flows with a steady bottom action bar and clear back navigation",
+    "Provide explicit focus, error, success, and disabled states across all inputs",
+    "Use rounded-xl to rounded-2xl corners to stay compact without feeling overly cute",
+    "Support one-tap task completion with undoable feedback"
+  ],
   "dontList": [
     "不要用低对比度文字承载关键任务信息",
     "不要为了柔和而移除边界、分隔和状态反馈",
     "不要把工具型页面做成纯展示卡片墙",
     "不要使用过度弹跳或影响效率的动画",
     "不要让主操作在不同页面随意改变位置"
+  ],
+  "dontListEn": [
+    "Never render task-critical information in low-contrast muted text",
+    "Do not strip away borders, dividers, or state feedback in the name of softness",
+    "Avoid turning utility screens into decorative showcase card walls",
+    "Do not use slow or bouncy animations that delay repeated workflows",
+    "Never move the primary action inconsistently across sibling screens"
   ],
   "components": {
     "button": {

@@ -52,15 +52,15 @@ export const luxuryRetailTokens = createStyleTokens({
     background: {
       primary: "bg-[#faf9f6]",
       secondary: "bg-[#f0ece4]",
-      accent: ["bg-[#1a1a1a]", "bg-[#c9a96e]"],
+      accent: ["bg-[#e8dfd1]", "bg-[#dfd4c0]"],
     },
     text: {
       primary: "text-[#1a1a1a]",
-      secondary: "text-[#8b7355]",
-      muted: "text-[#c9a96e]",
+      secondary: "text-[#5c4a33]",
+      muted: "text-[#6e5c45]",
     },
     button: {
-      primary: "border border-[#1a1a1a] text-[#1a1a1a] bg-transparent",
+      primary: "bg-[#faf9f6] border border-[#1a1a1a] text-[#1a1a1a]",
       secondary: "bg-[#1a1a1a] text-[#faf9f6]",
     },
   },

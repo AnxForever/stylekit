@@ -25,6 +25,29 @@ describe("dashboard template rendering", () => {
     expect(html).toContain("Plan");
   });
 
+  it("escapes both series labels in bar aria-label attributes", () => {
+    const html = generateDashboardChartsHtml({
+      chartType: "bar",
+      chartLabels: "Q1, Q2",
+      primarySeriesLabel: 'Actual " onmouseover="alert(1) & <growth> \'now\'',
+      primarySeriesValues: "10, 20",
+      secondarySeriesLabel: 'Target " autofocus onfocus="alert(2) & <plan> \'then\'',
+      secondarySeriesValues: "30, 40",
+    });
+    const bars = html.match(/<span class="dashboard-chart-bar [^>]+>/g) ?? [];
+    expect(bars).toHaveLength(4);
+    expect(bars.join("\n")).toContain('aria-label="Actual &quot; onmouseover=&quot;alert(1) &amp; &lt;growth&gt; &#39;now&#39; 10"');
+    expect(bars.join("\n")).toContain('aria-label="Target &quot; autofocus onfocus=&quot;alert(2) &amp; &lt;plan&gt; &#39;then&#39; 30"');
+    expect(bars.join("\n")).not.toMatch(/"\s+(?:onmouseover|onfocus|autofocus)/);
+  });
+
+  it("escapes the line chart title in its aria-label attribute", () => {
+    const html = generateDashboardChartsHtml({ chartType: "line", chartTitle: 'Trend " onload="alert(1)' });
+    const svg = html.match(/<svg[^>]+>/)?.[0];
+    expect(svg).toContain('aria-label="Trend &quot; onload=&quot;alert(1)"');
+    expect(svg).not.toContain('" onload="');
+  });
+
   it("supports pie chart rendering", () => {
     const html = generateDashboardChartsHtml({
       chartType: "pie",

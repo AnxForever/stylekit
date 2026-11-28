@@ -1,12 +1,51 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mobile Editorial cover: a magazine reader built for phones">
   <rect width="1200" height="630" fill="#fffdf8"/>
-  <rect x="96" y="96" width="1008" height="438" rx="36" fill="#e97b61" opacity="0.18"/>
-  <rect x="124" y="132" width="952" height="368" rx="28" fill="#c5d8c1" opacity="0.14"/>
-  <rect x="156" y="168" width="888" height="296" rx="22" fill="#fffdf8" stroke="#24211f" stroke-width="6"/>
-  <rect x="196" y="210" width="240" height="18" rx="9" fill="#24211f" opacity="0.9"/>
-  <rect x="196" y="248" width="140" height="14" rx="7" fill="#24211f" opacity="0.6"/>
-  <rect x="196" y="422" width="200" height="16" rx="8" fill="#24211f" opacity="0.35"/>
-  <rect x="420" y="406" width="400" height="44" rx="22" fill="#e97b61" opacity="0.25" stroke="#24211f" stroke-width="4"/>
-  <text x="600" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="72" text-anchor="middle" fill="#0f172a" font-weight="700">Mobile Editorial</text>
-  <text x="600" y="392" font-family="system-ui, -apple-system, sans-serif" font-size="22" text-anchor="middle" fill="#0f172a" opacity="0.75" letter-spacing="6">MOBILE-EDITORIAL</text>
+
+  <!-- masthead -->
+  <text x="96" y="66" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" letter-spacing="3.4" fill="#24211f">MOBILE EDITORIAL</text>
+  <text x="1104" y="66" text-anchor="end" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="11" letter-spacing="2" fill="#8d8272">ISSUE NO. 14 · 2026</text>
+  <rect x="96" y="86" width="1008" height="1" fill="#ddd5c7"/>
+
+  <!-- left copy -->
+  <text x="96" y="152" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" letter-spacing="2.6" fill="#e97b61">WEEKLY READER · 06 MIN</text>
+
+  <text x="96" y="240" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="400" letter-spacing="-1.6" fill="#24211f">Reading, in</text>
+  <text x="96" y="318" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="400" letter-spacing="-1.6" fill="#24211f">your pocket.</text>
+
+  <text x="96" y="378" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#5c5347">Serif headlines, warm paper and modular cards —</text>
+  <text x="96" y="406" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#5c5347">a print rhythm that survives the scroll.</text>
+
+  <rect x="96" y="452" width="34" height="1" fill="#24211f"/>
+  <text x="142" y="457" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="11" font-weight="600" letter-spacing="1.8" fill="#8d8272">EDITED BY ANX · NOV 27</text>
+
+  <g font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700">
+    <rect x="96" y="500" width="150" height="38" rx="19" fill="#24211f"/>
+    <text x="171" y="524" text-anchor="middle" fill="#fffdf8">Read the issue</text>
+    <rect x="258" y="500" width="132" height="38" rx="19" fill="none" stroke="#d8d0c2" stroke-width="1.5"/>
+    <text x="324" y="524" text-anchor="middle" fill="#3a352e">Archive</text>
+  </g>
+
+  <!-- right: phone card -->
+  <rect x="728" y="132" width="330" height="470" rx="40" fill="#e97b61"/>
+  <rect x="700" y="110" width="330" height="470" rx="40" fill="#fffdf8"/>
+  <rect x="700" y="110" width="330" height="470" rx="40" fill="none" stroke="#e4dccd" stroke-width="1.5"/>
+
+  <!-- card content -->
+  <rect x="724" y="140" width="84" height="26" rx="13" fill="#fbe7e1"/>
+  <text x="766" y="157" text-anchor="middle" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#c9563c">ESSAY</text>
+
+  <text x="724" y="216" font-family="Georgia, 'Times New Roman', serif" font-size="36" fill="#24211f">The Slow Web</text>
+  <text x="724" y="244" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#8d8272">06 MIN READ · NOV 27</text>
+
+  <rect x="724" y="266" width="282" height="142" rx="16" fill="#c5d8c1"/>
+  <circle cx="800" cy="330" r="30" fill="#e9d7a9"/>
+  <path d="M724 382 L790 336 L852 372 L902 344 L1006 392 L1006 408 L724 408 Z" fill="#8fae8a" opacity="0.55"/>
+
+  <text x="724" y="446" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4c443a">We scroll faster than we read. This issue is an</text>
+  <text x="724" y="466" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4c443a">argument for slowing down — one column, one idea,</text>
+  <text x="724" y="486" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#4c443a">one honest measure at a time.</text>
+
+  <rect x="724" y="512" width="282" height="1" fill="#e4dccd"/>
+  <text x="724" y="540" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#8d8272">PAGE 14</text>
+  <text x="1006" y="540" text-anchor="end" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#24211f">→</text>
 </svg>

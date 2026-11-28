@@ -210,6 +210,7 @@ export const developerTerminalSpec: DesignSpec = {
     ],
   },
   similar: [
+    { name: "Retro CRT Terminal TUI", slug: "crt-terminal", why: { zh: "同属终端美学；CRT TUI 补全 Solarized 纸感浅色、tmux 左右分屏 neofetch 档案、ANSI 8 色条与静态 4px 扫描线", en: "Also terminal-authentic; CRT TUI adds Solarized Paper Light, split-pane neofetch telemetry, an 8-swatch ANSI bar, and subtle static scanlines" } },
     { name: "Cyberpunk Neon", why: { zh: "同为暗色科技感，但赛博朋克靠霓虹发光，终端靠磷光字符", en: "Both dark and technical, though cyberpunk glows neon while the terminal is phosphor text" } },
     { name: "Data Dense", why: { zh: "同样追求密度，但数据密集用表格与卡片，终端只有字符", en: "Both chase density, though dense data uses tables and cards while the terminal has only characters" } },
   ],

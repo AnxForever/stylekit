@@ -1,4 +1,5 @@
 import type { StylePreviewComponents } from "../types";
+import { previewCopy } from "../copy";
 
 const preview = {
   button: () => (
@@ -16,9 +17,15 @@ const preview = {
   card: () => (
     <div className="p-4 bg-black rounded-xl">
       <div className="rounded-2xl bg-[#1D1D1F] p-6">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-[#2997FF] mb-2">Chip</p>
-        <h3 className="text-[#F5F5F7] text-lg font-semibold tracking-tight mb-1">A17 performance</h3>
-        <p className="text-[#86868B] text-sm leading-relaxed">The fastest ever, and it is only getting started.</p>
+        <p className="text-[10px] uppercase tracking-[0.2em] text-[#2997FF] mb-2">
+          Chip
+        </p>
+        <h3 className="text-[#F5F5F7] text-lg font-semibold tracking-tight mb-1">
+          A17 performance
+        </h3>
+        <p className="text-[#86868B] text-sm leading-relaxed">
+          The fastest ever, and it is only getting started.
+        </p>
       </div>
     </div>
   ),
@@ -31,25 +38,50 @@ const preview = {
       />
     </div>
   ),
-  coverPreview: () => (
-    <div className="relative w-full h-full overflow-hidden bg-black">
-      {/* product glow orb, center stage */}
-      <div className="absolute inset-0" style={{ background: "radial-gradient(300px circle at 50% 42%, rgba(41,151,255,0.35), transparent 62%)" }} />
-      <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-[28px]" style={{ background: "linear-gradient(150deg, #3a3a3d, #0d0d0f)", boxShadow: "0 0 60px rgba(41,151,255,0.4)" }} />
-      {/* spec chips in corners */}
-      <div className="absolute top-4 left-4 rounded-xl bg-[#1D1D1F] px-3 py-2">
-        <p className="text-[8px] uppercase tracking-[0.2em] text-[#2997FF]">Chip</p>
-        <p className="text-[#F5F5F7] text-xs font-semibold">A17</p>
+  // Cover archetype: dark stage, one hero device with a rim light, promise line on
+  // the left. No spec chips floating in corners — the device carries the frame.
+  coverPreview: ({ locale } = {}) => (
+    <div className="relative flex h-full w-full items-center justify-between overflow-hidden bg-black px-4">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(220px circle at 72% 50%, rgba(41,151,255,0.28), transparent 65%)",
+        }}
+      />
+
+      <div className="relative">
+        <p className="font-mono text-[7px] font-semibold uppercase tracking-[0.28em] text-[#2997FF]">
+          {previewCopy(locale, "现已发布", "Now revealed")}
+        </p>
+        <h3 className="mt-1 text-[22px] font-bold leading-none tracking-tight text-[#F5F5F7]">
+          Vertex Pro
+        </h3>
+        <p className="mt-1.5 text-[8.5px] leading-relaxed text-[#86868B]">
+          {previewCopy(
+            locale,
+            "钛金属，29 小时续航。",
+            "Titanium. 29-hour battery.",
+          )}
+        </p>
+        <span className="mt-3 inline-flex items-center rounded-full bg-[#2997FF] px-3 py-1 text-[8px] font-semibold text-white">
+          {previewCopy(locale, "购买", "Buy")}
+        </span>
       </div>
-      <div className="absolute top-4 right-4 rounded-xl bg-[#1D1D1F] px-3 py-2 text-right">
-        <p className="text-[8px] uppercase tracking-[0.2em] text-[#86868B]">Battery</p>
-        <p className="text-[#F5F5F7] text-xs font-semibold">29h</p>
-      </div>
-      {/* headline + CTA */}
-      <div className="absolute inset-x-0 bottom-0 p-5">
-        <p className="text-[9px] uppercase tracking-[0.3em] text-[#2997FF] mb-1">Now revealed</p>
-        <h3 className="text-[#F5F5F7] text-xl font-semibold tracking-tight leading-tight mb-3">Vertex Pro</h3>
-        <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#2997FF] text-white text-[11px] font-medium">Buy</span>
+
+      <div className="relative mr-1 h-[164px] w-[92px]">
+        <div className="absolute inset-0 rounded-[24px] bg-[#0A0A0C] ring-1 ring-inset ring-[#2997FF]/60" />
+        <div
+          className="absolute inset-[3px] rounded-[21px]"
+          style={{
+            background:
+              "radial-gradient(70px circle at 50% 42%, rgba(41,151,255,0.34), transparent 70%)",
+          }}
+        />
+        <div className="absolute left-[10px] top-[10px] h-[28px] w-[28px] rounded-[9px] bg-[#17181C]">
+          <span className="absolute left-[5px] top-[5px] h-[7px] w-[7px] rounded-full bg-[#0B0B0D] ring-1 ring-[#3A3D45]" />
+          <span className="absolute right-[5px] top-[5px] h-[7px] w-[7px] rounded-full bg-[#0B0B0D] ring-1 ring-[#3A3D45]" />
+        </div>
       </div>
     </div>
   ),

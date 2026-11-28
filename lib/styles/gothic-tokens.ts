@@ -38,17 +38,17 @@ export const gothicTokens = createStyleTokens({
     background: {
       primary: "bg-[#0a0a0a]",
       secondary: "bg-[#2d1b4e]",
-      accent: ["bg-[#8b1a1a]", "bg-[#c9a227]", "bg-[#4a2d6e]"],
+      accent: ["bg-[#331111]", "bg-[#261f0b]", "bg-[#241638]"],
     },
     text: {
-      primary: "text-[#c9a227]",
-      secondary: "text-[#8b1a1a]",
-      muted: "text-[#c9a227]/50",
+      primary: "text-[#d9b44a]",
+      secondary: "text-[#f29b9b]",
+      muted: "text-[#c4a962]",
     },
     button: {
-      primary: "bg-[#2d1b4e] text-[#c9a227] border-2 border-[#c9a227]/60",
-      secondary: "bg-[#0a0a0a] text-[#8b1a1a] border-2 border-[#8b1a1a]/60",
-      danger: "bg-[#8b1a1a] text-[#c9a227]",
+      primary: "bg-[#2d1b4e] text-[#e5c158] border-2 border-[#c9a227]/60",
+      secondary: "bg-[#0a0a0a] text-[#f29b9b] border-2 border-[#8b1a1a]/60",
+      danger: "bg-[#7a1616] text-[#f5e3b3]",
     },
   },
 

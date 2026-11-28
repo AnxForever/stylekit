@@ -1,5 +1,5 @@
 {
-  "baselineCommit": "217dfcb6",
+  "baselineCommit": "e95f9418",
   "algorithm": "sha256",
   "files": {
     "components/home/featured-carousel.tsx": "8d74ccd23b6af86b4c79c293bd382e166711a6a50fefc98a70b48b97bd084cfc",
@@ -12,8 +12,8 @@
     "lib/liquid-glass/index.ts": "e4520792bc831fe121b4386a728ba910fe92e1119ce2accd1de95f0349cab9aa",
     "lib/liquid-glass/optics.ts": "fef453f0bd71dd45826e586b764551060f3be7581657fa784856742ddce8a200",
     "lib/style-components.tsx": "2ee32bee110d37e2d62191cc1b036f5579f99ba4c1c10524a46b4e24fbaa53f2",
-    "lib/style-preview/delivery.ts": "85014f17448abf56d7e3349291f4b5b7c9a942a47f3c3b5ac851fc42f64a8934",
-    "lib/style-preview/registry.ts": "4911c069e91ccd9d4ea77c749208ce4d63239363f99afb23a2699f7554df8999",
+    "lib/style-preview/delivery.ts": "4e7d1eafae9c770952e59b066482a57dc4dbb66412fc9e6f0b4b42e4138cd3ab",
+    "lib/style-preview/registry.ts": "a9891096bf2f834cb4c71e499214cb2d300fe4681491b3be258577188cb777ce",
     "lib/style-preview/styles/acid-graphics.tsx": "b0c672fd7c5ddd5a51425086eb032b48c94bc3e369c0ff6e631c3dc8dbcbeb93",
     "lib/style-preview/styles/african-textile.tsx": "721d7bbb1d6e3069a800dcd2e74e86d7d482251fe84bed34fe9c1aecaee7c278",
     "lib/style-preview/styles/anti-design.tsx": "abbb86110665bcc994760fd077f8253a4813ac779a09f23d0f6dda085e40a1f7",
@@ -82,10 +82,10 @@
     "lib/style-preview/styles/kinetic-typography.tsx": "186043e523e92372ab3ba16e3c91643a9302955eae036f8adc418c10d2534ce7",
     "lib/style-preview/styles/korean-minimal.tsx": "26eb8fd52afe339e643996e130e179af59da3559b046936ed258e6d678c9f263",
     "lib/style-preview/styles/latex-paper.tsx": "bd9a569b92ad41add554a44dc8c729e79a6b8be099ccfde5468f1c0f443af7a7",
-    "lib/style-preview/styles/launch-keynote.tsx": "f36704058e5da756476328da7434f245acc479bff6758e4006d69c3c30e64803",
+    "lib/style-preview/styles/launch-keynote.tsx": "f973917647b89f0eb66b80acc09f8c65d78040954b139289a224a00c8a4defde",
     "lib/style-preview/styles/linear-style.tsx": "d99bdaf248a800bbb4dac9d80a0539903f1fc52938f6b4a4f43c0bfa50ba26cd",
     "lib/style-preview/styles/liquid-glass.tsx": "5fa706f6e391c0599b6cf2279c814188736b2d84bf14a993ef84e40642a5ec0f",
-    "lib/style-preview/styles/luxe-lookbook.tsx": "8e37512d9ebe684e74951a9389f0d1ac1550e64cb150bf3ac7f7849ac117ff40",
+    "lib/style-preview/styles/luxe-lookbook.tsx": "a31a9cae9b72d10818096169132c9b59639468fb07566951f2b8d188dde9c3eb",
     "lib/style-preview/styles/luxury-retail.tsx": "c118017246738b5d08dc633afbf6e0b54e2d5bbfd5f8d17d376753a1e9d59327",
     "lib/style-preview/styles/macos-vibrancy.tsx": "ce56b04e750d909ddd0fdaf3ef4b91e0b984c18660f6e0eda87887ffd1f9d2e8",
     "lib/style-preview/styles/magazine-grid.tsx": "f75e868dac5bc4f8cc992b364b1862b683d6cde433026b49e62e61c703e2ffb4",
@@ -126,7 +126,7 @@
     "lib/style-preview/styles/scandinavian.tsx": "f88095f415eb2e43f96be833300130d54db84647a4ee59af8df4a66ddeceb5a2",
     "lib/style-preview/styles/sci-fi-hud.tsx": "21823103598e9c09cb9382d5c7586734bfb67f8885d109d8ce395245313fa9f0",
     "lib/style-preview/styles/scrollytelling.tsx": "49c990a9a74f07b8600efabe5243daae2e631197bcf8b5c21458577dc7413480",
-    "lib/style-preview/styles/shader-gradient.tsx": "d36ab367e36dbde3e8218e03ec0f2554dc3952d06ff134be8f35632c0d89f1d7",
+    "lib/style-preview/styles/shader-gradient.tsx": "3369eeab6756dfa691726cf14a778db90976cb61f6f06823cd2eb589cd322c14",
     "lib/style-preview/styles/shopify-clean.tsx": "0c9d07141be68402f6d95d4e878a56162fa3371f5782638c2625227de23941ef",
     "lib/style-preview/styles/shoujo-manga.tsx": "6c4dcb2190aef8ecf4e4b7483dc030bff8ad509180d8ee78806d40cec2965e81",
     "lib/style-preview/styles/sidebar-fixed.tsx": "7e693578d94f370da41f0a61c04bffe1e9c62f2466392ff576607e17a76ed5eb",
@@ -160,7 +160,7 @@
     "lib/style-preview/styles/z-pattern-layout.tsx": "45735dc9271bc545c30dfa994303ae911adac343307c522808962de987face78",
     "lib/style-preview/styles/zen-garden.tsx": "b10338b2e55a267e8be31f8e6bcb458092aabbab3b2aee39f6aef76ec884c5d8",
     "lib/style-preview/types.ts": "38a0dd83e6f52a5e903d1c2f5735bf2bdbb843b65d6ba8ee42aafd1509b41348",
-    "lib/styles/meta-registry.ts": "e78bdf5b0f0d8f94eb7c86539b14812dea6b631d979fe7065cac371c330dc83d",
+    "lib/styles/meta-registry.ts": "40b0f7583384742308124a56b71bcceb6d70220db3c5bf949687e9a7c15a157c",
     "public/styles/liquid-glass/glacier.webp": "e7d34c4c4e35fc9a2d7bc6e818f4c7d05c605dac262364a4635c48028b5d646f"
   }
 }

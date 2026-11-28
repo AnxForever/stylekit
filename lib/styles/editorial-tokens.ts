@@ -50,18 +50,18 @@ export const editorialTokens = createStyleTokens({
 
   colors: {
     background: {
-      primary: "bg-background",
-      secondary: "bg-foreground",
-      accent: ["bg-[#816d70]"],
+      primary: "bg-[#fafafa]",
+      secondary: "bg-[#f2f0ec]",
+      accent: ["bg-[#e8e3dc]"],
     },
     text: {
-      primary: "text-foreground",
-      secondary: "text-background",
-      muted: "text-muted",
+      primary: "text-[#111111]",
+      secondary: "text-[#4a4a4a]",
+      muted: "text-[#595959]",
     },
     button: {
-      primary: "bg-foreground text-background",
-      secondary: "bg-transparent text-foreground",
+      primary: "bg-[#111111] text-[#fafafa]",
+      secondary: "bg-transparent text-[#111111]",
     },
   },
 

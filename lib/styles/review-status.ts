@@ -5,12 +5,16 @@
  * their visual baselines.
  */
 export const PENDING_STYLE_SLUGS = [
+  "blueprint-cad",
+  "crt-terminal",
   "diffraction-foil",
   "e-ink",
+  "editorial-zine",
   "mobile-editorial",
   "pastel-ui",
   "quantized-line-field",
   "soft-utility",
+  "swiss-bauhaus-pixel",
 ] as const;
 
 export type PendingStyleSlug = (typeof PENDING_STYLE_SLUGS)[number];

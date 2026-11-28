@@ -118,7 +118,7 @@ export async function toExperiencePackRegistryItem(
       presentation: pack.presentation,
       compatibility: pack.compatibility,
       primaryDelivery: pack.primaryDelivery,
-      delivery: [...pack.delivery].sort(),
+      delivery: pack.delivery.toSorted(),
       license: pack.license,
     },
     assets: pack.assets
@@ -148,29 +148,29 @@ export async function toExperiencePackRegistryItem(
         }),
       )
       .sort((left, right) => left.id.localeCompare(right.id)),
-    evidence: [...pack.evidence].sort((left, right) => left.id.localeCompare(right.id)),
+    evidence: pack.evidence.toSorted((left, right) => left.id.localeCompare(right.id)),
     claims: [...pack.claims]
       .map((claim) => ({
         ...claim,
-        evidenceRefs: [...claim.evidenceRefs].sort(),
-        installableRefs: [...claim.installableRefs].sort(),
-        motionRefs: [...claim.motionRefs].sort(),
-        interactionRefs: [...claim.interactionRefs].sort(),
+        evidenceRefs: claim.evidenceRefs.toSorted(),
+        installableRefs: claim.installableRefs.toSorted(),
+        motionRefs: claim.motionRefs.toSorted(),
+        interactionRefs: claim.interactionRefs.toSorted(),
       }))
       .sort((left, right) => left.id.localeCompare(right.id)),
-    motion: [...pack.motion].sort((left, right) => left.id.localeCompare(right.id)),
-    interactions: [...pack.interactions].sort((left, right) => left.id.localeCompare(right.id)),
+    motion: pack.motion.toSorted((left, right) => left.id.localeCompare(right.id)),
+    interactions: pack.interactions.toSorted((left, right) => left.id.localeCompare(right.id)),
     installables: [...pack.blocks, ...pack.templates]
       .map((installable) => ({
         id: installable.id,
         title: installable.title,
         kind: installable.kind,
-        files: [...installable.files].sort(),
-        dependencies: [...installable.dependencies].sort(),
-        registryDependencies: [...installable.registryDependencies].sort(),
-        assetRefs: [...installable.assetRefs].sort(),
-        motionRefs: [...installable.motionRefs].sort(),
-        interactionRefs: [...installable.interactionRefs].sort(),
+        files: installable.files.toSorted(),
+        dependencies: installable.dependencies.toSorted(),
+        registryDependencies: installable.registryDependencies.toSorted(),
+        assetRefs: installable.assetRefs.toSorted(),
+        motionRefs: installable.motionRefs.toSorted(),
+        interactionRefs: installable.interactionRefs.toSorted(),
       }))
       .sort((left, right) => left.id.localeCompare(right.id)),
   };
@@ -195,7 +195,7 @@ export async function toExperiencePackRegistryItem(
     registryDependencies: [...registryDependencies].sort(),
     files,
     docs: readme,
-    categories: [...pack.presentation.categories].sort(),
+    categories: pack.presentation.categories.toSorted(),
     meta: {
       styleSlug: pack.styleSlug,
       version: pack.version,
@@ -217,10 +217,10 @@ export async function toExperiencePackRegistryItem(
         .map(({ id, statement, evidenceRefs, installableRefs, motionRefs, interactionRefs }) => ({
           id,
           statement,
-          evidenceRefs: [...evidenceRefs].sort(),
-          installableRefs: [...installableRefs].sort(),
-          motionRefs: [...motionRefs].sort(),
-          interactionRefs: [...interactionRefs].sort(),
+          evidenceRefs: evidenceRefs.toSorted(),
+          installableRefs: installableRefs.toSorted(),
+          motionRefs: motionRefs.toSorted(),
+          interactionRefs: interactionRefs.toSorted(),
         }))
         .sort((left, right) => left.id.localeCompare(right.id)),
     },

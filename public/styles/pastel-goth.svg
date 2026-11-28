@@ -1,36 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#1a1225"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Dark purple overlay -->
-  <rect width="1200" height="630" fill="#2d1b3d" opacity="0.5"/>
-  <!-- Crescent moon -->
-  <circle cx="200" cy="120" r="50" fill="#d4a5e3"/>
-  <circle cx="220" cy="110" r="42" fill="#1a1225"/>
-  <!-- Cross 1 -->
-  <g transform="translate(400,150)">
-    <rect x="-6" y="-40" width="12" height="80" rx="2" fill="#f5a5b8"/>
-    <rect x="-30" y="-6" width="60" height="12" rx="2" fill="#f5a5b8"/>
-  </g>
-  <!-- Cross 2 smaller -->
-  <g transform="translate(600,100)">
-    <rect x="-4" y="-25" width="8" height="50" rx="2" fill="#d4a5e3" opacity="0.6"/>
-    <rect x="-18" y="-4" width="36" height="8" rx="2" fill="#d4a5e3" opacity="0.6"/>
-  </g>
-  <!-- Stars -->
-  <polygon points="500,80 503,90 513,90 505,96 508,106 500,100 492,106 495,96 487,90 497,90" fill="#f5a5b8" opacity="0.7"/>
-  <polygon points="150,250 152,256 158,256 153,260 155,266 150,262 145,266 147,260 142,256 148,256" fill="#d4a5e3" opacity="0.5"/>
-  <polygon points="680,220 682,226 688,226 683,230 685,236 680,232 675,236 677,230 672,226 678,226" fill="#f5a5b8" opacity="0.5"/>
-  <!-- Drip shapes -->
-  <path d="M100,0 L100,80 Q100,100 110,100 Q120,100 120,80 L120,0" fill="#d4a5e3" opacity="0.3"/>
-  <path d="M300,0 L300,50 Q300,65 307,65 Q314,65 314,50 L314,0" fill="#f5a5b8" opacity="0.2"/>
-  <path d="M700,0 L700,65 Q700,80 708,80 Q716,80 716,65 L716,0" fill="#d4a5e3" opacity="0.25"/>
-  <!-- Bat silhouette -->
-  <path d="M550,280 Q530,260 520,270 Q510,250 530,265 L550,250 L570,265 Q590,250 580,270 Q570,260 550,280 Z" fill="#d4a5e3" opacity="0.4"/>
-  <!-- Heart -->
-  <path d="M350,290 Q350,270 370,270 Q390,270 390,290 L370,320 L350,290 Z" fill="#f5a5b8" opacity="0.35"/>
-  <!-- Horizontal line accents -->
-  <line x1="100" y1="340" x2="700" y2="340" stroke="#d4a5e3" stroke-width="0.5" opacity="0.3"/>
-  <!-- Title -->
-  <text x="400" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#f5a5b8" letter-spacing="3">Pastel Goth</text>
-  </g>
+  <!-- Outer Velvet Border -->
+  <rect width="1104" height="534" x="48" y="48" fill="#231633" stroke="#d4a5e3" stroke-opacity="0.35" stroke-width="2" rx="24"/>
+
+  <!-- Pastel Drip Header Motifs -->
+  <path fill="#d4a5e3" opacity="0.22" d="M120 48 H152 V128 C152 142 136 142 136 128 V100 C136 112 120 112 120 100 Z"/>
+  <path fill="#f5a5b8" opacity="0.22" d="M1010 48 H1044 V142 C1044 156 1027 156 1027 142 V112 C1027 124 1010 124 1010 112 Z"/>
+
+  <!-- Left Celestial Emblem Card -->
+  <rect width="380" height="430" x="96" y="100" fill="#1a1225" stroke="#d4a5e3" stroke-opacity="0.3" stroke-width="2" rx="20"/>
+  <!-- Crescent Moon -->
+  <circle cx="286" cy="240" r="76" fill="#d4a5e3"/>
+  <circle cx="314" cy="224" r="64" fill="#1a1225"/>
+  <!-- Gothic Crosses & Stars -->
+  <rect width="12" height="58" x="172" y="162" fill="#f5a5b8" rx="3"/>
+  <rect width="42" height="12" x="157" y="179" fill="#f5a5b8" rx="3"/>
+  <polygon points="392,158 397,172 412,172 400,181 404,196 392,187 380,196 384,181 372,172 387,172" fill="#9ae6e6"/>
+  <text x="286" y="382" fill="#f2dbf9" font-family="Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">MOONLIT COVEN</text>
+  <text x="286" y="414" fill="#9ae6e6" font-family="monospace" font-size="13" letter-spacing="3" text-anchor="middle">CHAPTER IV // NOCTURNE</text>
+  <rect width="180" height="42" x="196" y="446" fill="#2d1b3d" stroke="#d4a5e3" stroke-opacity="0.5" stroke-width="1.5" rx="21"/>
+  <text x="286" y="472" fill="#f2dbf9" font-family="Georgia, serif" font-size="14" text-anchor="middle">ENTER ARCHIVE</text>
+
+  <!-- Right Pastel Goth UI Stack -->
+  <text x="530" y="156" fill="#9ae6e6" font-family="monospace" font-size="14" letter-spacing="4">SWEET DARK AESTHETIC</text>
+  <text x="530" y="222" fill="#f2dbf9" font-family="Georgia, serif" font-size="56" font-weight="700">Pastel Goth</text>
+  <text x="530" y="264" fill="#d4c2fa" font-family="Inter, sans-serif" font-size="18">Soft lavender &amp; candy-rose neon glowing on deep plum velvet.</text>
+
+  <!-- Palette Chips -->
+  <rect width="176" height="96" x="530" y="302" fill="#2d1b3d" stroke="#d4a5e3" stroke-opacity="0.35" stroke-width="1.5" rx="16"/>
+  <circle cx="566" cy="342" r="14" fill="#d4a5e3"/>
+  <text x="594" y="347" fill="#f2dbf9" font-family="Inter, sans-serif" font-size="15" font-weight="600">Lilac Glow</text>
+  <text x="552" y="378" fill="#d4c2fa" font-family="monospace" font-size="12">#D4A5E3</text>
+
+  <rect width="176" height="96" x="726" y="302" fill="#19474a" fill-opacity="0.55" stroke="#9ae6e6" stroke-opacity="0.4" stroke-width="1.5" rx="16"/>
+  <circle cx="762" cy="342" r="14" fill="#9ae6e6"/>
+  <text x="790" y="347" fill="#f2dbf9" font-family="Inter, sans-serif" font-size="15" font-weight="600">Mint Spell</text>
+  <text x="748" y="378" fill="#9ae6e6" font-family="monospace" font-size="12">#7EC8C8</text>
+
+  <rect width="184" height="96" x="922" y="302" fill="#572235" fill-opacity="0.6" stroke="#f5a5b8" stroke-opacity="0.45" stroke-width="1.5" rx="16"/>
+  <circle cx="958" cy="342" r="14" fill="#f5a5b8"/>
+  <text x="986" y="347" fill="#f2dbf9" font-family="Inter, sans-serif" font-size="15" font-weight="600">Candy Rose</text>
+  <text x="944" y="378" fill="#f5a5b8" font-family="monospace" font-size="12">#F5A5B8</text>
+
+  <!-- Interactive Action Bar -->
+  <rect width="576" height="98" x="530" y="424" fill="#1a1225" stroke="#b8a5f5" stroke-opacity="0.3" stroke-width="1.5" rx="16"/>
+  <rect width="190" height="44" x="556" y="451" fill="#d4a5e3" rx="12"/>
+  <text x="651" y="479" fill="#1a1225" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Cast Theme</text>
+  <rect width="160" height="44" x="764" y="451" fill="#2d1b3d" stroke="#9ae6e6" stroke-opacity="0.5" stroke-width="1.5" rx="12"/>
+  <text x="844" y="479" fill="#9ae6e6" font-family="Inter, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Preview UI</text>
+  <circle cx="1056" cy="473" r="16" fill="#f5a5b8" fill-opacity="0.25"/>
+  <circle cx="1056" cy="473" r="6" fill="#f5a5b8"/>
 </svg>

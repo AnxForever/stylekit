@@ -273,6 +273,14 @@ export const editorialSpec: DesignSpec = {
       },
     },
     {
+      name: "Editorial Broadsheet Zine",
+      slug: "editorial-zine",
+      why: {
+        zh: "同属衬线编辑排版；Broadsheet Zine 面向独立技术刊物，使用双细线报刊刊头、出版索引栏与四色印刷墨条，并支持黑曜石深色",
+        en: "Also serif editorial; Broadsheet Zine serves technical monographs with double-rule mastheads, colophon ledgers, four print-ink rules, and dark obsidian press",
+      },
+    },
+    {
       name: "Aesop",
       why: {
         zh: "单色系统加克制的斜体引文，深度靠留白与细线而非阴影",

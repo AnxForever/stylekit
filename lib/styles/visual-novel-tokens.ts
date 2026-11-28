@@ -59,17 +59,17 @@ export const visualNovelTokens = createStyleTokens({
     background: {
       primary: "bg-[#f7fafc]",
       secondary: "bg-white/70",
-      accent: ["bg-[#6366f1]", "bg-[#ec4899]", "bg-[#10b981]"],
+      accent: ["bg-[#e0e7ff]", "bg-[#fce7f3]", "bg-[#d1fae5]"],
     },
     text: {
-      primary: "text-[#4a5568]",
-      secondary: "text-[#6366f1]",
-      muted: "text-[#4a5568]/50",
+      primary: "text-[#2d3748]",
+      secondary: "text-[#4338ca]",
+      muted: "text-[#4a5568]",
     },
     button: {
-      primary: "bg-[#6366f1] text-white shadow-sm hover:bg-[#6366f1]/90 hover:shadow-[0_0_15px_#6366f130]",
-      secondary: "bg-white/50 text-[#4a5568] backdrop-blur-sm border border-[#6366f1]/25",
-      danger: "bg-[#ec4899] text-white",
+      primary: "bg-[#4f46e5] text-white shadow-sm hover:bg-[#4338ca] hover:shadow-[0_0_15px_#6366f130]",
+      secondary: "bg-white/50 text-[#2d3748] backdrop-blur-sm border border-[#6366f1]/25",
+      danger: "bg-[#be185d] text-white",
     },
   },
 

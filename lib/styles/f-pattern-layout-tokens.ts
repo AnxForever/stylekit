@@ -51,15 +51,15 @@ export const fPatternLayoutTokens = createStyleTokens({
     background: {
       primary: "bg-[#f8f9fa]",
       secondary: "bg-white",
-      accent: ["bg-[#e63946]", "bg-[#457b9d]", "bg-[#2a9d8f]", "bg-[#e9c46a]"],
+      accent: ["bg-[#fde8ea]", "bg-[#e3edf4]", "bg-[#dff2ef]", "bg-[#faf1d6]"],
     },
     text: {
       primary: "text-[#1a1a2e]",
-      secondary: "text-gray-600",
-      muted: "text-gray-400",
+      secondary: "text-[#4b5563]",
+      muted: "text-[#57606f]",
     },
     button: {
-      primary: "bg-[#e63946] text-white",
+      primary: "bg-[#c92a36] text-white",
       secondary: "bg-gray-100 text-gray-700",
     },
   },

@@ -52,23 +52,23 @@ export const warmDashboardTokens = createStyleTokens({
 
   colors: {
     background: {
-      primary: "bg-[#d4a088]",
-      secondary: "bg-[#faf8f5]",
+      primary: "bg-[#faf8f5]",
+      secondary: "bg-[#f3ebe4]",
       accent: [
-        "bg-[#4a9d9a]",
-        "bg-[#e8b86d]",
-        "bg-[#c17767]",
-        "bg-[#6b8e8e]",
+        "bg-[#e2f1f0]",
+        "bg-[#faecd6]",
+        "bg-[#f5e1dc]",
+        "bg-[#e5ecec]",
       ],
     },
     text: {
       primary: "text-gray-800",
-      secondary: "text-gray-600",
-      muted: "text-gray-400",
+      secondary: "text-gray-700",
+      muted: "text-gray-600",
     },
     button: {
-      primary: "bg-[#4a9d9a] text-white",
-      secondary: "bg-white text-gray-700",
+      primary: "bg-[#2c7a77] text-white",
+      secondary: "bg-white text-gray-800",
     },
   },
 

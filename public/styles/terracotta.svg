@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630"><path fill="#faf5ef" d="M0 0h1200v630H0z"/><rect x="80" y="80" width="300" height="250" rx="16" fill="#b5654a" opacity=".12"/><rect x="440" y="120" width="320" height="200" rx="12" fill="#d4a373" opacity=".1"/><rect x="820" y="80" width="300" height="250" rx="16" fill="#8b9d77" opacity=".08"/><circle cx="230" cy="450" r="60" fill="#b5654a" opacity=".08"/><circle cx="600" cy="480" r="80" fill="#d4a373" opacity=".06"/><circle cx="970" cy="450" r="50" fill="#7a6350" opacity=".07"/><rect x="150" y="360" width="200" height="8" rx="4" fill="#b5654a" opacity=".15"/><rect x="500" y="370" width="200" height="8" rx="4" fill="#d4a373" opacity=".12"/><rect x="850" y="360" width="200" height="8" rx="4" fill="#7a6350" opacity=".1"/><text x="600" y="290" fill="#b5654a" font-family="Georgia, serif" font-size="72" font-weight="400" text-anchor="middle" opacity=".85">TERRACOTTA</text><path d="M300 310h600" stroke="#b5654a" stroke-width=".8" opacity=".2"/><text x="600" y="345" fill="#7a6350" font-family="Georgia, serif" font-size="16" letter-spacing=".3em" text-anchor="middle" opacity=".45">WARM EARTH TONES</text><text x="600" y="570" fill="#d4a373" font-family="Georgia, serif" font-size="13" font-style="italic" letter-spacing=".15em" text-anchor="middle" opacity=".35">Warmth of the Mediterranean</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#faf5ef"/>
+
+  <!-- Outer Studio Shell -->
+  <rect width="1080" height="510" x="60" y="60" fill="#fffaf4" stroke="#e6d6c3" stroke-width="2" rx="28"/>
+
+  <!-- Top Navigation Header -->
+  <circle cx="114" cy="110" r="14" fill="#b5654a"/>
+  <rect width="120" height="12" x="142" y="104" fill="#4a372b" rx="6"/>
+  <rect width="64" height="10" x="810" y="105" fill="#9c8068" opacity="0.6" rx="5"/>
+  <rect width="64" height="10" x="894" y="105" fill="#9c8068" opacity="0.6" rx="5"/>
+  <rect width="110" height="34" x="982" y="93" fill="#9c4d34" rx="17"/>
+  <text x="1037" y="115" fill="#faf5ef" font-family="Georgia, serif" font-size="13" text-anchor="middle">ATELIER</text>
+
+  <!-- Left Editorial Column -->
+  <text x="100" y="206" fill="#6b523e" font-family="Georgia, serif" font-size="15" letter-spacing="4">WARM EARTH PALETTE</text>
+  <text x="100" y="274" fill="#3a281d" font-family="Georgia, serif" font-size="56" font-weight="700">TERRACOTTA</text>
+  <text x="100" y="320" fill="#5e4738" font-family="Georgia, serif" font-size="19">Sun-baked clay surfaces, olive botanical</text>
+  <text x="100" y="348" fill="#5e4738" font-family="Georgia, serif" font-size="19">accents, and tactile ceramic craft cards.</text>
+
+  <!-- Swatch Pills -->
+  <circle cx="122" cy="406" r="20" fill="#9c4d34"/>
+  <circle cx="174" cy="406" r="20" fill="#b5654a"/>
+  <circle cx="226" cy="406" r="20" fill="#d4a373"/>
+  <circle cx="278" cy="406" r="20" fill="#5e6e4d"/>
+
+  <!-- CTA Button -->
+  <rect width="214" height="50" x="100" y="458" fill="#9c4d34" rx="25"/>
+  <text x="207" y="489" fill="#faf5ef" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">Explore Ceramics</text>
+
+  <!-- Right Layered Ceramic Cards -->
+  <rect width="260" height="344" x="594" y="166" fill="#f3e7d8" stroke="#e2ceb8" stroke-width="2" rx="24"/>
+  <!-- Arch Motif -->
+  <path fill="#b5654a" d="M634 340 V256 C634 206 674 196 724 196 C774 196 814 206 814 256 V340 Z"/>
+  <circle cx="724" cy="272" r="34" fill="#faf5ef" opacity="0.88"/>
+  <text x="634" y="392" fill="#3a281d" font-family="Georgia, serif" font-size="22" font-weight="700">Clay Vessel 02</text>
+  <text x="634" y="422" fill="#6b523e" font-family="Georgia, serif" font-size="15">Kiln-fired raw stoneware</text>
+  <rect width="120" height="32" x="634" y="446" fill="#5e6e4d" rx="16"/>
+  <text x="694" y="467" fill="#faf5ef" font-family="Georgia, serif" font-size="13" text-anchor="middle">HANDMADE</text>
+
+  <!-- Far Right Tall Card -->
+  <rect width="212" height="162" x="880" y="166" fill="#5e6e4d" rx="22"/>
+  <circle cx="944" cy="222" r="26" fill="#d4a373"/>
+  <text x="910" y="280" fill="#faf5ef" font-family="Georgia, serif" font-size="19" font-weight="700">Olive Grove</text>
+  <text x="910" y="304" fill="#e2ebd6" font-family="Georgia, serif" font-size="13">Natural botanical tone</text>
+
+  <rect width="212" height="162" x="880" y="348" fill="#d4a373" rx="22"/>
+  <text x="910" y="408" fill="#3a281d" font-family="Georgia, serif" font-size="28" font-weight="700">98%</text>
+  <text x="910" y="438" fill="#3a281d" font-family="Georgia, serif" font-size="15">Organic Warmth</text>
+  <rect width="152" height="10" x="910" y="464" fill="#3a281d" opacity="0.22" rx="5"/>
+  <rect width="120" height="10" x="910" y="464" fill="#9c4d34" rx="5"/>
+</svg>

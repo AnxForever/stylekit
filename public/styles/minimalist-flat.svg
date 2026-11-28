@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><path fill="#fff" d="M0 0h1200v630H0z"/><path stroke="#000" stroke-width="1.5" d="M100 180h300M800 180h300M100 450h300M800 450h300" opacity=".15"/><path fill="#f36" d="M570 140h60v4h-60z"/><path stroke="#f36" stroke-width="3" d="M100 250v130" opacity=".6"/><path d="M150 260h180v3H150z" opacity=".12"/><path d="M150 280h140v3H150zM150 300h160v3H150z" opacity=".08"/><path d="M880 260h180v3H880z" opacity=".12"/><path d="M880 280h130v3H880zM880 300h150v3H880z" opacity=".08"/><path fill="#f36" d="M570 486h60v4h-60z"/><text x="600" y="310" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="300" letter-spacing="2" text-anchor="middle">MINIMALIST</text><text x="600" y="370" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="300" letter-spacing="2" text-anchor="middle">FLAT</text><text x="600" y="420" fill="#999" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" letter-spacing="8" text-anchor="middle">LESS IS MORE</text><path stroke="#000" d="M40 40h40M40 40v40M1120 40h40M1160 40v40M40 590h40M40 550v40M1120 590h40M1160 550v40" opacity=".2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <path d="M40 40h40M40 40v40M1120 40h40M1160 40v40M40 590h40M40 550v40M1120 590h40M1160 550v40" stroke="#000000" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Top-left Flat Editorial Block -->
+  <rect x="72" y="72" width="262" height="194" stroke="#000000" stroke-opacity="0.15"/>
+  <rect x="96" y="96" width="4" height="68" fill="#ff3366"/>
+  <rect x="116" y="100" width="160" height="14" fill="#000000"/>
+  <rect x="116" y="126" width="190" height="8" fill="#000000" opacity="0.25"/>
+  <rect x="116" y="144" width="150" height="8" fill="#000000" opacity="0.18"/>
+  <rect x="96" y="196" width="118" height="40" fill="#000000"/>
+  <text x="155" y="221" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">Explore</text>
+
+  <!-- Top-right Flat Color Chips -->
+  <rect x="866" y="72" width="262" height="194" stroke="#000000" stroke-opacity="0.15"/>
+  <rect x="890" y="98" width="52" height="52" fill="#000000"/>
+  <rect x="954" y="98" width="52" height="52" fill="#ff3366"/>
+  <rect x="1018" y="98" width="52" height="52" fill="#00d4aa"/>
+  <rect x="1082" y="98" width="22" height="52" fill="#ffcc00"/>
+  <rect x="890" y="176" width="214" height="12" fill="#000000" opacity="0.7"/>
+  <rect x="890" y="200" width="160" height="8" fill="#000000" opacity="0.22"/>
+  <rect x="890" y="220" width="120" height="8" fill="#000000" opacity="0.14"/>
+
+  <!-- Bottom-left Flat Form -->
+  <rect x="72" y="376" width="262" height="182" stroke="#000000" stroke-opacity="0.15"/>
+  <text x="96" y="414" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#000000" opacity="0.55">INPUT FIELD</text>
+  <line x1="96" y1="464" x2="310" y2="464" stroke="#000000" stroke-width="2"/>
+  <text x="96" y="452" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#000000" opacity="0.45">Type email...</text>
+  <rect x="96" y="492" width="100" height="36" fill="#ff3366"/>
+  <text x="146" y="515" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">Submit</text>
+
+  <!-- Bottom-right Flat Navigation Strip -->
+  <rect x="866" y="376" width="262" height="182" stroke="#000000" stroke-opacity="0.15"/>
+  <rect x="890" y="406" width="214" height="40" fill="#f5f5f5"/>
+  <rect x="906" y="421" width="76" height="10" fill="#000000"/>
+  <rect x="1028" y="421" width="56" height="10" fill="#00d4aa"/>
+  <rect x="890" y="462" width="214" height="40" fill="#ffffff" stroke="#000000" stroke-opacity="0.14"/>
+  <rect x="906" y="477" width="96" height="10" fill="#000000" opacity="0.45"/>
+  <rect x="890" y="518" width="84" height="14" fill="#000000" opacity="0.18"/>
+
+  <!-- Center Title Block -->
+  <rect x="568" y="138" width="64" height="5" fill="#ff3366"/>
+  <text x="600" y="284" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="300" letter-spacing="3" text-anchor="middle" fill="#000000">MINIMALIST</text>
+  <text x="600" y="352" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="300" letter-spacing="3" text-anchor="middle" fill="#000000">FLAT</text>
+  <text x="600" y="406" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="8" text-anchor="middle" fill="#525252">NO SHADOWS · PURE COLOR</text>
+  <rect x="568" y="438" width="64" height="5" fill="#00d4aa"/>
+</svg>

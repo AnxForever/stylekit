@@ -388,7 +388,7 @@ export function createHybridSearcher(options: HybridSearchOptions): HybridSearch
 
     const hits: SearchHit[] = [...bySlug.values()]
       .map((aggregate) => {
-        const contributions = [...aggregate.contributions].sort((left, right) => right.score - left.score);
+        const contributions = aggregate.contributions.toSorted((left, right) => right.score - left.score);
         return {
           slug: aggregate.slug,
           score: aggregate.score,

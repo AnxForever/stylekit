@@ -55,18 +55,18 @@ export const blueprintTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1e3a5f]",
-      secondary: "bg-[#1e3a5f]/60",
-      accent: ["bg-white", "bg-[#4a90d9]", "bg-[#ff6b35]"],
+      secondary: "bg-[#162d4a]",
+      accent: ["bg-[#244775]", "bg-[#1a3456]", "bg-[#38231d]"],
     },
     text: {
       primary: "text-white",
-      secondary: "text-[#a0c4e8]",
-      muted: "text-white/40",
+      secondary: "text-[#cfe4fa]",
+      muted: "text-[#a8c8ea]",
     },
     button: {
       primary: "bg-transparent text-white border border-white/60",
       secondary: "bg-white text-[#1e3a5f]",
-      danger: "bg-transparent text-[#ff6b35] border border-[#ff6b35]/60",
+      danger: "bg-transparent text-[#ff8f66] border border-[#ff6b35]/60",
     },
   },
 

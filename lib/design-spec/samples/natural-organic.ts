@@ -217,8 +217,10 @@ export const naturalOrganicSpec: DesignSpec = {
     ],
   },
   similar: [
+    { name: "Terracotta", slug: "terracotta", why: { zh: "同为大地暖调；赤陶以陶土红棕为主、暖阴影抬升卡片，自然有机用更多鼠尾草绿与亚麻无边框 blob", en: "Both warm earth palettes; Terracotta leads with red-brown clay and warm shadows while Natural Organic uses more sage green and borderless linen blobs" } },
+    { name: "Warm Organic", slug: "warm-organic", why: { zh: "同为自然手作感；暖感有机统一 8px 磨圆石头圆角偏建筑作品集，自然有机用 20-32px 大圆角与不对称 5:7 栏位", en: "Both tactile and natural; Warm Organic locks to 8px stone radii for studio portfolios while Natural Organic uses 20-32px radii and 5:7 columns" } },
     { name: "Aesop", why: { zh: "同样的暖色、纸感与克制的排版", en: "Same warmth, paper feel and restrained typography" } },
-    { name: "Cottagecore", why: { zh: "同一套自然语义，但更偏装饰与怀旧", en: "Same natural semantics, leaning more decorative and nostalgic" } },
+    { name: "Cottagecore", slug: "cottagecore", why: { zh: "同一套自然语义，但更偏装饰与怀旧", en: "Same natural semantics, leaning more decorative and nostalgic" } },
   ],
   completeness: "full",
 };
