@@ -1,52 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#fdf6ee"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Back layer shapes with shadow -->
-  <g transform="translate(2,3)" opacity="0.15">
-    <rect x="80" y="60" width="180" height="140" rx="4" fill="#333"/>
-    <circle cx="600" cy="150" r="80" fill="#333"/>
-    <polygon points="400,50 460,180 340,180" fill="#333"/>
-  </g>
-  <!-- Paper layer 1: teal rectangle -->
-  <rect x="80" y="60" width="180" height="140" rx="4" fill="#5cb8a5"/>
-  <!-- Paper layer 2: pink shape -->
-  <g transform="translate(2,3)" opacity="0.15">
-    <rect x="200" y="130" width="200" height="120" rx="4" fill="#333"/>
-  </g>
-  <rect x="200" y="130" width="200" height="120" rx="4" fill="#e85d75"/>
-  <!-- Paper layer 3: yellow circle -->
-  <g transform="translate(2,3)" opacity="0.15">
-    <circle cx="480" cy="110" r="65" fill="#333"/>
-  </g>
-  <circle cx="480" cy="110" r="65" fill="#f5c040"/>
-  <!-- Paper layer 4: teal triangle -->
-  <g transform="translate(2,3)" opacity="0.15">
-    <polygon points="400,50 460,180 340,180" fill="#333"/>
-  </g>
-  <polygon points="400,50 460,180 340,180" fill="#5cb8a5" opacity="0.8"/>
-  <!-- Paper layer 5: large pink circle -->
-  <g transform="translate(2,3)" opacity="0.15">
-    <circle cx="600" cy="150" r="80" fill="#333"/>
-  </g>
-  <circle cx="600" cy="150" r="80" fill="#e85d75" opacity="0.7"/>
-  <!-- Bottom strip layers -->
-  <g transform="translate(2,2)" opacity="0.12">
-    <rect x="60" y="280" width="300" height="60" rx="4" fill="#333"/>
-  </g>
-  <rect x="60" y="280" width="300" height="60" rx="4" fill="#f5c040" opacity="0.8"/>
-  <g transform="translate(2,2)" opacity="0.12">
-    <rect x="340" y="290" width="200" height="50" rx="4" fill="#333"/>
-  </g>
-  <rect x="340" y="290" width="200" height="50" rx="4" fill="#5cb8a5" opacity="0.7"/>
-  <g transform="translate(2,2)" opacity="0.12">
-    <rect x="520" y="275" width="220" height="65" rx="4" fill="#333"/>
-  </g>
-  <rect x="520" y="275" width="220" height="65" rx="4" fill="#e85d75" opacity="0.6"/>
-  <!-- Small decorative cutouts -->
-  <circle cx="150" cy="370" r="8" fill="#f5c040" opacity="0.5"/>
-  <rect x="450" y="365" width="15" height="15" rx="2" fill="#5cb8a5" opacity="0.5" transform="rotate(15 457 372)"/>
-  <polygon points="700,360 710,375 690,375" fill="#e85d75" opacity="0.5"/>
-  <!-- Style name -->
-  <text x="400" y="230" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="42" font-weight="bold" fill="#e85d75">Paper Craft</text>
-  </g>
+
+  <!-- Outer Paper Sheet -->
+  <rect width="1084" height="514" x="64" y="64" fill="#d9cfc1" rx="26"/>
+  <rect width="1084" height="514" x="54" y="54" fill="#ffffff" stroke="#e5dccf" stroke-width="2" rx="26"/>
+
+  <!-- Left Cutout Artwork Stack -->
+  <rect width="220" height="190" x="108" y="114" fill="#d4cfc7" rx="16"/>
+  <rect width="220" height="190" x="98" y="104" fill="#5cb8a5" rx="16"/>
+
+  <rect width="250" height="170" x="234" y="218" fill="#d4cfc7" rx="16"/>
+  <rect width="250" height="170" x="224" y="208" fill="#e85d75" rx="16"/>
+
+  <circle cx="434" cy="178" r="72" fill="#d4cfc7"/>
+  <circle cx="424" cy="168" r="72" fill="#f5c040"/>
+
+  <!-- Craft Ribbon Strip at Bottom Left -->
+  <rect width="414" height="84" x="106" y="432" fill="#d4cfc7" rx="14"/>
+  <rect width="414" height="84" x="98" y="424" fill="#6b7fb5" rx="14"/>
+  <circle cx="144" cy="466" r="16" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="178" y="473" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="700">Die-Cut Depth &amp; Tactile Shadow</text>
+
+  <!-- Right Editorial & Card UI -->
+  <rect width="144" height="32" x="576" y="112" fill="#fce2e6" rx="16"/>
+  <text x="648" y="133" fill="#be2948" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">CRAFT STUDIO</text>
+
+  <text x="576" y="206" fill="#262626" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800">Paper Craft</text>
+  <text x="576" y="248" fill="#4f4f4f" font-family="Inter, sans-serif" font-size="19">Layered construction paper cutouts with crisp hard shadows.</text>
+
+  <!-- Cutout UI Cards -->
+  <rect width="246" height="122" x="584" y="294" fill="#e5dccf" rx="16"/>
+  <rect width="246" height="122" x="576" y="286" fill="#ddf1ec" stroke="#5cb8a5" stroke-width="2" rx="16"/>
+  <text x="602" y="328" fill="#1e4e44" font-family="Inter, sans-serif" font-size="18" font-weight="700">Card Stock</text>
+  <text x="602" y="356" fill="#355e55" font-family="Inter, sans-serif" font-size="14">4px offset paper drop</text>
+  <rect width="136" height="10" x="602" y="378" fill="#5cb8a5" rx="5"/>
+
+  <rect width="246" height="122" x="852" y="294" fill="#e5dccf" rx="16"/>
+  <rect width="246" height="122" x="844" y="286" fill="#fef2cf" stroke="#f5c040" stroke-width="2" rx="16"/>
+  <text x="870" y="328" fill="#5c4204" font-family="Inter, sans-serif" font-size="18" font-weight="700">Scissors Cut</text>
+  <text x="870" y="356" fill="#6e5314" font-family="Inter, sans-serif" font-size="14">Playful rounded craft corners</text>
+  <rect width="136" height="10" x="870" y="378" fill="#f5c040" rx="5"/>
+
+  <!-- Primary Craft Button -->
+  <rect width="224" height="54" x="582" y="458" fill="#262626" rx="14"/>
+  <rect width="224" height="54" x="576" y="452" fill="#be2948" rx="14"/>
+  <text x="688" y="485" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Fold Component</text>
 </svg>

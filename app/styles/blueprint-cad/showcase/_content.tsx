@@ -220,7 +220,7 @@ export default function BlueprintCadShowcase() {
                 <p className={`font-mono text-xs font-bold tracking-widest ${accentText}`}>
                   SPECIFICATION // ARCHITECTURAL DRAFTING
                 </p>
-                <h1 className="mt-3 font-mono text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl">
+                <h1 className="mt-3 font-mono text-4xl font-extrabold leading-[0.95] tracking-tight text-balance sm:text-6xl">
                   BLUEPRINT CAD
                 </h1>
                 <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${mutedText}`}>

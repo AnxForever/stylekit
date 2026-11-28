@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><path fill="#2d1810" d="M0 0h1200v630H0z"/><circle cx="160" cy="140" r="78" fill="none" stroke="#b87333" stroke-width="10" opacity=".28"/><circle cx="160" cy="140" r="52" fill="none" stroke="peru" stroke-width="6" opacity=".22"/><circle cx="1040" cy="500" r="96" fill="none" stroke="peru" stroke-width="12" opacity=".22"/><circle cx="1040" cy="500" r="64" fill="none" stroke="#b87333" stroke-width="8" opacity=".18"/><circle cx="260" cy="90" r="6" fill="peru" opacity=".55"/><circle cx="960" cy="110" r="6" fill="peru" opacity=".55"/><circle cx="930" cy="540" r="6" fill="peru" opacity=".55"/><circle cx="270" cy="540" r="6" fill="peru" opacity=".55"/><path fill="#f4e4bc" stroke="#b87333" stroke-width="12" d="M280 160h640v310H280z"/><path fill="#f4e4bc" stroke="#2d1810" stroke-width="4" d="M312 192h576v246H312z" opacity=".65"/><path fill="#2d1810" d="M350 232h260v16H350z" opacity=".85"/><path fill="#2d1810" d="M350 268h440v10H350z" opacity=".22"/><path fill="#2d1810" d="M350 292h410v10H350z" opacity=".18"/><path fill="peru" stroke="#2d1810" stroke-width="4" d="M350 338h170v36H350z"/><text x="600" y="355" fill="#2d1810" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="2" text-anchor="middle">STEAMPUNK</text><text x="600" y="408" fill="#8b4513" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="6" text-anchor="middle">BRASS MECHANICA</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#2a1f15"/>
+
+  <!-- Background Brass Gear Silhouettes -->
+  <circle cx="150" cy="128" r="96" stroke="#b87333" stroke-opacity="0.28" stroke-width="14"/>
+  <circle cx="150" cy="128" r="62" stroke="#d49b57" stroke-opacity="0.24" stroke-width="8"/>
+  <circle cx="1062" cy="500" r="118" stroke="#d49b57" stroke-opacity="0.24" stroke-width="16"/>
+  <circle cx="1062" cy="500" r="78" stroke="#b87333" stroke-opacity="0.2" stroke-width="10"/>
+
+  <!-- Main Brass-Framed Parchment Instrument Panel -->
+  <rect width="980" height="474" x="110" y="78" fill="#3d2b1f" stroke="#b87333" stroke-width="8" rx="12"/>
+  <rect width="944" height="438" x="128" y="96" fill="#f5f0e1" stroke="#ebd475" stroke-width="3" rx="6"/>
+
+  <!-- Corner Brass Rivets -->
+  <circle cx="154" cy="122" r="7" fill="#b87333"/>
+  <circle cx="1046" cy="122" r="7" fill="#b87333"/>
+  <circle cx="154" cy="508" r="7" fill="#b87333"/>
+  <circle cx="1046" cy="508" r="7" fill="#b87333"/>
+
+  <!-- Left Chronometer Pressure Dial -->
+  <circle cx="332" cy="315" r="134" fill="#2a1f15" stroke="#b87333" stroke-width="10"/>
+  <circle cx="332" cy="315" r="108" fill="#f5f0e1" stroke="#b87333" stroke-width="4"/>
+  <line x1="332" y1="224" x2="332" y2="244" stroke="#2a1f15" stroke-width="4"/>
+  <line x1="332" y1="386" x2="332" y2="406" stroke="#2a1f15" stroke-width="4"/>
+  <line x1="242" y1="315" x2="262" y2="315" stroke="#2a1f15" stroke-width="4"/>
+  <line x1="402" y1="315" x2="422" y2="315" stroke="#2a1f15" stroke-width="4"/>
+  <line x1="332" y1="315" x2="394" y2="254" stroke="#9b2c1a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="332" cy="315" r="14" fill="#b87333" stroke="#2a1f15" stroke-width="3"/>
+
+  <!-- Right Editorial & Brass Controls -->
+  <rect width="166" height="30" x="524" y="156" fill="#705e1e" rx="4"/>
+  <text x="607" y="176" fill="#f5f0e1" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">VICTORIAN LAB</text>
+
+  <text x="524" y="246" fill="#2a1f15" font-family="Georgia, serif" font-size="56" font-weight="900" letter-spacing="2">STEAMPUNK</text>
+  <text x="524" y="286" fill="#6b4423" font-family="Georgia, serif" font-size="19">Riveted brass panels, ivory dials, and warm sepia parchment.</text>
+
+  <!-- Boiler Gauges -->
+  <text x="524" y="336" fill="#3d2b1f" font-family="monospace" font-size="13" font-weight="700">STEAM PRESSURE // 1884 PSI</text>
+  <rect width="484" height="16" x="524" y="348" fill="#dfd4be" stroke="#b87333" stroke-width="1.5" rx="4"/>
+  <rect width="368" height="16" x="524" y="348" fill="#b87333" rx="4"/>
+
+  <!-- Buttons cleanly positioned with no overlap -->
+  <rect width="204" height="50" x="524" y="408" fill="#705e1e" stroke="#2a1f15" stroke-width="3" rx="6"/>
+  <text x="626" y="439" fill="#f5f0e1" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">IGNITE BOILER</text>
+  <rect width="204" height="50" x="748" y="408" fill="#f5f0e1" stroke="#b87333" stroke-width="3" rx="6"/>
+  <text x="850" y="439" fill="#3d2b1f" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">INSPECT GEARS</text>
+</svg>

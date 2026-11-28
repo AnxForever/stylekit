@@ -261,7 +261,7 @@ export default function SwissBauhausPixelShowcase() {
               <p className={`font-mono text-xs font-semibold ${mutedText}`}>
                 {zh ? "(poster-01) · 9 行像素大字 × 6px 正交编织" : "(poster-01) · pixel wordmark x 6px orthogonal weave"}
               </p>
-              <h1 className="mt-3 font-mono text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <h1 className="mt-3 font-mono text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
                 PIXEL-POSTER
               </h1>
               <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${mutedText}`}>

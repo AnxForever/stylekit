@@ -91,7 +91,7 @@ export default function EInkShowcase() {
         <section aria-labelledby="eink-hero-title" className="grid gap-8 border-b border-[#bab9b0] py-10 md:grid-cols-[1.15fr_.85fr] md:py-16">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[.12em] text-[#555750]">{zh ? "信息，留白，纸面" : "INFORMATION / SPACE / PAPER"}</p>
-            <h1 id="eink-hero-title" className="mt-4 max-w-2xl font-sans text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            <h1 id="eink-hero-title" className="mt-4 max-w-2xl font-sans text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl">
               {zh ? "读得清楚，才值得显示。" : "Make every line worth reading."}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-[#44453f]">

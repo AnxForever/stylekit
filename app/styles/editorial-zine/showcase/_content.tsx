@@ -176,7 +176,7 @@ export default function EditorialZineShowcase() {
               <p className={`font-mono text-[11px] font-bold tracking-widest ${vermilion}`}>
                 {zh ? "独立出版 · 瑞士报刊杂志版式" : "INDEPENDENT PRESS · SWISS BROADSHEET"}
               </p>
-              <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl">
+              <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-balance sm:text-6xl">
                 Editorial Zine<span className={vermilion}>.</span>
               </h1>
               <p className={`mt-4 font-serif text-base italic leading-relaxed sm:text-lg ${mutedText}`}>

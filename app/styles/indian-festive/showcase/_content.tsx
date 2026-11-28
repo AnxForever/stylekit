@@ -353,7 +353,7 @@ export default function IndianFestiveShowcase() {
           <div className="flex items-center gap-4">
           <Link
             href="/styles/indian-festive"
-            className="group flex items-center gap-1.5 text-sm font-bold text-[#7b2d8e]/50 hover:text-[#e63946] transition-colors duration-300"
+            className="group flex items-center gap-1.5 text-sm font-bold text-[#7b2d8e]/75 hover:text-[#e63946] transition-colors duration-300"
           >
             <span className="group-hover:-translate-x-0.5 transition-transform duration-300 inline-block">&larr;</span>
             <span>Back to Docs</span>
@@ -363,7 +363,7 @@ export default function IndianFestiveShowcase() {
             <div className="w-8 h-8 rounded-full border-2 border-[#d4af37] flex items-center justify-center shadow-[0_0_10px_rgba(212,175,55,0.4)]">
               <div className="w-3 h-3 rounded-full bg-gradient-to-br from-[#e63946] to-[#ff9f1c]" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-[#e63946] to-[#ff9f1c] bg-clip-text text-transparent">
+            <span className="text-xl font-bold bg-gradient-to-r from-[#c1121f] to-[#b45309] bg-clip-text text-transparent">
               Indian Festive
             </span>
           </div>
@@ -385,7 +385,7 @@ export default function IndianFestiveShowcase() {
           {/* CTA */}
           <Link
             href="/styles"
-            className="px-4 py-2 text-sm font-bold text-[#d4af37] border-2 border-[#d4af37]/50 rounded-xl hover:border-[#d4af37] hover:shadow-[0_0_12px_rgba(212,175,55,0.4)] transition-all duration-300"
+            className="px-4 py-2 text-sm font-bold text-[#9a6a0a] border-2 border-[#d4af37]/50 rounded-xl hover:border-[#d4af37] hover:shadow-[0_0_12px_rgba(212,175,55,0.4)] transition-all duration-300"
           >
             StyleKit →
           </Link>
@@ -448,7 +448,7 @@ export default function IndianFestiveShowcase() {
           {/* Gold ceremonial ribbon divider */}
           <div className="h-1 w-24 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-8" />
 
-          <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] bg-clip-text text-transparent mb-6 leading-tight tracking-tight">
+          <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-[#d61f2c] via-[#d2691e] to-[#a9761a] bg-clip-text text-transparent mb-6 leading-tight tracking-tight">
             Festival of
             <br />
             Light & Color
@@ -457,7 +457,7 @@ export default function IndianFestiveShowcase() {
           <p className="text-[#7b2d8e]/80 text-xl font-medium mb-4 leading-relaxed max-w-2xl mx-auto">
             Where colors dance and light prevails
           </p>
-          <p className="text-[#d4af37] text-base font-medium mb-12 leading-relaxed max-w-xl mx-auto">
+          <p className="text-[#9a6a0a] text-base font-medium mb-12 leading-relaxed max-w-xl mx-auto">
             Diwali · Holi · Navratri — jewel tones, mandala geometry, golden halos, and ceremonial grace woven into
             every pixel.
           </p>
@@ -479,7 +479,7 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Component System</h2>
-            <p className="text-[#d4af37] font-medium">Grand Illumination · Ceremonial Unfurling · Joyful Flourish</p>
+            <p className="text-[#9a6a0a] font-medium">Grand Illumination · Ceremonial Unfurling · Joyful Flourish</p>
           </RevealBlock>
 
           {/* Tab switcher */}
@@ -492,7 +492,7 @@ export default function IndianFestiveShowcase() {
                   className={`px-6 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 tracking-wide ${
                     activeComponentTab === tab
                       ? "bg-gradient-to-r from-[#e63946] to-[#ff9f1c] text-white shadow-[0_0_16px_rgba(212,175,55,0.4)]"
-                      : "text-[#7b2d8e]/60 hover:text-[#7b2d8e]"
+                      : "text-[#7b2d8e]/80 hover:text-[#7b2d8e]"
                   }`}
                 >
                   {tab}
@@ -505,7 +505,7 @@ export default function IndianFestiveShowcase() {
           {activeComponentTab === "Buttons" && (
             <RevealBlock delay={0.15}>
               <div className="bg-[#fff8e7] rounded-2xl border-2 border-[#d4af37]/40 p-10 shadow-[0_4px_24px_rgba(212,175,55,0.15)]">
-                <h3 className="text-sm font-bold text-[#d4af37] tracking-widest uppercase mb-8">
+                <h3 className="text-sm font-bold text-[#9a6a0a] tracking-widest uppercase mb-8">
                   Grand Illumination — Button Variants
                 </h3>
                 <div className="flex flex-wrap gap-5 items-center mb-10">
@@ -530,14 +530,14 @@ export default function IndianFestiveShowcase() {
                   </button>
 
                   {/* Gold outline */}
-                  <button className="px-6 py-3 bg-transparent text-[#d4af37] font-bold rounded-xl border-2 border-[#d4af37] shadow-[0_0_16px_rgba(212,175,55,0.4)] hover:bg-[#d4af37] hover:text-white hover:shadow-[0_0_35px_rgba(212,175,55,0.8)] hover:-translate-y-1 hover:scale-[1.03] active:scale-95 active:translate-y-0 transition-all duration-300">
+                  <button className="px-6 py-3 bg-transparent text-[#9a6a0a] font-bold rounded-xl border-2 border-[#d4af37] shadow-[0_0_16px_rgba(212,175,55,0.4)] hover:bg-[#d4af37] hover:text-white hover:shadow-[0_0_35px_rgba(212,175,55,0.8)] hover:-translate-y-1 hover:scale-[1.03] active:scale-95 active:translate-y-0 transition-all duration-300">
                     Gold Outline
                   </button>
 
                   {/* Disabled */}
                   <button
                     disabled
-                    className="px-6 py-3 bg-[#d4af37]/15 text-[#d4af37]/40 font-bold rounded-xl border-2 border-[#d4af37]/20 cursor-not-allowed"
+                    className="px-6 py-3 bg-[#d4af37]/15 text-[#9a6a0a]/55 font-bold rounded-xl border-2 border-[#d4af37]/20 cursor-not-allowed"
                   >
                     Disabled
                   </button>
@@ -545,7 +545,7 @@ export default function IndianFestiveShowcase() {
 
                 {/* Icon buttons */}
                 <div className="flex flex-wrap gap-4 items-center pt-6 border-t-2 border-[#d4af37]/20">
-                  <span className="text-xs font-bold text-[#d4af37] tracking-widest uppercase">Small variants</span>
+                  <span className="text-xs font-bold text-[#9a6a0a] tracking-widest uppercase">Small variants</span>
                   <button className="px-4 py-2 text-sm bg-[#e63946] text-white font-bold rounded-xl border-2 border-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.4)] hover:shadow-[0_0_24px_rgba(212,175,55,0.8)] hover:-translate-y-0.5 transition-all duration-300">
                     Shubh
                   </button>
@@ -564,7 +564,7 @@ export default function IndianFestiveShowcase() {
           {activeComponentTab === "Cards" && (
             <RevealBlock delay={0.15}>
               <div className="bg-[#fff8e7] rounded-2xl border-2 border-[#d4af37]/40 p-10 shadow-[0_4px_24px_rgba(212,175,55,0.15)]">
-                <h3 className="text-sm font-bold text-[#d4af37] tracking-widest uppercase mb-8">
+                <h3 className="text-sm font-bold text-[#9a6a0a] tracking-widest uppercase mb-8">
                   Ceremonial Unfurling — Card Variants
                 </h3>
                 <div className="grid md:grid-cols-3 gap-6">
@@ -609,7 +609,7 @@ export default function IndianFestiveShowcase() {
                         >
                           {card.title}
                         </h4>
-                        <p className="text-sm text-[#7b2d8e]/60 leading-relaxed">{card.desc}</p>
+                        <p className="text-sm text-[#7b2d8e]/80 leading-relaxed">{card.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -622,12 +622,12 @@ export default function IndianFestiveShowcase() {
           {activeComponentTab === "Inputs" && (
             <RevealBlock delay={0.15}>
               <div className="bg-[#fff8e7] rounded-2xl border-2 border-[#d4af37]/40 p-10 shadow-[0_4px_24px_rgba(212,175,55,0.15)]">
-                <h3 className="text-sm font-bold text-[#d4af37] tracking-widest uppercase mb-8">
+                <h3 className="text-sm font-bold text-[#9a6a0a] tracking-widest uppercase mb-8">
                   Golden Touch Focus — Input System
                 </h3>
                 <div className="max-w-md space-y-5">
                   <div>
-                    <label className="block text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-2">
+                    <label className="block text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-2">
                       Name — नाम
                     </label>
                     <input
@@ -637,7 +637,7 @@ export default function IndianFestiveShowcase() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-2">
+                    <label className="block text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-2">
                       Email — ईमेल
                     </label>
                     <input
@@ -647,7 +647,7 @@ export default function IndianFestiveShowcase() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-2">
+                    <label className="block text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-2">
                       Festival — उत्सव
                     </label>
                     <select className="w-full px-4 py-3 bg-[#fff8e7] border-2 border-[#d4af37]/30 rounded-xl text-[#7b2d8e] font-medium focus:outline-none focus:border-[#d4af37] focus:shadow-[0_0_16px_rgba(212,175,55,0.4)] focus:ring-2 focus:ring-[#d4af37] focus:ring-offset-2 focus:ring-offset-[#fff8e7] transition-all duration-300">
@@ -659,7 +659,7 @@ export default function IndianFestiveShowcase() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-2">
+                    <label className="block text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-2">
                       Blessing — आशीर्वाद
                     </label>
                     <textarea
@@ -684,7 +684,7 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Sacred Color Palette</h2>
-            <p className="text-[#d4af37] font-medium">Six jewel tones drawn from millennia of Indian festive tradition</p>
+            <p className="text-[#9a6a0a] font-medium">Six jewel tones drawn from millennia of Indian festive tradition</p>
           </RevealBlock>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
@@ -707,14 +707,14 @@ export default function IndianFestiveShowcase() {
                     <div className="flex items-start justify-between mb-2">
                       <div>
                         <p className="font-bold text-[#7b2d8e] text-base tracking-wide">{color.name}</p>
-                        <p className="text-[#d4af37] text-sm font-medium">{color.sanskritName}</p>
+                        <p className="text-[#9a6a0a] text-sm font-medium">{color.sanskritName}</p>
                       </div>
-                      <code className="text-xs font-mono text-[#d4af37] bg-[#d4af37]/10 px-2 py-1 rounded-lg">
+                      <code className="text-xs font-mono text-[#9a6a0a] bg-[#d4af37]/10 px-2 py-1 rounded-lg">
                         {color.hex}
                       </code>
                     </div>
                     <div className="mt-3 pt-3 border-t border-[#d4af37]/20">
-                      <p className="text-xs text-[#7b2d8e]/60 font-medium">{color.occasion}</p>
+                      <p className="text-xs text-[#7b2d8e]/80 font-medium">{color.occasion}</p>
                     </div>
                   </div>
                 </div>
@@ -730,7 +730,7 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Mandala Design System</h2>
-            <p className="text-[#d4af37] font-medium">
+            <p className="text-[#9a6a0a] font-medium">
               Sacred geometry drawn from 5,000 years of Indian decorative tradition
             </p>
           </RevealBlock>
@@ -833,8 +833,8 @@ export default function IndianFestiveShowcase() {
                     <h3 className="text-xl font-bold text-[#7b2d8e] mb-1 tracking-wide group-hover:text-[#e63946] transition-colors duration-300">
                       {pattern.title}
                     </h3>
-                    <p className="text-sm font-medium text-[#d4af37] mb-4">{pattern.subtitle}</p>
-                    <p className="text-sm text-[#7b2d8e]/60 leading-relaxed">{pattern.significance}</p>
+                    <p className="text-sm font-medium text-[#9a6a0a] mb-4">{pattern.subtitle}</p>
+                    <p className="text-sm text-[#7b2d8e]/80 leading-relaxed">{pattern.significance}</p>
                   </div>
                 </div>
               </RevealBlock>
@@ -849,7 +849,7 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Festival of Lights</h2>
-            <p className="text-[#d4af37] font-medium">
+            <p className="text-[#9a6a0a] font-medium">
               Six celebrations — each a universe of color, devotion, and community
             </p>
           </RevealBlock>
@@ -891,9 +891,9 @@ export default function IndianFestiveShowcase() {
                     >
                       {festival.name}
                     </h3>
-                    <p className="text-xs font-medium text-[#d4af37] mb-1">{festival.nameHindi}</p>
-                    <p className="text-sm font-bold text-[#7b2d8e]/50 mb-4 tracking-wide">{festival.tagline}</p>
-                    <p className="text-sm text-[#7b2d8e]/60 leading-relaxed mb-6">{festival.description}</p>
+                    <p className="text-xs font-medium text-[#9a6a0a] mb-1">{festival.nameHindi}</p>
+                    <p className="text-sm font-bold text-[#7b2d8e]/75 mb-4 tracking-wide">{festival.tagline}</p>
+                    <p className="text-sm text-[#7b2d8e]/80 leading-relaxed mb-6">{festival.description}</p>
                   </div>
 
                   {/* Ceremonial Unfurling ribbon at bottom */}
@@ -918,7 +918,7 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Design Principles</h2>
-            <p className="text-[#d4af37] font-medium">Guidelines for authentic Indian festive visual design</p>
+            <p className="text-[#9a6a0a] font-medium">Guidelines for authentic Indian festive visual design</p>
           </RevealBlock>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -943,7 +943,7 @@ export default function IndianFestiveShowcase() {
                       </div>
                       <div>
                         <p className="font-bold text-[#7b2d8e] mb-1.5 tracking-wide">{rule.rule}</p>
-                        <p className="text-sm text-[#7b2d8e]/60 leading-relaxed">{rule.detail}</p>
+                        <p className="text-sm text-[#7b2d8e]/80 leading-relaxed">{rule.detail}</p>
                       </div>
                     </div>
                   </div>
@@ -971,7 +971,7 @@ export default function IndianFestiveShowcase() {
                       </div>
                       <div>
                         <p className="font-bold text-[#7b2d8e]/70 mb-1.5 tracking-wide">{rule.rule}</p>
-                        <p className="text-sm text-[#7b2d8e]/40 leading-relaxed">{rule.detail}</p>
+                        <p className="text-sm text-[#7b2d8e]/7$1 leading-relaxed">{rule.detail}</p>
                       </div>
                     </div>
                   </div>
@@ -988,7 +988,7 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Celebration Gallery</h2>
-            <p className="text-[#d4af37] font-medium">
+            <p className="text-[#9a6a0a] font-medium">
               Ceremonial Unfurling + Grand Illumination in full expression
             </p>
           </RevealBlock>
@@ -1009,7 +1009,7 @@ export default function IndianFestiveShowcase() {
                 <div className="absolute inset-0 p-8 flex flex-col justify-end">
                   <div className="h-1 w-12 bg-[#d4af37] rounded-full mb-5 shadow-[0_0_12px_rgba(212,175,55,0.8)]" />
                   <h3 className="text-3xl font-bold text-white mb-2 tracking-tight">Grand Illumination</h3>
-                  <p className="text-sm font-bold text-[#d4af37] mb-3 tracking-wide">The Core Interaction Signature</p>
+                  <p className="text-sm font-bold text-[#9a6a0a] mb-3 tracking-wide">The Core Interaction Signature</p>
                   <p className="text-sm text-white/70 leading-relaxed max-w-xs">
                     Every button, card, and interactive element radiates golden light — a digital homage to the thousand
                     diyas of Diwali night.
@@ -1029,7 +1029,7 @@ export default function IndianFestiveShowcase() {
                   <h4 className="font-bold text-[#7b2d8e] mb-2 tracking-wide group-hover:text-[#e63946] transition-colors">
                     Ceremonial Unfurling
                   </h4>
-                  <p className="text-xs text-[#7b2d8e]/55 leading-relaxed">
+                  <p className="text-xs text-[#7b2d8e]/75 leading-relaxed">
                     Gold ribbon extends across card base, mimicking unfurled ceremonial cloth.
                   </p>
                 </div>
@@ -1044,10 +1044,10 @@ export default function IndianFestiveShowcase() {
                   <div className="w-10 h-10 rounded-full bg-[#7b2d8e]/15 border-2 border-[#7b2d8e]/30 flex items-center justify-center mb-4">
                     <div className="w-4 h-4 rounded-full bg-[#7b2d8e]" />
                   </div>
-                  <h4 className="font-bold text-[#7b2d8e] mb-2 tracking-wide group-hover:text-[#ff9f1c] transition-colors">
+                  <h4 className="font-bold text-[#7b2d8e] mb-2 tracking-wide group-hover:text-[#b45309] transition-colors">
                     Joyful Flourish
                   </h4>
-                  <p className="text-xs text-[#7b2d8e]/55 leading-relaxed">
+                  <p className="text-xs text-[#7b2d8e]/75 leading-relaxed">
                     Hover lifts and scales elements — the physical joy of festive motion.
                   </p>
                 </div>
@@ -1095,30 +1095,30 @@ export default function IndianFestiveShowcase() {
           <RevealBlock className="text-center mb-14">
             <div className="h-1 w-16 bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] rounded-full mx-auto mb-6" />
             <h2 className="text-4xl font-bold text-[#7b2d8e] mb-3 tracking-tight">Typography Scale</h2>
-            <p className="text-[#d4af37] font-medium">Bold, celebratory — every level carries festive warmth</p>
+            <p className="text-[#9a6a0a] font-medium">Bold, celebratory — every level carries festive warmth</p>
           </RevealBlock>
 
           <RevealBlock delay={0.1}>
             <div className="bg-[#fff8e7] rounded-2xl border-2 border-[#d4af37]/40 p-10 shadow-[0_4px_24px_rgba(212,175,55,0.15)] space-y-8">
               <div>
-                <p className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-3">Display — उत्सव</p>
-                <p className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-[#e63946] via-[#ff9f1c] to-[#d4af37] bg-clip-text text-transparent leading-tight">
+                <p className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-3">Display — उत्सव</p>
+                <p className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-[#d61f2c] via-[#d2691e] to-[#a9761a] bg-clip-text text-transparent leading-tight">
                   Shubh Diwali
                 </p>
               </div>
               <div className="h-px bg-[#d4af37]/20" />
               <div>
-                <p className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-3">Heading — शीर्षक</p>
+                <p className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-3">Heading — शीर्षक</p>
                 <p className="text-4xl font-bold text-[#7b2d8e] leading-tight">Festival of Light and Color</p>
               </div>
               <div className="h-px bg-[#d4af37]/20" />
               <div>
-                <p className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-3">Subheading — उपशीर्षक</p>
+                <p className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-3">Subheading — उपशीर्षक</p>
                 <p className="text-2xl font-bold text-[#e63946]">Where colors dance and light prevails</p>
               </div>
               <div className="h-px bg-[#d4af37]/20" />
               <div>
-                <p className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-3">Body — मुख्य पाठ</p>
+                <p className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-3">Body — मुख्य पाठ</p>
                 <p className="text-base text-[#7b2d8e]/70 leading-relaxed max-w-2xl">
                   Indian festive design draws from the rich visual traditions of Diwali, Holi, and a dozen other
                   celebrations across the subcontinent. It embraces bold jewel tones, gold ornamentation, and
@@ -1127,8 +1127,8 @@ export default function IndianFestiveShowcase() {
               </div>
               <div className="h-px bg-[#d4af37]/20" />
               <div>
-                <p className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-3">Caption — शीर्षिका</p>
-                <p className="text-sm text-[#d4af37] font-bold tracking-wide">
+                <p className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-3">Caption — शीर्षिका</p>
+                <p className="text-sm text-[#9a6a0a] font-bold tracking-wide">
                   Gold adorns every threshold — स्वर्ण हर द्वार पर
                 </p>
               </div>
@@ -1150,10 +1150,10 @@ export default function IndianFestiveShowcase() {
               <div className="mb-5 opacity-40">
                 <MandalaSVG size={64} />
               </div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-[#e63946] to-[#ff9f1c] bg-clip-text text-transparent mb-3">
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-[#c1121f] to-[#b45309] bg-clip-text text-transparent mb-3">
                 Indian Festive
               </h3>
-              <p className="text-sm text-[#7b2d8e]/60 leading-relaxed max-w-xs">
+              <p className="text-sm text-[#7b2d8e]/80 leading-relaxed max-w-xs">
                 A design system celebrating 5,000 years of Indian festive art, color, and sacred geometry in every
                 pixel.
               </p>
@@ -1161,7 +1161,7 @@ export default function IndianFestiveShowcase() {
 
             {/* Links col 1 */}
             <div>
-              <h4 className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-5">Components</h4>
+              <h4 className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-5">Components</h4>
               <ul className="space-y-3">
                 {["Buttons", "Cards", "Inputs", "Typography", "Mandala System"].map((item) => (
                   <li key={item}>
@@ -1178,14 +1178,14 @@ export default function IndianFestiveShowcase() {
 
             {/* Links col 2 */}
             <div>
-              <h4 className="text-xs font-bold tracking-widest text-[#d4af37] uppercase mb-5">Festivals</h4>
+              <h4 className="text-xs font-bold tracking-widest text-[#9a6a0a] uppercase mb-5">Festivals</h4>
               <ul className="space-y-3">
                 {["Diwali — दीवाली", "Holi — होली", "Navratri — नवरात्रि", "Pongal — पोंगल", "Onam — ओणम"].map(
                   (item) => (
                     <li key={item}>
                       <a
                         href="#"
-                        className="text-sm text-[#ff9f1c] hover:text-[#e63946] font-medium transition-colors duration-200"
+                        className="text-sm text-[#b45309] hover:text-[#e63946] font-medium transition-colors duration-200"
                       >
                         {item}
                       </a>
@@ -1207,7 +1207,7 @@ export default function IndianFestiveShowcase() {
               <div className="w-3 h-3 rounded-full bg-[#2a9d8f] shadow-[0_0_8px_rgba(42,157,143,0.5)]" />
             </div>
 
-            <p className="text-xs text-[#d4af37] font-bold tracking-wide text-center">
+            <p className="text-xs text-[#9a6a0a] font-bold tracking-wide text-center">
               &copy; 2026 आनंद StyleKit &mdash; Indian Festive Design System
             </p>
 
@@ -1220,7 +1220,7 @@ export default function IndianFestiveShowcase() {
               </Link>
               <Link
                 href="/styles"
-                className="text-xs font-bold text-[#ff9f1c] hover:text-[#e63946] transition-colors tracking-wide"
+                className="text-xs font-bold text-[#b45309] hover:text-[#e63946] transition-colors tracking-wide"
               >
                 All Styles
               </Link>

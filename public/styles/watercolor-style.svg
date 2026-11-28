@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><defs><radialGradient id="a" cx="30%" cy="30%" r="60%"><stop offset="0%" stop-color="#e8a87c" stop-opacity=".3"/><stop offset="100%" stop-color="#e8a87c" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="70%" cy="60%" r="50%"><stop offset="0%" stop-color="#85cdca" stop-opacity=".3"/><stop offset="100%" stop-color="#85cdca" stop-opacity="0"/></radialGradient><radialGradient id="c" cx="50%" cy="80%" r="40%"><stop offset="0%" stop-color="#c38d94" stop-opacity=".2"/><stop offset="100%" stop-color="#c38d94" stop-opacity="0"/></radialGradient><linearGradient id="e" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#e8a87c" stop-opacity=".15"/><stop offset="50%" stop-color="#fff" stop-opacity=".9"/><stop offset="100%" stop-color="#85cdca" stop-opacity=".15"/></linearGradient><filter id="d"><feGaussianBlur stdDeviation="2"/></filter></defs><path fill="#faf8f5" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><ellipse cx="120" cy="80" fill="url(#a)" rx="150" ry="120"/><ellipse cx="300" cy="180" fill="url(#b)" rx="130" ry="100"/><ellipse cx="200" cy="250" fill="url(#c)" rx="100" ry="80"/><g filter="url(#d)"><rect width="200" height="140" x="100" y="70" fill="url(#e)" rx="24"/></g><rect width="200" height="140" x="100" y="70" fill="url(#e)" stroke="#4a6fa5" stroke-opacity=".15" rx="24"/><text x="200" y="115" fill="#4a6fa5" font-family="Georgia, serif" font-size="26" font-style="italic" text-anchor="middle">Watercolor</text><text x="200" y="145" fill="#6b7280" font-family="Georgia, serif" font-size="13" text-anchor="middle">Soft flowing colors</text><g transform="translate(200 180)"><rect width="90" height="28" x="-45" y="-14" fill="#4a6fa5" fill-opacity=".7" rx="14"/><rect width="90" height="28" x="-45" y="-14" fill="url(#b)" fill-opacity=".5" rx="14"/><text y="5" fill="#fff" font-family="Georgia, serif" font-size="13" text-anchor="middle">Explore</text></g><text x="200" y="270" fill="#6b7280" font-family="Georgia, serif" font-size="13" font-style="italic" text-anchor="middle">Gentle gradients &amp; paper texture</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="wc-peach" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e8a87c" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#e8a87c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wc-teal" cx="65%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#85cdca" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#85cdca" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wc-rose" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#c38d94" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c38d94" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#faf8f5"/>
+  <circle cx="220" cy="160" r="240" fill="url(#wc-peach)"/>
+  <circle cx="980" cy="460" r="240" fill="url(#wc-teal)"/>
+  <circle cx="620" cy="140" r="180" fill="url(#wc-rose)"/>
+
+  <!-- Top-left Pigment Card -->
+  <rect x="64" y="64" width="268" height="202" rx="28" fill="#ffffff" fill-opacity="0.88" stroke="#4a6fa5" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="88" y="88" width="220" height="72" rx="18" fill="#faf3ec"/>
+  <circle cx="136" cy="124" r="22" fill="#e8a87c" opacity="0.7"/>
+  <circle cx="176" cy="124" r="22" fill="#85cdca" opacity="0.7"/>
+  <circle cx="216" cy="124" r="22" fill="#c38d94" opacity="0.7"/>
+  <rect x="88" y="180" width="150" height="12" rx="6" fill="#3a5782"/>
+  <rect x="88" y="204" width="196" height="9" rx="4.5" fill="#6b7280" opacity="0.45"/>
+  <rect x="88" y="226" width="108" height="22" rx="11" fill="#4a6fa5"/>
+
+  <!-- Top-right Wash Tags -->
+  <rect x="868" y="64" width="268" height="202" rx="28" fill="#ffffff" fill-opacity="0.88" stroke="#4a6fa5" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="892" y="92" width="104" height="32" rx="16" fill="#fbe8dc"/>
+  <text x="944" y="113" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#7c4223">Apricot</text>
+  <rect x="1008" y="92" width="104" height="32" rx="16" fill="#dff3f2"/>
+  <text x="1060" y="113" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#235b59">Aqua</text>
+  <rect x="892" y="142" width="220" height="96" rx="20" fill="#f5f0f2"/>
+  <text x="1002" y="186" font-family="Georgia, serif" font-size="17" font-style="italic" text-anchor="middle" fill="#3a5782">Wet-on-Wet</text>
+  <text x="1002" y="212" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#6b7280">Translucent Layers</text>
+
+  <!-- Bottom-left Buttons & Swatches -->
+  <rect x="64" y="384" width="268" height="182" rx="28" fill="#ffffff" fill-opacity="0.88" stroke="#4a6fa5" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="110" cy="436" r="18" fill="#4a6fa5"/>
+  <circle cx="160" cy="436" r="18" fill="#e8a87c"/>
+  <circle cx="210" cy="436" r="18" fill="#85cdca"/>
+  <circle cx="260" cy="436" r="18" fill="#c38d94"/>
+  <rect x="88" y="484" width="136" height="46" rx="23" fill="#4a6fa5"/>
+  <text x="156" y="512" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#ffffff">Explore</text>
+  <rect x="236" y="484" width="72" height="46" rx="23" fill="#fbe8dc"/>
+
+  <!-- Bottom-right Sketchbook Input -->
+  <rect x="868" y="384" width="268" height="182" rx="28" fill="#ffffff" fill-opacity="0.88" stroke="#4a6fa5" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="892" y="422" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#3a5782">Palette Search</text>
+  <rect x="892" y="440" width="220" height="46" rx="23" fill="#faf8f5" stroke="#4a6fa5" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="914" y="468" font-family="Georgia, serif" font-size="14" fill="#6b7280">Search washes...</text>
+  <rect x="892" y="504" width="144" height="18" rx="9" fill="#85cdca" opacity="0.45"/>
+
+  <!-- Center Hero Card -->
+  <rect x="364" y="182" width="472" height="266" rx="34" fill="#ffffff" fill-opacity="0.92" stroke="#4a6fa5" stroke-opacity="0.22" stroke-width="2.5"/>
+  <rect x="514" y="218" width="172" height="26" rx="13" fill="#eef4fb"/>
+  <text x="600" y="236" font-family="Georgia, serif" font-size="12" letter-spacing="2" text-anchor="middle" fill="#3a5782">COLD-PRESS PAPER</text>
+  <text x="600" y="314" font-family="Georgia, serif" font-size="54" font-style="italic" text-anchor="middle" fill="#35527d">Watercolor</text>
+  <text x="600" y="358" font-family="Georgia, serif" font-size="19" text-anchor="middle" fill="#5e6573">Gentle Gradients &amp; Soft Pigment</text>
+  <rect x="496" y="386" width="208" height="8" rx="4" fill="#e8a87c" opacity="0.65"/>
+</svg>

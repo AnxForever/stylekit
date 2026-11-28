@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f1f5f9" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><rect width="300" height="30" x="50" y="30" fill="#fff" stroke="#e2e8f0" rx="4"/><rect width="50" height="10" x="60" y="42" fill="#1e293b" rx="2"/><g fill="#e2e8f0" transform="translate(270 47)"><rect width="25" height="8" y="-4" rx="2"/><rect width="25" height="8" x="30" y="-4" rx="2"/></g><rect width="60" height="150" x="50" y="65" fill="#fff" stroke="#e2e8f0" rx="4"/><rect width="44" height="10" x="58" y="75" fill="#3b82f6" fill-opacity=".2" rx="2"/><rect width="44" height="8" x="58" y="92" fill="#e2e8f0" rx="2"/><rect width="44" height="8" x="58" y="107" fill="#e2e8f0" rx="2"/><rect width="44" height="8" x="58" y="122" fill="#e2e8f0" rx="2"/><rect width="175" height="150" x="115" y="65" fill="#f8fafc" rx="4"/><rect width="80" height="14" x="125" y="75" fill="#1e293b" rx="2"/><g fill="#fff" stroke="#e2e8f0" transform="translate(125 100)"><rect width="75" height="50" rx="4"/><rect width="75" height="50" x="85" rx="4"/></g><rect width="155" height="45" fill="#fff" stroke="#e2e8f0" rx="4" transform="translate(125 160)"/><rect width="55" height="150" x="295" y="65" fill="#fff" stroke="#e2e8f0" rx="4"/><text x="303" y="82" fill="#9ca3af" font-family="Arial, sans-serif" font-size="8">Activity</text><rect width="38" height="6" x="303" y="90" fill="#e2e8f0" rx="2"/><rect width="38" height="6" x="303" y="102" fill="#e2e8f0" rx="2"/><rect width="38" height="6" x="303" y="114" fill="#e2e8f0" rx="2"/><rect width="300" height="25" x="50" y="220" fill="#fff" stroke="#e2e8f0" rx="4"/><rect width="80" height="8" x="160" y="230" fill="#e2e8f0" rx="2"/><text x="80" y="255" fill="#9ca3af" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Nav</text><text x="200" y="255" fill="#9ca3af" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Main Content</text><text x="322" y="255" fill="#9ca3af" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Aside</text><text x="200" y="280" fill="#6b7280" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Classic 3-column web layout</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f1f5f9"/>
+  <rect width="1080" height="534" x="60" y="48" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="18"/>
+
+  <!-- Top Header Region -->
+  <rect width="1032" height="72" x="84" y="72" fill="#0f172a" rx="12"/>
+  <text x="116" y="114" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="700">HOLY GRAIL HEADER</text>
+  <rect width="90" height="32" x="998" y="92" fill="#3b82f6" rx="8"/>
+  <text x="1043" y="113" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">ACTION</text>
+
+  <!-- Left Navigation Column -->
+  <rect width="216" height="328" x="84" y="160" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" rx="12"/>
+  <text x="110" y="196" fill="#64748b" font-family="monospace" font-size="12" font-weight="700">LEFT NAV</text>
+  <rect width="164" height="32" x="110" y="216" fill="#dbeafe" rx="8"/>
+  <rect width="120" height="10" x="124" y="227" fill="#1d4ed8" rx="5"/>
+  <rect width="164" height="28" x="110" y="264" fill="#e2e8f0" rx="8"/>
+  <rect width="144" height="28" x="110" y="306" fill="#e2e8f0" rx="8"/>
+  <rect width="152" height="28" x="110" y="348" fill="#e2e8f0" rx="8"/>
+
+  <!-- Center Main Content Area -->
+  <rect width="568" height="328" x="316" y="160" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="12"/>
+  <text x="348" y="212" fill="#0f172a" font-family="Inter, sans-serif" font-size="30" font-weight="800">Main Content Region</text>
+  <text x="348" y="244" fill="#475569" font-family="Inter, sans-serif" font-size="16">Classic 3-column architectural shell with sticky header &amp; footer.</text>
+  <rect width="244" height="128" x="348" y="276" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+  <rect width="160" height="12" x="370" y="304" fill="#0f172a" rx="6"/>
+  <rect width="190" height="10" x="370" y="330" fill="#94a3b8" rx="5"/>
+  <rect width="140" height="10" x="370" y="352" fill="#cbd5e1" rx="5"/>
+
+  <rect width="244" height="128" x="608" y="276" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" rx="10"/>
+  <rect width="148" height="12" x="630" y="304" fill="#1d4ed8" rx="6"/>
+  <rect width="190" height="10" x="630" y="330" fill="#60a5fa" rx="5"/>
+  <rect width="140" height="10" x="630" y="352" fill="#93c5fd" rx="5"/>
+
+  <!-- Right Sidebar / Aside -->
+  <rect width="216" height="328" x="900" y="160" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" rx="12"/>
+  <text x="926" y="196" fill="#64748b" font-family="monospace" font-size="12" font-weight="700">ASIDE / META</text>
+  <rect width="164" height="62" x="926" y="218" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+  <circle cx="952" cy="249" r="10" fill="#10b981"/>
+  <rect width="92" height="10" x="974" y="244" fill="#334155" rx="5"/>
+  <rect width="164" height="62" x="926" y="294" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+  <circle cx="952" cy="325" r="10" fill="#3b82f6"/>
+  <rect width="92" height="10" x="974" y="320" fill="#334155" rx="5"/>
+
+  <!-- Full-Width Footer -->
+  <rect width="1032" height="58" x="84" y="504" fill="#e2e8f0" rx="12"/>
+  <text x="600" y="538" fill="#334155" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle">FULL-WIDTH FOOTER // NAV + MAIN + ASIDE</text>
+</svg>

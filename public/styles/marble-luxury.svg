@@ -1,32 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="marble-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="carrara" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f8f6f3"/>
-      <stop offset="50%" stop-color="#ece8e3"/>
+      <stop offset="50%" stop-color="#ede8e1"/>
       <stop offset="100%" stop-color="#f8f6f3"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#marble-bg)"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Marble veining -->
-  <path d="M0 80 Q100 60 200 100 Q350 150 400 90 Q500 20 600 80 Q700 130 800 70" fill="none" stroke="#d5cfc9" stroke-width="1.5" opacity="0.6"/>
-  <path d="M0 120 Q150 100 250 140 Q400 190 500 120 Q600 60 700 110 Q750 140 800 100" fill="none" stroke="#c8c0b6" stroke-width="1" opacity="0.5"/>
-  <path d="M0 200 Q80 170 200 210 Q300 250 450 180 Q550 130 650 200 Q720 240 800 190" fill="none" stroke="#d5cfc9" stroke-width="2" opacity="0.4"/>
-  <path d="M0 250 Q120 230 250 270 Q380 310 500 240 Q620 170 700 250 Q760 290 800 260" fill="none" stroke="#c8c0b6" stroke-width="1" opacity="0.5"/>
-  <path d="M0 320 Q100 300 220 340 Q350 380 480 310 Q580 260 680 320 Q740 350 800 330" fill="none" stroke="#d5cfc9" stroke-width="1.5" opacity="0.4"/>
-  <path d="M0 360 Q180 340 300 370 Q450 400 550 350 Q660 300 800 380" fill="none" stroke="#c8c0b6" stroke-width="1" opacity="0.3"/>
-  <!-- Gold accent lines -->
-  <line x1="100" y1="0" x2="100" y2="400" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
-  <line x1="700" y1="0" x2="700" y2="400" stroke="#c9a96e" stroke-width="0.5" opacity="0.3"/>
-  <!-- Gold frame corners -->
-  <path d="M60 50 L60 30 L80 30" fill="none" stroke="#c9a96e" stroke-width="2"/>
-  <path d="M740 50 L740 30 L720 30" fill="none" stroke="#c9a96e" stroke-width="2"/>
-  <path d="M60 350 L60 370 L80 370" fill="none" stroke="#c9a96e" stroke-width="2"/>
-  <path d="M740 350 L740 370 L720 370" fill="none" stroke="#c9a96e" stroke-width="2"/>
-  <!-- Gold diamond accent -->
-  <rect x="385" y="100" width="30" height="30" transform="rotate(45 400 115)" fill="none" stroke="#c9a96e" stroke-width="1.5"/>
-  <!-- Style name -->
-  <text x="400" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#1a1a1a" letter-spacing="12">MARBLE</text>
-  <text x="400" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#c9a96e" letter-spacing="16">LUXURY</text>
-  </g>
+  <rect width="1200" height="630" fill="url(#carrara)"/>
+
+  <!-- Fluid Marble Veining -->
+  <path stroke="#d6cfc6" stroke-width="2" opacity="0.65" d="M0 110 Q180 70 360 130 T740 115 T1200 95"/>
+  <path stroke="#c5bdb2" stroke-width="1.4" opacity="0.5" d="M0 175 Q220 140 420 205 T860 165 T1200 190"/>
+  <path stroke="#d6cfc6" stroke-width="2.4" opacity="0.45" d="M0 320 Q160 270 350 340 T780 285 T1200 325"/>
+  <path stroke="#c5bdb2" stroke-width="1.2" opacity="0.5" d="M0 445 Q240 410 470 480 T920 420 T1200 465"/>
+  <path stroke="#d6cfc6" stroke-width="1.8" opacity="0.4" d="M0 540 Q210 500 440 555 T900 515 T1200 560"/>
+
+  <!-- Outer Brass Frame Corners -->
+  <path stroke="#9a7b45" stroke-width="2" d="M44 82 L44 44 L82 44 M1156 82 L1156 44 L1118 44 M44 548 L44 586 L82 586 M1156 548 L1156 586 L1118 586"/>
+  <line x1="120" y1="0" x2="120" y2="630" stroke="#9a7b45" stroke-width="0.7" opacity="0.3"/>
+  <line x1="1080" y1="0" x2="1080" y2="630" stroke="#9a7b45" stroke-width="0.7" opacity="0.3"/>
+
+  <!-- Left Editorial Composition -->
+  <rect width="26" height="26" x="150" y="138" stroke="#9a7b45" stroke-width="2" transform="rotate(45 163 151)"/>
+  <text x="150" y="218" fill="#7c633a" font-family="Georgia, serif" font-size="14" letter-spacing="6">ATELIER SERIES // IV</text>
+  <text x="150" y="294" fill="#1a1a1a" font-family="Georgia, serif" font-size="68" letter-spacing="6">MARBLE</text>
+  <text x="150" y="352" fill="#8b6f3e" font-family="Georgia, serif" font-size="38" letter-spacing="10">LUXURY</text>
+  <line x1="150" y1="382" x2="360" y2="382" stroke="#9a7b45" stroke-width="1.5"/>
+  <text x="150" y="422" fill="#574b3e" font-family="Georgia, serif" font-size="17">Carrara ivory surfaces, fine brass</text>
+  <text x="150" y="448" fill="#574b3e" font-family="Georgia, serif" font-size="17">hairlines, and quiet editorial contrast.</text>
+
+  <!-- Primary CTA -->
+  <rect width="186" height="48" x="150" y="484" fill="#1a1a1a"/>
+  <text x="243" y="513" fill="#f8f6f3" font-family="Georgia, serif" font-size="13" letter-spacing="3" text-anchor="middle">VIEW EDITION</text>
+
+  <!-- Right Product Showcase Card -->
+  <rect width="380" height="430" x="670" y="100" fill="#ffffff" stroke="#d8cfc3" stroke-width="1.5"/>
+  <rect width="332" height="236" x="694" y="124" fill="#ece6de"/>
+  <path stroke="#b9ad9e" stroke-width="1.5" opacity="0.7" d="M694 210 Q790 170 860 225 T1026 195"/>
+  <circle cx="860" cy="242" r="46" stroke="#9a7b45" stroke-width="1.5"/>
+  <circle cx="860" cy="242" r="24" fill="#1a1a1a"/>
+  <text x="694" y="394" fill="#1a1a1a" font-family="Georgia, serif" font-size="22">Carrara Plinth No. 04</text>
+  <text x="694" y="424" fill="#7c633a" font-family="Georgia, serif" font-size="14" letter-spacing="2">HONED STONE &amp; BRASS</text>
+  <line x1="694" y1="450" x2="1026" y2="450" stroke="#e8e0d6" stroke-width="1"/>
+  <text x="694" y="486" fill="#1a1a1a" font-family="Georgia, serif" font-size="18">$1,480</text>
+  <rect width="124" height="36" x="902" y="464" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="964" y="487" fill="#1a1a1a" font-family="Georgia, serif" font-size="12" letter-spacing="2" text-anchor="middle">RESERVE</text>
 </svg>

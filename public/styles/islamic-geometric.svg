@@ -1,61 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f5ecd7"/>
-  <g transform="scale(1.5, 1.575)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
-    <!-- 8-pointed star -->
-    <polygon id="star8" points="0,-40 11,-11 40,0 11,11 0,40 -11,11 -40,0 -11,-11" fill="none" stroke="#1a3a5c" stroke-width="1.5"/>
-    <!-- Interlocking pattern tile -->
-    <g id="tile">
-      <use href="#star8"/>
-      <rect x="-28" y="-28" width="56" height="56" fill="none" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(45)"/>
-      <circle r="12" fill="none" stroke="#c9a74e" stroke-width="1"/>
-    </g>
+    <pattern id="ig-tile" width="120" height="120" patternUnits="userSpaceOnUse">
+      <polygon points="60,10 73,47 110,60 73,73 60,110 47,73 10,60 47,47" stroke="#1a3a5c" stroke-opacity="0.16" stroke-width="1.2" fill="none"/>
+      <rect x="25" y="25" width="70" height="70" stroke="#c9a74e" stroke-opacity="0.22" stroke-width="1" transform="rotate(45 60 60)"/>
+      <circle cx="60" cy="60" r="14" stroke="#1a3a5c" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
   </defs>
-  <!-- Tessellated grid -->
-  <g>
-    <use href="#tile" transform="translate(80,80)"/>
-    <use href="#tile" transform="translate(160,80)"/>
-    <use href="#tile" transform="translate(240,80)"/>
-    <use href="#tile" transform="translate(320,80)"/>
-    <use href="#tile" transform="translate(400,80)"/>
-    <use href="#tile" transform="translate(480,80)"/>
-    <use href="#tile" transform="translate(560,80)"/>
-    <use href="#tile" transform="translate(640,80)"/>
-    <use href="#tile" transform="translate(720,80)"/>
-    <use href="#tile" transform="translate(80,160)"/>
-    <use href="#tile" transform="translate(160,160)"/>
-    <use href="#tile" transform="translate(240,160)"/>
-    <use href="#tile" transform="translate(320,160)"/>
-    <use href="#tile" transform="translate(400,160)"/>
-    <use href="#tile" transform="translate(480,160)"/>
-    <use href="#tile" transform="translate(560,160)"/>
-    <use href="#tile" transform="translate(640,160)"/>
-    <use href="#tile" transform="translate(720,160)"/>
-    <use href="#tile" transform="translate(80,240)"/>
-    <use href="#tile" transform="translate(160,240)"/>
-    <use href="#tile" transform="translate(240,240)"/>
-    <use href="#tile" transform="translate(320,240)"/>
-    <use href="#tile" transform="translate(400,240)"/>
-    <use href="#tile" transform="translate(480,240)"/>
-    <use href="#tile" transform="translate(560,240)"/>
-    <use href="#tile" transform="translate(640,240)"/>
-    <use href="#tile" transform="translate(720,240)"/>
-    <use href="#tile" transform="translate(80,320)"/>
-    <use href="#tile" transform="translate(160,320)"/>
-    <use href="#tile" transform="translate(240,320)"/>
-    <use href="#tile" transform="translate(320,320)"/>
-    <use href="#tile" transform="translate(400,320)"/>
-    <use href="#tile" transform="translate(480,320)"/>
-    <use href="#tile" transform="translate(560,320)"/>
-    <use href="#tile" transform="translate(640,320)"/>
-    <use href="#tile" transform="translate(720,320)"/>
-  </g>
-  <!-- Central larger star accent -->
-  <polygon points="400,170 411,189 430,200 411,211 400,230 389,211 370,200 389,189" fill="#c9a74e" opacity="0.4"/>
-  <!-- Border frame -->
-  <rect x="15" y="15" width="770" height="370" fill="none" stroke="#1a3a5c" stroke-width="2"/>
-  <rect x="20" y="20" width="760" height="360" fill="none" stroke="#c9a74e" stroke-width="1"/>
-  <!-- Title -->
-  <text x="400" y="388" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1a3a5c" letter-spacing="3">ISLAMIC GEOMETRIC</text>
-  </g>
+  <rect width="1200" height="630" fill="#f5ecd7"/>
+  <rect width="1200" height="630" fill="url(#ig-tile)"/>
+  <rect x="24" y="24" width="1152" height="582" stroke="#1a3a5c" stroke-width="3"/>
+  <rect x="34" y="34" width="1132" height="562" stroke="#c9a74e" stroke-width="1.5"/>
+
+  <!-- Top-left Brass Star Plaque Card -->
+  <rect x="64" y="64" width="268" height="202" fill="#fbf6ea" stroke="#1a3a5c" stroke-width="2.5"/>
+  <rect x="72" y="72" width="252" height="186" stroke="#c9a74e" stroke-width="1"/>
+  <polygon points="114,94 121,111 138,118 121,125 114,142 107,125 90,118 107,111" fill="#c9a74e"/>
+  <rect x="152" y="108" width="144" height="12" fill="#1a3a5c"/>
+  <rect x="152" y="130" width="100" height="9" fill="#1a3a5c" opacity="0.4"/>
+  <rect x="92" y="168" width="212" height="10" fill="#1a3a5c" opacity="0.16"/>
+  <rect x="92" y="202" width="128" height="38" fill="#1a3a5c"/>
+  <text x="156" y="226" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#f5ecd7">Explore Tile</text>
+
+  <!-- Top-right Symmetry Swatches & Pill -->
+  <rect x="868" y="64" width="268" height="202" fill="#fbf6ea" stroke="#1a3a5c" stroke-width="2.5"/>
+  <rect x="876" y="72" width="252" height="186" stroke="#c9a74e" stroke-width="1"/>
+  <text x="896" y="106" font-family="Georgia, serif" font-size="12" letter-spacing="2" fill="#1a3a5c">8-FOLD SYMMETRY</text>
+  <circle cx="916" cy="148" r="20" fill="#1a3a5c"/>
+  <circle cx="968" cy="148" r="20" fill="#c9a74e"/>
+  <circle cx="1020" cy="148" r="20" fill="#1e6b52"/>
+  <circle cx="1072" cy="148" r="20" fill="#8b2635"/>
+  <rect x="896" y="192" width="102" height="36" fill="#1a3a5c"/>
+  <text x="947" y="215" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#f5ecd7">Girih</text>
+  <rect x="1008" y="192" width="102" height="36" fill="#f5ecd7" stroke="#c9a74e" stroke-width="1.5"/>
+  <text x="1059" y="215" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#1a3a5c">Zellige</text>
+
+  <!-- Bottom-left Geometric Buttons -->
+  <rect x="64" y="380" width="268" height="186" fill="#fbf6ea" stroke="#1a3a5c" stroke-width="2.5"/>
+  <rect x="92" y="410" width="212" height="48" fill="#1a3a5c" stroke="#c9a74e" stroke-width="2"/>
+  <text x="198" y="439" font-family="Georgia, serif" font-size="15" text-anchor="middle" fill="#f5ecd7">Generate Tessellation</text>
+  <rect x="92" y="478" width="212" height="48" fill="#f5ecd7" stroke="#1a3a5c" stroke-width="2"/>
+  <text x="198" y="507" font-family="Georgia, serif" font-size="15" text-anchor="middle" fill="#1a3a5c">View Archive</text>
+
+  <!-- Bottom-right Pattern Search -->
+  <rect x="868" y="380" width="268" height="186" fill="#fbf6ea" stroke="#1a3a5c" stroke-width="2.5"/>
+  <text x="896" y="418" font-family="Georgia, serif" font-size="12" letter-spacing="2" fill="#1a3a5c">SEARCH MOTIFS</text>
+  <rect x="896" y="438" width="212" height="46" fill="#ffffff" stroke="#1a3a5c" stroke-width="1.5"/>
+  <text x="914" y="466" font-family="Georgia, serif" font-size="14" fill="#1a3a5c" opacity="0.6">Eight-point star...</text>
+  <rect x="896" y="504" width="212" height="14" fill="#c9a74e" fill-opacity="0.35"/>
+
+  <!-- Center Title Medallion -->
+  <rect x="364" y="182" width="472" height="266" fill="#fbf6ea" stroke="#1a3a5c" stroke-width="4"/>
+  <rect x="374" y="192" width="452" height="246" stroke="#c9a74e" stroke-width="1.5"/>
+  <polygon points="600,206 609,224 627,233 609,242 600,260 591,242 573,233 591,224" fill="#c9a74e"/>
+  <text x="600" y="308" font-family="Georgia, serif" font-size="38" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#1a3a5c">ISLAMIC GEOMETRIC</text>
+  <line x1="436" y1="334" x2="764" y2="334" stroke="#c9a74e" stroke-width="2"/>
+  <text x="600" y="376" font-family="Georgia, serif" font-size="17" letter-spacing="4" text-anchor="middle" fill="#1e6b52">TESSELLATION · BRASS · INDIGO</text>
 </svg>

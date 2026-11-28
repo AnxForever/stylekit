@@ -351,35 +351,35 @@ export default function ZenGardenShowcase() {
         <div className="hidden md:flex items-center gap-10">
           <a
             href="#palette"
-            className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/60 hover:text-[#4a5548]/80 transition-colors duration-1000"
+            className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/80 transition-colors duration-1000"
             style={{ letterSpacing: "0.15em" }}
           >
             palette
           </a>
           <a
             href="#philosophy"
-            className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/60 hover:text-[#4a5548]/80 transition-colors duration-1000"
+            className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/80 transition-colors duration-1000"
             style={{ letterSpacing: "0.15em" }}
           >
             philosophy
           </a>
           <a
             href="#patterns"
-            className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/60 hover:text-[#4a5548]/80 transition-colors duration-1000"
+            className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/80 transition-colors duration-1000"
             style={{ letterSpacing: "0.15em" }}
           >
             patterns
           </a>
           <a
             href="#components"
-            className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/60 hover:text-[#4a5548]/80 transition-colors duration-1000"
+            className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/80 transition-colors duration-1000"
             style={{ letterSpacing: "0.15em" }}
           >
             components
           </a>
           <a
             href="#animations"
-            className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/60 hover:text-[#4a5548]/80 transition-colors duration-1000"
+            className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/80 transition-colors duration-1000"
             style={{ letterSpacing: "0.15em" }}
           >
             interactions
@@ -388,7 +388,7 @@ export default function ZenGardenShowcase() {
 
         <Link
           href="/"
-          className="font-serif font-light text-xs tracking-widest text-[#4a5548]/50 hover:text-[#4a5548]/80 transition-colors duration-1000 border-b border-[#8a9a7b]/30 pb-px"
+          className="font-serif font-light text-xs tracking-widest text-[#4a5548]/85 hover:text-[#4a5548]/80 transition-colors duration-1000 border-b border-[#8a9a7b]/30 pb-px"
           style={{ letterSpacing: "0.15em" }}
         >
           StyleKit →
@@ -422,7 +422,7 @@ export default function ZenGardenShowcase() {
             }}
           >
             <p
-              className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/50 mb-10 uppercase"
+              className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-10 uppercase"
               style={{ letterSpacing: "0.35em" }}
             >
               karesansui · 枯山水
@@ -437,7 +437,7 @@ export default function ZenGardenShowcase() {
             }}
           >
             <h1
-              className="font-serif font-extralight text-5xl md:text-7xl text-[#4a5548]/50 tracking-widest mb-0"
+              className="font-serif font-extralight text-5xl md:text-7xl text-[#4a5548]/85 tracking-widest mb-0"
               style={{ letterSpacing: "0.35em" }}
             >
               stillness
@@ -462,7 +462,7 @@ export default function ZenGardenShowcase() {
             }}
           >
             <p
-              className="font-serif font-light text-sm text-[#7a7062]/50 tracking-widest mb-20 max-w-sm mx-auto leading-loose"
+              className="font-serif font-light text-sm text-[#5f6757] tracking-widest mb-20 max-w-sm mx-auto leading-loose"
               style={{ letterSpacing: "0.2em" }}
             >
               the art of considered absence — a digital karesansui
@@ -477,7 +477,7 @@ export default function ZenGardenShowcase() {
             }}
           >
             <button
-              className="font-serif font-light text-xs tracking-widest text-[#4a5548]/60 bg-transparent border border-transparent px-12 py-3.5 hover:border-[#8a9a7b]/30 hover:text-[#4a5548]/90 hover:bg-[#8a9a7b]/[0.04] transition-all duration-1000"
+              className="font-serif font-light text-xs tracking-widest text-[#4a5548]/85 bg-transparent border border-transparent px-12 py-3.5 hover:border-[#8a9a7b]/30 hover:text-[#4a5548]/90 hover:bg-[#8a9a7b]/[0.04] transition-all duration-1000"
               style={{ letterSpacing: "0.22em" }}
             >
               enter quietude
@@ -516,20 +516,20 @@ export default function ZenGardenShowcase() {
         <div className="max-w-4xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               palette
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               Five Tones of the Garden
             </h2>
             <div className="h-px w-8 bg-[#8a9a7b]/30 mt-6 mb-6" />
             <p
-              className="font-serif font-light text-xs text-[#7a7062]/45 leading-relaxed tracking-wide max-w-md mb-20"
+              className="font-serif font-light text-xs text-[#5f6757] leading-relaxed tracking-wide max-w-md mb-20"
               style={{ letterSpacing: "0.06em" }}
             >
               No primary, no secondary. Five natural tones that hold the garden
@@ -555,22 +555,22 @@ export default function ZenGardenShowcase() {
                   {/* Labels row */}
                   <div className="flex flex-wrap items-baseline gap-6 md:gap-10">
                     <span
-                      className="font-serif font-light text-2xl text-[#4a5548]/25 group-hover:text-[#4a5548]/55 transition-colors duration-1000"
+                      className="font-serif font-light text-2xl text-[#4a5548]/85 group-hover:text-[#4a5548]/85 transition-colors duration-1000"
                       style={{ minWidth: "52px" }}
                     >
                       {swatch.japaneseName}
                     </span>
                     <span
-                      className="font-serif font-light text-sm text-[#7a7062]/45 group-hover:text-[#7a7062]/75 transition-colors duration-1000 tracking-widest"
+                      className="font-serif font-light text-sm text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 tracking-widest"
                       style={{ letterSpacing: "0.1em", minWidth: "130px" }}
                     >
                       {swatch.englishName}
                     </span>
-                    <span className="font-mono font-light text-xs text-[#c4bba8]/80 group-hover:text-[#7a7062]/55 transition-colors duration-1000 tracking-wider">
+                    <span className="font-mono font-light text-xs text-[#7d7669] group-hover:text-[#5f6757] transition-colors duration-1000 tracking-wider">
                       {swatch.hex}
                     </span>
                     <span
-                      className="font-serif font-light text-[10px] text-[#c4bba8]/60 group-hover:text-[#8a9a7b]/50 transition-colors duration-1000 tracking-widest"
+                      className="font-serif font-light text-[10px] text-[#7d7669] group-hover:text-[#6d7a5f] transition-colors duration-1000 tracking-widest"
                       style={{ letterSpacing: "0.15em" }}
                     >
                       {swatch.role}
@@ -585,12 +585,12 @@ export default function ZenGardenShowcase() {
           <RevealBlock delay={0.6} className="mt-24">
             <div className="border-l border-[#8a9a7b]/20 pl-8 py-2">
               <p
-                className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/40 mb-3 uppercase"
+                className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-3 uppercase"
                 style={{ letterSpacing: "0.25em" }}
               >
                 constraint as freedom
               </p>
-              <p className="font-serif font-light text-xs text-[#7a7062]/40 leading-relaxed max-w-lg">
+              <p className="font-serif font-light text-xs text-[#5f6757] leading-relaxed max-w-lg">
                 These five tones are the entire palette. No exceptions. Adding a
                 sixth color would be like placing a red stone in a kare-sansui —
                 it would immediately become the only thing anyone sees.
@@ -611,13 +611,13 @@ export default function ZenGardenShowcase() {
         <div className="max-w-5xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               philosophy
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               The Three Stones
@@ -636,30 +636,30 @@ export default function ZenGardenShowcase() {
                 <div className="border-l border-[#8a9a7b]/25 pl-7 group hover:border-[#8a9a7b]/55 transition-all duration-1000">
                   <div className="mb-7">
                     <span
-                      className="font-serif font-light text-5xl text-[#4a5548]/18 group-hover:text-[#4a5548]/38 transition-colors duration-1000 leading-none block mb-1"
+                      className="font-serif font-light text-5xl text-[#4a5548]/85 group-hover:text-[#4a5548]/85 transition-colors duration-1000 leading-none block mb-1"
                       aria-hidden="true"
                       style={{ opacity: 0.18 }}
                     >
                       {stone.character}
                     </span>
                     <span
-                      className="font-serif font-light text-[9px] tracking-widest text-[#8a9a7b]/38 group-hover:text-[#8a9a7b]/65 transition-colors duration-1000"
+                      className="font-serif font-light text-[9px] tracking-widest text-[#6d7a5f] group-hover:text-[#6d7a5f] transition-colors duration-1000"
                       style={{ letterSpacing: "0.28em" }}
                     >
                       {stone.reading}
                     </span>
                   </div>
 
-                  <h3 className="font-serif font-light text-lg text-[#4a5548]/45 group-hover:text-[#4a5548]/75 transition-colors duration-1000 mb-5 tracking-wide">
+                  <h3 className="font-serif font-light text-lg text-[#4a5548]/85 group-hover:text-[#4a5548]/75 transition-colors duration-1000 mb-5 tracking-wide">
                     {stone.title}
                   </h3>
 
-                  <p className="font-serif font-light text-xs text-[#7a7062]/38 group-hover:text-[#7a7062]/62 transition-colors duration-1000 leading-relaxed mb-7">
+                  <p className="font-serif font-light text-xs text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 leading-relaxed mb-7">
                     {stone.description}
                   </p>
 
                   <p
-                    className="font-serif font-light text-[10px] text-[#8a9a7b]/32 group-hover:text-[#8a9a7b]/58 transition-colors duration-1000 leading-relaxed tracking-wider border-t border-[#c4bba8]/18 pt-5"
+                    className="font-serif font-light text-[10px] text-[#6d7a5f] group-hover:text-[#6d7a5f] transition-colors duration-1000 leading-relaxed tracking-wider border-t border-[#c4bba8]/18 pt-5"
                     style={{ letterSpacing: "0.05em" }}
                   >
                     {stone.principle}
@@ -672,14 +672,14 @@ export default function ZenGardenShowcase() {
           {/* Full-width contemplation quote */}
           <RevealBlock delay={0.55} className="mt-32">
             <div className="text-center py-16">
-              <blockquote className="font-serif font-light text-lg md:text-xl text-[#4a5548]/30 italic leading-loose tracking-wide max-w-xl mx-auto mb-10">
+              <blockquote className="font-serif font-light text-lg md:text-xl text-[#4a5548]/85 italic leading-loose tracking-wide max-w-xl mx-auto mb-10">
                 &ldquo;The garden does not ask to be seen. It exists whether or
                 not there is a gardener, whether or not there is a viewer. This
                 is its teaching.&rdquo;
               </blockquote>
               <div className="h-px w-6 bg-[#c4bba8]/30 mx-auto mb-6" />
               <cite
-                className="font-serif font-light text-[10px] text-[#c4bba8]/55 not-italic tracking-widest"
+                className="font-serif font-light text-[10px] text-[#7d7669] not-italic tracking-widest"
                 style={{ letterSpacing: "0.22em" }}
               >
                 on the nature of karesansui
@@ -700,20 +700,20 @@ export default function ZenGardenShowcase() {
         <div className="max-w-5xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               patterns
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               Raked Sand
             </h2>
             <div className="h-px w-8 bg-[#8a9a7b]/30 mt-6 mb-6" />
             <p
-              className="font-serif font-light text-xs text-[#7a7062]/42 leading-relaxed max-w-md mb-24"
+              className="font-serif font-light text-xs text-[#5f6757] leading-relaxed max-w-md mb-24"
               style={{ letterSpacing: "0.05em" }}
             >
               Each sand pattern is a visual metaphor for interaction rhythm —
@@ -734,15 +734,15 @@ export default function ZenGardenShowcase() {
                 </div>
                 <div className="border-l border-[#8a9a7b]/22 pl-5">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2"
                     style={{ letterSpacing: "0.2em" }}
                   >
                     同心円 / doshinen
                   </p>
-                  <h4 className="font-serif font-light text-sm text-[#4a5548]/45 group-hover:text-[#4a5548]/72 transition-colors duration-1000 mb-3">
+                  <h4 className="font-serif font-light text-sm text-[#4a5548]/85 group-hover:text-[#4a5548]/72 transition-colors duration-1000 mb-3">
                     Concentric Circles
                   </h4>
-                  <p className="font-serif font-light text-[11px] text-[#7a7062]/38 group-hover:text-[#7a7062]/62 transition-colors duration-1000 leading-relaxed">
+                  <p className="font-serif font-light text-[11px] text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 leading-relaxed">
                     Radiating from each stone, rings represent the ripples a
                     single presence creates in still water. Distance diminishes;
                     influence does not.
@@ -762,15 +762,15 @@ export default function ZenGardenShowcase() {
                 </div>
                 <div className="border-l border-[#8a9a7b]/22 pl-5">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2"
                     style={{ letterSpacing: "0.2em" }}
                   >
                     平行線 / heikousen
                   </p>
-                  <h4 className="font-serif font-light text-sm text-[#4a5548]/45 group-hover:text-[#4a5548]/72 transition-colors duration-1000 mb-3">
+                  <h4 className="font-serif font-light text-sm text-[#4a5548]/85 group-hover:text-[#4a5548]/72 transition-colors duration-1000 mb-3">
                     Parallel Lines
                   </h4>
-                  <p className="font-serif font-light text-[11px] text-[#7a7062]/38 group-hover:text-[#7a7062]/62 transition-colors duration-1000 leading-relaxed">
+                  <p className="font-serif font-light text-[11px] text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 leading-relaxed">
                     Calm water made solid. Parallel lines suggest the mirror
                     surface of a lake — infinite depth without motion, stillness
                     as the highest state.
@@ -790,15 +790,15 @@ export default function ZenGardenShowcase() {
                 </div>
                 <div className="border-l border-[#8a9a7b]/22 pl-5">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2"
                     style={{ letterSpacing: "0.2em" }}
                   >
                     流れ / nagare
                   </p>
-                  <h4 className="font-serif font-light text-sm text-[#4a5548]/45 group-hover:text-[#4a5548]/72 transition-colors duration-1000 mb-3">
+                  <h4 className="font-serif font-light text-sm text-[#4a5548]/85 group-hover:text-[#4a5548]/72 transition-colors duration-1000 mb-3">
                     Flowing Curves
                   </h4>
-                  <p className="font-serif font-light text-[11px] text-[#7a7062]/38 group-hover:text-[#7a7062]/62 transition-colors duration-1000 leading-relaxed">
+                  <p className="font-serif font-light text-[11px] text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 leading-relaxed">
                     Wind made visible. Gentle undulation shows that even mineral
                     stillness contains memory of movement — past and present held
                     in one surface.
@@ -821,13 +821,13 @@ export default function ZenGardenShowcase() {
         <div className="max-w-4xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               components
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               Interface Elements
@@ -873,7 +873,7 @@ export default function ZenGardenShowcase() {
             {activeTab === "Buttons" && (
               <div className="space-y-12">
                 <p
-                  className="font-serif font-light text-xs tracking-widest text-[#7a7062]/45"
+                  className="font-serif font-light text-xs tracking-widest text-[#5f6757]"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   Stillness in interaction — buttons clarify without
@@ -883,36 +883,36 @@ export default function ZenGardenShowcase() {
                 <div className="flex flex-wrap gap-10 items-end">
                   <div className="flex flex-col gap-3 items-start">
                     <button
-                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border border-[#4a5548]/28 text-[#4a5548]/55 hover:text-[#4a5548]/85 hover:border-[#4a5548]/55 hover:bg-[#4a5548]/[0.03] transition-all duration-1000"
+                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border border-[#4a5548]/28 text-[#4a5548]/85 hover:text-[#4a5548]/85 hover:border-[#4a5548]/55 hover:bg-[#4a5548]/[0.03] transition-all duration-1000"
                       style={{ letterSpacing: "0.18em" }}
                     >
                       primary
                     </button>
-                    <span className="text-[10px] font-serif font-light text-[#c4bba8]/80 tracking-widest">
+                    <span className="text-[10px] font-serif font-light text-[#7d7669] tracking-widest">
                       moss border — hover reveals
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-3 items-start">
                     <button
-                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border-b border-[#8a9a7b]/28 text-[#7a7062]/45 hover:text-[#4a5548]/80 hover:border-[#8a9a7b]/65 bg-transparent transition-all duration-1000"
+                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border-b border-[#8a9a7b]/28 text-[#5f6757] hover:text-[#4a5548]/80 hover:border-[#8a9a7b]/65 bg-transparent transition-all duration-1000"
                       style={{ letterSpacing: "0.18em" }}
                     >
                       secondary
                     </button>
-                    <span className="text-[10px] font-serif font-light text-[#c4bba8]/80 tracking-widest">
+                    <span className="text-[10px] font-serif font-light text-[#7d7669] tracking-widest">
                       bottom border only
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-3 items-start">
                     <button
-                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 text-[#4a5548]/28 hover:text-[#4a5548]/65 bg-transparent border border-transparent transition-all duration-1000"
+                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 text-[#4a5548]/85 hover:text-[#4a5548]/90 bg-transparent border border-transparent transition-all duration-1000"
                       style={{ letterSpacing: "0.18em" }}
                     >
                       ghost
                     </button>
-                    <span className="text-[10px] font-serif font-light text-[#c4bba8]/80 tracking-widest">
+                    <span className="text-[10px] font-serif font-light text-[#7d7669] tracking-widest">
                       no border at rest
                     </span>
                   </div>
@@ -924,7 +924,7 @@ export default function ZenGardenShowcase() {
                     >
                       filled
                     </button>
-                    <span className="text-[10px] font-serif font-light text-[#c4bba8]/80 tracking-widest">
+                    <span className="text-[10px] font-serif font-light text-[#7d7669] tracking-widest">
                       dark moss fill
                     </span>
                   </div>
@@ -933,7 +933,7 @@ export default function ZenGardenShowcase() {
                 {/* Disabled states */}
                 <div className="pt-10 border-t border-[#c4bba8]/12">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/70 mb-7"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] mb-7"
                     style={{ letterSpacing: "0.18em" }}
                   >
                     disabled states — the unavailable stone
@@ -941,14 +941,14 @@ export default function ZenGardenShowcase() {
                   <div className="flex flex-wrap gap-8">
                     <button
                       disabled
-                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border border-[#c4bba8]/18 text-[#c4bba8]/38 cursor-not-allowed"
+                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border border-[#c4bba8]/18 text-[#7d7669] cursor-not-allowed"
                       style={{ letterSpacing: "0.18em" }}
                     >
                       unavailable
                     </button>
                     <button
                       disabled
-                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 bg-[#c4bba8]/18 text-[#7a7062]/28 cursor-not-allowed"
+                      className="font-serif font-light text-xs tracking-widest px-10 py-3.5 bg-[#c4bba8]/18 text-[#5f6757] cursor-not-allowed"
                       style={{ letterSpacing: "0.18em" }}
                     >
                       suspended
@@ -962,7 +962,7 @@ export default function ZenGardenShowcase() {
             {activeTab === "Cards" && (
               <div className="space-y-10">
                 <p
-                  className="font-serif font-light text-xs tracking-widest text-[#7a7062]/45"
+                  className="font-serif font-light text-xs tracking-widest text-[#5f6757]"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   Each card is a stone — placed with intention, weighted in
@@ -992,15 +992,15 @@ export default function ZenGardenShowcase() {
                       className="border-l border-[#8a9a7b]/28 pl-6 py-6 group cursor-default transition-all duration-1000 hover:border-[#8a9a7b]/58"
                     >
                       <p
-                        className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/45 group-hover:text-[#8a9a7b]/75 transition-colors duration-1000 mb-4"
+                        className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] group-hover:text-[#6d7a5f] transition-colors duration-1000 mb-4"
                         style={{ letterSpacing: "0.2em" }}
                       >
                         {card.label}
                       </p>
-                      <h3 className="font-serif font-light text-lg text-[#4a5548]/45 group-hover:text-[#4a5548]/78 transition-colors duration-1000 mb-4 leading-snug">
+                      <h3 className="font-serif font-light text-lg text-[#4a5548]/85 group-hover:text-[#4a5548]/78 transition-colors duration-1000 mb-4 leading-snug">
                         {card.title}
                       </h3>
-                      <p className="font-serif font-light text-xs text-[#7a7062]/38 group-hover:text-[#7a7062]/65 transition-colors duration-1000 leading-relaxed">
+                      <p className="font-serif font-light text-xs text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 leading-relaxed">
                         {card.body}
                       </p>
                     </div>
@@ -1012,15 +1012,15 @@ export default function ZenGardenShowcase() {
                   <div className="flex items-start justify-between">
                     <div>
                       <p
-                        className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/38 group-hover:text-[#8a9a7b]/68 transition-colors duration-1000 mb-3"
+                        className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] group-hover:text-[#6d7a5f] transition-colors duration-1000 mb-3"
                         style={{ letterSpacing: "0.2em" }}
                       >
                         featured
                       </p>
-                      <h3 className="font-serif font-light text-2xl text-[#4a5548]/38 group-hover:text-[#4a5548]/68 transition-colors duration-1000 mb-3">
+                      <h3 className="font-serif font-light text-2xl text-[#4a5548]/85 group-hover:text-[#4a5548]/90 transition-colors duration-1000 mb-3">
                         The garden as mirror
                       </h3>
-                      <p className="font-serif font-light text-xs text-[#7a7062]/32 group-hover:text-[#7a7062]/58 transition-colors duration-1000 leading-relaxed max-w-md">
+                      <p className="font-serif font-light text-xs text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000 leading-relaxed max-w-md">
                         What we remove reveals what remains. The karesansui
                         gardener removes until only truth persists.
                       </p>
@@ -1040,7 +1040,7 @@ export default function ZenGardenShowcase() {
             {activeTab === "Forms" && (
               <div className="space-y-10 max-w-md">
                 <p
-                  className="font-serif font-light text-xs tracking-widest text-[#7a7062]/45"
+                  className="font-serif font-light text-xs tracking-widest text-[#5f6757]"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   Minimal input — only what is necessary remains.
@@ -1049,7 +1049,7 @@ export default function ZenGardenShowcase() {
                 <div className="space-y-9">
                   <div className="group">
                     <label
-                      className="block font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/45 mb-3 group-focus-within:text-[#8a9a7b]/80 transition-colors duration-1000"
+                      className="block font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-3 group-focus-within:text-[#6d7a5f] transition-colors duration-1000"
                       style={{ letterSpacing: "0.2em" }}
                     >
                       your name
@@ -1057,13 +1057,13 @@ export default function ZenGardenShowcase() {
                     <input
                       type="text"
                       placeholder="enter quietly"
-                      className="w-full bg-transparent border-0 border-b border-[#c4bba8]/28 focus:border-[#8a9a7b]/50 pb-3 font-serif font-light text-sm text-[#4a5548]/55 placeholder:text-[#c4bba8]/55 outline-none transition-all duration-1000"
+                      className="w-full bg-transparent border-0 border-b border-[#c4bba8]/28 focus:border-[#8a9a7b]/50 pb-3 font-serif font-light text-sm text-[#4a5548]/85 placeholder:text-[#7d7669] outline-none transition-all duration-1000"
                     />
                   </div>
 
                   <div className="group">
                     <label
-                      className="block font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/45 mb-3 group-focus-within:text-[#8a9a7b]/80 transition-colors duration-1000"
+                      className="block font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-3 group-focus-within:text-[#6d7a5f] transition-colors duration-1000"
                       style={{ letterSpacing: "0.2em" }}
                     >
                       correspondence
@@ -1071,13 +1071,13 @@ export default function ZenGardenShowcase() {
                     <input
                       type="email"
                       placeholder="address"
-                      className="w-full bg-transparent border-0 border-b border-[#c4bba8]/28 focus:border-[#8a9a7b]/50 pb-3 font-serif font-light text-sm text-[#4a5548]/55 placeholder:text-[#c4bba8]/55 outline-none transition-all duration-1000"
+                      className="w-full bg-transparent border-0 border-b border-[#c4bba8]/28 focus:border-[#8a9a7b]/50 pb-3 font-serif font-light text-sm text-[#4a5548]/85 placeholder:text-[#7d7669] outline-none transition-all duration-1000"
                     />
                   </div>
 
                   <div className="group">
                     <label
-                      className="block font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/45 mb-3 group-focus-within:text-[#8a9a7b]/80 transition-colors duration-1000"
+                      className="block font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-3 group-focus-within:text-[#6d7a5f] transition-colors duration-1000"
                       style={{ letterSpacing: "0.2em" }}
                     >
                       reflection
@@ -1085,18 +1085,18 @@ export default function ZenGardenShowcase() {
                     <textarea
                       placeholder="what remains unsaid"
                       rows={4}
-                      className="w-full bg-transparent border-b border-[#c4bba8]/28 focus:border-[#8a9a7b]/50 pb-3 font-serif font-light text-sm text-[#4a5548]/55 placeholder:text-[#c4bba8]/55 outline-none resize-none transition-all duration-1000"
+                      className="w-full bg-transparent border-b border-[#c4bba8]/28 focus:border-[#8a9a7b]/50 pb-3 font-serif font-light text-sm text-[#4a5548]/85 placeholder:text-[#7d7669] outline-none resize-none transition-all duration-1000"
                     />
                   </div>
 
                   <div className="group">
                     <label
-                      className="block font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/45 mb-3"
+                      className="block font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-3"
                       style={{ letterSpacing: "0.2em" }}
                     >
                       intention
                     </label>
-                    <select className="w-full bg-transparent border-b border-[#c4bba8]/28 pb-3 font-serif font-light text-sm text-[#4a5548]/55 outline-none appearance-none cursor-pointer transition-all duration-1000 hover:border-[#8a9a7b]/40">
+                    <select className="w-full bg-transparent border-b border-[#c4bba8]/28 pb-3 font-serif font-light text-sm text-[#4a5548]/85 outline-none appearance-none cursor-pointer transition-all duration-1000 hover:border-[#8a9a7b]/40">
                       <option value="">choose a path</option>
                       <option value="stillness">stillness</option>
                       <option value="observation">observation</option>
@@ -1106,7 +1106,7 @@ export default function ZenGardenShowcase() {
 
                   <div className="pt-4">
                     <button
-                      className="font-serif font-light text-xs tracking-widest px-12 py-3.5 border border-[#4a5548]/18 text-[#4a5548]/45 hover:text-[#4a5548]/75 hover:border-[#4a5548]/38 hover:bg-[#4a5548]/[0.025] transition-all duration-1000"
+                      className="font-serif font-light text-xs tracking-widest px-12 py-3.5 border border-[#4a5548]/18 text-[#4a5548]/85 hover:text-[#4a5548]/75 hover:border-[#4a5548]/38 hover:bg-[#4a5548]/[0.025] transition-all duration-1000"
                       style={{ letterSpacing: "0.2em" }}
                     >
                       submit in silence
@@ -1130,20 +1130,20 @@ export default function ZenGardenShowcase() {
         <div className="max-w-5xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               interactions
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               Animation &amp; Interaction Rules
             </h2>
             <div className="h-px w-8 bg-[#8a9a7b]/30 mt-6 mb-6" />
             <p
-              className="font-serif font-light text-xs text-[#7a7062]/42 leading-relaxed max-w-lg mb-24"
+              className="font-serif font-light text-xs text-[#5f6757] leading-relaxed max-w-lg mb-24"
               style={{ letterSpacing: "0.05em" }}
             >
               Four named rules govern every interactive moment in this style.
@@ -1160,31 +1160,31 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.08}>
               <div className="border-l border-[#8a9a7b]/22 pl-8 pb-10 group">
                 <p
-                  className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2 uppercase"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2 uppercase"
                   style={{ letterSpacing: "0.28em" }}
                 >
                   rule 01
                 </p>
-                <h3 className="font-serif font-light text-xl text-[#4a5548]/65 mb-4 tracking-wide">
+                <h3 className="font-serif font-light text-xl text-[#4a5548]/90 mb-4 tracking-wide">
                   Meditative Slowness
                 </h3>
-                <p className="font-serif font-light text-xs text-[#7a7062]/42 leading-relaxed mb-3">
+                <p className="font-serif font-light text-xs text-[#5f6757] leading-relaxed mb-3">
                   交互必须缓慢克制，使用{" "}
-                  <code className="font-mono text-[#8a9a7b]/60">
+                  <code className="font-mono text-[#6d7a5f]">
                     duration-700
                   </code>{" "}
                   到{" "}
-                  <code className="font-mono text-[#8a9a7b]/60">
+                  <code className="font-mono text-[#6d7a5f]">
                     duration-1000
                   </code>{" "}
                   与{" "}
-                  <code className="font-mono text-[#8a9a7b]/60">
+                  <code className="font-mono text-[#6d7a5f]">
                     ease-in-out
                   </code>
                   。
                 </p>
                 <p
-                  className="font-serif font-light text-[10px] text-[#c4bba8]/65 mb-10 font-mono"
+                  className="font-serif font-light text-[10px] text-[#7d7669] mb-10 font-mono"
                   style={{ letterSpacing: "0.08em" }}
                 >
                   transition-all duration-[900ms] ease-in-out
@@ -1193,7 +1193,7 @@ export default function ZenGardenShowcase() {
                 {/* Demo area */}
                 <div className="bg-[#ede9e1]/40 px-8 py-10 flex flex-col items-start gap-6">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/60"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669]"
                     style={{ letterSpacing: "0.18em" }}
                   >
                     hover the button — count the time
@@ -1201,7 +1201,7 @@ export default function ZenGardenShowcase() {
                   <button
                     onMouseEnter={() => setMeditativeHovered(true)}
                     onMouseLeave={() => setMeditativeHovered(false)}
-                    className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border border-transparent text-[#4a5548]/38 hover:border-[#8a9a7b]/35 hover:text-[#4a5548]/80 hover:bg-[#8a9a7b]/[0.05] transition-all"
+                    className="font-serif font-light text-xs tracking-widest px-10 py-3.5 border border-transparent text-[#4a5548]/85 hover:border-[#8a9a7b]/35 hover:text-[#4a5548]/80 hover:bg-[#8a9a7b]/[0.05] transition-all"
                     style={{
                       letterSpacing: "0.2em",
                       transitionDuration: "900ms",
@@ -1211,7 +1211,7 @@ export default function ZenGardenShowcase() {
                     {meditativeHovered ? "becoming clear..." : "in stillness"}
                   </button>
                   <p
-                    className="font-serif font-light text-[10px] text-[#c4bba8]/55 leading-relaxed"
+                    className="font-serif font-light text-[10px] text-[#7d7669] leading-relaxed"
                     style={{ letterSpacing: "0.08em" }}
                   >
                     {meditativeHovered
@@ -1223,14 +1223,14 @@ export default function ZenGardenShowcase() {
                 {/* Contrast: fast vs slow */}
                 <div className="mt-8">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/55 mb-5"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] mb-5"
                     style={{ letterSpacing: "0.15em" }}
                   >
                     contrast — 150ms vs 900ms
                   </p>
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center gap-4">
-                      <span className="font-serif font-light text-[10px] text-[#c4bba8]/55 w-16" style={{ letterSpacing: "0.1em" }}>
+                      <span className="font-serif font-light text-[10px] text-[#7d7669] w-16" style={{ letterSpacing: "0.1em" }}>
                         fast
                       </span>
                       <div
@@ -1244,10 +1244,10 @@ export default function ZenGardenShowcase() {
                           }}
                         />
                       </div>
-                      <span className="font-mono text-[9px] text-[#c4bba8]/45 w-10">150ms</span>
+                      <span className="font-mono text-[9px] text-[#7d7669] w-10">150ms</span>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="font-serif font-light text-[10px] text-[#8a9a7b]/55 w-16" style={{ letterSpacing: "0.1em" }}>
+                      <span className="font-serif font-light text-[10px] text-[#6d7a5f] w-16" style={{ letterSpacing: "0.1em" }}>
                         zen
                       </span>
                       <div
@@ -1261,7 +1261,7 @@ export default function ZenGardenShowcase() {
                           }}
                         />
                       </div>
-                      <span className="font-mono text-[9px] text-[#8a9a7b]/45 w-10">900ms</span>
+                      <span className="font-mono text-[9px] text-[#6d7a5f] w-10">900ms</span>
                     </div>
                   </div>
                 </div>
@@ -1274,23 +1274,23 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.16}>
               <div className="border-l border-[#8a9a7b]/22 pl-8 pb-10 group">
                 <p
-                  className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2 uppercase"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2 uppercase"
                   style={{ letterSpacing: "0.28em" }}
                 >
                   rule 02
                 </p>
-                <h3 className="font-serif font-light text-xl text-[#4a5548]/65 mb-4 tracking-wide">
+                <h3 className="font-serif font-light text-xl text-[#4a5548]/90 mb-4 tracking-wide">
                   Zero Displacement
                 </h3>
-                <p className="font-serif font-light text-xs text-[#7a7062]/42 leading-relaxed mb-3">
+                <p className="font-serif font-light text-xs text-[#5f6757] leading-relaxed mb-3">
                   禁止使用{" "}
-                  <code className="font-mono text-[#8a9a7b]/60">translate</code>
+                  <code className="font-mono text-[#6d7a5f]">translate</code>
                   、
-                  <code className="font-mono text-[#8a9a7b]/60">rotate</code>
+                  <code className="font-mono text-[#6d7a5f]">rotate</code>
                   ，避免任何物理位移动效；焦点应通过显隐与色阶变化表达。
                 </p>
                 <p
-                  className="font-serif font-light text-[10px] text-[#c4bba8]/65 mb-10 font-mono"
+                  className="font-serif font-light text-[10px] text-[#7d7669] mb-10 font-mono"
                   style={{ letterSpacing: "0.08em" }}
                 >
                   opacity change + color deepening — no movement
@@ -1299,7 +1299,7 @@ export default function ZenGardenShowcase() {
                 {/* Demo */}
                 <div className="bg-[#ede9e1]/40 px-8 py-10 flex flex-col items-start gap-6">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/60"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669]"
                     style={{ letterSpacing: "0.18em" }}
                   >
                     hover — the stone does not move
@@ -1353,7 +1353,7 @@ export default function ZenGardenShowcase() {
                     </p>
                   </div>
                   <p
-                    className="font-serif font-light text-[10px] text-[#c4bba8]/55 leading-relaxed"
+                    className="font-serif font-light text-[10px] text-[#7d7669] leading-relaxed"
                     style={{ letterSpacing: "0.08em" }}
                   >
                     {zeroHovered
@@ -1365,7 +1365,7 @@ export default function ZenGardenShowcase() {
                 {/* What is forbidden */}
                 <div className="mt-8 space-y-3">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/55 mb-4"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] mb-4"
                     style={{ letterSpacing: "0.15em" }}
                   >
                     forbidden in this style
@@ -1379,7 +1379,7 @@ export default function ZenGardenShowcase() {
                     <div key={cls} className="flex items-center gap-3">
                       <div className="w-1 h-1 rounded-full bg-[#c4bba8]/40 flex-shrink-0" />
                       <code
-                        className="font-mono text-[10px] text-[#c4bba8]/55 line-through"
+                        className="font-mono text-[10px] text-[#7d7669] line-through"
                       >
                         {cls}
                       </code>
@@ -1395,19 +1395,19 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.24}>
               <div className="border-l border-[#8a9a7b]/22 pl-8 pb-10">
                 <p
-                  className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2 uppercase"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2 uppercase"
                   style={{ letterSpacing: "0.28em" }}
                 >
                   rule 03
                 </p>
-                <h3 className="font-serif font-light text-xl text-[#4a5548]/65 mb-4 tracking-wide">
+                <h3 className="font-serif font-light text-xl text-[#4a5548]/90 mb-4 tracking-wide">
                   Ephemeral Fades
                 </h3>
-                <p className="font-serif font-light text-xs text-[#7a7062]/42 leading-relaxed mb-3">
+                <p className="font-serif font-light text-xs text-[#5f6757] leading-relaxed mb-3">
                   仅使用低对比度的颜色加深、透明度浮现、或极淡阴影淡入淡出，不做弹跳与高对比闪烁。
                 </p>
                 <p
-                  className="font-serif font-light text-[10px] text-[#c4bba8]/65 mb-10 font-mono"
+                  className="font-serif font-light text-[10px] text-[#7d7669] mb-10 font-mono"
                   style={{ letterSpacing: "0.08em" }}
                 >
                   low-contrast fade — shadow whispers — no bounce
@@ -1416,7 +1416,7 @@ export default function ZenGardenShowcase() {
                 {/* Demo */}
                 <div className="bg-[#ede9e1]/40 px-8 py-10 flex flex-col gap-6">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/60"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669]"
                     style={{ letterSpacing: "0.18em" }}
                   >
                     hover each element — watch it surface
@@ -1479,7 +1479,7 @@ export default function ZenGardenShowcase() {
                   ))}
 
                   <p
-                    className="font-serif font-light text-[10px] text-[#c4bba8]/55 leading-relaxed mt-2"
+                    className="font-serif font-light text-[10px] text-[#7d7669] leading-relaxed mt-2"
                     style={{ letterSpacing: "0.08em" }}
                   >
                     {ephemeralHovered
@@ -1496,23 +1496,23 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.32}>
               <div className="border-l border-[#8a9a7b]/22 pl-8 pb-10">
                 <p
-                  className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-2 uppercase"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-2 uppercase"
                   style={{ letterSpacing: "0.28em" }}
                 >
                   rule 04
                 </p>
-                <h3 className="font-serif font-light text-xl text-[#4a5548]/65 mb-4 tracking-wide">
+                <h3 className="font-serif font-light text-xl text-[#4a5548]/90 mb-4 tracking-wide">
                   Quiet Focus
                 </h3>
-                <p className="font-serif font-light text-xs text-[#7a7062]/42 leading-relaxed mb-3">
+                <p className="font-serif font-light text-xs text-[#5f6757] leading-relaxed mb-3">
                   文本可默认半透明（如{" "}
-                  <code className="font-mono text-[#8a9a7b]/60">
-                    text-[#4a5548]/70
+                  <code className="font-mono text-[#6d7a5f]">
+                    text-[#4a5548]/90
                   </code>
                   ），hover/focus 时缓慢趋于清晰，保持冥想式节奏。
                 </p>
                 <p
-                  className="font-serif font-light text-[10px] text-[#c4bba8]/65 mb-10 font-mono"
+                  className="font-serif font-light text-[10px] text-[#7d7669] mb-10 font-mono"
                   style={{ letterSpacing: "0.08em" }}
                 >
                   default semi-transparent → hover → full opacity
@@ -1521,7 +1521,7 @@ export default function ZenGardenShowcase() {
                 {/* Interactive text demo */}
                 <div className="bg-[#ede9e1]/40 px-8 py-10">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/60 mb-6"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] mb-6"
                     style={{ letterSpacing: "0.18em" }}
                   >
                     hover paragraphs — each arrives at its own pace
@@ -1608,7 +1608,7 @@ export default function ZenGardenShowcase() {
                 {/* State ladder */}
                 <div className="mt-8 space-y-3">
                   <p
-                    className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/55 mb-4"
+                    className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] mb-4"
                     style={{ letterSpacing: "0.15em" }}
                   >
                     opacity ladder — text states
@@ -1659,7 +1659,7 @@ export default function ZenGardenShowcase() {
           <RevealBlock delay={0.5} className="mt-24">
             <div className="border-t border-[#c4bba8]/15 pt-16">
               <p
-                className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/42 mb-10 uppercase"
+                className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-10 uppercase"
                 style={{ letterSpacing: "0.28em" }}
               >
                 all four rules at a glance
@@ -1691,17 +1691,17 @@ export default function ZenGardenShowcase() {
                     key={rule.number}
                     className="flex items-baseline gap-6 group border-b border-[#c4bba8]/10 pb-5 hover:border-[#c4bba8]/25 transition-all duration-1000"
                   >
-                    <span className="font-mono font-light text-[10px] text-[#c4bba8]/45 flex-shrink-0">
+                    <span className="font-mono font-light text-[10px] text-[#7d7669] flex-shrink-0">
                       {rule.number}
                     </span>
                     <span
-                      className="font-serif font-light text-sm text-[#4a5548]/42 group-hover:text-[#4a5548]/68 transition-colors duration-1000 w-52 flex-shrink-0"
+                      className="font-serif font-light text-sm text-[#4a5548]/85 group-hover:text-[#4a5548]/90 transition-colors duration-1000 w-52 flex-shrink-0"
                       style={{ letterSpacing: "0.06em" }}
                     >
                       {rule.name}
                     </span>
                     <span
-                      className="font-mono text-[10px] text-[#7a7062]/32 group-hover:text-[#7a7062]/55 transition-colors duration-1000"
+                      className="font-mono text-[10px] text-[#5f6757] group-hover:text-[#5f6757] transition-colors duration-1000"
                       style={{ letterSpacing: "0.06em" }}
                     >
                       {rule.rule}
@@ -1724,13 +1724,13 @@ export default function ZenGardenShowcase() {
         <div className="max-w-4xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               typography
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               Weights of Silence
@@ -1742,13 +1742,13 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0}>
               <div className="flex items-baseline gap-10 border-b border-[#c4bba8]/12 pb-10">
                 <span
-                  className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/65 flex-shrink-0 w-24"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] flex-shrink-0 w-24"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   display
                 </span>
                 <div>
-                  <p className="font-serif font-extralight text-5xl text-[#4a5548]/38 leading-tight mb-2">
+                  <p className="font-serif font-extralight text-5xl text-[#4a5548]/85 leading-tight mb-2">
                     Still water
                   </p>
                   <p
@@ -1764,14 +1764,14 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.1}>
               <div className="flex items-baseline gap-10 border-b border-[#c4bba8]/12 pb-10">
                 <span
-                  className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/65 flex-shrink-0 w-24"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] flex-shrink-0 w-24"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   heading
                 </span>
                 <div>
                   <p
-                    className="font-serif font-light text-3xl text-[#4a5548]/48 leading-tight mb-2 tracking-widest"
+                    className="font-serif font-light text-3xl text-[#4a5548]/85 leading-tight mb-2 tracking-widest"
                     style={{ letterSpacing: "0.15em" }}
                   >
                     The space between stones
@@ -1789,13 +1789,13 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.2}>
               <div className="flex items-baseline gap-10 border-b border-[#c4bba8]/12 pb-10">
                 <span
-                  className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/65 flex-shrink-0 w-24"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] flex-shrink-0 w-24"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   body
                 </span>
                 <div>
-                  <p className="font-serif font-light text-sm text-[#7a7062]/55 leading-relaxed mb-2 max-w-md">
+                  <p className="font-serif font-light text-sm text-[#5f6757] leading-relaxed mb-2 max-w-md">
                     In the karesansui tradition, each placement is irrevocable.
                     The monk rakes with intention, knowing that tomorrow the wind
                     may disturb the pattern — and that is also correct.
@@ -1813,14 +1813,14 @@ export default function ZenGardenShowcase() {
             <RevealBlock delay={0.3}>
               <div className="flex items-baseline gap-10">
                 <span
-                  className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/65 flex-shrink-0 w-24"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#7d7669] flex-shrink-0 w-24"
                   style={{ letterSpacing: "0.12em" }}
                 >
                   caption
                 </span>
                 <div>
                   <p
-                    className="font-serif font-light text-[10px] text-[#c4bba8]/75 tracking-widest mb-2"
+                    className="font-serif font-light text-[10px] text-[#7d7669] tracking-widest mb-2"
                     style={{ letterSpacing: "0.2em" }}
                   >
                     ryoanji — kyoto, japan — 15th century
@@ -1848,13 +1848,13 @@ export default function ZenGardenShowcase() {
         <div className="max-w-5xl mx-auto">
           <RevealBlock>
             <p
-              className="font-serif font-light text-xs text-[#8a9a7b]/60 tracking-widest uppercase mb-4"
+              className="font-serif font-light text-xs text-[#6d7a5f] tracking-widest uppercase mb-4"
               style={{ letterSpacing: "0.25em" }}
             >
               discipline
             </p>
             <h2
-              className="font-serif font-light text-3xl text-[#4a5548]/65 tracking-wider mb-2"
+              className="font-serif font-light text-3xl text-[#4a5548]/90 tracking-wider mb-2"
               style={{ letterSpacing: "0.15em" }}
             >
               The Gardener&apos;s Code
@@ -1865,7 +1865,7 @@ export default function ZenGardenShowcase() {
           {/* Spacing scale */}
           <RevealBlock delay={0.05} className="mb-24">
             <p
-              className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/48 mb-10 uppercase"
+              className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-10 uppercase"
               style={{ letterSpacing: "0.25em" }}
             >
               spatial cadence
@@ -1874,7 +1874,7 @@ export default function ZenGardenShowcase() {
               {spacingScale.map((item, i) => (
                 <RevealBlock key={item.label} delay={0.05 + i * 0.06}>
                   <div className="flex items-center gap-8 group">
-                    <span className="font-mono font-light text-xs text-[#8a9a7b]/38 group-hover:text-[#8a9a7b]/68 transition-colors duration-1000 w-20 flex-shrink-0">
+                    <span className="font-mono font-light text-xs text-[#6d7a5f] group-hover:text-[#6d7a5f] transition-colors duration-1000 w-20 flex-shrink-0">
                       {item.label}
                     </span>
                     <div
@@ -1882,7 +1882,7 @@ export default function ZenGardenShowcase() {
                       style={{ width: `${item.size * 1.1}px`, height: "8px" }}
                     />
                     <span
-                      className="font-serif font-light text-[10px] text-[#c4bba8]/62 group-hover:text-[#7a7062]/48 transition-colors duration-1000 tracking-widest"
+                      className="font-serif font-light text-[10px] text-[#7d7669] group-hover:text-[#5f6757] transition-colors duration-1000 tracking-widest"
                       style={{ letterSpacing: "0.08em" }}
                     >
                       {item.size}px — {item.desc}
@@ -1897,7 +1897,7 @@ export default function ZenGardenShowcase() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
             <div>
               <p
-                className="font-serif font-light text-[10px] tracking-widest text-[#8a9a7b]/55 mb-10"
+                className="font-serif font-light text-[10px] tracking-widest text-[#6d7a5f] mb-10"
                 style={{ letterSpacing: "0.3em" }}
               >
                 OBSERVE — what to cultivate
@@ -1906,7 +1906,7 @@ export default function ZenGardenShowcase() {
                 {doRules.map((rule, i) => (
                   <RevealBlock key={i} delay={i * 0.06}>
                     <div className="border-l border-[#8a9a7b]/32 pl-5 py-1 group hover:border-[#8a9a7b]/65 transition-all duration-1000">
-                      <p className="font-serif font-light text-xs text-[#4a5548]/40 group-hover:text-[#4a5548]/68 transition-colors duration-1000 leading-relaxed">
+                      <p className="font-serif font-light text-xs text-[#4a5548]/85 group-hover:text-[#4a5548]/90 transition-colors duration-1000 leading-relaxed">
                         {rule}
                       </p>
                     </div>
@@ -1917,7 +1917,7 @@ export default function ZenGardenShowcase() {
 
             <div>
               <p
-                className="font-serif font-light text-[10px] tracking-widest text-[#7a7062]/48 mb-10"
+                className="font-serif font-light text-[10px] tracking-widest text-[#5f6757] mb-10"
                 style={{ letterSpacing: "0.3em" }}
               >
                 RELEASE — what to remove
@@ -1926,7 +1926,7 @@ export default function ZenGardenShowcase() {
                 {dontRules.map((rule, i) => (
                   <RevealBlock key={i} delay={i * 0.06 + 0.1}>
                     <div className="border-l border-[#7a7062]/25 pl-5 py-1 group hover:border-[#7a7062]/48 transition-all duration-1000">
-                      <p className="font-serif font-light text-xs text-[#4a5548]/32 group-hover:text-[#4a5548]/58 transition-colors duration-1000 leading-relaxed">
+                      <p className="font-serif font-light text-xs text-[#4a5548]/85 group-hover:text-[#4a5548]/85 transition-colors duration-1000 leading-relaxed">
                         {rule}
                       </p>
                     </div>
@@ -1956,19 +1956,19 @@ export default function ZenGardenShowcase() {
             </span>
             <div className="relative z-10">
               <p
-                className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/45 mb-7"
+                className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] mb-7"
                 style={{ letterSpacing: "0.32em" }}
               >
                 mu — nothingness
               </p>
-              <p className="font-serif font-light text-sm text-[#7a7062]/38 leading-relaxed max-w-sm mx-auto mb-16">
+              <p className="font-serif font-light text-sm text-[#5f6757] leading-relaxed max-w-sm mx-auto mb-16">
                 In Zen, mu represents the state before distinctions arise. The
                 empty garden is the fullest.
               </p>
               <div className="flex flex-col items-center gap-4">
                 <div className="h-px w-8 bg-[#c4bba8]/25 mx-auto" />
                 <p
-                  className="font-serif font-light text-[10px] tracking-widest text-[#c4bba8]/48"
+                  className="font-serif font-light text-[10px] tracking-widest text-[#7d7669]"
                   style={{ letterSpacing: "0.25em" }}
                 >
                   zen garden — stylekit design system
@@ -1988,7 +1988,7 @@ export default function ZenGardenShowcase() {
       >
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p
-            className="font-serif font-light text-xs text-[#7a7062]/55 tracking-widest"
+            className="font-serif font-light text-xs text-[#5f6757] tracking-widest"
             style={{ letterSpacing: "0.2em" }}
           >
             StyleKit · Zen Garden · 枯山水
@@ -1997,21 +1997,21 @@ export default function ZenGardenShowcase() {
           <div className="flex items-center gap-8">
             <Link
               href="/styles/zen-garden"
-              className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/45 hover:text-[#4a5548]/65 transition-colors duration-1000"
+              className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/90 transition-colors duration-1000"
               style={{ letterSpacing: "0.15em" }}
             >
               documentation
             </Link>
             <Link
               href="/styles"
-              className="font-serif font-light text-xs tracking-widest text-[#8a9a7b]/45 hover:text-[#4a5548]/65 transition-colors duration-1000"
+              className="font-serif font-light text-xs tracking-widest text-[#6d7a5f] hover:text-[#4a5548]/90 transition-colors duration-1000"
               style={{ letterSpacing: "0.15em" }}
             >
               all styles
             </Link>
             <Link
               href="/"
-              className="font-serif font-light text-xs tracking-widest text-[#4a5548]/45 hover:text-[#4a5548]/75 transition-colors duration-1000 border-b border-[#8a9a7b]/25 pb-px"
+              className="font-serif font-light text-xs tracking-widest text-[#4a5548]/85 hover:text-[#4a5548]/75 transition-colors duration-1000 border-b border-[#8a9a7b]/25 pb-px"
               style={{ letterSpacing: "0.15em" }}
             >
               StyleKit →
@@ -2019,7 +2019,7 @@ export default function ZenGardenShowcase() {
           </div>
 
           <p
-            className="font-serif font-light text-xs text-[#c4bba8]/45 tracking-widest"
+            className="font-serif font-light text-xs text-[#7d7669] tracking-widest"
             style={{ letterSpacing: "0.15em" }}
           >
             karesansui

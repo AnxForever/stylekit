@@ -1,1 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#fff" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><g opacity=".15"><path stroke="#6366f1" stroke-linecap="round" stroke-width="8" d="M50 50h300"/><path stroke="#6366f1" stroke-linecap="round" stroke-width="6" d="M350 50 50 220"/><path stroke="#6366f1" stroke-linecap="round" stroke-width="8" d="M50 220h300"/><circle cx="50" cy="50" r="8" fill="#6366f1"/><circle cx="350" cy="50" r="8" fill="#6366f1"/><circle cx="50" cy="220" r="6" fill="#6366f1"/><circle cx="350" cy="220" r="8" fill="#6366f1"/></g><rect width="70" height="20" x="50" y="35" fill="#0f172a" rx="4"/><rect width="50" height="20" x="300" y="35" fill="#6366f1" rx="6"/><g transform="translate(200 130)"><rect width="240" height="20" x="-120" y="-25" fill="#0f172a" rx="4"/><rect width="180" height="12" x="-90" y="5" fill="#e5e7eb" rx="3"/><g transform="translate(0 35)"><rect width="60" height="24" x="-65" fill="#6366f1" rx="8"/><rect width="60" height="24" x="5" fill="#fff" stroke="#e5e7eb" rx="8"/></g></g><g transform="translate(50 220)"><circle cx="15" r="12" fill="#e5e7eb"/><circle cx="45" r="12" fill="#e5e7eb"/><circle cx="75" r="12" fill="#e5e7eb"/><text x="100" y="5" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10">10K+ users</text></g><rect width="70" height="24" x="280" y="208" fill="#0f172a" rx="6"/><text x="365" y="160" fill="#6366f1" fill-opacity=".1" font-family="Arial Black, sans-serif" font-size="80">Z</text><text x="200" y="270" fill="#6b7280" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Visual path for landing pages</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect width="1080" height="510" x="60" y="60" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" rx="22"/>
+
+  <!-- Z-Path Visual Guide Behind Layout -->
+  <path stroke="#4f46e5" stroke-dasharray="10 8" stroke-opacity="0.35" stroke-width="5" d="M138 128 H1062 L138 492 H1062"/>
+  <circle cx="138" cy="128" r="12" fill="#4f46e5" fill-opacity="0.25"/>
+  <circle cx="1062" cy="128" r="12" fill="#4f46e5" fill-opacity="0.25"/>
+  <circle cx="138" cy="492" r="12" fill="#4f46e5" fill-opacity="0.25"/>
+  <circle cx="1062" cy="492" r="12" fill="#4f46e5" fill-opacity="0.25"/>
+
+  <!-- Step 1 & 2: Top Header Scan Bar -->
+  <rect width="152" height="36" x="116" y="110" fill="#0f172a" rx="8"/>
+  <text x="192" y="133" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">BRAND MARK</text>
+  <rect width="68" height="10" x="760" y="123" fill="#cbd5e1" rx="5"/>
+  <rect width="68" height="10" x="848" y="123" fill="#cbd5e1" rx="5"/>
+  <rect width="136" height="40" x="944" y="108" fill="#4f46e5" rx="10"/>
+  <text x="1012" y="133" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">SIGN UP</text>
+
+  <!-- Central Focal Diagonal Hero -->
+  <text x="600" y="246" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="50" font-weight="800" text-anchor="middle">Z-Pattern Layout</text>
+  <text x="600" y="286" fill="#475569" font-family="Inter, sans-serif" font-size="19" text-anchor="middle">Natural eye-tracking visual hierarchy for high-converting landing pages</text>
+  <rect width="164" height="46" x="428" y="318" fill="#4f46e5" rx="10"/>
+  <text x="510" y="346" fill="#ffffff" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Get Started</text>
+  <rect width="164" height="46" x="608" y="318" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
+  <text x="690" y="346" fill="#0f172a" font-family="Inter, sans-serif" font-size="15" font-weight="600" text-anchor="middle">Learn More</text>
+
+  <!-- Step 3 & 4: Bottom Proof Left to Terminal CTA Right -->
+  <circle cx="144" cy="492" r="18" fill="#e2e8f0"/>
+  <circle cx="176" cy="492" r="18" fill="#cbd5e1" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="208" cy="492" r="18" fill="#94a3b8" stroke="#ffffff" stroke-width="3"/>
+  <text x="242" y="498" fill="#475569" font-family="Inter, sans-serif" font-size="15" font-weight="600">Trusted by 10,000+ teams</text>
+
+  <rect width="196" height="48" x="884" y="468" fill="#0f172a" rx="12"/>
+  <text x="982" y="497" fill="#ffffff" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">START FREE TRIAL</text>
+</svg>

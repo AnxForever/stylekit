@@ -1,22 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <rect width="1200" height="630" fill="#faf9f7"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Soft rounded shapes with lots of whitespace -->
-  <circle cx="300" cy="160" r="60" fill="#3d4a5c" opacity="0.08"/>
-  <circle cx="500" cy="180" r="90" fill="#d4a5a5" opacity="0.15"/>
-  <rect x="350" y="230" width="100" height="4" rx="2" fill="#3d4a5c" opacity="0.2"/>
-  <!-- Subtle pill shapes -->
-  <rect x="200" y="120" width="60" height="24" rx="12" fill="#d4a5a5" opacity="0.2"/>
-  <rect x="540" y="100" width="80" height="24" rx="12" fill="#3d4a5c" opacity="0.1"/>
-  <!-- Thin line -->
-  <line x1="250" y1="280" x2="550" y2="280" stroke="#3d4a5c" stroke-width="0.5" opacity="0.3"/>
-  <!-- Small circle accents -->
-  <circle cx="400" cy="310" r="4" fill="#d4a5a5" opacity="0.4"/>
-  <circle cx="380" cy="310" r="2" fill="#3d4a5c" opacity="0.2"/>
-  <circle cx="420" cy="310" r="2" fill="#3d4a5c" opacity="0.2"/>
-  <!-- Soft rounded rectangle -->
-  <rect x="330" y="140" width="140" height="80" rx="20" fill="none" stroke="#3d4a5c" stroke-width="1" opacity="0.15"/>
-  <!-- Title -->
-  <text x="400" y="370" text-anchor="middle" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="15" fill="#3d4a5c" opacity="0.6" letter-spacing="4" font-weight="300">Korean Minimal</text>
-  </g>
+  <circle cx="180" cy="140" r="140" fill="#d4a5a5" opacity="0.16"/>
+  <circle cx="1020" cy="490" r="170" fill="#3d4a5c" opacity="0.06"/>
+
+  <!-- Top-left Calm Lookbook Card -->
+  <rect x="64" y="64" width="268" height="202" rx="24" fill="#ffffff" stroke="#3d4a5c" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="88" y="88" width="220" height="84" rx="16" fill="#f3e9e9"/>
+  <circle cx="122" cy="130" r="20" fill="#d4a5a5" opacity="0.65"/>
+  <rect x="156" y="122" width="110" height="10" rx="5" fill="#3d4a5c" opacity="0.65"/>
+  <rect x="88" y="190" width="160" height="12" rx="6" fill="#3d4a5c"/>
+  <rect x="88" y="214" width="118" height="9" rx="4.5" fill="#3d4a5c" opacity="0.35"/>
+  <rect x="88" y="236" width="74" height="14" rx="7" fill="#d4a5a5" opacity="0.5"/>
+
+  <!-- Top-right Soft Pills & Swatches -->
+  <rect x="868" y="64" width="268" height="202" rx="24" fill="#ffffff" stroke="#3d4a5c" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="892" y="92" width="96" height="32" rx="16" fill="#f3e9e9"/>
+  <text x="940" y="113" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#6b4444">Minimal</text>
+  <rect x="1000" y="92" width="110" height="32" rx="16" fill="#eef1f5"/>
+  <text x="1055" y="113" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#3d4a5c">Airy</text>
+  <circle cx="916" cy="166" r="18" fill="#3d4a5c"/>
+  <circle cx="968" cy="166" r="18" fill="#d4a5a5"/>
+  <circle cx="1020" cy="166" r="18" fill="#e5e0db"/>
+  <circle cx="1072" cy="166" r="18" fill="#faf9f7" stroke="#d4cdc6"/>
+  <rect x="892" y="206" width="218" height="36" rx="18" fill="#3d4a5c"/>
+  <text x="1001" y="229" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#ffffff">View Lookbook</text>
+
+  <!-- Bottom-left Buttons -->
+  <rect x="64" y="384" width="268" height="182" rx="24" fill="#ffffff" stroke="#3d4a5c" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="88" y="416" width="220" height="46" rx="23" fill="#3d4a5c"/>
+  <text x="198" y="444" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#ffffff">Explore Collection</text>
+  <rect x="88" y="482" width="220" height="46" rx="23" fill="#faf9f7" stroke="#3d4a5c" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="198" y="510" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#3d4a5c">Saved Notes</text>
+
+  <!-- Bottom-right Soft Search Input -->
+  <rect x="868" y="384" width="268" height="182" rx="24" fill="#ffffff" stroke="#3d4a5c" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="892" y="422" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="12" letter-spacing="2" fill="#3d4a5c" opacity="0.65">SEARCH</text>
+  <rect x="892" y="440" width="220" height="46" rx="23" fill="#faf9f7" stroke="#3d4a5c" stroke-opacity="0.2" stroke-width="1.5"/>
+  <text x="914" y="468" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="14" fill="#3d4a5c" opacity="0.55">Search studio...</text>
+  <circle cx="910" cy="520" r="5" fill="#d4a5a5"/>
+  <circle cx="932" cy="520" r="3" fill="#3d4a5c" opacity="0.3"/>
+  <circle cx="950" cy="520" r="3" fill="#3d4a5c" opacity="0.3"/>
+
+  <!-- Center Title Card -->
+  <rect x="364" y="184" width="472" height="262" rx="32" fill="#ffffff" stroke="#3d4a5c" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="524" y="220" width="152" height="26" rx="13" fill="#f3e9e9"/>
+  <text x="600" y="238" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#6b4444">YEOBAEK · SPACE</text>
+  <text x="600" y="314" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="48" font-weight="300" letter-spacing="2" text-anchor="middle" fill="#2c3747">Korean Minimal</text>
+  <line x1="456" y1="342" x2="744" y2="342" stroke="#3d4a5c" stroke-opacity="0.18"/>
+  <text x="600" y="382" font-family="-apple-system, 'Helvetica Neue', sans-serif" font-size="17" font-weight="400" letter-spacing="2" text-anchor="middle" fill="#5e6a7a">Soft Air · Dusty Rose · Calm Balance</text>
 </svg>

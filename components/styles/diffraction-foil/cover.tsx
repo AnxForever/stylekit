@@ -12,12 +12,52 @@ const lamp = (k: number, size: number, position: number, lx: string, ly: string)
 
 export function DiffractionFoilCover() {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0c0b10] p-5" style={sheet} aria-hidden="true">
-      <div className="absolute inset-3 rounded-md border border-dashed border-white/10" />
-      <div className={`${styles.foil} relative flex aspect-[1.8] w-[74%] max-w-[300px] items-end overflow-hidden rounded-lg p-3 shadow-[0_18px_30px_-18px_rgba(0,0,0,0.9)]`} style={lamp(28, 900, -380, "78%", "8%")}>
-        <span className={`${styles.text} text-3xl font-extrabold tracking-tight`} style={lamp(0, 700, -310, "70%", "0%")}>Lumen</span>
+    <div
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0c0b10] p-3.5 text-[#ececf2]"
+      style={sheet}
+      aria-hidden="true"
+    >
+      {/* Subtle archival specimen frame & top optical spec bar */}
+      <div className="pointer-events-none absolute inset-2 rounded-lg border border-dashed border-white/10" />
+      <div className="relative flex items-center justify-between px-1 font-mono text-[7.5px] uppercase tracking-[0.2em] text-[#a9a8b6]">
+        <span>GRATING · 1500 NM</span>
+        <span className="pr-[52px] text-[#c9c8d4]">NO. 042</span>
       </div>
-      <div className={`${styles.seal} absolute bottom-4 right-5 h-12 w-12`} style={{ "--la": "52deg", "--sc": "#4fd4c0", "--sc2": "#f2c96a" } as CSSProperties} />
+
+      {/* Main collector foil specimen card */}
+      <div className="relative mx-auto my-auto w-full max-w-[248px] rounded-xl border border-white/12 bg-[#141319]/95 p-2.5 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.92)]">
+        <div
+          className={`${styles.foil} relative flex aspect-[2.05] w-full flex-col justify-between overflow-hidden rounded-lg p-2.5`}
+          style={lamp(28, 900, -380, "78%", "8%")}
+        >
+          <div className="flex items-center justify-between font-mono text-[6.5px] tracking-[0.22em] text-[#ececf2]/80">
+            <span>SERIES II</span>
+            <span>HOT-STAMP</span>
+          </div>
+          <span
+            className={`${styles.text} text-[26px] font-extrabold leading-none tracking-tight`}
+            style={lamp(0, 700, -310, "70%", "0%")}
+          >
+            Lumen
+          </span>
+        </div>
+        <div className="mt-2 flex items-center justify-between px-0.5">
+          <div>
+            <p className="text-[10px] font-semibold leading-tight text-[#ececf2]">Diffraction Foil</p>
+            <p className="font-mono text-[7px] text-[#a9a8b6]">CIE 1931 · 380–780 nm</p>
+          </div>
+          <div
+            className={`${styles.seal} h-8 w-8 shrink-0`}
+            style={{ "--la": "52deg", "--sc": "#4fd4c0", "--sc2": "#f2c96a" } as CSSProperties}
+          />
+        </div>
+      </div>
+
+      {/* Bottom grating telemetry strip */}
+      <div className="relative flex items-center justify-between px-1 font-mono text-[7px] text-[#6c6b78]">
+        <span>θ 32° · ORDER m=1</span>
+        <span className="text-[#a9a8b6]">PRISM SILVER</span>
+      </div>
     </div>
   );
 }

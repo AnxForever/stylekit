@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><defs><radialGradient id="glossy1" cx="35%" cy="35%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="40%" stop-color="#87CEEB" stop-opacity="1"/><stop offset="100%" stop-color="#4a90e2" stop-opacity="1"/></radialGradient><radialGradient id="glossy2" cx="40%" cy="40%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/><stop offset="35%" stop-color="#87CEEB" stop-opacity="0.9"/><stop offset="100%" stop-color="#1e90ff" stop-opacity="1"/></radialGradient><radialGradient id="glossy3" cx="30%" cy="30%"><stop offset="0%" stop-color="#ffffff" stop-opacity="1"/><stop offset="50%" stop-color="#87CEEB" stop-opacity="0.7"/><stop offset="100%" stop-color="#6495ed" stop-opacity="1"/></radialGradient><filter id="shadow"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dx="0" dy="3" result="offsetblur"/><feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1200" height="630" fill="#f0f8ff"/><circle cx="900" cy="180" r="140" fill="url(#glossy1)" filter="url(#shadow)" opacity="0.9"/><circle cx="900" cy="180" r="120" fill="url(#glossy1)" opacity="0.3"/><circle cx="300" cy="380" r="100" fill="url(#glossy2)" filter="url(#shadow)" opacity="0.85"/><ellipse cx="280" cy="360" rx="42" ry="35" fill="#ffffff" opacity="0.5"/><circle cx="950" cy="480" r="70" fill="url(#glossy3)" filter="url(#shadow)" opacity="0.8"/><ellipse cx="930" cy="460" rx="30" ry="25" fill="#ffffff" opacity="0.6"/><circle cx="200" cy="150" r="45" fill="url(#glossy2)" filter="url(#shadow)" opacity="0.75"/><circle cx="1100" cy="120" r="35" fill="url(#glossy3)" filter="url(#shadow)" opacity="0.7"/><text x="600" y="320" fill="#0066cc" font-family="Arial, sans-serif" font-size="72" font-weight="bold" letter-spacing="2" text-anchor="middle">FRUTIGER</text><text x="600" y="380" fill="#0099ff" font-family="Arial, sans-serif" font-size="56" font-weight="600" text-anchor="middle">AERO</text><ellipse cx="600" cy="300" rx="250" ry="140" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="fa-sky" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f4ff"/>
+      <stop offset="55%" stop-color="#f0fbff"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="fa-btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="48%" stop-color="#0284c7"/>
+      <stop offset="52%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="fa-orb" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </radialGradient>
+    <radialGradient id="fa-orb-green" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#fa-sky)"/>
+  <!-- Glossy Bubbles Backdrop -->
+  <circle cx="150" cy="120" r="88" fill="url(#fa-orb)" opacity="0.45"/>
+  <circle cx="1050" cy="140" r="105" fill="url(#fa-orb-green)" opacity="0.4"/>
+  <circle cx="1030" cy="510" r="78" fill="url(#fa-orb)" opacity="0.4"/>
+
+  <!-- Top-left Aqua Window Card -->
+  <rect x="64" y="64" width="276" height="202" rx="24" fill="#ffffff" fill-opacity="0.78" stroke="#ffffff" stroke-width="3"/>
+  <rect x="64" y="64" width="276" height="44" rx="24" fill="#bae6fd" fill-opacity="0.75"/>
+  <circle cx="94" cy="86" r="8" fill="#38bdf8"/>
+  <circle cx="118" cy="86" r="8" fill="#4ade80"/>
+  <circle cx="142" cy="86" r="8" fill="#fbbf24"/>
+  <rect x="88" y="130" width="160" height="14" rx="7" fill="#0369a1"/>
+  <rect x="88" y="158" width="218" height="10" rx="5" fill="#0369a1" opacity="0.3"/>
+  <rect x="88" y="200" width="136" height="40" rx="20" fill="url(#fa-btn)"/>
+  <ellipse cx="156" cy="210" rx="54" ry="7" fill="#ffffff" opacity="0.45"/>
+  <text x="156" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">Launch</text>
+
+  <!-- Top-right Glossy Media Controls -->
+  <rect x="860" y="64" width="276" height="202" rx="24" fill="#ffffff" fill-opacity="0.78" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="932" cy="140" r="38" fill="url(#fa-orb-green)"/>
+  <ellipse cx="920" cy="124" rx="18" ry="10" fill="#ffffff" opacity="0.55"/>
+  <rect x="990" y="116" width="118" height="14" rx="7" fill="#065f46"/>
+  <rect x="990" y="142" width="88" height="10" rx="5" fill="#065f46" opacity="0.4"/>
+  <rect x="892" y="206" width="212" height="16" rx="8" fill="#e0f2fe"/>
+  <rect x="892" y="206" width="144" height="16" rx="8" fill="#22c55e"/>
+
+  <!-- Bottom-left Eco Glass Pill Stack -->
+  <rect x="64" y="384" width="276" height="182" rx="24" fill="#ffffff" fill-opacity="0.78" stroke="#ffffff" stroke-width="3"/>
+  <rect x="88" y="414" width="108" height="36" rx="18" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+  <text x="142" y="437" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#15803d">Eco Gloss</text>
+  <rect x="208" y="414" width="108" height="36" rx="18" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+  <text x="262" y="437" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0369a1">Aqua UI</text>
+  <rect x="88" y="476" width="228" height="58" rx="20" fill="#ffffff" stroke="#7dd3fc" stroke-width="2"/>
+  <circle cx="122" cy="505" r="14" fill="url(#fa-orb)"/>
+  <rect x="148" y="499" width="132" height="12" rx="6" fill="#0369a1" opacity="0.45"/>
+
+  <!-- Bottom-right Search Input & Dock -->
+  <rect x="860" y="384" width="276" height="182" rx="24" fill="#ffffff" fill-opacity="0.78" stroke="#ffffff" stroke-width="3"/>
+  <rect x="888" y="414" width="220" height="46" rx="23" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="916" cy="437" r="10" fill="#0284c7" opacity="0.65"/>
+  <rect x="938" y="431" width="110" height="12" rx="6" fill="#0369a1" opacity="0.35"/>
+  <rect x="888" y="484" width="220" height="52" rx="26" fill="#e0f2fe" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="942" cy="510" r="14" fill="url(#fa-orb)"/>
+  <circle cx="998" cy="510" r="14" fill="url(#fa-orb-green)"/>
+  <circle cx="1054" cy="510" r="14" fill="url(#fa-orb)"/>
+
+  <!-- Center Hero Glass Panel -->
+  <rect x="364" y="182" width="472" height="266" rx="34" fill="#ffffff" fill-opacity="0.82" stroke="#ffffff" stroke-width="4"/>
+  <rect x="378" y="192" width="444" height="48" rx="24" fill="#e0f2fe" opacity="0.65"/>
+  <text x="600" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="3" text-anchor="middle" fill="#0284c7">HYDRO GLOSS · 2006 REVIVAL</text>
+  <text x="600" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" text-anchor="middle" fill="#0c4a6e">Frutiger Aero</text>
+  <text x="600" y="352" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#15803d">Specular Shine · Sky &amp; Botanical Green</text>
+  <rect x="492" y="378" width="216" height="40" rx="20" fill="url(#fa-btn)"/>
+  <ellipse cx="600" cy="388" rx="88" ry="7" fill="#ffffff" opacity="0.45"/>
+</svg>

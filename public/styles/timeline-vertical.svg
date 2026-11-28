@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f9fafb" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><path stroke="#1e293b" stroke-width="2" d="M200 25v220"/><circle cx="200" cy="50" r="6" fill="#6366f1"/><rect width="120" height="40" x="60" y="32" fill="#fff" stroke="#e2e8f0" rx="6"/><rect width="60" height="8" x="72" y="42" fill="#1e293b" rx="2"/><rect width="90" height="5" x="72" y="56" fill="#d4d4d8" rx="2"/><path stroke="#e2e8f0" d="M180 50h14"/><circle cx="200" cy="105" r="6" fill="#6366f1"/><rect width="120" height="40" x="220" y="87" fill="#fff" stroke="#e2e8f0" rx="6"/><rect width="60" height="8" x="232" y="97" fill="#1e293b" rx="2"/><rect width="90" height="5" x="232" y="111" fill="#d4d4d8" rx="2"/><path stroke="#e2e8f0" d="M206 105h14"/><circle cx="200" cy="160" r="6" fill="#6366f1"/><rect width="120" height="40" x="60" y="142" fill="#fff" stroke="#e2e8f0" rx="6"/><rect width="60" height="8" x="72" y="152" fill="#1e293b" rx="2"/><rect width="90" height="5" x="72" y="166" fill="#d4d4d8" rx="2"/><path stroke="#e2e8f0" d="M180 160h14"/><circle cx="200" cy="215" r="6" fill="#6366f1"/><rect width="120" height="40" x="220" y="197" fill="#fff" stroke="#e2e8f0" rx="6"/><rect width="60" height="8" x="232" y="207" fill="#1e293b" rx="2"/><rect width="90" height="5" x="232" y="221" fill="#d4d4d8" rx="2"/><path stroke="#e2e8f0" d="M206 215h14"/><circle cx="200" cy="245" r="4" fill="#1e293b"/><text x="200" y="272" fill="#1e293b" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">TIMELINE</text><text x="200" y="290" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Vertical chronological layout</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect width="1080" height="534" x="60" y="48" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" rx="22"/>
+
+  <!-- Top Header -->
+  <text x="108" y="106" fill="#0f172a" font-family="Inter, sans-serif" font-size="24" font-weight="800">Vertical Timeline</text>
+  <rect width="112" height="30" x="976" y="80" fill="#eef2ff" rx="15"/>
+  <text x="1032" y="100" fill="#4f46e5" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2026 LOG</text>
+
+  <!-- Central Vertical Spine -->
+  <line x1="600" y1="128" x2="600" y2="546" stroke="#cbd5e1" stroke-width="4"/>
+
+  <!-- Node 1 (Left) -->
+  <circle cx="600" cy="168" r="14" fill="#4f46e5"/>
+  <circle cx="600" cy="168" r="6" fill="#ffffff"/>
+  <line x1="544" y1="168" x2="586" y2="168" stroke="#cbd5e1" stroke-width="2"/>
+  <rect width="424" height="86" x="120" y="125" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" rx="14"/>
+  <text x="148" y="160" fill="#4f46e5" font-family="monospace" font-size="12" font-weight="700">PHASE 01 // DISCOVERY</text>
+  <text x="148" y="190" fill="#0f172a" font-family="Inter, sans-serif" font-size="18" font-weight="700">System Audit &amp; Architecture</text>
+
+  <!-- Node 2 (Right) -->
+  <circle cx="600" cy="272" r="14" fill="#0ea5e9"/>
+  <circle cx="600" cy="272" r="6" fill="#ffffff"/>
+  <line x1="614" y1="272" x2="656" y2="272" stroke="#cbd5e1" stroke-width="2"/>
+  <rect width="424" height="86" x="656" y="229" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" rx="14"/>
+  <text x="684" y="264" fill="#0284c7" font-family="monospace" font-size="12" font-weight="700">PHASE 02 // DESIGN</text>
+  <text x="684" y="294" fill="#0f172a" font-family="Inter, sans-serif" font-size="18" font-weight="700">Token Calibration &amp; Grids</text>
+
+  <!-- Node 3 (Left) -->
+  <circle cx="600" cy="376" r="14" fill="#10b981"/>
+  <circle cx="600" cy="376" r="6" fill="#ffffff"/>
+  <line x1="544" y1="376" x2="586" y2="376" stroke="#cbd5e1" stroke-width="2"/>
+  <rect width="424" height="86" x="120" y="333" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" rx="14"/>
+  <text x="148" y="368" fill="#059669" font-family="monospace" font-size="12" font-weight="700">PHASE 03 // BUILD</text>
+  <text x="148" y="398" fill="#0f172a" font-family="Inter, sans-serif" font-size="18" font-weight="700">Component Assembly &amp; A11y</text>
+
+  <!-- Node 4 (Right) -->
+  <circle cx="600" cy="480" r="14" fill="#0f172a"/>
+  <circle cx="600" cy="480" r="6" fill="#ffffff"/>
+  <line x1="614" y1="480" x2="656" y2="480" stroke="#cbd5e1" stroke-width="2"/>
+  <rect width="424" height="86" x="656" y="437" fill="#0f172a" rx="14"/>
+  <text x="684" y="472" fill="#818cf8" font-family="monospace" font-size="12" font-weight="700">PHASE 04 // RELEASE</text>
+  <text x="684" y="502" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="700">Production Build Verified</text>
+</svg>

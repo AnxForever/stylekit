@@ -1,1 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f1f5f9" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><rect width="200" height="150" x="120" y="30" fill="#d4d4d8" stroke="#c4c4c8" rx="8"/><rect width="200" height="150" x="105" y="45" fill="#e4e4e7" stroke="#d4d4d8" rx="8"/><rect width="200" height="150" x="90" y="60" fill="#fff" stroke="#e2e8f0" stroke-width="1.5" rx="8"/><rect width="80" height="10" x="108" y="80" fill="#1a1a2e" rx="3"/><rect width="160" height="6" x="108" y="100" fill="#e2e8f0" rx="2"/><rect width="140" height="6" x="108" y="114" fill="#e2e8f0" rx="2"/><rect width="120" height="6" x="108" y="128" fill="#e2e8f0" rx="2"/><rect width="60" height="24" x="108" y="170" fill="#1a1a2e" rx="6"/><text x="138" y="186" fill="#fff" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">Action</text><rect width="200" height="4" x="90" y="208" fill="#000" fill-opacity=".05" rx="2"/><text x="200" y="250" fill="#1a1a2e" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">CARD STACK</text><text x="200" y="268" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Layered depth card layout</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f1f5f9"/>
+
+  <!-- Top-left Stacked Depth Preview -->
+  <rect x="92" y="64" width="248" height="176" rx="18" fill="#cbd5e1"/>
+  <rect x="78" y="78" width="248" height="176" rx="18" fill="#e2e8f0"/>
+  <rect x="64" y="92" width="248" height="176" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="88" y="118" width="132" height="14" rx="7" fill="#1e293b"/>
+  <rect x="88" y="144" width="188" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+  <rect x="88" y="166" width="146" height="10" rx="5" fill="#94a3b8" opacity="0.35"/>
+  <rect x="88" y="204" width="112" height="38" rx="10" fill="#1e293b"/>
+  <text x="144" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">Next Card</text>
+
+  <!-- Top-right Z-Index Layer Indicator -->
+  <rect x="860" y="64" width="276" height="202" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="888" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#475569">Z-INDEX LAYERS</text>
+  <rect x="888" y="120" width="220" height="36" rx="10" fill="#1e293b"/>
+  <text x="908" y="143" font-family="monospace" font-size="13" fill="#ffffff">z-30 · Active Top</text>
+  <rect x="888" y="166" width="220" height="36" rx="10" fill="#e2e8f0"/>
+  <text x="908" y="189" font-family="monospace" font-size="13" fill="#334155">z-20 · Queued -1</text>
+  <rect x="888" y="212" width="220" height="36" rx="10" fill="#f1f5f9"/>
+  <text x="908" y="235" font-family="monospace" font-size="13" fill="#64748b">z-10 · Queued -2</text>
+
+  <!-- Bottom-left Controls -->
+  <rect x="64" y="384" width="276" height="182" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="92" y="416" width="104" height="44" rx="12" fill="#4f46e5"/>
+  <text x="144" y="443" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">Prev</text>
+  <rect x="208" y="416" width="104" height="44" rx="12" fill="#1e293b"/>
+  <text x="260" y="443" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">Next</text>
+  <rect x="92" y="484" width="220" height="50" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="164" cy="509" r="5" fill="#4f46e5"/>
+  <circle cx="188" cy="509" r="5" fill="#cbd5e1"/>
+  <circle cx="212" cy="509" r="5" fill="#cbd5e1"/>
+  <circle cx="236" cy="509" r="5" fill="#cbd5e1"/>
+
+  <!-- Bottom-right Filter Input -->
+  <rect x="860" y="384" width="276" height="182" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="888" y="422" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#475569">DECK FILTER</text>
+  <rect x="888" y="442" width="220" height="46" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="908" y="470" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#64748b">Jump to card #...</text>
+  <rect x="888" y="506" width="132" height="32" rx="16" fill="#eef2ff"/>
+  <text x="954" y="527" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#4338ca">04 / 12 Cards</text>
+
+  <!-- Center Hero Stacked Deck -->
+  <rect x="396" y="156" width="440" height="250" rx="28" fill="#cbd5e1"/>
+  <rect x="380" y="172" width="440" height="250" rx="28" fill="#e2e8f0"/>
+  <rect x="364" y="188" width="440" height="250" rx="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+  <rect x="514" y="220" width="140" height="28" rx="14" fill="#eef2ff"/>
+  <text x="584" y="239" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#4338ca">LAYERED DECK</text>
+  <text x="584" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" text-anchor="middle" fill="#0f172a">Card Stack</text>
+  <text x="584" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" text-anchor="middle" fill="#475569">Elevation · Depth · Swipe Flow</text>
+  <rect x="494" y="384" width="180" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="494" y="384" width="96" height="10" rx="5" fill="#4f46e5"/>
+</svg>

@@ -1,1 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630"><path fill="#1a1c2c" d="M0 0h1200v630H0z"/><path stroke="#ff004d" stroke-width="8" d="M96 96h1008v438H96z"/><path stroke="#fff" stroke-width="4" d="M104 104h992v422H104z"/><path fill="#ff004d" stroke="#fff" stroke-width="4" d="M150 150h200v200H150z"/><path fill="#ff004d" d="M154 154h192v192H154z"/><path fill="#00e436" stroke="#fff" stroke-width="4" d="M380 150h200v200H380z"/><path fill="#00e436" d="M384 154h192v192H384z"/><path fill="#29adff" stroke="#fff" stroke-width="4" d="M610 150h200v200H610z"/><path fill="#29adff" d="M614 154h192v192H614z"/><path fill="#ffec27" stroke="#fff" stroke-width="4" d="M840 150h200v200H840z"/><path fill="#ffec27" d="M844 154h192v192H844z"/><text x="600" y="450" fill="#ffec27" font-family="monospace" font-size="64" font-weight="700" letter-spacing="4" text-anchor="middle">PIXEL ART</text><text x="600" y="500" fill="#29adff" font-family="monospace" font-size="24" letter-spacing="2" text-anchor="middle">8-BIT RETRO STYLE</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#1a1c2c"/>
+  <!-- Outer 8-Bit Frame -->
+  <rect x="28" y="28" width="1144" height="574" stroke="#ff004d" stroke-width="6"/>
+  <rect x="38" y="38" width="1124" height="554" stroke="#ffffff" stroke-width="4"/>
+
+  <!-- Top-left Quest Stats Card -->
+  <rect x="68" y="68" width="268" height="190" fill="#29366f" stroke="#ffffff" stroke-width="4"/>
+  <text x="90" y="102" font-family="monospace" font-size="15" font-weight="700" fill="#ffec27">HP 92/100</text>
+  <rect x="90" y="116" width="220" height="18" fill="#1a1c2c" stroke="#ffffff" stroke-width="2"/>
+  <rect x="94" y="120" width="192" height="10" fill="#00e436"/>
+  <text x="90" y="164" font-family="monospace" font-size="15" font-weight="700" fill="#29adff">MP 64/80</text>
+  <rect x="90" y="178" width="220" height="18" fill="#1a1c2c" stroke="#ffffff" stroke-width="2"/>
+  <rect x="94" y="182" width="150" height="10" fill="#29adff"/>
+  <rect x="90" y="214" width="118" height="28" fill="#ff004d" stroke="#ffffff" stroke-width="2"/>
+  <text x="149" y="233" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">LV. 18</text>
+
+  <!-- Top-right Pixel Inventory Grid -->
+  <rect x="864" y="68" width="268" height="190" fill="#29366f" stroke="#ffffff" stroke-width="4"/>
+  <text x="886" y="102" font-family="monospace" font-size="14" font-weight="700" fill="#ffffff">INVENTORY</text>
+  <rect x="886" y="118" width="48" height="48" fill="#ff004d" stroke="#ffffff" stroke-width="3"/>
+  <rect x="946" y="118" width="48" height="48" fill="#00e436" stroke="#ffffff" stroke-width="3"/>
+  <rect x="1006" y="118" width="48" height="48" fill="#29adff" stroke="#ffffff" stroke-width="3"/>
+  <rect x="1066" y="118" width="48" height="48" fill="#ffec27" stroke="#ffffff" stroke-width="3"/>
+  <rect x="886" y="186" width="228" height="48" fill="#1a1c2c" stroke="#ffffff" stroke-width="3"/>
+  <text x="1000" y="216" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#00e436">+500 EXP</text>
+
+  <!-- Bottom-left Arcade Buttons -->
+  <rect x="68" y="382" width="268" height="180" fill="#29366f" stroke="#ffffff" stroke-width="4"/>
+  <rect x="92" y="410" width="220" height="52" fill="#00e436" stroke="#ffffff" stroke-width="4"/>
+  <text x="202" y="442" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#1a1c2c">START GAME</text>
+  <rect x="92" y="482" width="104" height="50" fill="#ff004d" stroke="#ffffff" stroke-width="4"/>
+  <text x="144" y="513" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">ATK</text>
+  <rect x="208" y="482" width="104" height="50" fill="#29adff" stroke="#ffffff" stroke-width="4"/>
+  <text x="260" y="513" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#1a1c2c">ITEM</text>
+
+  <!-- Bottom-right Dialog Prompt -->
+  <rect x="864" y="382" width="268" height="180" fill="#29366f" stroke="#ffffff" stroke-width="4"/>
+  <text x="886" y="416" font-family="monospace" font-size="13" font-weight="700" fill="#ffec27">ENTER PLAYER NAME</text>
+  <rect x="886" y="434" width="224" height="48" fill="#1a1c2c" stroke="#29adff" stroke-width="3"/>
+  <text x="904" y="464" font-family="monospace" font-size="16" fill="#ffffff">HERO_01_</text>
+  <rect x="886" y="498" width="224" height="40" fill="#1a1c2c" stroke="#ffffff" stroke-width="2"/>
+  <text x="998" y="523" font-family="monospace" font-size="13" text-anchor="middle" fill="#c2c3c7">PRESS A TO CONTINUE</text>
+
+  <!-- Center Hero Frame -->
+  <rect x="366" y="182" width="468" height="266" fill="#1a1c2c" stroke="#ffec27" stroke-width="6"/>
+  <rect x="376" y="192" width="448" height="246" stroke="#ffffff" stroke-width="3"/>
+  <rect x="498" y="218" width="204" height="30" fill="#ff004d"/>
+  <text x="600" y="238" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">8-BIT RETRO SYSTEM</text>
+  <text x="600" y="318" font-family="monospace" font-size="60" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffec27">PIXEL ART</text>
+  <text x="600" y="366" font-family="monospace" font-size="20" letter-spacing="3" text-anchor="middle" fill="#29adff">CRISP GRID · STEPPED MOTION</text>
+  <rect x="480" y="394" width="48" height="14" fill="#ff004d"/>
+  <rect x="544" y="394" width="48" height="14" fill="#00e436"/>
+  <rect x="608" y="394" width="48" height="14" fill="#29adff"/>
+  <rect x="672" y="394" width="48" height="14" fill="#ffec27"/>
+</svg>

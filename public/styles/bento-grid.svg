@@ -1,1 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#f9fafb" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><rect width="150" height="110" x="30" y="30" fill="#18181b" rx="8"/><rect width="85" height="50" x="185" y="30" fill="#18181b" rx="8"/><rect width="95" height="110" x="275" y="30" fill="#18181b" rx="8"/><rect width="85" height="55" x="185" y="85" fill="#27272a" rx="8"/><rect width="85" height="90" x="30" y="145" fill="#27272a" rx="8"/><rect width="150" height="90" x="120" y="145" fill="#18181b" rx="8"/><rect width="95" height="40" x="275" y="145" fill="#3f3f46" rx="8"/><rect width="95" height="45" x="275" y="190" fill="#18181b" rx="8"/><rect width="60" height="8" x="42" y="50" fill="#fff" fill-opacity=".3" rx="2"/><rect width="90" height="6" x="42" y="65" fill="#fff" fill-opacity=".12" rx="2"/><rect width="75" height="6" x="42" y="78" fill="#fff" fill-opacity=".12" rx="2"/><circle cx="310" cy="210" r="5" fill="#6366f1"/><text x="200" y="270" fill="#18181b" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">BENTO GRID</text><text x="200" y="288" fill="#9ca3af" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">Irregular multi-size grid layout</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect width="1116" height="546" x="42" y="42" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" rx="24"/>
+
+  <!-- Top Bar -->
+  <rect width="120" height="16" x="78" y="76" fill="#0f172a" rx="8"/>
+  <rect width="74" height="10" x="214" y="79" fill="#cbd5e1" rx="5"/>
+  <rect width="74" height="10" x="302" y="79" fill="#cbd5e1" rx="5"/>
+  <rect width="108" height="34" x="1014" y="67" fill="#0f172a" rx="17"/>
+  <text x="1068" y="89" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">BENTO UI</text>
+
+  <!-- Left Large Hero Card -->
+  <rect width="460" height="236" x="78" y="124" fill="#18181b" rx="20"/>
+  <rect width="92" height="24" x="108" y="152" fill="#4f46e5" rx="12"/>
+  <text x="154" y="168" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">FEATURED</text>
+  <text x="108" y="216" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800">Bento Grid</text>
+  <text x="108" y="246" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="15">Modular asymmetric cards for clarity</text>
+  <!-- Sparkline inside Hero -->
+  <path stroke="#818cf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M108 320 L176 296 L236 308 L306 270 L376 284 L444 252 L506 264"/>
+  <circle cx="444" cy="252" r="6" fill="#a5b4fc"/>
+  <circle cx="506" cy="264" r="6" fill="#38bdf8"/>
+
+  <!-- Middle Top Metric Card -->
+  <rect width="268" height="110" x="558" y="124" fill="#18181b" rx="18"/>
+  <text x="582" y="160" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">COMPONENTS</text>
+  <text x="582" y="206" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800">24 Tiles</text>
+  <circle cx="786" cy="176" r="18" fill="#312e81"/>
+  <circle cx="786" cy="176" r="7" fill="#6366f1"/>
+
+  <!-- Middle Second Accent Card -->
+  <rect width="268" height="110" x="558" y="250" fill="#4f46e5" rx="18"/>
+  <text x="582" y="286" fill="#e0e7ff" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">GRID RATIO</text>
+  <text x="582" y="332" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800">12 Cols</text>
+
+  <!-- Right Tall Card -->
+  <rect width="276" height="236" x="846" y="124" fill="#27272a" rx="20"/>
+  <circle cx="894" cy="172" r="22" fill="#3f3f46"/>
+  <circle cx="894" cy="172" r="9" fill="#22c55e"/>
+  <text x="932" y="168" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Live Status</text>
+  <text x="932" y="190" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="13">Synced layout tokens</text>
+  <rect width="220" height="14" x="874" y="232" fill="#3f3f46" rx="7"/>
+  <rect width="164" height="14" x="874" y="232" fill="#38bdf8" rx="7"/>
+  <rect width="220" height="14" x="874" y="264" fill="#3f3f46" rx="7"/>
+  <rect width="128" height="14" x="874" y="264" fill="#a855f7" rx="7"/>
+  <rect width="220" height="14" x="874" y="296" fill="#3f3f46" rx="7"/>
+  <rect width="192" height="14" x="874" y="296" fill="#22c55e" rx="7"/>
+
+  <!-- Bottom Left Square Card -->
+  <rect width="222" height="176" x="78" y="380" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="2" rx="20"/>
+  <circle cx="122" cy="432" r="18" fill="#0f172a"/>
+  <circle cx="150" cy="432" r="18" fill="#4f46e5" stroke="#f1f5f9" stroke-width="3"/>
+  <circle cx="178" cy="432" r="18" fill="#0ea5e9" stroke="#f1f5f9" stroke-width="3"/>
+  <text x="104" y="492" fill="#0f172a" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Team Pods</text>
+  <text x="104" y="518" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="13">Compact card grouping</text>
+
+  <!-- Bottom Wide Card -->
+  <rect width="414" height="176" x="320" y="380" fill="#0f172a" rx="20"/>
+  <rect width="74" height="74" x="352" y="430" fill="#1e293b" rx="14"/>
+  <rect width="74" height="74" x="442" y="430" fill="#312e81" rx="14"/>
+  <rect width="74" height="74" x="532" y="430" fill="#1e293b" rx="14"/>
+  <rect width="74" height="74" x="622" y="430" fill="#0f766e" rx="14"/>
+  <text x="352" y="414" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">MULTI-SIZE GALLERY CELLS</text>
+
+  <!-- Bottom Right Dual Stacked Cards -->
+  <rect width="368" height="80" x="754" y="380" fill="#e2e8f0" rx="16"/>
+  <rect width="120" height="14" x="782" y="406" fill="#0f172a" rx="7"/>
+  <rect width="190" height="10" x="782" y="430" fill="#64748b" rx="5"/>
+  <circle cx="1082" cy="420" r="14" fill="#4f46e5"/>
+
+  <rect width="368" height="80" x="754" y="476" fill="#18181b" rx="16"/>
+  <rect width="140" height="14" x="782" y="502" fill="#ffffff" rx="7"/>
+  <rect width="200" height="10" x="782" y="526" fill="#71717a" rx="5"/>
+  <circle cx="1082" cy="516" r="14" fill="#22c55e"/>
+</svg>
