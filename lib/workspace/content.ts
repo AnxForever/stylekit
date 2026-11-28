@@ -84,9 +84,10 @@ function normalizeListValue(fieldId: string, value: string): { ok: true; value: 
     if (UNSAFE_PATTERN.test(item)) return fail(`字段 ${fieldId} 含有不允许的字符。`);
     if (NUMERIC_LIST_FIELD_IDS.has(fieldId)) {
       if (!NUMERIC_ITEM_PATTERN.test(item)) return fail(`字段 ${fieldId} 只能包含数字。`);
+    } else {
+      if (seen.has(item)) return fail(`字段 ${fieldId} 不能包含重复条目。`);
+      seen.add(item);
     }
-    if (seen.has(item)) return fail(`字段 ${fieldId} 不能包含重复条目。`);
-    seen.add(item);
   }
   return { ok: true, value: items.join(", ") };
 }
@@ -172,10 +173,15 @@ export function normalizeWorkspaceContent(templateType: TemplateType, input: unk
     }
   }
 
-  const navItems = content.sidebar?.navItems;
-  const activeItem = content.sidebar?.activeItem;
-  if (navItems && activeItem && !splitList(navItems).includes(activeItem.trim())) {
-    return fail("当前激活项必须是导航项之一。");
+  if (content.sidebar) {
+    const sidebarDefaults = Object.fromEntries(
+      (template.sections.find((section) => section.id === "sidebar")?.fields ?? [])
+        .map((field) => [field.id, field.defaultValue])
+    );
+    const sidebar = { ...sidebarDefaults, ...content.sidebar };
+    if (sidebar.navItems && sidebar.activeItem && !splitList(sidebar.navItems).includes(sidebar.activeItem.trim())) {
+      return fail("当前激活项必须是导航项之一。");
+    }
   }
 
   return { ok: true, content, fieldCount: summary.length, summary };

@@ -6,7 +6,6 @@ import { parseJsonBodyWithLimit } from "@/lib/security/json-body";
 import {
   checkRateLimit,
   createRateLimitHeaders,
-  getRequestClientKey,
 } from "@/lib/security/rate-limit";
 import { verifyTrustedOrigin } from "@/lib/security/request-origin";
 import { normalizeWorkspaceContent } from "@/lib/workspace/content";
@@ -69,7 +68,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ pro
 
   const rateLimit = checkRateLimit({
     namespace: "workspace-content",
-    key: getRequestClientKey(request),
+    key: user.id,
     limit: 10,
     windowMs: 60 * 60 * 1000,
   });

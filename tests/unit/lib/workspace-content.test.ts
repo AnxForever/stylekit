@@ -92,6 +92,29 @@ describe("normalizeWorkspaceContent", () => {
     });
   });
 
+  it("preserves repeated numeric values and their positions", () => {
+    const result = normalizeWorkspaceContent("dashboard", {
+      charts: {
+        chartLabels: "Q1, Q2, Q3, Q4",
+        primarySeriesValues: "0, 0, 40, 40",
+        secondarySeriesValues: "50，50，50，50",
+      },
+    });
+    expect(result).toMatchObject({ ok: true, content: { charts: {
+      primarySeriesValues: "0, 0, 40, 40", secondarySeriesValues: "50, 50, 50, 50",
+    } } });
+  });
+
+  it.each([
+    { sidebar: { navItems: "概览, 概览" } },
+    { table: { columns: "名称, 名称" } },
+    { charts: { chartLabels: "Q1, Q1", primarySeriesValues: "10, 10", secondarySeriesValues: "20, 20" } },
+  ])("still rejects repeated non-numeric list entries %j", (input) => {
+    expect(normalizeWorkspaceContent("dashboard", input)).toMatchObject({
+      ok: false, error: expect.stringContaining("重复条目"),
+    });
+  });
+
   it("rejects non-numeric series values", () => {
     const input = fixture();
     input.charts.primarySeriesValues = "42, 48, 很多, 57, 66, 74";
@@ -106,6 +129,26 @@ describe("normalizeWorkspaceContent", () => {
     expect(normalizeWorkspaceContent("dashboard", input)).toMatchObject({
       ok: false,
       error: expect.stringContaining("激活项"),
+    });
+  });
+
+  it.each([
+    { activeItem: "不存在" },
+    { navItems: "收入, 风险" },
+  ])("checks a partial sidebar override against defaults %j", (sidebar) => {
+    expect(normalizeWorkspaceContent("dashboard", { sidebar })).toMatchObject({
+      ok: false, error: expect.stringContaining("激活项"),
+    });
+  });
+
+  it.each([
+    { activeItem: "设置" },
+    { navItems: "概览, 风险" },
+    { navItems: "收入, 风险", activeItem: "收入" },
+    { appName: "收入控制台" },
+  ])("accepts compatible partial sidebar overrides without storing defaults %j", (sidebar) => {
+    expect(normalizeWorkspaceContent("dashboard", { sidebar })).toMatchObject({
+      ok: true, content: { sidebar }, fieldCount: Object.keys(sidebar).length,
     });
   });
 

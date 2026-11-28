@@ -89,6 +89,8 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
   const reconciliationRequiredRef = useRef(false);
   const writeGateRef = useRef(createWorkspaceWriteGate());
   const previewRequestIdRef = useRef(0);
+  const contentRequestIdRef = useRef(0);
+  const contentControllerRef = useRef<AbortController | null>(null);
 
   const load = useCallback(async (options: LoadOptions = {}) => {
     loadControllerRef.current?.abort();
@@ -213,11 +215,14 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
     setLoading(true);
     setMessage(null);
     setError(null);
+    setContentBusy(false);
     void load({ applyServerDraft: true, draftVersionAtStart: draftVersionRef.current });
     return () => {
       mountedRef.current = false;
       loadRequestIdRef.current += 1;
       loadControllerRef.current?.abort();
+      contentRequestIdRef.current += 1;
+      contentControllerRef.current?.abort();
     };
   }, [load, projectId]);
 
@@ -434,17 +439,39 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
     }
   }
 
+  function clearContent() {
+    contentRequestIdRef.current += 1;
+    contentControllerRef.current?.abort();
+    contentControllerRef.current = null;
+    setContentBusy(false);
+    setContentDraft({});
+    setContentSummary(null);
+    setContentNote(null);
+    markDraftChanged();
+    setMessage("已清空草稿文案，保存新版本后生效。");
+  }
+
   async function fillContent() {
     if (contentBusy) return;
+    const requestId = ++contentRequestIdRef.current;
+    const requestedProjectId = projectId;
+    const controller = new AbortController();
+    contentControllerRef.current = controller;
+    const isCurrent = () =>
+      mountedRef.current &&
+      !controller.signal.aborted &&
+      contentRequestIdRef.current === requestId &&
+      projectIdRef.current === requestedProjectId;
     setContentBusy(true);
     setMessage(null);
     setError(null);
     try {
       const request = async (mode: "live" | "replay") => {
-        const response = await fetch("/api/workspace/projects/" + projectId + "/content", {
+        const response = await fetch("/api/workspace/projects/" + requestedProjectId + "/content", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode }),
+          signal: controller.signal,
         });
         const payload = await readWorkspaceResponse<{
           content?: unknown;
@@ -460,6 +487,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
       try {
         payload = await request("live");
       } catch (liveError) {
+        if (!isCurrent()) return;
         // Without a configured model key the route answers 503; the fixture
         // keeps the feature demonstrable instead of dead.
         if (
@@ -473,6 +501,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
           throw liveError;
         }
       }
+      if (!isCurrent()) return;
       const content = payload.content;
       if (!content || typeof content !== "object" || Array.isArray(content)) {
         throw new WorkspaceRequestError("文案结果不完整。", {
@@ -490,9 +519,12 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
         "，预览已更新；保存新版本后写入版本历史。"
       );
     } catch (contentError) {
-      setError(workspaceTransportError(contentError, "界面文案生成失败").message);
+      if (isCurrent()) setError(workspaceTransportError(contentError, "界面文案生成失败").message);
     } finally {
-      setContentBusy(false);
+      if (isCurrent()) {
+        contentControllerRef.current = null;
+        setContentBusy(false);
+      }
     }
   }
 
@@ -617,13 +649,13 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
           {!project.selected_style_slug && !selectedStyleSlug ? (
             <p className="px-4 py-10 text-center text-sm text-muted">选择一个风格后，这里会渲染真实界面。</p>
           ) : (
-            <div className="flex justify-center overflow-x-auto bg-neutral-100 p-4">
+            <div role="region" aria-label="界面预览滚动区域" tabIndex={0} className="flex overflow-x-auto bg-neutral-100 p-4">
               <iframe
                 title="项目界面预览"
                 data-testid="workspace-preview"
                 sandbox=""
                 srcDoc={preview?.html ?? ""}
-                className={`h-[520px] border border-border bg-white ${previewDevices.find((device) => device.key === previewDevice)?.className ?? "w-full"}`}
+                className={`mx-auto h-[520px] shrink-0 border border-border bg-white ${previewDevices.find((device) => device.key === previewDevice)?.className ?? "w-full"}`}
               />
             </div>
           )}
@@ -659,7 +691,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
               }}
             />
             <section className="border border-border p-5"><h2 className="font-medium">风格参考</h2>{selectedStyleSlug ? <><p className="mt-2 text-sm text-muted">项目引用原风格，不复制或修改 Showcase。</p><Link className="mt-4 inline-block text-sm underline underline-offset-4" href={`/styles/${selectedStyleSlug}`}>查看风格详情</Link><br/><Link className="mt-2 inline-block text-sm underline underline-offset-4" href={`/styles/${selectedStyleSlug}/showcase`}>查看原 Showcase</Link></> : <p className="mt-2 text-sm text-muted">保存前可以选择一个现有风格方向。</p>}</section>
-            <section className="border border-border p-5"><h2 className="font-medium">界面文案</h2><p className="mt-2 text-sm text-muted">AI 按项目说明撰写各区块的标题、指标、列名和图表数据，结果随版本快照保存并进入生成的工程。</p><button type="button" onClick={() => void fillContent()} disabled={contentBusy || project.status === "archived" || project.project_type !== "dashboard"} className="mt-4 min-h-11 w-full border border-foreground px-3 text-sm font-medium disabled:opacity-40">{contentBusy ? "正在撰写…" : "AI 填充内容"}</button>{project.project_type !== "dashboard" ? <p className="mt-2 text-xs text-amber-700">当前只有数据后台模板可以填写界面文案。</p> : null}<p className="mt-2 text-xs text-muted">{countContent(contentDraft) > 0 ? "已填写 " + countContent(contentDraft) + " 项" + (preview?.unsavedContent ? "，尚未保存" : "") : "尚未填写自定义文案，生成时使用模板默认值。"}</p>{contentNote ? <p data-testid="workspace-content-note" className="mt-2 text-xs text-muted">{contentNote}</p> : null}{contentSummary && contentSummary.length > 0 ? <details data-testid="workspace-content-summary" className="mt-3 text-sm"><summary className="cursor-pointer text-xs underline">查看 AI 文案（{contentSummary.length} 项）</summary><ul className="mt-2 grid gap-1.5 text-xs">{contentSummary.map((entry) => <li key={entry.sectionId + "-" + entry.fieldId}><span className="text-muted">{entry.sectionName} · {entry.label}：</span>{entry.value}</li>)}</ul></details> : null}{countContent(contentDraft) > 0 ? <button type="button" onClick={() => { setContentDraft({}); setContentSummary(null); setContentNote(null); markDraftChanged(); setMessage("已清空草稿文案，保存新版本后生效。"); }} className="mt-3 text-xs underline">清空文案</button> : null}</section>
+            <section className="border border-border p-5"><h2 className="font-medium">界面文案</h2><p className="mt-2 text-sm text-muted">AI 按项目说明撰写各区块的标题、指标、列名和图表数据，结果随版本快照保存并进入生成的工程。</p><button type="button" onClick={() => void fillContent()} disabled={contentBusy || project.status === "archived" || project.project_type !== "dashboard"} className="mt-4 min-h-11 w-full border border-foreground px-3 text-sm font-medium disabled:opacity-40">{contentBusy ? "正在撰写…" : "AI 填充内容"}</button>{project.project_type !== "dashboard" ? <p className="mt-2 text-xs text-amber-700">当前只有数据后台模板可以填写界面文案。</p> : null}<p className="mt-2 text-xs text-muted">{countContent(contentDraft) > 0 ? "已填写 " + countContent(contentDraft) + " 项" + (preview?.unsavedContent ? "，尚未保存" : "") : "尚未填写自定义文案，生成时使用模板默认值。"}</p>{contentNote ? <p data-testid="workspace-content-note" className="mt-2 text-xs text-muted">{contentNote}</p> : null}{contentSummary && contentSummary.length > 0 ? <details data-testid="workspace-content-summary" className="mt-3 text-sm"><summary className="cursor-pointer text-xs underline">查看 AI 文案（{contentSummary.length} 项）</summary><ul className="mt-2 grid gap-1.5 text-xs">{contentSummary.map((entry) => <li key={entry.sectionId + "-" + entry.fieldId}><span className="text-muted">{entry.sectionName} · {entry.label}：</span>{entry.value}</li>)}</ul></details> : null}{countContent(contentDraft) > 0 ? <button type="button" onClick={clearContent} className="mt-3 text-xs underline">清空文案</button> : null}</section>
             <section className="border border-border p-5"><h2 className="font-medium">真实生成</h2><p className="mt-2 text-sm text-muted">当前仅开放通过干净生产构建的 Next.js 数据后台与 4 个专用风格。</p><button type="button" onClick={() => void generate()} disabled={!canGenerate || writeBusy || remoteConflict || reconciliationRequired || project.current_revision_number === 0} className="mt-4 min-h-11 w-full border border-foreground px-3 text-sm font-medium disabled:opacity-40">{currentWrite?.kind === "generate" ? "正在生成…" : "生成 Next.js 工程"}</button>{!canGenerate ? <p className="mt-2 text-xs text-amber-700">当前项目类型或风格尚未通过工程验证，不会降级生成。</p> : null}{draftDirty ? <p className="mt-2 text-xs text-amber-700">生成使用已保存的版本内容；界面文案请先保存新版本。</p> : null}{project.current_revision_number === 0 ? <p className="mt-2 text-xs text-muted">请先保存第一个项目版本。</p> : null}</section>
             <section className="border border-border p-5"><h2 className="font-medium">版本历史</h2>{revisions.length === 0 ? <p className="mt-2 text-sm text-muted">保存后会生成第一个不可变版本。</p> : <ol className="mt-3 grid gap-3">{revisions.map((revision) => <li key={revision.id} className="border-t border-border pt-3"><div className="flex justify-between text-sm"><strong>v{revision.revision_number}</strong><span className="text-muted">{new Date(revision.created_at).toLocaleString("zh-CN")}</span></div><p className="mt-1 text-xs text-muted">{revision.change_summary || sourceLabel(revision.source)}</p><div className="mt-2 flex gap-3"><button type="button" className="text-xs underline disabled:opacity-40" disabled={writeBusy || remoteConflict || reconciliationRequired || revision.revision_number === project.current_revision_number} onClick={() => void restore(revision.revision_number)}>{currentWrite?.kind === "restore" ? "恢复中…" : "恢复为新版本"}</button>{revision.source === "generation" ? <button type="button" className="text-xs underline disabled:opacity-40" disabled={writeBusy || remoteConflict || reconciliationRequired} onClick={() => void createExport(revision.revision_number)}>{currentWrite?.kind === "export" ? "导出中…" : "创建并下载 ZIP"}</button> : null}</div></li>)}</ol>}</section>
             <section className="border border-border p-5"><h2 className="font-medium">导出记录</h2>{exports.length === 0 ? <p className="mt-2 text-sm text-muted">生成版本后才能创建可追溯导出。</p> : <ol className="mt-3 grid gap-3">{exports.map((item) => <li key={item.id} className="border-t border-border pt-3 text-xs"><div className="flex justify-between"><strong>v{item.revision_number} · {item.file_count} 文件</strong><span>{item.status}</span></div><code className="mt-1 block break-all text-muted">{item.artifact_sha256}</code><a className="mt-2 inline-block underline" href={`/api/workspace/exports/${item.id}/download`}>重新下载并校验</a></li>)}</ol>}</section>

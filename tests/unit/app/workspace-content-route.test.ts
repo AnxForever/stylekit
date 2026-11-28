@@ -16,7 +16,6 @@ vi.mock("@/lib/security/json-body", () => ({
 vi.mock("@/lib/security/rate-limit", () => ({
   checkRateLimit: vi.fn(),
   createRateLimitHeaders: vi.fn(() => ({ "retry-after": "60" })),
-  getRequestClientKey: vi.fn(() => "client-key"),
 }));
 
 import { POST as requestContent } from "@/app/api/workspace/projects/[projectId]/content/route";
@@ -55,8 +54,7 @@ function authenticated(row: Record<string, unknown> | null) {
   return { from, maybeSingle };
 }
 
-const originalApiKey = process.env.DASHSCOPE_API_KEY;
-const originalProvider = process.env.STYLE_ADVISOR_PROVIDER;
+const FAKE_API_KEY = "test-key";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -69,16 +67,13 @@ beforeEach(() => {
     resetAt: Date.now() + 60_000,
     retryAfterSec: 60,
   });
-  delete process.env.DASHSCOPE_API_KEY;
-  process.env.STYLE_ADVISOR_PROVIDER = "dashscope";
+  vi.stubEnv("DASHSCOPE_API_KEY", undefined);
+  vi.stubEnv("STYLE_ADVISOR_PROVIDER", "dashscope");
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  if (originalApiKey === undefined) delete process.env.DASHSCOPE_API_KEY;
-  else process.env.DASHSCOPE_API_KEY = originalApiKey;
-  if (originalProvider === undefined) delete process.env.STYLE_ADVISOR_PROVIDER;
-  else process.env.STYLE_ADVISOR_PROVIDER = originalProvider;
+  vi.unstubAllEnvs();
 });
 
 describe("/api/workspace/projects/[projectId]/content", () => {
@@ -100,6 +95,7 @@ describe("/api/workspace/projects/[projectId]/content", () => {
 
     expect(response.status).toBe(401);
     expect(from).not.toHaveBeenCalled();
+    expect(checkRateLimit).not.toHaveBeenCalled();
   });
 
   it("rate limits before reading the project", async () => {
@@ -116,6 +112,31 @@ describe("/api/workspace/projects/[projectId]/content", () => {
 
     expect(response.status).toBe(429);
     expect(from).not.toHaveBeenCalled();
+  });
+
+  it("keys the quota by authenticated user even behind the same proxy", async () => {
+    authenticated(ROW);
+    expect((await requestContent(request(), context)).status).toBe(200);
+    vi.mocked(getServerUser).mockResolvedValue({ id: "user-b" } as never);
+    expect((await requestContent(request(), context)).status).toBe(200);
+    expect(checkRateLimit).toHaveBeenNthCalledWith(1, {
+      namespace: "workspace-content", key: "user-a", limit: 10, windowMs: 60 * 60 * 1000,
+    });
+    expect(checkRateLimit).toHaveBeenNthCalledWith(2, {
+      namespace: "workspace-content", key: "user-b", limit: 10, windowMs: 60 * 60 * 1000,
+    });
+  });
+
+  it("does not let an authenticated user change quota by spoofing forwarded IP", async () => {
+    authenticated(ROW);
+    const first = request();
+    first.headers.set("x-forwarded-for", "192.0.2.1");
+    const second = request();
+    second.headers.set("x-forwarded-for", "192.0.2.2");
+    await requestContent(first, context);
+    await requestContent(second, context);
+    expect(vi.mocked(checkRateLimit).mock.calls.map(([options]) => options.key))
+      .toEqual(["user-a", "user-a"]);
   });
 
   it("returns 404 when the project is gone", async () => {
@@ -172,7 +193,7 @@ describe("/api/workspace/projects/[projectId]/content", () => {
   });
 
   it("rejects model copy that names a field the template does not have", async () => {
-    process.env.DASHSCOPE_API_KEY = "test-key";
+    vi.stubEnv("DASHSCOPE_API_KEY", FAKE_API_KEY);
     vi.mocked(parseJsonBodyWithLimit).mockResolvedValue({ ok: true, data: { mode: "live" } });
     vi.stubGlobal(
       "fetch",

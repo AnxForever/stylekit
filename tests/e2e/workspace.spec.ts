@@ -176,7 +176,18 @@ test.describe("StyleKit authenticated workspace", () => {
     await expect(widths.getByRole("button", { name: "桌面" })).toHaveAttribute("aria-pressed", "true");
     await widths.getByRole("button", { name: "手机" }).click();
     await expect(widths.getByRole("button", { name: "手机" })).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(async () => (await preview.boundingBox())?.width ?? 0).toBeLessThan(420);
+    await expect.poll(async () => (await preview.boundingBox())?.width ?? 0).toBe(390);
+    await page.setViewportSize({ width: 500, height: 800 });
+    await widths.getByRole("button", { name: "平板" }).click();
+    await expect.poll(async () => (await preview.boundingBox())?.width ?? 0).toBe(768);
+    const scrollRegion = page.getByRole("region", { name: "界面预览滚动区域" });
+    expect(await scrollRegion.evaluate((element) => {
+      const iframe = element.querySelector("iframe")!;
+      return iframe.getBoundingClientRect().left >= element.getBoundingClientRect().left;
+    })).toBe(true);
+    expect(await scrollRegion.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+    await widths.getByRole("button", { name: "桌面" }).click();
+    await expect.poll(async () => (await preview.boundingBox())?.width ?? 0).toBeLessThan(500);
   });
 
   test("writes AI copy into the preview and the saved revision snapshot", async ({ page }) => {
