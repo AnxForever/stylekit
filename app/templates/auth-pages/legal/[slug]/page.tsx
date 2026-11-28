@@ -10,7 +10,6 @@ import {
   getLegalDocument,
 } from "../../_data";
 
-export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return LEGAL_DOCUMENTS.map((document) => ({ slug: document.slug }));

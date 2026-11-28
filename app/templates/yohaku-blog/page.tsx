@@ -3,7 +3,6 @@ import Link from "next/link";
 import { TemplateChrome } from "./_components/template-chrome";
 import { POSTS, TEMPLATE_BASE_PATH, THOUGHTS, formatDate } from "./_data";
 
-export const dynamic = "force-static";
 
 export default function YohakuBlogHomePage() {
   const recentPosts = POSTS.slice(0, 3);

@@ -1,6 +1,5 @@
 "use client";
 
-export const dynamic = "force-static";
 
 import Image from "next/image";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";

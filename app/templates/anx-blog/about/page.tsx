@@ -4,7 +4,6 @@ import { ArrowRight, Github, Mail, Send } from "lucide-react";
 import { TemplateChrome } from "../_components/template-chrome";
 import { BLOG_SITE, SKILLS } from "../_data";
 
-export const dynamic = "force-static";
 
 export default function AnxAboutPage() {
   return (

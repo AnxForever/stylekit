@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TemplateChrome } from "../../_components/template-chrome";
 import { POST_ITEMS, getPost } from "../../_data";
 
-export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return POST_ITEMS.map((post) => ({ slug: post.slug }));

@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TemplateChrome } from "../../_components/template-chrome";
 import { LAB_ITEMS, getLabItem } from "../../_data";
 
-export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return LAB_ITEMS.map((item) => ({ slug: item.slug }));

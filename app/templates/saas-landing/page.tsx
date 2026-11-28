@@ -1,4 +1,3 @@
-export const dynamic = "force-static";
 
 import Link from "next/link";
 import { Activity, ArrowRight, ArrowUpRight } from "lucide-react";

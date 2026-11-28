@@ -5,7 +5,6 @@ import { NotificationsSection } from "./_components/notifications-section";
 import { ProfileSection } from "./_components/profile-section";
 import { SecuritySection } from "./_components/security-section";
 
-export const dynamic = "force-static";
 
 export default function SettingsPageTemplate() {
   return (

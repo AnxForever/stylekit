@@ -1,6 +1,5 @@
 "use client";
 
-export const dynamic = "force-static";
 
 import { useState } from "react";
 import Link from "next/link";

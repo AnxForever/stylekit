@@ -3,11 +3,18 @@
 # The approved-preview baselines are content-addressed: every value is a
 # sha256 digest of a preview source. A digest next to a path that happens to
 # contain "key" (launch-keynote.tsx) trips the generic-api-key rule even
-# though nothing is secret. Allowlist the file by path instead of weakening
-# the rule globally.
+# though nothing is secret. Only this verified digest in this exact file is
+# exempt; other fields and rules remain scanned. Rule-level allowlists are
+# supported by the action's Gitleaks 8.24.3 (global [[allowlists]] is not).
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Approved preview baseline pins sha256 digests by design"
-paths = ['''tests/visual/approved-preview-source-baseline\.json$''']
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Verified launch-keynote source digest in approved preview baseline"
+condition = "AND"
+paths = ['''^tests/visual/approved-preview-source-baseline\.json$''']
+regexTarget = "secret"
+regexes = ['''^f973917647b89f0eb66b80acc09f8c65d78040954b139289a224a00c8a4defde$''']

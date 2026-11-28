@@ -10,7 +10,6 @@ import {
   recipesHref,
 } from "../_data";
 
-export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: `About — ${RECIPE_SITE.name}`,

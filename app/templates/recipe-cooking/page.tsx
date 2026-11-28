@@ -6,7 +6,6 @@ import { RecipeGrid, RecipeSidebar } from "./_components/recipe-browser";
 import { TemplateChrome } from "./_components/template-chrome";
 import { FEATURED_RECIPE, RECIPES, recipeHref } from "./_data";
 
-export const dynamic = "force-static";
 
 export default function RecipeCookingTemplate() {
   return (

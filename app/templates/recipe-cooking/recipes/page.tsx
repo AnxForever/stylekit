@@ -4,7 +4,6 @@ import { RecipeGrid, RecipeSidebar } from "../_components/recipe-browser";
 import { TemplateChrome } from "../_components/template-chrome";
 import { ALL_RECIPES } from "../_data";
 
-export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "All Recipes — CookBook",

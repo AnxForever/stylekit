@@ -15,7 +15,6 @@ import {
   TEMPLATE_PRICING,
 } from "./_data";
 
-export const dynamic = "force-static";
 
 export default function BrutalLandingTemplate() {
   return (

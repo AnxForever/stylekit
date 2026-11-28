@@ -10,7 +10,6 @@ import {
   profileSlug,
 } from "../../_data";
 
-export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return PROFILES.map((profile) => ({ handle: profileSlug(profile.handle) }));

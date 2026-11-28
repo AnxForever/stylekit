@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { TemplateChrome } from "../_components/template-chrome";
 import { POST_ITEMS } from "../_data";
 
-export const dynamic = "force-static";
 
 export default function AnxBlogIndexPage() {
   const newestPost = POST_ITEMS[0];

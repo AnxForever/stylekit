@@ -10,7 +10,6 @@ const SCREEN_ICONS: Record<AuthScreenIcon, typeof LogIn> = {
   reset: KeyRound,
 };
 
-export const dynamic = "force-static";
 
 export default function AuthPagesHome() {
   return (
