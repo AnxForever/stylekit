@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 test("admin-panel demo runs its agent self-check and can be driven by label", async ({
   page,
 }) => {
-  await page.goto("/templates/admin-panel?agent-check=1");
+  await page.goto("/templates/admin-panel/users?agent-check=1");
 
   const panel = page.getByTestId("agent-check-panel");
   await expect(panel).toBeVisible();
@@ -46,7 +46,7 @@ test("admin-panel demo runs its agent self-check and can be driven by label", as
 test("admin-panel demo executes a model plan through the bridge", async ({
   page,
 }) => {
-  await page.goto("/templates/admin-panel?agent-check=1");
+  await page.goto("/templates/admin-panel/users?agent-check=1");
 
   const panel = page.getByTestId("agent-check-panel");
   await expect(page.getByTestId("agent-check-status")).toHaveText("PASS");

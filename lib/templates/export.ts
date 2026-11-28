@@ -8,6 +8,8 @@ export type TemplateProjectMeta = {
   nameZh: string;
   descriptionEn: string;
   hasCustomizationGuide?: boolean;
+  /** Public paths in the exported project, e.g. `/templates/saas-landing/pricing`. */
+  routes?: string[];
 };
 
 // Templates import site-only chrome: the floating back button, which a
@@ -132,6 +134,23 @@ export default function RootLayout({
 `;
 }
 
+function routeSection(routes?: string[]): string {
+  if (!routes || routes.length === 0) return "";
+  const [home, ...rest] = routes;
+  const lines = [
+    "## Routes",
+    "",
+    `Open \`${home}\` after \`pnpm dev\`. The project ships these pages:`,
+    "",
+    `- \`${home}\` — home`,
+    ...rest.map((route) => `- \`${route.replace(/\[([^\]]+)\]/g, ":$1")}\``),
+    "",
+    "The root `/` redirects to the home route.",
+    "",
+  ];
+  return `${lines.join("\n")}\n`;
+}
+
 function readme(meta: TemplateProjectMeta): string {
   return `# ${meta.nameEn} / ${meta.nameZh}
 
@@ -147,7 +166,7 @@ pnpm install   # or: npm install / yarn
 pnpm dev       # http://localhost:3000
 \`\`\`
 
-${meta.hasCustomizationGuide ? "## Customize / 定制模板\n\nSee [CUSTOMIZE.md](./CUSTOMIZE.md) for the file map and steps to edit profile details, projects, articles, colors, and the SVG mark.\n\n逐文件修改说明见 [CUSTOMIZE.md](./CUSTOMIZE.md)，包括个人资料、项目、文章、主题配色和浮雕字标。\n\n" : ""}## Stack
+${routeSection(meta.routes)}${meta.hasCustomizationGuide ? "## Customize / 定制模板\n\nSee [CUSTOMIZE.md](./CUSTOMIZE.md) for the file map and steps to edit content, colors, and fonts.\n\n逐文件修改说明见 [CUSTOMIZE.md](./CUSTOMIZE.md)，包括内容、配色与字体。\n\n" : ""}## Stack
 
 - Next.js (App Router) + React
 - Tailwind CSS v4 (no config file needed)

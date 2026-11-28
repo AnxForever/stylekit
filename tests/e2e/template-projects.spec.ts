@@ -45,10 +45,10 @@ test("internal profile examples still expose the local source and example downlo
   const card = page.locator('[data-template-id="technical-profile"]');
 
   await expect(card).toBeVisible();
-  await expect(card.getByText("可下载示例")).toBeVisible();
+  await expect(card.getByText("可下载模板")).toBeVisible();
   await expect(card.getByRole("button", { name: "查看源码" })).toBeVisible();
   await expect(card.locator('a[href="/api/templates/technical-profile/download"]')).toHaveText(
-    "下载示例"
+    "下载模板"
   );
   await expect(card.getByRole("link", { name: /GitHub 完整源码/ })).toHaveCount(0);
 });
