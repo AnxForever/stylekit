@@ -124,7 +124,7 @@ export function TemplateChrome({
 }) {
   return (
     <div
-      className="min-h-screen antialiased"
+      className="min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] antialiased md:pb-0"
       style={
         {
           "--yh-bg": "#fefdfa",
@@ -151,7 +151,7 @@ export function TemplateChrome({
         <SiteFooter />
       </div>
 
-      <TemplateBackButton variant="minimalist" />
+      <TemplateBackButton variant="minimalist" position="mobile-bottom" />
 
       {/* Keyframe animation */}
       <style>{`

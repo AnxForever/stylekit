@@ -15,7 +15,8 @@ export type TemplateProjectMeta = {
 // Templates import site-only chrome: the floating back button, which a
 // downloaded project has no template list for, and the ui-sdk agent bridge,
 // which exists to let an agent drive the demo on this site. Both the imports
-// and the JSX go away in the export.
+// and the JSX go away in the export. Site-localized links become plain Next
+// links because standalone projects do not ship the site's locale provider.
 export function stripSiteOnlyCode(source: string): string {
   return source
     .split("\n")
@@ -26,7 +27,11 @@ export function stripSiteOnlyCode(source: string): string {
         !line.includes("components/templates/template-agent-bridge") &&
         !line.includes("<TemplateAgentBridge")
     )
-    .join("\n");
+    .join("\n")
+    .replace(
+      /import\s*\{\s*LocalizedLink(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*\}\s*from\s*["']@\/components\/i18n\/localized-link["'];?/g,
+      (_import, alias: string | undefined) => `import ${alias ?? "LocalizedLink"} from "next/link";`
+    );
 }
 
 function packageJson(meta: TemplateProjectMeta): string {

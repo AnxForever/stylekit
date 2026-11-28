@@ -34,6 +34,21 @@ describe("stripSiteOnlyCode", () => {
     expect(stripped).toContain("<h1>Hello</h1>");
   });
 
+  it.each([
+    { imported: "LocalizedLink", localName: "LocalizedLink" },
+    { imported: "LocalizedLink as Link", localName: "Link" },
+  ])("converts $imported to standalone Next links without a site locale provider", ({ imported, localName }) => {
+    const source = [
+      `import { ${imported} } from "@/components/i18n/localized-link";`,
+      `export function Navigation() { return <${localName} href="/templates/brutal-landing#signup" prefetch={false}>Start</${localName}>; }`,
+    ].join("\n");
+    const exported = stripSiteOnlyCode(source);
+    expect(exported).toContain(`import ${localName} from "next/link";`);
+    expect(exported).toContain(source.split("\n")[1]);
+    expect(exported).not.toContain("@/components/i18n/localized-link");
+    expect(stripSiteOnlyCode(exported)).toBe(exported);
+  });
+
   it("leaves templates without the back button untouched", () => {
     const source = "export default function Page() {\n  return null;\n}\n";
     expect(stripSiteOnlyCode(source)).toBe(source);
@@ -238,6 +253,20 @@ describe("getTemplateProject", () => {
     await expect(getTemplateProject("nextdevtpl")).resolves.toBeNull();
     await expect(getTemplateProject("../brutal-landing")).resolves.toBeNull();
     await expect(getTemplateProject("not-a-template")).resolves.toBeNull();
+  });
+
+  it("exports brutal landing links without importing site localization", async () => {
+    const project = await getTemplateProject("brutal-landing");
+    expect(project).not.toBeNull();
+    if (!project) return;
+
+    for (const component of ["template-chrome", "brutal-link-button"]) {
+      const source = project.files[`app/templates/brutal-landing/_components/${component}.tsx`];
+      expect(source).toContain('import Link from "next/link";');
+      expect(source).toContain("<Link");
+      expect(source).not.toContain("localized-link");
+    }
+    expect(Object.keys(project.files).some((file) => file.startsWith("lib/i18n/") || file.startsWith("components/i18n/"))).toBe(false);
   });
 
   it("bundles the technical profile shared relief and journal in its download", async () => {

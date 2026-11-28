@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { MessagesProvider } from "./_components/messages-context";
+
 export const metadata: Metadata = {
   title: "Chat Messaging",
   description:
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function ChatMessagingLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <MessagesProvider>{children}</MessagesProvider>;
 }

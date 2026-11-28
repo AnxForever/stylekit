@@ -211,7 +211,11 @@ export const ABOUT = {
 // ---------------------------------------------------------------------------
 
 export function groupByYear(items: Post[]): Partial<Record<string, Post[]>> {
-  return Object.groupBy(items, (post) => post.year);
+  const groups = Object.create(null) as Partial<Record<string, Post[]>>;
+  for (const post of items) {
+    (groups[post.year] ??= []).push(post);
+  }
+  return groups;
 }
 
 export function formatDate(dateStr: string): string {

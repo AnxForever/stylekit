@@ -16,13 +16,15 @@ import {
   Video,
 } from "lucide-react";
 
-import type { Chat, Message } from "../_data";
+import type { Chat } from "../_data";
+import { useMessages } from "./messages-context";
 
 const CHAT_ROOT = "/templates/chat-messaging";
 
 export function ChatThread({ chat }: { chat: Chat }) {
   const [inputValue, setInputValue] = useState("");
-  const [sentMessages, setSentMessages] = useState<Message[]>([]);
+  const { sentMessagesByHandle, sendMessage: appendMessage } = useMessages();
+  const sentMessages = sentMessagesByHandle[chat.handle] ?? [];
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const messageCount = chat.messages.length + sentMessages.length;
@@ -34,16 +36,7 @@ export function ChatThread({ chat }: { chat: Chat }) {
   const sendMessage = () => {
     const text = inputValue.trim();
     if (!text) return;
-    setSentMessages((prev) => [
-      ...prev,
-      {
-        id: Date.now() + prev.length,
-        sender: "me",
-        text,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        read: false,
-      },
-    ]);
+    appendMessage(chat.handle, text);
     setInputValue("");
   };
 
