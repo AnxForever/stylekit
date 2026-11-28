@@ -40,6 +40,14 @@ export const mobileEditorial: DesignStyle = {
 - 颜色克制，珊瑚色只用于动作和强调
 - 评论与收藏作为内容旁注出现
 - 用稳定的底部导航保持方向感`,
+  "philosophyEn": `Mobile Editorial treats a phone app like a pocket magazine paced for unhurried scrolling. Content breathes through expressive headlines, warm paper surfaces, hairline rules, and deliberate whitespace.
+
+Core principles:
+- Display serif headlines carry personality; sans-serif body carries reading comfort
+- Highlight one primary story or action per viewport
+- Restrained palette with coral #e97b61 reserved strictly for actions and accents
+- Comments, author notes, and bookmarks live inline as quiet marginalia
+- Stable bottom navigation anchors reader orientation`,
   "doList": [
     "使用有性格的衬线标题与清晰的无衬线正文搭配",
     "采用暖白纸张背景和细线分割内容层级",
@@ -48,12 +56,27 @@ export const mobileEditorial: DesignStyle = {
     "让评论、作者和发布时间成为内容旁注",
     "为长内容提供清晰的阅读进度和折叠层级"
   ],
+  "doListEn": [
+    "Pair expressive serif display headlines with crisp sans-serif body typography",
+    "Use warm paper #fffdf8 backgrounds and 1px hairline rules for structure",
+    "Build mobile flows with single-column streams, horizontal feature cards, and bottom navigation",
+    "Reserve coral #e97b61 as the single primary action color",
+    "Present comments, author credits, and timestamps as inline marginalia",
+    "Provide clear reading progress and collapsible sections for long-form stories"
+  ],
   "dontList": [
     "不要使用过多强调色破坏编辑节奏",
     "不要让标题、按钮和标签争夺同一视觉焦点",
     "不要用大面积渐变替代内容层级",
     "不要在手机端强行塞入桌面多列布局",
     "不要让正文小于 15px 或行高过紧"
+  ],
+  "dontListEn": [
+    "Avoid competing accent colors that break editorial pacing",
+    "Do not let headings, badges, and buttons fight for the same visual focus",
+    "Never replace typographic hierarchy with decorative full-bleed gradients",
+    "Do not force multi-column desktop grids onto mobile viewports",
+    "Keep body text at least 15px with comfortable line-height"
   ],
   "components": {
     "button": {

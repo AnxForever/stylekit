@@ -57,18 +57,18 @@ export const vaporwaveTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1a0a2e]",
-      secondary: "bg-[#16082a]",
-      accent: ["bg-[#ff71ce]", "bg-[#01cdfe]", "bg-[#b967ff]", "bg-[#05ffa1]"],
+      secondary: "bg-[#120622]",
+      accent: ["bg-[#7a1658]", "bg-[#0e4f70]", "bg-[#4f1d82]", "bg-[#0d543c]"],
     },
     text: {
-      primary: "text-[#ff71ce]",
-      secondary: "text-[#01cdfe]",
-      muted: "text-[#b967ff]/70",
+      primary: "text-[#f8fafc]",
+      secondary: "text-[#7ef9ff]",
+      muted: "text-[#e9b3ff]",
     },
     button: {
-      primary: "bg-gradient-to-r from-[#ff71ce] to-[#b967ff] text-white",
-      secondary: "bg-[#01cdfe]/20 text-[#01cdfe] border border-[#01cdfe]/50",
-      danger: "bg-red-500/80 text-white",
+      primary: "bg-[#9d176f] text-white border border-[#ff71ce]",
+      secondary: "bg-[#0e4f70] text-[#7ef9ff] border border-[#01cdfe]/60",
+      danger: "bg-red-600 text-white",
     },
   },
 

@@ -59,16 +59,16 @@ export const tropicalParadiseTokens = createStyleTokens({
     background: {
       primary: "bg-[#fffde7]",
       secondary: "bg-white",
-      accent: ["bg-[#00897b]", "bg-[#ff6f61]", "bg-[#ffc107]", "bg-[#4caf50]"],
+      accent: ["bg-[#dff3f0]", "bg-[#fde8e5]", "bg-[#fff3cd]", "bg-[#e5f4e6]"],
     },
     text: {
-      primary: "text-[#00897b]",
+      primary: "text-[#005e54]",
       secondary: "text-gray-700",
-      muted: "text-gray-500",
+      muted: "text-gray-600",
     },
     button: {
-      primary: "bg-[#00897b] text-white",
-      secondary: "bg-white text-[#00897b] border-2 border-[#00897b]/20",
+      primary: "bg-[#006e63] text-white",
+      secondary: "bg-white text-[#005e54] border-2 border-[#00897b]/30",
     },
   },
 

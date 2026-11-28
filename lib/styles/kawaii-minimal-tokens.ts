@@ -57,17 +57,17 @@ export const kawaiiMinimalTokens = createStyleTokens({
     background: {
       primary: "bg-[#FFF7ED]",
       secondary: "bg-white",
-      accent: ["bg-pink-100", "bg-purple-100", "bg-cyan-100"],
+      accent: ["bg-[#fce7f3]", "bg-[#f3e8ff]", "bg-[#cffafe]"],
     },
     text: {
-      primary: "text-gray-800",
-      secondary: "text-gray-500",
-      muted: "text-gray-400",
+      primary: "text-[#1f2937]",
+      secondary: "text-[#4b5563]",
+      muted: "text-[#595f6b]",
     },
     button: {
-      primary: "bg-pink-300 text-white",
-      secondary: "bg-white border-2 border-pink-200 text-pink-400",
-      danger: "bg-red-300 text-white",
+      primary: "bg-[#be185d] text-white",
+      secondary: "bg-white border-2 border-pink-200 text-[#be185d]",
+      danger: "bg-red-600 text-white",
     },
   },
 

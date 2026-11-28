@@ -56,17 +56,17 @@ export const scandinavianTokens = createStyleTokens({
     background: {
       primary: "bg-[#f5f0eb]",
       secondary: "bg-white/60",
-      accent: ["bg-[#5a7a6b]/10", "bg-[#7ba0b8]/10", "bg-[#c9a88c]/10"],
+      accent: ["bg-[#e3ebe7]", "bg-[#e3ecf2]", "bg-[#efe6dd]"],
     },
     text: {
       primary: "text-[#3d3d3d]",
-      secondary: "text-[#a89279]",
-      muted: "text-[#d4cdc5]",
+      secondary: "text-[#5c5145]",
+      muted: "text-[#6b6057]",
     },
     button: {
       primary: "bg-[#3d3d3d] text-[#f5f0eb]",
       secondary: "bg-transparent border border-[#d4cdc5] text-[#3d3d3d]",
-      danger: "bg-[#c17767] text-white",
+      danger: "bg-[#9e4434] text-white",
     },
   },
 

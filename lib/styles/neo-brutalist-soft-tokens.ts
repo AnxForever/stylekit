@@ -63,13 +63,13 @@ export const neoBrutalistSoftTokens = createStyleTokens({
     },
     text: {
       primary: "text-gray-800",
-      secondary: "text-white",
+      secondary: "text-gray-800",
       muted: "text-gray-600",
     },
     button: {
-      primary: "bg-pink-400 text-white",
+      primary: "bg-[#f472b6] text-gray-900",
       secondary: "bg-gray-50 text-gray-800",
-      danger: "bg-red-400 text-white",
+      danger: "bg-red-700 text-white",
     },
   },
 

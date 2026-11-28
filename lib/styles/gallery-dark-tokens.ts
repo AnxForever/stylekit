@@ -53,12 +53,12 @@ export const galleryDarkTokens = createStyleTokens({
     background: {
       primary: "bg-[#0A0A0A]",
       secondary: "bg-[#1A1A1A]",
-      accent: ["bg-[#C4956A]", "bg-white", "bg-[#2A2A2A]", "bg-[#1A1A1A]"],
+      accent: ["bg-[#5c4026]", "bg-[#242424]", "bg-[#2A2A2A]", "bg-[#1A1A1A]"],
     },
     text: {
       primary: "text-white",
-      secondary: "text-[#666666]",
-      muted: "text-[#4A4A4A]",
+      secondary: "text-[#c4b5a6]",
+      muted: "text-[#a3a3a3]",
     },
     button: {
       primary: "bg-[#1A1A1A] text-white border border-[#2A2A2A]",

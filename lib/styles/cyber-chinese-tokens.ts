@@ -58,18 +58,18 @@ export const cyberChineseTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#0a0a0a]",
-      secondary: "bg-[#0a0a0a]/90",
-      accent: ["bg-[#d4553a]", "bg-[#c9a227]", "bg-[#00d4ff]", "bg-[#a020f0]"],
+      secondary: "bg-[#141115]",
+      accent: ["bg-[#6b1a14]", "bg-[#523d0d]", "bg-[#0e3a52]", "bg-[#3b0d59]"],
     },
     text: {
-      primary: "text-[#c9a227]",
-      secondary: "text-[#00d4ff]",
-      muted: "text-[#d4553a]/70",
+      primary: "text-[#fde68a]",
+      secondary: "text-[#67e8f9]",
+      muted: "text-[#f8b4a6]",
     },
     button: {
-      primary: "bg-[#d4553a] text-white border border-[#c9a227]",
-      secondary: "bg-[#0a0a0a] text-[#00d4ff] border border-[#00d4ff]/50",
-      danger: "bg-[#a020f0] text-white",
+      primary: "bg-[#9e2518] text-white border border-[#c9a227]",
+      secondary: "bg-[#0a0a0a] text-[#67e8f9] border border-[#00d4ff]/50",
+      danger: "bg-[#7e22ce] text-white",
     },
   },
 

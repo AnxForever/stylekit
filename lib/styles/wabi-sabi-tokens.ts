@@ -53,17 +53,17 @@ export const wabiSabiTokens = createStyleTokens({
     background: {
       primary: "bg-[#f7f3ec]",
       secondary: "bg-[#f2ede4]",
-      accent: ["bg-[#8a9a7b]/10", "bg-[#b5a78c]/10", "bg-[#8b6f4e]/10"],
+      accent: ["bg-[#e6ebe1]", "bg-[#ede7dc]", "bg-[#ebe3d8]"],
     },
     text: {
       primary: "text-[#3a3a3a]",
-      secondary: "text-[#8a8278]",
-      muted: "text-[#b5a78c]",
+      secondary: "text-[#5f584f]",
+      muted: "text-[#6c6459]",
     },
     button: {
-      primary: "bg-transparent border-b border-[#3a3a3a]/30 text-[#3a3a3a]",
-      secondary: "bg-transparent border-b border-[#d4cdc5] text-[#8a8278]",
-      danger: "bg-transparent border-b border-[#8b6f4e] text-[#8b6f4e]",
+      primary: "bg-transparent border-b border-[#3a3a3a]/35 text-[#3a3a3a]",
+      secondary: "bg-transparent border-b border-[#d4cdc5] text-[#5f584f]",
+      danger: "bg-transparent border-b border-[#6e5539] text-[#6e5539]",
     },
   },
 

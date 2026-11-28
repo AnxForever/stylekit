@@ -58,22 +58,22 @@ export const indianFestiveTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#fff8e7]",
-      secondary: "bg-[#fff8e7]/80",
+      secondary: "bg-[#fff2d6]",
       accent: [
-        "bg-[#e63946]",
-        "bg-[#ff9f1c]",
-        "bg-[#7b2d8e]",
-        "bg-[#2a9d8f]",
-        "bg-[#d4af37]",
+        "bg-[#fce6e8]",
+        "bg-[#fff0d6]",
+        "bg-[#f2e5f5]",
+        "bg-[#e2f2ef]",
+        "bg-[#f9f1d6]",
       ],
     },
     text: {
       primary: "text-[#7b2d8e]",
-      secondary: "text-[#e63946]",
-      muted: "text-[#7b2d8e]/60",
+      secondary: "text-[#b81d2c]",
+      muted: "text-[#6a3478]",
     },
     button: {
-      primary: "bg-[#e63946] text-white border-2 border-[#d4af37]",
+      primary: "bg-[#c41e2e] text-white border-2 border-[#d4af37]",
       secondary:
         "bg-[#fff8e7] text-[#7b2d8e] border-2 border-[#d4af37]/50",
       danger: "bg-[#7b2d8e] text-white",

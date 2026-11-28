@@ -54,17 +54,17 @@ export const medievalManuscriptTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#f0e6d0]",
-      secondary: "bg-[#8b1a1a]",
+      secondary: "bg-[#e5d6b8]",
       accent: [
-        "bg-[#c9a74e]",
-        "bg-[#2d4a2d]",
-        "bg-[#3d2b1f]",
+        "bg-[#efe2be]",
+        "bg-[#dbe4d6]",
+        "bg-[#ead8d2]",
       ],
     },
     text: {
-      primary: "text-[#3d2b1f]",
-      secondary: "text-[#8b1a1a]",
-      muted: "text-[#3d2b1f]/60",
+      primary: "text-[#2e1f15]",
+      secondary: "text-[#7a1616]",
+      muted: "text-[#59473a]",
     },
     button: {
       primary:

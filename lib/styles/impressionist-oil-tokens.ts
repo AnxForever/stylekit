@@ -63,22 +63,22 @@ export const impressionistOilTokens = createStyleTokens({
       primary: "bg-[#f5f0e1]",
       secondary: "bg-[#ede5d0]",
       accent: [
-        "bg-[#e8a87c]/15",
-        "bg-[#c0392b]/10",
-        "bg-[#1abc9c]/10",
-        "bg-[#f5d88a]/10",
+        "bg-[#f5e1cf]/40",
+        "bg-[#f2deda]/40",
+        "bg-[#d9f0ea]/40",
+        "bg-[#f7ecc8]/40",
       ],
     },
     text: {
-      primary: "text-[#2c3e50]",
-      secondary: "text-[#e8a87c]",
-      muted: "text-[#2c3e50]/45",
+      primary: "text-[#1e2d3b]",
+      secondary: "text-[#7a3e1a]",
+      muted: "text-[#4a5560]",
     },
     button: {
       primary:
-        "text-[#2c3e50] shadow-[0_4px_0_#c0392b,0_6px_16px_rgba(232,168,124,0.30)]",
+        "bg-[#f5f0e1] text-[#1e2d3b] shadow-[0_4px_0_#c0392b,0_6px_16px_rgba(232,168,124,0.30)]",
       secondary:
-        "text-[#f5f0e1] shadow-[0_4px_0_#1abc9c,0_6px_16px_rgba(44,62,80,0.30)]",
+        "bg-[#1e2d3b] text-[#f5f0e1] shadow-[0_4px_0_#1abc9c,0_6px_16px_rgba(44,62,80,0.30)]",
     },
   },
 

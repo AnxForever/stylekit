@@ -58,16 +58,16 @@ export const cubismTokens = createStyleTokens({
     background: {
       primary: "bg-[#e8dcc8]",
       secondary: "bg-[#ddd0b8]",
-      accent: ["bg-[#5c4033]", "bg-[#3d5c6e]", "bg-[#9b3d25]"],
+      accent: ["bg-[#efe6d6]", "bg-[#d9e2e6]", "bg-[#eddcd6]"],
     },
     text: {
-      primary: "text-[#5c4033]",
-      secondary: "text-[#8b7355]",
-      muted: "text-[#5c4033]/50",
+      primary: "text-[#4a3226]",
+      secondary: "text-[#5e4733]",
+      muted: "text-[#634c3a]",
     },
     button: {
-      primary: "bg-[#5c4033] text-[#e8dcc8] border-2 border-[#8b7355]",
-      secondary: "bg-[#e8dcc8] text-[#5c4033] border-2 border-[#5c4033]",
+      primary: "bg-[#5c4033] text-[#f5efe6] border-2 border-[#8b7355]",
+      secondary: "bg-[#e8dcc8] text-[#4a3226] border-2 border-[#5c4033]",
     },
   },
 

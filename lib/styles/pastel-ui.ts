@@ -41,6 +41,14 @@ export const pastelUi: DesignStyle = {
 - 评分、收藏和快捷反馈在首屏附近可见
 - 移动端优先，底部导航保持稳定
 - 柔和不等于低对比，正文和控件保持可读`,
+  "philosophyEn": `Pastel App UI does not tint every surface light; it anchors content on warm cream and uses measured pastel tones to signal grouping and mood. Ideal for discovery, lifestyle, curation, and community mobile apps.
+
+Core principles:
+- Color expresses mood while dark plum ink defines structure
+- Touch-friendly cards with clear primary and secondary actions
+- Ratings, bookmarks, and quick reactions stay visible near decision points
+- Mobile-first single-column flows with steady bottom navigation
+- Softness never compromises legibility: body copy and controls maintain crisp contrast`,
   "doList": [
     "使用暖奶油色作为主背景，粉彩色只承担分组和状态提示",
     "使用 rounded-2xl 到 rounded-3xl 的卡片与触控控件",
@@ -49,12 +57,27 @@ export const pastelUi: DesignStyle = {
     "使用深灰或深紫文字保证正文对比度",
     "用细边框和柔和阴影区分层级，避免大面积玻璃效果"
   ],
+  "doListEn": [
+    "Use warm cream #fff8f0 as the main canvas and reserve pastel fills for grouping and status",
+    "Style cards and touch controls with rounded-2xl to rounded-3xl radii",
+    "Design mobile-first with single-column feeds, thumb-reachable CTAs, and steady bottom navigation",
+    "Keep bookmark, rating, and quick-feedback controls close to the content decision point",
+    "Pair pastel surfaces with deep plum #332d3d or charcoal ink for strong readability",
+    "Separate layers with hairline borders and soft tinted shadows rather than heavy blur"
+  ],
   "dontList": [
     "不要让浅色文字放在浅色背景上",
     "不要使用荧光色或高饱和渐变覆盖整个页面",
     "不要把所有卡片做成同一颜色和同一层级",
     "不要把关键操作藏在页面最底部",
     "不要使用过小的触控目标或密集的横向表格"
+  ],
+  "dontListEn": [
+    "Never place low-contrast light text over pastel surfaces",
+    "Avoid full-page neon gradients or harsh fluorescent fills",
+    "Do not flatten all cards into the same tint and hierarchy",
+    "Never bury core actions at the bottom of a long detail page",
+    "Avoid tiny touch targets or dense multi-column desktop tables on mobile"
   ],
   "components": {
     "button": {

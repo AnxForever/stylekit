@@ -53,12 +53,12 @@ export const distillStyleTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#F3F4F6]",
-      accent: ["bg-[#2A7AE2]", "bg-[#E4572E]", "bg-[#F3F4F6]", "bg-[#1F2933]"],
+      accent: ["bg-[#E8F1FC]", "bg-[#FDECE7]", "bg-[#F3F4F6]", "bg-[#E5E7EB]"],
     },
     text: {
       primary: "text-[#1F2933]",
-      secondary: "text-[#6B7280]",
-      muted: "text-[#9CA3AF]",
+      secondary: "text-[#4B5563]",
+      muted: "text-[#57606A]",
     },
     button: {
       primary: "bg-[#1F2933] text-white",

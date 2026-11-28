@@ -59,22 +59,22 @@ export const watercolorArtTokens = createStyleTokens({
       primary: "bg-[#faf6f0]",
       secondary: "bg-[#f3ede4]",
       accent: [
-        "bg-[#d4a0a0]/15",
-        "bg-[#7bb8d4]/15",
-        "bg-[#8cc5a8]/15",
-        "bg-[#c3a0d4]/15",
+        "bg-[#f3e3e3]",
+        "bg-[#e2eef3]",
+        "bg-[#e3f0e8]",
+        "bg-[#eee5f2]",
       ],
     },
     text: {
-      primary: "text-[#5a3e3e]",
-      secondary: "text-[#d4a0a0]",
-      muted: "text-[#5a3e3e]/40",
+      primary: "text-[#4a3030]",
+      secondary: "text-[#6e4545]",
+      muted: "text-[#6b5050]",
     },
     button: {
       primary:
-        "bg-[#d4a0a0] text-[#5a3e3e] shadow-[0_4px_20px_rgba(212,160,160,0.25)]",
+        "bg-[#8c4a4a] text-[#faf6f0] shadow-[0_4px_20px_rgba(212,160,160,0.25)]",
       secondary:
-        "bg-[#7bb8d4]/70 text-[#2a4a5a] shadow-[0_4px_20px_rgba(123,184,212,0.20)]",
+        "bg-[#e2eef3] text-[#2a4a5a] shadow-[0_4px_20px_rgba(123,184,212,0.20)]",
     },
   },
 

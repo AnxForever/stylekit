@@ -212,8 +212,9 @@ export const blueprintSpec: DesignSpec = {
     ],
   },
   similar: [
-    { name: "Sci-Fi HUD", why: { zh: "同为技术界面，但 HUD 发光，蓝图是纸上白线", en: "Both technical, though the HUD glows while a blueprint is white line on paper" } },
-    { name: "Data Dense", why: { zh: "同样追求密度与标注，但数据密集是表格，蓝图是制图", en: "Both value density and annotation, though dense data uses tables while this is drafting" } },
+    { name: "Architectural Blueprint CAD", slug: "blueprint-cad", why: { zh: "同属工程制图；CAD 版新增建筑硫酸纸浅色（#F4F7FB）、45° 倒角标签、12px/48px 坐标网格与标准 CAD 图签栏，且禁用毛玻璃", en: "Same engineering heritage; Blueprint CAD adds Light Vellum (#F4F7FB), 45-degree chamfered tags, 12px/48px grids, and CAD title blocks with zero blur" } },
+    { name: "Sci-Fi HUD", slug: "sci-fi-hud", why: { zh: "同为技术界面，但 HUD 发光，蓝图是纸上白线", en: "Both technical, though the HUD glows while a blueprint is white line on paper" } },
+    { name: "Data Dense", slug: "data-dense", why: { zh: "同样追求密度与标注，但数据密集是表格，蓝图是制图", en: "Both value density and annotation, though dense data uses tables while this is drafting" } },
   ],
   completeness: "full",
 };

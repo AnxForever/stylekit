@@ -53,17 +53,17 @@ export const inkWashTokens = createStyleTokens({
     background: {
       primary: "bg-[#f8f5f0]",
       secondary: "bg-[#f3efe8]",
-      accent: ["bg-[#6b7b6e]/10", "bg-[#a89279]/10", "bg-[#c4b9a8]/10"],
+      accent: ["bg-[#e6ebe7]", "bg-[#ede8e0]", "bg-[#eae5dc]"],
     },
     text: {
       primary: "text-[#2c2c2c]",
-      secondary: "text-[#a89279]",
-      muted: "text-[#c4b9a8]",
+      secondary: "text-[#5e4d3b]",
+      muted: "text-[#695c4e]",
     },
     button: {
-      primary: "bg-transparent border-b border-[#2c2c2c]/30 text-[#2c2c2c]",
-      secondary: "bg-transparent border-b border-[#c4b9a8] text-[#a89279]",
-      danger: "bg-transparent border-b border-[#8b6f4e] text-[#8b6f4e]",
+      primary: "bg-transparent border-b border-[#2c2c2c]/35 text-[#2c2c2c]",
+      secondary: "bg-transparent border-b border-[#c4b9a8] text-[#5e4d3b]",
+      danger: "bg-transparent border-b border-[#6e5539] text-[#6e5539]",
     },
   },
 

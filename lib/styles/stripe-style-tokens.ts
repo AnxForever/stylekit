@@ -55,15 +55,15 @@ export const stripeStyleTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f6f9fc]",
-      accent: ["bg-[#635bff]", "bg-[#0a2540]", "bg-gradient-to-r from-[#635bff] to-[#00d4ff]"],
+      accent: ["bg-[#eef0ff]", "bg-[#e2ecf7]", "bg-[#e0f5fb]"],
     },
     text: {
       primary: "text-[#0a2540]",
-      secondary: "text-gray-600",
-      muted: "text-gray-400",
+      secondary: "text-[#425466]",
+      muted: "text-[#556577]",
     },
     button: {
-      primary: "bg-[#635bff] text-white",
+      primary: "bg-[#5449f5] text-white",
       secondary: "bg-white text-[#0a2540]",
     },
   },

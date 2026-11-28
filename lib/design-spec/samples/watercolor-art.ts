@@ -214,7 +214,7 @@ export const watercolorArtSpec: DesignSpec = {
     ],
   },
   similar: [
-    { name: "Watercolor Style", why: { zh: "同源，但本风格更强调颜料池化与纸纹的物理细节", en: "Same root, though this one pushes the physics of pooling and grain further" } },
+    { name: "Watercolor Style", slug: "watercolor-style", why: { zh: "同源水彩体系；本风格强调径向颜料池化、纸纹噪点与颜料溢出边，Watercolor Style 偏大半径晕染圆与毛玻璃渐变卡片", en: "Same watercolor root; this pushes radial pigment pooling, paper grain, and edge bleed while Watercolor Style uses broad wash circles and frosted gradient cards" } },
     { name: "Shoujo Manga", why: { zh: "同为柔和粉调，但少女漫画用硬边与缎带，水彩用渗化与层叠", en: "Both soft and pink, though shoujo uses hard edges and ribbons while watercolor bleeds and layers" } },
   ],
   completeness: "full",

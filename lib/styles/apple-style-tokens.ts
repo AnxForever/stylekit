@@ -52,15 +52,15 @@ export const appleStyleTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f5f5f7]",
-      accent: ["bg-black", "bg-[#0071e3]"],
+      accent: ["bg-[#e8eef7]", "bg-[#eef2f6]"],
     },
     text: {
-      primary: "text-black",
-      secondary: "text-gray-500",
-      muted: "text-gray-400",
+      primary: "text-[#1d1d1f]",
+      secondary: "text-[#515154]",
+      muted: "text-[#636366]",
     },
     button: {
-      primary: "bg-[#0071e3] text-white",
+      primary: "bg-[#0066cc] text-white",
       secondary: "bg-black text-white",
     },
   },

@@ -52,16 +52,16 @@ export const kineticConstructivismTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#EFE9DC]",
-      secondary: "bg-[#17130E]",
-      accent: ["bg-[#E0231B]", "bg-[#1C4A87]", "bg-[#F4B301]"],
+      secondary: "bg-[#E2D9C5]",
+      accent: ["bg-[#f5d5ce]", "bg-[#d6e2f0]", "bg-[#faebc0]"],
     },
     text: {
       primary: "text-[#17130E]",
-      secondary: "text-[#17130E]/70",
-      muted: "text-[#17130E]/50",
+      secondary: "text-[#3d3428]",
+      muted: "text-[#574b3b]",
     },
     button: {
-      primary: "bg-[#E0231B] text-[#EFE9DC]",
+      primary: "bg-[#b91c15] text-[#EFE9DC]",
       secondary: "bg-transparent text-[#17130E] border-2 border-[#17130E]",
     },
   },

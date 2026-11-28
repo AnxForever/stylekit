@@ -6,6 +6,8 @@ export const linearStyle: DesignStyle = {
   nameEn: "Linear Style",
   description:
     "受 Linear 应用启发的极简暗色设计风格。精确的排版、克制的动效、开发者审美的极致表达。深色背景配合微妙的渐变和精细的边框。",
+  descriptionEn:
+    "Minimal dark interface style inspired by Linear, combining near-black surfaces, precise typography, hairline borders, and restrained indigo gradients for developer tools.",
   cover: "/styles/linear-style.svg",
   styleType: "visual",
   tags: [],

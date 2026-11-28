@@ -52,13 +52,13 @@ export const darkAcademiaTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#f5f0e1]",
-      secondary: "bg-[#3d2b1f]",
-      accent: ["bg-[#2d4a3e]", "bg-[#8b7355]", "bg-[#5c4033]"],
+      secondary: "bg-[#ebe3d0]",
+      accent: ["bg-[#e3ebe6]", "bg-[#ede5d4]", "bg-[#e8dfd6]"],
     },
     text: {
       primary: "text-[#3d2b1f]",
       secondary: "text-[#2d4a3e]",
-      muted: "text-[#8b7355]/70",
+      muted: "text-[#5c4a36]",
     },
     button: {
       primary: "bg-[#3d2b1f] text-[#f5f0e1] border border-[#8b7355]/60",

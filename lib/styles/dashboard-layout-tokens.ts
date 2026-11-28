@@ -52,17 +52,17 @@ export const dashboardLayoutTokens = createStyleTokens({
     background: {
       primary: "bg-[#f9fafb]",
       secondary: "bg-white",
-      accent: ["bg-[#6366f1]", "bg-[#10b981]", "bg-[#f59e0b]", "bg-[#ef4444]"],
+      accent: ["bg-[#e0e7ff]", "bg-[#d1fae5]", "bg-[#fef3c7]", "bg-[#fee2e2]"],
     },
     text: {
       primary: "text-[#111827]",
-      secondary: "text-gray-500",
-      muted: "text-gray-400",
+      secondary: "text-gray-700",
+      muted: "text-gray-600",
     },
     button: {
-      primary: "bg-[#6366f1] text-white",
-      secondary: "bg-gray-100 text-gray-700",
-      danger: "bg-[#ef4444] text-white",
+      primary: "bg-[#4f46e5] text-white",
+      secondary: "bg-gray-100 text-gray-800",
+      danger: "bg-[#b91c1c] text-white",
     },
   },
 

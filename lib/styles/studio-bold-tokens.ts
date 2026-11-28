@@ -54,16 +54,16 @@ export const studioBoldTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1A1A1A]",
-      secondary: "bg-[#F5F5F0]",
-      accent: ["bg-[#FF6B6B]", "bg-[#333333]", "bg-[#0D0D0D]", "bg-[#E55A5A]"],
+      secondary: "bg-[#262626]",
+      accent: ["bg-[#3B1818]", "bg-[#242424]", "bg-[#0D0D0D]", "bg-[#381C1C]"],
     },
     text: {
-      primary: "text-[#1A1A1A]",
-      secondary: "text-[#333333]",
-      muted: "text-white/40",
+      primary: "text-[#F5F5F0]",
+      secondary: "text-[#D4D4CE]",
+      muted: "text-[#B8B8B0]",
     },
     button: {
-      primary: "bg-[#FF6B6B] text-white",
+      primary: "bg-[#FF6B6B] text-[#1A1A1A]",
       secondary: "bg-transparent text-white border-2 border-white/30",
     },
   },

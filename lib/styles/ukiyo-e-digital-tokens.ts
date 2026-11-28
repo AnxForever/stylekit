@@ -57,16 +57,16 @@ export const ukiyoEDigitalTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#f5f0e1]",
-      secondary: "bg-[#1a3055]",
-      accent: ["bg-[#d4553a]", "bg-[#c9a227]", "bg-[#2a5a8c]"],
+      secondary: "bg-[#ebe2cd]",
+      accent: ["bg-[#f5ded8]", "bg-[#f4ebd0]", "bg-[#dce6f0]"],
     },
     text: {
       primary: "text-[#1a3055]",
-      secondary: "text-[#d4553a]",
-      muted: "text-[#1a3055]/60",
+      secondary: "text-[#a6341c]",
+      muted: "text-[#42526e]",
     },
     button: {
-      primary: "bg-[#d4553a] text-[#f5f0e1] border-2 border-[#1a3055]",
+      primary: "bg-[#b03820] text-[#f5f0e1] border-2 border-[#1a3055]",
       secondary: "bg-[#1a3055] text-[#f5f0e1] border-2 border-[#c9a227]",
     },
   },

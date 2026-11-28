@@ -52,17 +52,17 @@ export const dataDenseTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f8fafc]",
-      accent: ["bg-[#3b82f6]"],
+      accent: ["bg-[#dbeafe]"],
     },
     text: {
       primary: "text-[#1e293b]",
-      secondary: "text-[#64748b]",
-      muted: "text-[#94a3b8]",
+      secondary: "text-[#475569]",
+      muted: "text-[#57657a]",
     },
     button: {
-      primary: "bg-[#3b82f6] text-white hover:bg-[#2563eb]",
-      secondary: "bg-white text-[#64748b] border border-[#e2e8f0]",
-      danger: "text-[#ef4444] hover:bg-red-50",
+      primary: "bg-[#1d4ed8] text-white hover:bg-[#1e40af]",
+      secondary: "bg-white text-[#475569] border border-[#e2e8f0]",
+      danger: "text-[#b91c1c] hover:bg-red-50",
     },
   },
 

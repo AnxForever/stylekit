@@ -46,18 +46,18 @@ export const quantizedLineFieldTokens: StyleTokens = {
   colors: {
     background: {
       primary: "bg-[#fafaf8]",
-      secondary: "bg-[#202220]",
-      accent: ["bg-[#2152e7]", "bg-[#c2dcff]", "bg-[#ec353e]", "bg-[#267dff]"],
+      secondary: "bg-[#eeeeeb]",
+      accent: ["bg-[#e3eeff]", "bg-[#c2dcff]", "bg-[#fde8e9]", "bg-[#eef2f6]"],
     },
     text: {
       primary: "text-[#202220]",
-      secondary: "text-[#267dff]",
-      muted: "text-[#6b7068]",
+      secondary: "text-[#1d4ed8]",
+      muted: "text-[#5f635c]",
     },
     button: {
       primary: "bg-[#202220] text-[#fafaf8]",
       secondary: "bg-[#fafaf8] text-[#202220]",
-      danger: "bg-[#ec353e] text-white",
+      danger: "bg-[#c81e27] text-white",
     },
   },
   forbidden: {

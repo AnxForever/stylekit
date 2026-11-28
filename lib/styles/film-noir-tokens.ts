@@ -55,18 +55,18 @@ export const filmNoirTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#0a0a0a]",
-      secondary: "bg-neutral-900",
-      accent: ["bg-neutral-800", "bg-[#c41e3a]"],
+      secondary: "bg-[#171717]",
+      accent: ["bg-[#262626]", "bg-[#7a1122]"],
     },
     text: {
-      primary: "text-neutral-100",
-      secondary: "text-neutral-400",
-      muted: "text-neutral-600",
+      primary: "text-[#f5f5f5]",
+      secondary: "text-[#b8b8b8]",
+      muted: "text-[#9ca3af]",
     },
     button: {
-      primary: "bg-neutral-100 text-neutral-950",
+      primary: "bg-[#f5f5f5] text-[#0a0a0a]",
       secondary: "bg-transparent border border-neutral-500 text-neutral-300",
-      danger: "bg-[#c41e3a] text-white",
+      danger: "bg-[#9e142b] text-white",
     },
   },
 

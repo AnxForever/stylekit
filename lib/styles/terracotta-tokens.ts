@@ -52,16 +52,16 @@ export const terracottaTokens = createStyleTokens({
     background: {
       primary: "bg-[#faf5ef]",
       secondary: "bg-white",
-      accent: ["bg-[#b5654a]", "bg-[#d4a373]", "bg-[#8b9d77]"],
+      accent: ["bg-[#f3e4dd]", "bg-[#f5eadc]", "bg-[#e6ece0]"],
     },
     text: {
-      primary: "text-[#7a6350]",
-      secondary: "text-[#7a6350]/75",
-      muted: "text-[#d4a373]",
+      primary: "text-[#5a3425]",
+      secondary: "text-[#6b5342]",
+      muted: "text-[#735b48]",
     },
     button: {
-      primary: "bg-[#b5654a] text-[#faf5ef]",
-      secondary: "bg-transparent text-[#b5654a] border border-[#b5654a]/40",
+      primary: "bg-[#9e4c32] text-[#faf5ef]",
+      secondary: "bg-transparent text-[#9e4c32] border border-[#b5654a]/40",
       danger: "bg-red-700 text-white",
     },
   },

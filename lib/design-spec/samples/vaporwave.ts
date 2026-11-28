@@ -227,8 +227,10 @@ export const vaporwaveSpec: DesignSpec = {
     ],
   },
   similar: [
-    { name: "Cyberpunk Neon", why: { zh: "同样霓虹，但赛博朋克是青与品红单向发光，蒸汽波必须双色重影并有年代网格", en: "Also neon, though cyberpunk glows one color while vaporwave ghosts two and keeps a period grid" } },
-    { name: "Y2K", why: { zh: "同属复古未来，但千禧是铬金属明亮，蒸汽波是紫黑暗淡", en: "Both retro-futures, though Y2K is bright chrome while vaporwave is violet and dim" } },
+    { name: "Synthwave", slug: "synthwave", why: { zh: "同属 80s 霓虹复古；合成波聚焦日落条带、双向 inset+outer 霓虹光与悬停激活网格，蒸汽波更偏粉青双色重影与慢速怀旧", en: "Both 80s retro-future; Synthwave centers on sunset bands, two-way inset+outer neon, and hover-activated grids, while Vaporwave uses slow pink-cyan ghosting" } },
+    { name: "Outrun", slug: "outrun", why: { zh: "同源于 80s 合成器视觉；Outrun 强调 2s 循环位移网格带来的高速冲刺感，蒸汽波节奏更缓", en: "Both 80s synth-derived; Outrun drives speed with a looping 2s perspective grid while Vaporwave stays slower and dreamier" } },
+    { name: "Cyberpunk Neon", slug: "cyberpunk-neon", why: { zh: "同样霓虹，但赛博朋克是青与品红单向发光，蒸汽波必须双色重影并有年代网格", en: "Also neon, though cyberpunk glows one color while vaporwave ghosts two and keeps a period grid" } },
+    { name: "Y2K", slug: "y2k", why: { zh: "同属复古未来，但千禧是铬金属明亮，蒸汽波是紫黑暗淡", en: "Both retro-futures, though Y2K is bright chrome while vaporwave is violet and dim" } },
   ],
   completeness: "full",
 };
