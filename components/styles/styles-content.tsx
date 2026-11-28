@@ -515,6 +515,14 @@ export function StylesContent({ allStyles }: StylesContentProps) {
     showFavorites ||
     sortBy !== "recommended" ||
     trimmedSearchQuery.length > 0;
+  // The empty state already offers "clear search", so a second one above the
+  // grid would be a duplicate action in the same viewport.
+  const hasFilterBeyondQuery =
+    activeScenario !== "all" ||
+    activeType !== DEFAULT_TYPE_FILTER ||
+    activeTags.length > 0 ||
+    showFavorites ||
+    sortBy !== "recommended";
   const visualStyleCount = catalogStyles.filter((style) => style.styleType === "visual").length;
   const layoutStyleCount = catalogStyles.filter((style) => style.styleType === "layout").length;
   const activeFilterCount = [
@@ -657,14 +665,29 @@ export function StylesContent({ allStyles }: StylesContentProps) {
                     ? "按名称、关键词或场景搜索风格"
                     : "Search styles by name, keyword, or use case"
                 }
-                className="w-full h-10 pl-10 pr-3 text-sm border border-border bg-background focus:outline-none focus:border-foreground transition-colors"
+                className="w-full h-10 pl-10 pr-12 text-sm border border-border bg-background focus:outline-none focus:border-foreground transition-colors"
               />
+              {trimmedSearchQuery.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label={locale === "zh" ? "清空搜索" : "Clear search"}
+                  className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              ) : (
+                <kbd
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted sm:block"
+                >
+                  /
+                </kbd>
+              )}
             </div>
-            <p className="hidden sm:block text-xs text-muted">
-              {locale === "zh"
-                ? "提示：按 / 可快速聚焦搜索，按 Esc 可清空。"
-                : "Tip: press / to focus search, and Esc to clear."}
-            </p>
             <div className="md:hidden flex items-center justify-between gap-3 border border-border bg-background px-3 py-2">
               <button
                 type="button"
@@ -733,7 +756,8 @@ export function StylesContent({ allStyles }: StylesContentProps) {
                 );
               })}
             </div>
-            {(trimmedSearchQuery.length > 0 || activeScenario !== "all") && (
+            {filteredStyles.length > 0 &&
+              (trimmedSearchQuery.length > 0 || activeScenario !== "all") && (
               <button
                 type="button"
                 onClick={() => startTransition(() => {
@@ -915,14 +939,46 @@ export function StylesContent({ allStyles }: StylesContentProps) {
               }`}
             >
               {filteredStyles.length === 0 ? (
-                <div className="col-span-full py-12 text-center text-muted">
-                  {showFavorites && favorites.length === 0 ? (
-                    <span className="inline-flex items-center gap-1">
-                      {t("styles.noFavorites")} <Heart className="w-4 h-4" />
-                    </span>
-                  ) : (
-                    t("common.noResults")
+                <div className="col-span-full flex flex-col items-center gap-4 py-16 text-center">
+                  <p className="inline-flex items-center gap-1.5 text-muted">
+                    {showFavorites && favorites.length === 0
+                      ? t("styles.noFavorites")
+                      : t("common.noResults")}
+                    {showFavorites && favorites.length === 0 && (
+                      <Heart className="w-4 h-4" />
+                    )}
+                  </p>
+                  {trimmedSearchQuery.length > 0 && (
+                    <p className="max-w-md text-sm text-muted">
+                      {locale === "zh"
+                        ? `没有与「${trimmedSearchQuery}」匹配的风格。试试更宽泛的关键词，或按颜色、场景浏览。`
+                        : `Nothing matches “${trimmedSearchQuery}”. Try a broader keyword, or browse by color and use case.`}
+                    </p>
                   )}
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {trimmedSearchQuery.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery("");
+                          syncToUrl(activeType, activeTags, showFavorites, sortBy, "", activeScenario);
+                          searchInputRef.current?.focus();
+                        }}
+                        className="inline-flex min-h-[40px] items-center border border-border px-4 text-sm transition-colors hover:border-foreground"
+                      >
+                        {locale === "zh" ? "清空搜索" : "Clear search"}
+                      </button>
+                    )}
+                    {hasFilterBeyondQuery && (
+                      <button
+                        type="button"
+                        onClick={handleResetFilters}
+                        className="inline-flex min-h-[40px] items-center border border-foreground bg-foreground px-4 text-sm text-background transition-colors hover:bg-foreground/85"
+                      >
+                        {t("styles.resetFilters")}
+                      </button>
+                    )}
+                  </div>
                 </div>
               ) : (
                 visibleStyles.map((style: StyleMeta, index: number) => (
