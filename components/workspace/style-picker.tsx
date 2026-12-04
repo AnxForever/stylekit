@@ -13,6 +13,7 @@ import {
   getScenarioLabel,
   type StyleScenario,
 } from "@/lib/styles/scenarios";
+import { useCompositionInput } from "@/lib/hooks/use-composition-input";
 
 // Radix Select (the previous control) forbade empty-string values, and the
 // workspace submit handlers already map this sentinel back to null - keep the
@@ -80,6 +81,7 @@ export function StylePicker({
   const recommendedScenarios = projectType ? PROJECT_TYPE_SCENARIOS[projectType] : undefined;
   const [filter, setFilter] = useState<Filter>(recommendedScenarios ? "recommended" : "all");
   const searchRef = useRef<HTMLInputElement>(null);
+  const searchInput = useCompositionInput(query, setQuery);
 
   const selectedValue = value === undefined ? selected : value;
   const selectedStyle = useMemo(
@@ -153,8 +155,7 @@ export function StylePicker({
               <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
               <input
                 ref={searchRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                {...searchInput}
                 placeholder="搜索：玻璃拟态、brutalist、暗色…"
                 className="h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted"
               />

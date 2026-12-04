@@ -9,6 +9,7 @@ import { useI18n } from "@/lib/i18n/context";
 import { trackEvent } from "@/lib/analytics/events";
 import { localizeHref } from "@/lib/i18n/routing";
 import { getToolSearchItems } from "@/lib/search/tool-pages";
+import { useCompositionInput } from "@/lib/hooks/use-composition-input";
 
 interface SearchResult {
   id: string;
@@ -38,6 +39,10 @@ export function CommandPalette() {
   const resultsRef = React.useRef<HTMLDivElement>(null);
   const resultsId = React.useId();
   const { t, locale } = useI18n();
+  const searchInput = useCompositionInput(query, (nextQuery) => {
+    setQuery(nextQuery);
+    setSelectedIndex(0);
+  });
 
   const toolItems = React.useMemo(() => getToolSearchItems(locale), [locale]);
 
@@ -140,6 +145,8 @@ export function CommandPalette() {
 
   // Keyboard navigation within dialog
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
@@ -218,11 +225,7 @@ export function CommandPalette() {
               aria-activedescendant={activeResultId}
               aria-autocomplete="list"
               placeholder={t("search.placeholder")}
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setSelectedIndex(0);
-              }}
+              {...searchInput}
               className="min-w-0 flex-1 px-3 py-4 bg-transparent text-sm outline-none placeholder:text-muted"
             />
             <button

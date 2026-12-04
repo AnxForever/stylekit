@@ -79,6 +79,26 @@ describe("command palette tool discovery", () => {
     expect(state.push).toHaveBeenCalledWith("/en/resources?tab=shadows");
   });
 
+  it("keeps IME composition local and lets Enter commit before navigating", () => {
+    render(<CommandPalette />);
+    const input = screen.getByRole("combobox");
+
+    fireEvent.compositionStart(input);
+    fireEvent.change(input, { target: { value: "bo" } });
+    expect(input).toHaveValue("bo");
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 229 });
+    expect(state.push).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "渐变" } });
+    fireEvent.compositionEnd(input, { data: "渐变" });
+    expect(input).toHaveValue("渐变");
+    expect(screen.getByRole("option", { selected: true })).toHaveTextContent("渐变生成器");
+
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(state.push).toHaveBeenCalledWith("/zh/resources?tab=gradients");
+  });
+
   it("still finds styles and keeps retired simulators out of results", () => {
     render(<CommandPalette />);
     const input = screen.getByRole("combobox");
