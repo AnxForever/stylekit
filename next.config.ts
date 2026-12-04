@@ -197,7 +197,7 @@ const nextConfig: NextConfig = {
               `style-src 'self' 'unsafe-inline' https://fonts.loli.net${assetCspSource}`,
               `img-src 'self' data: https: blob:${assetCspSource}`,
               `font-src 'self' data: https://gstatic.loli.net${assetCspSource}`,
-              "connect-src 'self' https://*.supabase.co https://connect.linux.do wss://*.supabase.co https://api.github.com https://api.vibeloft.ai https://vibecafe.ai",
+              "connect-src 'self' https://*.supabase.co https://connect.linux.do wss://*.supabase.co https://api.github.com https://api.vibeloft.ai https://vibecafe.ai https://vibefriends.com",
               "media-src 'self'",
               "frame-src 'self'",
               "frame-ancestors 'self'",
