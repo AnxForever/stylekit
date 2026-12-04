@@ -49,14 +49,14 @@ describe("VibeLoft telemetry integration", () => {
     expect(layout).not.toContain("data-vl-endpoint");
   });
 
-  it("keeps VibeLoft on the two approved CSP origins without weakening other directives", async () => {
+  it("keeps telemetry on the approved CSP origins without weakening other directives", async () => {
     const config = await read("next.config.ts");
 
     expect(config).toContain(
       `"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vibeloft.ai https://vibecafe.ai"`
     );
     expect(config).toContain(
-      `"connect-src 'self' https://*.supabase.co https://connect.linux.do wss://*.supabase.co https://api.github.com ${EVENT_ORIGIN} https://vibecafe.ai"`
+      `"connect-src 'self' https://*.supabase.co https://connect.linux.do wss://*.supabase.co https://api.github.com ${EVENT_ORIGIN} https://vibecafe.ai https://vibefriends.com"`
     );
     expect(config).toContain(`"default-src 'self'"`);
     expect(config).toContain(`"frame-ancestors 'self'"`);
