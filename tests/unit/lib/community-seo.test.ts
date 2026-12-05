@@ -144,6 +144,29 @@ describe("community sitemap with isolated data sources", () => {
     expect(new Set(entries.map((entry) => entry.url)).size).toBe(entries.length);
   });
 
+  it("keeps core sitemap entries when the community database is unavailable", async () => {
+    const databaseError = new Error("Supabase egress quota exceeded");
+    promotedStyles.mockRejectedValue(databaseError);
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    try {
+      const entries = await sitemap();
+      const urls = entries.map((entry) => entry.url);
+
+      expect(urls).toContain(`${baseUrl}/en/styles`);
+      expect(urls).toContain(`${baseUrl}/zh/styles`);
+      expect(urls).toContain(`${baseUrl}/en/community`);
+      expect(urls).toContain(`${baseUrl}/zh/community`);
+      expect(entries.filter((entry) => /\/community\/(?!join$)/.test(entry.url))).toEqual([]);
+      expect(consoleError).toHaveBeenCalledWith(
+        expect.stringContaining("emitting core sitemap"),
+        databaseError
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
   it("emits both promoted detail locales without inventing publication dates", async () => {
     const publication = "2026-09-01T09:30:00.000Z";
     promotedStyles.mockResolvedValue([

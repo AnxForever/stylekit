@@ -152,7 +152,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Approved styles are discoverable from the hub; only promoted styles are
   // indexable. Include their two locales with actual source publication dates.
-  const promotedCommunity = await listPromotedCommunityStyles();
+  // Community data is optional for sitemap generation: a database outage must
+  // not make the curated catalog and static pages disappear from search.
+  let promotedCommunity: Awaited<ReturnType<typeof listPromotedCommunityStyles>> = [];
+  try {
+    promotedCommunity = await listPromotedCommunityStyles();
+  } catch (error) {
+    console.error(
+      "[sitemap] Failed to load promoted community styles; emitting core sitemap without community detail pages.",
+      error
+    );
+  }
   const communityPages: MetadataRoute.Sitemap = promotedCommunity.flatMap((style) => {
     const publishedAt = style.publishedAt ? new Date(style.publishedAt) : undefined;
     const lastModified = publishedAt && !Number.isNaN(publishedAt.getTime())
