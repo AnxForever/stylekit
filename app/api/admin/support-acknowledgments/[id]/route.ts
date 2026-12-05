@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { checkAdminApiAccess } from "@/lib/auth/admin-api";
 import { recordAdminAuditEvent } from "@/lib/admin/audit-log";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
+import { deletePublicObjectByUrl } from "@/lib/storage/public-storage";
 
 export const runtime = "nodejs";
 
@@ -96,16 +97,14 @@ export async function DELETE(
   }
 
   const receiptPath = String(row.receipt_path ?? "");
-  const marker = "/storage/v1/object/public/support-acknowledgments/";
-  const storagePath = receiptPath.includes(marker)
-    ? receiptPath.split(marker)[1]?.split("?")[0]
-    : null;
+  let storageRemoved = false;
   let storageCleanupFailed = false;
-  if (storagePath) {
-    const { error: storageError } = await admin.storage
-      .from("support-acknowledgments")
-      .remove([storagePath]);
-    storageCleanupFailed = Boolean(storageError);
+  if (receiptPath) {
+    try {
+      storageRemoved = await deletePublicObjectByUrl("support-acknowledgments", receiptPath);
+    } catch {
+      storageCleanupFailed = true;
+    }
   }
 
   await recordAdminAuditEvent(request, {
@@ -114,14 +113,14 @@ export async function DELETE(
     targetId: id,
     actor: access.actor,
     metadata: {
-      storageRemoved: Boolean(storagePath) && !storageCleanupFailed,
+      storageRemoved,
       storageCleanupFailed,
     },
   });
 
   return NextResponse.json({
     ok: true,
-    storageRemoved: Boolean(storagePath) && !storageCleanupFailed,
+    storageRemoved,
     warning: storageCleanupFailed
       ? "记录已删除，但图片清理失败，请稍后在 Storage 中手动处理。"
       : undefined,

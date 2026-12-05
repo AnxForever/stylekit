@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { checkAdminApiAccess } from "@/lib/auth/admin-api";
 import { recordAdminAuditEvent } from "@/lib/admin/audit-log";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
+import { deletePublicObjects, uploadPublicObject } from "@/lib/storage/public-storage";
 import { toAdminItem, type SupportAcknowledgmentRow } from "@/lib/support/acknowledgments";
 
 export const runtime = "nodejs";
@@ -97,28 +98,30 @@ export async function POST(request: Request) {
   }
   const receiptAlt = readText(formData.get("receiptAlt"), 160) || `${donorLabel} 的赞助截图`;
   const path = `acknowledgments/${crypto.randomUUID()}.${extension}`;
-  const storage = admin.storage.from(BUCKET);
-
-  const { error: uploadError } = await storage.upload(path, file, {
-    cacheControl: "31536000",
-    contentType: file.type,
-    upsert: false,
-  });
-  if (uploadError) {
+  let publicUrl: string;
+  try {
+    publicUrl = await uploadPublicObject({
+      bucket: BUCKET,
+      key: path,
+      body: file,
+      contentType: file.type,
+      cacheControl: "31536000",
+      upsert: false,
+    });
+  } catch {
     return NextResponse.json(
-      { error: "截图上传失败，请确认 Storage bucket 已按 migration 创建。" },
+      { error: "截图上传失败，请确认文件存储已正确配置。" },
       { status: 502 }
     );
   }
 
-  const { data: publicUrl } = storage.getPublicUrl(path);
   const { data, error } = await admin
     .from("support_acknowledgments")
     .insert({
       donated_on: donatedOn,
       donor_label: donorLabel,
       amount: amount || null,
-      receipt_path: publicUrl.publicUrl,
+      receipt_path: publicUrl,
       receipt_alt: receiptAlt,
       published,
     })
@@ -128,7 +131,7 @@ export async function POST(request: Request) {
     .single();
 
   if (error || !data) {
-    await storage.remove([path]);
+    await deletePublicObjects(BUCKET, [path]).catch(() => undefined);
     return NextResponse.json(
       { error: "截图已上传，但赞助公告记录保存失败。请检查 migration 是否已执行。" },
       { status: 503 }
