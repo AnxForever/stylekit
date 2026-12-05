@@ -46,6 +46,7 @@
     "check:seo-runtime": "node tools/scripts/check-seo-runtime.mjs",
     "generate:nginx-color-allow-map": "node tools/scripts/generate-nginx-color-allow-map.mjs",
     "submit:indexnow": "node tools/scripts/submit-indexnow.mjs",
+    "storage:migrate:r2": "node --env-file=.env.production --import tsx tools/scripts/migrate-storage-to-r2.ts",
     "validate:product-experiment": "npx --no-install tsx tools/scripts/evaluate-product-validation.ts",
     "check:component-preview": "node tools/scripts/check-component-preview.cjs",
     "smoke": "node tools/scripts/smoke-check.mjs",
@@ -77,6 +78,7 @@
     "align:recipe-required": "pnpm exec tsx tools/scripts/align-recipe-required.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
     "@codemirror/autocomplete": "^6.20.0",
     "@codemirror/basic-setup": "^0.20.0",
     "@codemirror/commands": "^6.10.2",

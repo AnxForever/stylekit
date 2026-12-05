@@ -1,6 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { getAuthServerClient } from "@/lib/auth/supabase-server";
+import {
+  deletePublicObjectPrefix,
+  isR2StorageConfigured,
+  uploadPublicObject,
+} from "@/lib/storage/public-storage";
 
 export const runtime = "nodejs";
 
@@ -56,14 +61,8 @@ async function ensureAvatarBucket(adminClient: NonNullable<ReturnType<typeof get
   return null;
 }
 
-async function removeUserAvatars(adminClient: NonNullable<ReturnType<typeof getAdminClient>>, userId: string) {
-  const storage = adminClient.storage.from(AVATAR_BUCKET);
-  const { data: existing } = await storage.list(userId, { limit: 20 });
-  if (!existing?.length) {
-    return;
-  }
-
-  await storage.remove(existing.map((file) => `${userId}/${file.name}`));
+async function removeUserAvatars(userId: string) {
+  await deletePublicObjectPrefix(AVATAR_BUCKET, `${userId}/`);
 }
 
 export async function POST(request: Request) {
@@ -73,7 +72,7 @@ export async function POST(request: Request) {
   }
 
   const adminClient = getAdminClient();
-  if (!adminClient) {
+  if (!isR2StorageConfigured() && !adminClient) {
     return NextResponse.json({ error: "Avatar storage is not configured" }, { status: 503 });
   }
 
@@ -96,26 +95,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Avatar file is too large" }, { status: 413 });
   }
 
-  const bucketError = await ensureAvatarBucket(adminClient);
-  if (bucketError) {
-    return bucketError;
+  if (!isR2StorageConfigured()) {
+    const bucketError = await ensureAvatarBucket(adminClient!);
+    if (bucketError) {
+      return bucketError;
+    }
   }
 
   const path = `${user!.id}/avatar.${extension}`;
-  const storage = adminClient.storage.from(AVATAR_BUCKET);
-  await removeUserAvatars(adminClient, user!.id);
+  await removeUserAvatars(user!.id);
 
-  const { error: uploadError } = await storage.upload(path, file, {
-    cacheControl: "31536000",
-    contentType: file.type,
-    upsert: true,
-  });
-  if (uploadError) {
+  let avatarUrl: string;
+  try {
+    avatarUrl = await uploadPublicObject({
+      bucket: AVATAR_BUCKET,
+      key: path,
+      body: file,
+      contentType: file.type,
+      cacheControl: "31536000",
+      upsert: true,
+    });
+  } catch {
     return NextResponse.json({ error: "Could not upload avatar" }, { status: 502 });
   }
-
-  const { data } = storage.getPublicUrl(path);
-  return NextResponse.json({ avatarUrl: `${data.publicUrl}?v=${Date.now()}` });
+  return NextResponse.json({ avatarUrl: `${avatarUrl}?v=${Date.now()}` });
 }
 
 export async function DELETE() {
@@ -125,15 +128,17 @@ export async function DELETE() {
   }
 
   const adminClient = getAdminClient();
-  if (!adminClient) {
+  if (!isR2StorageConfigured() && !adminClient) {
     return NextResponse.json({ error: "Avatar storage is not configured" }, { status: 503 });
   }
 
-  const bucketError = await ensureAvatarBucket(adminClient);
-  if (bucketError) {
-    return bucketError;
+  if (!isR2StorageConfigured()) {
+    const bucketError = await ensureAvatarBucket(adminClient!);
+    if (bucketError) {
+      return bucketError;
+    }
   }
 
-  await removeUserAvatars(adminClient, user!.id);
+  await removeUserAvatars(user!.id);
   return NextResponse.json({ avatarUrl: "" });
 }
