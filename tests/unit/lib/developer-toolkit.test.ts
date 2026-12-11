@@ -30,8 +30,9 @@ describe("Developer Toolkit capability manifest", () => {
     });
     expect(getDeveloperToolkitCapability("agent-skill")).toMatchObject({
       publicVersion: "0.8.0",
-      repositoryVersion: "0.8.0",
-      command: "npx skills@latest add AnxForever/stylekit-skill",
+      repositoryVersion: "0.9.0",
+      command:
+        "npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit",
       verifiedAt: "2026-10-07",
     });
   });

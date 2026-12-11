@@ -59,7 +59,7 @@ npx shadcn add https://www.stylekit.top/r/neo-brutalist.json
 Install the StyleKit knowledge skill in a compatible coding-agent environment:
 
 ```bash
-npx skills@latest add AnxForever/stylekit-skill
+npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit
 ```
 
 The repository also contains published public-beta [CLI](https://www.npmjs.com/package/stylekit-cli) and [MCP](https://www.npmjs.com/package/stylekit-mcp) packages. Check each package listing for its current release rather than assuming the repository and npm versions are identical.
@@ -84,7 +84,7 @@ The CLI checks npm when invoked. An MCP client checks npm when it starts the con
 
 Install or update a direct Core dependency with `npm install stylekit-core@beta` or `pnpm add stylekit-core@beta`. Moving this npm dist-tag does not update versions already recorded in a project's manifest or lockfile. Use an exact version for reproducible builds.
 
-A compatible coding agent checks GitHub when it runs the StyleKit Skill instructions, at most once every 24 hours. This is not a background service. Existing Skill installations need one migration update: `npx skills@latest update stylekit`. Back up local Skill edits before migrating; afterward, the updater verifies files before changing them, skips updates when it detects local edits, and restores the previous file if a file update fails.
+A compatible coding agent checks GitHub when it runs the StyleKit Skill instructions, at most once every 24 hours. This is not a background service. The canonical source is `AnxForever/stylekit/agent-skills/stylekit`. For old installations from `AnxForever/stylekit-skill`, back up edits, remove the exact old source with `npx skills@latest remove AnxForever/stylekit-skill`, then reinstall with the command above; add `--global` to both commands for a global installation. The Skills CLI does not migrate sources automatically.
 
 ## Public Asset API
 

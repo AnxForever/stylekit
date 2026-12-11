@@ -83,12 +83,12 @@ npx shadcn add https://stylekit.top/r/glassmorphism.json
 ### 2. 把整个库交给你的编码代理
 
 ```bash
-npx skills@latest add AnxForever/stylekit-skill
+npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit
 ```
 
-之后 Claude Code、Cursor、Windsurf 以及任何兼容 Agent Skills 的工具，都能按需套用目录中的风格 ——「做成 Stripe 的样子」「赛博朋克仪表盘」—— 并使用正确的令牌与规则。技能本体在 [`AnxForever/stylekit-skill`](https://github.com/AnxForever/stylekit-skill)。
+Claude Code、Cursor、Windsurf 等兼容 Agent Skills 的编码代理可按需应用目录风格及其令牌和规则。Skill 源码与发布清单统一维护在本仓库的 [`agent-skills/stylekit/`](agent-skills/stylekit/)。
 
-兼容的 Agent 会在执行 Skill 说明时检查 GitHub 新版本，最多每 24 小时一次；这不是后台更新服务。旧版安装先运行一次 `npx skills@latest update stylekit` 完成迁移；如果改过旧版 Skill，迁移前先备份。之后由 Agent 在使用时检查，不需要反复安装；更新前会校验文件，检测到本地改动就跳过，更新失败则恢复旧文件。
+兼容 Agent 会在执行 Skill 指令时检查更新，最多每 24 小时一次；这不是后台服务。旧版若来自独立的 `AnxForever/stylekit-skill` 仓库，必须迁移一次，因为 Skills CLI 不会自动更换仓库来源。先备份自定义修改，运行 `npx skills@latest remove AnxForever/stylekit-skill`，再运行上方的新安装命令。全局安装时给两条命令都加 `--global`。CLI 可能替换旧 Skill 目录。
 
 ### 3. 通过 MCP 调用
 
