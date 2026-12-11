@@ -1,8 +1,8 @@
 # Codebase map
 
-StyleKit is one Next.js application with three developer packages. The catalog
-contains individual style definitions and showcases; their separate files let
-authors change one style without editing the entire catalog.
+StyleKit is one Next.js application with three developer packages and one Agent
+Skill. The catalog contains individual style definitions and showcases; their
+separate files let authors change one style without editing the entire catalog.
 
 ## Find a feature
 
@@ -19,6 +19,7 @@ authors change one style without editing the entire catalog.
 | Blog and reference content | `content/`, `knowledge/`, `experience-packs/` | Some handlers read these files at runtime |
 | Public browser assets | `public/` | Keep product images and downloadable assets here |
 | Developer packages | `packages/core/`, `packages/cli/`, `packages/mcp/` | Each package has its own entry point and build/test lifecycle |
+| Agent Skill | `agent-skills/stylekit/` | `SKILL.md`, supporting scripts/references, and its verified release manifest |
 | Verification | `tests/`, colocated `__tests__/` | Root Vitest config is `tests/vitest.config.ts`; E2E config is `tests/playwright.config.ts` |
 | Maintainer utilities | `tools/scripts/` | Discover the corresponding command in `package.json` |
 

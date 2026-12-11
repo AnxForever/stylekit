@@ -1,0 +1,76 @@
+{
+  "branch": "main",
+  "files": {
+    "SKILL.md": {
+      "sha256": "63087d4acf0fcf9839ae43c8bff88b1566eaefa7ab7bce9141b885cccc914cdc",
+      "size": 5605
+    },
+    "references/assets.md": {
+      "sha256": "6ce907c99d270fad80d6f1755f169c1ab24c5de9de0588bbb8a890acdf7641d8",
+      "size": 5568
+    },
+    "references/design-principles.md": {
+      "sha256": "b443f746e4faff55218d00fe2d5757a96a7babe40747e5ed40e52eef8c6d72e6",
+      "size": 3784
+    },
+    "references/forward-test.md": {
+      "sha256": "2a672ea06b402637628c472eaafc959d2e6f80d47874619e0fa6d764211a72a5",
+      "size": 2662
+    },
+    "references/mobile-ui.md": {
+      "sha256": "12a6dc3026c091393ff0665adcc5ce28bbf1521fa9322bb0944a0bf7e3d0a63e",
+      "size": 6608
+    },
+    "references/spec-workflow.md": {
+      "sha256": "e0c3e930ca56c4342ea02871cddb6695f0998377c16be0ca055719568b06786a",
+      "size": 3483
+    },
+    "references/style-signatures.md": {
+      "sha256": "68abe03fef25448f26d1f07fb9e5e049267fc811d4141443da6b97ad07715f24",
+      "size": 2841
+    },
+    "references/updates.md": {
+      "sha256": "e270809f3a63b1e4a61a59e8f7745b0e9c409cc1742774ea89d487a39184d823",
+      "size": 2562
+    },
+    "scripts/benchmark.py": {
+      "sha256": "c50eeffd4838a0ee6d588dcdd39ceb80c96a8e6da6021a7d1db25ff36ec4565b",
+      "size": 9476
+    },
+    "scripts/detect-project.py": {
+      "sha256": "61c4c6f1f579bcbc222155aecf45c179fe6f88b4c73d5866c6eb3f36fe137e84",
+      "size": 13489
+    },
+    "scripts/eval-check.py": {
+      "sha256": "85a7b81384a2c53c9bb2f525265344b3dbd813a5732eaf2d389aba5b40aaf94d",
+      "size": 13420
+    },
+    "scripts/fetch-asset.py": {
+      "sha256": "84b716abf6219f720f87f365c43c5ac69a5de56d8c064d6d4b53f35aff0a1872",
+      "size": 29814
+    },
+    "scripts/fetch-style.py": {
+      "sha256": "623f0f8f208644ba4a4e2d472f0a002ac3ebfb232c00a42eaa59621bbc7856b9",
+      "size": 7086
+    },
+    "scripts/generate-release-manifest.py": {
+      "sha256": "e4fd8d1791b41d9697d79ca781aa9d79bb747b1cb890b08d4ca81a010c996c9b",
+      "size": 5443
+    },
+    "scripts/spec_input.py": {
+      "sha256": "da42bca67a4d6536b22b3963ca9612bfaa11bc974b34c573fee0ba9f9b374b70",
+      "size": 17210
+    },
+    "scripts/update-skill.py": {
+      "sha256": "b57acdbedb4696d616e0a300ec767bfeb1a8c13f502269adfab1ebe9d418358b",
+      "size": 34598
+    },
+    "scripts/verify-spec.py": {
+      "sha256": "cd404dc634a666637b67e2c7d10d811a2219a838f1c32a091cabd7d1b505aeb9",
+      "size": 5762
+    }
+  },
+  "repository": "AnxForever/stylekit",
+  "schemaVersion": 1,
+  "version": "0.9.0"
+}

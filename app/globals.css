@@ -7,6 +7,9 @@
    webpack does not try to resolve them as local CSS modules. */
 @source not "../lib/backgrounds/index.ts";
 
+/* Skill instructions and evaluator scripts are not application markup. */
+@source not "../agent-skills/stylekit";
+
 /* next-themes uses `attribute="class"` (toggles a `.dark` class on <html>).
    Tailwind v4's default `dark:` variant follows `prefers-color-scheme`,
    which decouples from the active theme class. Pin it to the `.dark`
