@@ -64,6 +64,37 @@ jobs:
       - run: pnpm run check:experience-packs
       - run: pnpm run check:seo-truth
       - run: pnpm run test
+  agent-skill:
+    name: Agent Skill
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check release manifest
+        run: python3 agent-skills/stylekit/scripts/generate-release-manifest.py --check
+      - name: Require a release version bump when payload files change
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BASE_SHA="$PR_BASE_SHA"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            BASE_SHA="$PUSH_BEFORE_SHA"
+          else
+            exit 0
+          fi
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            exit 0
+          fi
+          python3 agent-skills/stylekit/scripts/generate-release-manifest.py --check-version-against "$BASE_SHA"
+      - name: Run Skill regression tests
+        run: python3 -m unittest discover -s agent-skills/stylekit/tests -v
 
   build:
     name: Build

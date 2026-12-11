@@ -147,7 +147,13 @@ export function isBareClassList(code: string): boolean {
   const tokens = code.trim().split(/\s+/);
   return tokens.length > 0 && tokens.every((token) =>
     /^[^\s"'{}=<>;`]+$/.test(token) &&
-    (/[\-:[\]]/.test(token) || /^(block|inline|flex|grid|hidden|relative|absolute|fixed|sticky|italic|underline|truncate|uppercase|lowercase)$/.test(token)),
+    (
+      token.includes("-") ||
+      token.includes(":") ||
+      token.includes("[") ||
+      token.includes("]") ||
+      /^(block|inline|flex|grid|hidden|relative|absolute|fixed|sticky|italic|underline|truncate|uppercase|lowercase)$/.test(token)
+    ),
   );
 }
 
