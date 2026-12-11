@@ -40,7 +40,7 @@ def service_pid(name):
     return subprocess.check_output(['systemctl', 'show', name, '-p', 'MainPID', '--value']).decode().strip()
 
 def guarded_target(relative):
-    assert relative.startswith(('app/', 'components/', 'lib/'))
+    assert relative.startswith(('app/', 'components/', 'lib/', 'public/'))
     candidate = APP / relative
     assert str(candidate.resolve()).startswith(str(APP) + '/')
     cursor = candidate
