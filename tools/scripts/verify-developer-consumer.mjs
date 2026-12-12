@@ -5,13 +5,11 @@ import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileS
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runPnpm } from "../lib/package-artifact.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const temporary = mkdtempSync(join(tmpdir(), "stylekit-consumer-"));
 const keep = process.argv.includes("--keep");
-const run = (command, args, cwd = temporary) => execFileSync(command, args, {
-  cwd, stdio: "pipe", timeout: 180_000,
-});
 
 try {
   const tarballs = [];
@@ -21,14 +19,14 @@ try {
       throw new Error(`Build packages first: pnpm run test:developer-packages (${name} dist is missing)`);
     }
     const tarball = join(temporary, `${name}.tgz`);
-    run("pnpm", ["pack", "--out", tarball], directory);
+    runPnpm(["pack", "--out", tarball], directory);
     tarballs.push(tarball);
   }
   writeFileSync(join(temporary, "package.json"), JSON.stringify({ name: "stylekit-consumer-check", private: true, type: "module" }));
   const mcp = JSON.parse(readFileSync(join(root, "packages", "mcp", "package.json"), "utf8"));
-  run("pnpm", ["add", "--ignore-scripts", ...tarballs, `@modelcontextprotocol/sdk@${mcp.dependencies["@modelcontextprotocol/sdk"]}`]);
+  runPnpm(["add", "--ignore-scripts", ...tarballs, `@modelcontextprotocol/sdk@${mcp.dependencies["@modelcontextprotocol/sdk"]}`], temporary);
   copyFileSync(join(root, "tools", "lib", "developer-consumer-probe.mjs"), join(temporary, "probe.mjs"));
-  process.stdout.write(run(process.execPath, ["probe.mjs"]));
+  process.stdout.write(execFileSync(process.execPath, ["probe.mjs"], { cwd: temporary, timeout: 180_000 }));
 } catch (error) {
   console.error(`[consumer-check] FAIL: ${error.message}`);
   if (error.stdout) process.stderr.write(error.stdout);

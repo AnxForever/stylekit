@@ -1,9 +1,9 @@
-import { execFile } from "node:child_process";
+import { exec } from "node:child_process";
 import { access, stat } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 
-const execFileAsync = promisify(execFile);
+const execAsync = promisify(exec);
 const ROOT = process.cwd();
 const PACKAGES = [
   { name: "stylekit-core", dir: "packages/core", maxUnpacked: 12_000_000 },
@@ -29,7 +29,7 @@ for (const pkg of PACKAGES) {
   }
 
   const entrySize = (await stat(distEntry)).size;
-  const { stdout } = await execFileAsync("npm", ["pack", "--dry-run", "--json"], {
+  const { stdout } = await execAsync("npm pack --dry-run --json", {
     cwd: packageDir,
     maxBuffer: 2 * 1024 * 1024,
   });

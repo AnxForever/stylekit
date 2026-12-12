@@ -52,7 +52,7 @@ The ZIP action is limited to the exact official `/api/templates/<id>/download` r
 
 ## Style and theme exports
 
-For a named visual style, use `fetch-style.py <slug>` to read the complete style brief and tokens; `fetch-asset.py get style <slug>` is an asset record, not a substitute for the lintable `stylekit-brief-v1` contract. For a shadcn theme, inspect the official install command via `stylekit add <slug>` or the MCP `stylekit_get_shadcn_install` tool. If the user only asked for a recommendation, return the command without running it. If they asked to apply it, inspect what files it changes and validate the resulting theme in the target project.
+For a named visual style, use `fetch-style.py <slug>` to read the complete style brief and tokens; `fetch-asset.py get style <slug>` is an asset record, not a substitute for the lintable `stylekit-brief-v1` contract. For a shadcn theme, inspect the official install command via `stylekit add <slug>` or the MCP `stylekit_get_style` (`shadcnInstall`) tool. If the user only asked for a recommendation, return the command without running it. If they asked to apply it, inspect what files it changes and validate the resulting theme in the target project.
 
 ## Integrate and verify
 

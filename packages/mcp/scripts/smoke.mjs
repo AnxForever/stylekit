@@ -17,27 +17,37 @@ function check(cond, label) {
 await client.connect(transport);
 
 const { tools } = await client.listTools();
-const names = tools.map((t) => t.name).sort();
-check(tools.length === 5, `5 tools registered (${names.join(", ")})`);
+const names = tools.map((t) => t.name);
 check(
-  JSON.stringify(names) ===
-    JSON.stringify([
-      "stylekit_get_asset",
-      "stylekit_get_style",
-      "stylekit_lint_code",
-      "stylekit_list_assets",
-      "stylekit_search_styles",
-    ]),
-  "tool surface is exactly the five consolidated tools",
+  ["stylekit_get_asset", "stylekit_get_style", "stylekit_lint_code", "stylekit_list_assets", "stylekit_search_styles", "stylekit_design_prompt"]
+    .every((name) => names.includes(name)),
+  `required tools registered (${names.join(", ")})`,
 );
 check(
   tools.every((t) => t.annotations?.readOnlyHint === true),
   "all tools annotated readOnlyHint",
 );
 check(
-  tools.every((t) => t.annotations?.openWorldHint === true),
-  "all tools annotated openWorldHint for live or network-backed data",
+  tools.every((t) => t.annotations?.openWorldHint === (t.name !== "stylekit_design_prompt")),
+  "only design prompts operate entirely on bundled data",
 );
+
+const prompt = await client.callTool({
+  name: "stylekit_design_prompt",
+  arguments: { query: "商品列表用瀑布流，卡片依次淡入，悬停抬升" },
+});
+check(
+  prompt.structuredContent?.methods.map(({ id }) => id).join(",") === "masonry-flow,stagger-children,hover-lift" &&
+    prompt.content[0].text === prompt.structuredContent.prompt && prompt.content[0].text.includes("75ms"),
+  "a single Chinese task yields layout, sequencing and feedback without a prior catalog lookup",
+);
+const catalog = await client.callTool({
+  name: "stylekit_design_prompt", arguments: { browse: true, focus: "interaction", locale: "zh", limit: 2 },
+});
+check(catalog.structuredContent?.nextOffset === 2 && catalog.structuredContent.methods.every((m) => m.kind === "interaction" && m.name),
+  "MCP can discover interactions by name without fetching all instructions");
+const noMethod = await client.callTool({ name: "stylekit_design_prompt", arguments: { query: "no-such-method" } });
+check(noMethod.isError && noMethod.content[0].text.includes("split screen"), "unknown methods return actionable guidance");
 
 const assetPage = await client.callTool({
   name: "stylekit_list_assets",

@@ -4,12 +4,10 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
 import {
+  buildDesignPrompt,
   searchStylesLive,
   getStyleDetailLive,
   getTokensLive,
-  knownSlugLive,
-  shadcnInstallCommand,
-  registryUrl,
   getImplementationBriefLive,
   getComponentRecipeLive,
   ASSET_KINDS,
@@ -175,11 +173,6 @@ const STYLE_TOKENS_SHAPE = z.object({
     card: z.array(z.string()),
     input: z.array(z.string()),
   }),
-});
-
-const STYLE_TOKENS_OUTPUT_SHAPE = STYLE_TOKENS_SHAPE.extend({
-  origin: z.enum(["live", "bundled"]),
-  fallbackReason: z.string().optional(),
 });
 
 function unknownSlug(slug: string) {
@@ -522,6 +515,36 @@ Returns complete structured JSON and JSON text, preserving the namespace and pro
         ...(source.fallbackReason ? { fallbackReason: source.fallbackReason } : {}),
       };
       return toolResult(JSON.stringify(structured), structured, true);
+    },
+  );
+
+  const focus = z.enum(["layout", "animation", "interaction"]);
+  server.registerTool(
+    "stylekit_design_prompt",
+    {
+      title: "Compose a UI design prompt",
+      description: "Get responsive layout, animation and interaction instructions from one English or Chinese task. No style lookup needed. Use browse only to explore names and IDs; pass an ID as query for that method. For code, send assetKind and id to stylekit_get_asset as kind and id.",
+      inputSchema: {
+        query: z.string().trim().min(1).max(500).optional().describe("Task or ID, e.g. 'kanban, drag to reorder' or '地图找房，依次淡入'. Optional when browsing."),
+        browse: z.boolean().optional().describe("List matching names and IDs instead of instructions"),
+        limit: z.number().int().min(1).max(20).optional().describe("Browse page size, default 8"),
+        offset: z.number().int().min(0).optional().describe("Browse from nextOffset"),
+        focus: focus.optional().describe("Limit instructions to one aspect"),
+        locale: z.enum(["en", "zh"]).optional().describe("Defaults to the task language"),
+      },
+      outputSchema: {
+        source: z.literal("bundled"),
+        locale: z.enum(["en", "zh"]),
+        methods: z.array(z.object({ kind: focus, id: z.string(), name: z.string().optional(), assetKind: z.enum(["style", "animation"]).optional() })),
+        total: z.number().optional(),
+        nextOffset: z.number().optional(),
+        prompt: z.string(),
+      },
+      annotations: { ...READ_ONLY, openWorldHint: false },
+    },
+    (input) => {
+      const result = buildDesignPrompt({ ...input, query: input.query ?? "" });
+      return "error" in result ? errorResult(result.error) : toolResult(result.prompt, result);
     },
   );
 

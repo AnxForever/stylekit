@@ -98,7 +98,9 @@ npx -y --prefer-online stylekit-mcp@latest
 
 提供风格检索、设计令牌、组件配方，以及一个 `stylekit_lint_code` 工具，用来检查生成的 UI 代码是否真的守住了该风格的规则。见 [`packages/mcp/README.md`](packages/mcp/README.md)。
 
-接入 MCP 客户端时，把一次性 JSON 配置复制到[开发者页面](https://www.stylekit.top/zh/developers)。客户端每次启动 MCP 进程时都会检查 npm 最新版本；已运行的进程需要重启后才会载入更新。在线公开素材会按请求获取，新增内容无需重装 CLI 或 MCP。
+在[开发者页面](https://www.stylekit.top/zh/developers)选择客户端，按提示配置一次。之后直接问 AI：「用 StyleKit 把商品列表改成瀑布流，卡片依次淡入，悬停抬升。」
+
+[MCP](packages/mcp/README.md) 的 `stylekit_design_prompt` 只需一个 `query`。也可在终端运行 `npx -y --prefer-online stylekit-cli@latest prompt "地图找房，依次淡入，双指缩放"`。用 [CLI](packages/cli/README.md) 的 `prompt --browse --focus animation scroll` 按需查找滚动动画。
 
 ## 风格目录
 

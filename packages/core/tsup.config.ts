@@ -20,6 +20,8 @@ export default defineConfig({
   // Reduce emitted syntax while retaining readable identifier names.
   minifyWhitespace: true,
   esbuildOptions(options) {
+    // Keep Chinese catalog text as UTF-8 instead of six-byte escape sequences.
+    options.charset = "utf8";
     options.alias = {
       '@/lib': path.resolve(__dirname, '../../lib'),
     }

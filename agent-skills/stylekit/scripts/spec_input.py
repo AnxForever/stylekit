@@ -227,7 +227,7 @@ def _contract(spec: object, expected_slug: str | None) -> tuple[dict, str]:
         and isinstance(spec.get("aiRules"), str)
     ):
         return spec, "legacy-style-spec"
-    raise ValueError("incomplete legacy style spec; use the full style API response or stylekit_get_implementation_brief")
+    raise ValueError("incomplete legacy style spec; use the full style API response or stylekit_get_style with include: ['brief']")
 
 
 def validate_spec_object(spec: object, expected_slug: str) -> tuple[dict, str]:
@@ -257,6 +257,8 @@ def _extract_mcp_payload(payload: object, expected_slug: str | None) -> tuple[di
 
     structured = payload.get("structuredContent", payload.get("structured_content"))
     if structured is not None:
+        if isinstance(structured, dict) and "brief" in structured:
+            structured = structured["brief"]
         return _contract(structured, expected_slug)[0], "mcp-structuredContent"
 
     result = payload.get("result")

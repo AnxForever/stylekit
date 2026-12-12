@@ -147,6 +147,16 @@ class SpecInputTests(unittest.TestCase):
             self.assertEqual(text_result["_stylekitSource"]["kind"], "mcp-text-content")
             self.assertFalse(text_result["_stylekitSource"]["degraded"])
 
+    def test_get_style_uses_nested_brief_and_checks_its_slug(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_json(Path(tmp) / "tool.json", {
+                "structuredContent": {"slug": "neo-brutalist", "brief": self.brief()},
+            })
+            data = spec_input.load_spec_file(path, "neo-brutalist", from_mcp=True)
+            self.assertEqual(data["recipes"]["button"]["classes"], ["border-2"])
+            with self.assertRaisesRegex(ValueError, "slug mismatch"):
+                spec_input.load_spec_file(path, "other", from_mcp=True)
+
     def test_slug_schema_and_read_errors_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

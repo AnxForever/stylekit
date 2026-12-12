@@ -4,6 +4,15 @@ import path from "node:path";
 
 const RUNTIME_FIELDS = ["name", "version", "type", "main", "module", "types", "exports", "bin", "dependencies", "engines", "sideEffects"];
 
+// `pnpm run` supplies its JS entry point. Invoke it directly so .cmd shims
+// and paths containing spaces don't need to pass through a shell.
+export function runPnpm(args, cwd) {
+  const cli = process.env.npm_execpath;
+  return execFileSync(cli ? process.execPath : "pnpm", cli ? [cli, ...args] : args, {
+    cwd, stdio: "pipe", timeout: 180_000,
+  });
+}
+
 function run(command, args, cwd) {
   return execFileSync(command, args, { cwd, stdio: ["ignore", "pipe", "pipe"], timeout: 60_000, maxBuffer: 25_000_000 });
 }

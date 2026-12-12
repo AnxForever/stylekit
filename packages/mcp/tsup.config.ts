@@ -9,5 +9,8 @@ export default defineConfig({
   target: "node18",
   platform: "node",
   noExternal: [/^stylekit-core/],
+  esbuildOptions(options) {
+    options.charset = "utf8";
+  },
   clean: true,
 });

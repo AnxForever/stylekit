@@ -25,6 +25,7 @@ import {
 import { ASSET_KINDS, isAssetKind } from "./core.js";
 import type { PublicAssetKind, StyleCategory } from "./core.js";
 import { getImplementationBriefLive } from "stylekit-core/discovery";
+import { buildDesignPrompt, DESIGN_FOCUS } from "stylekit-core/prompt";
 import { runLint } from "./lint.js";
 
 const VERSION = (
@@ -39,6 +40,7 @@ Usage: stylekit <command> [args] [flags]
 Commands:
   list                       List all styles
   search <query>             Search styles by keyword
+  prompt <task>              Compose a layout, animation or interaction prompt
   show <slug>                Show a style's full detail
   tokens <slug>              Print a style's design tokens (JSON)
   recipe <slug> <component>  Print a rendered component recipe
@@ -50,10 +52,13 @@ Commands:
 
 Flags:
   --category <c>   Filter by category (modern|retro|minimal|expressive)
-  --limit <n>      Limit results to a positive integer (assets: 1-100)
-  --offset <n>     Skip results for the assets command (zero or greater)
+  --browse         List prompt method names and IDs; optional keyword
+  --limit <n>      Page size (assets: 1-100, prompt --browse: 1-20)
+  --offset <n>     Skip assets or prompt methods (zero or greater)
   --kind <kind>    Filter public assets by namespace/kind
   --query <text>   Search public asset metadata
+  --focus <kind>   Limit prompt to layout|animation|interaction
+  --locale <lang>  Prompt language: en|zh (default: detect from task)
   --json           Output JSON (errors included)
   --help, -h       Show this help
   --version, -v    Show version
@@ -67,6 +72,8 @@ Flags:
 Examples:
   stylekit list --category retro
   stylekit search glass --limit 5
+  stylekit prompt "masonry, staggered cards, hover lift"
+  stylekit prompt --browse --focus animation scroll
   stylekit show neo-brutalist
   stylekit add synthwave
 `;
@@ -81,13 +88,10 @@ function emit(result: CommandResult, json: boolean): void {
   }
 }
 
-function die(message: string, json: boolean, code: string): never {
-  console.error(
-    json
-      ? JSON.stringify({ error: message, code }, null, 2)
-      : message,
-  );
-  process.exit(1);
+function fail(message: string, json: boolean, code: string): void {
+  console.error(json ? JSON.stringify({ error: message, code }, null, 2) : message);
+  // Let Node finish pending writes and close any live HTTP handles on Windows.
+  process.exitCode = 1;
 }
 
 async function main(): Promise<void> {
@@ -104,6 +108,9 @@ async function main(): Promise<void> {
         offset: { type: "string" },
         kind: { type: "string" },
         query: { type: "string" },
+        focus: { type: "string" },
+        browse: { type: "boolean" },
+        locale: { type: "string" },
         help: { type: "boolean", short: "h", default: false },
         version: { type: "boolean", short: "v", default: false },
         style: { type: "string" },
@@ -117,7 +124,7 @@ async function main(): Promise<void> {
     values = parsed.values;
     positionals = parsed.positionals;
   } catch (err) {
-    die(`Error: ${(err as Error).message}\n\n${HELP}`, jsonRequested, "INVALID_ARGUMENTS");
+    return fail(`Error: ${(err as Error).message}\n\n${HELP}`, jsonRequested, "INVALID_ARGUMENTS");
   }
 
   if (values.version) {
@@ -138,7 +145,7 @@ async function main(): Promise<void> {
   if (typeof values.limit === "string") {
     const n = Number(values.limit);
     if (!Number.isSafeInteger(n) || n < 1) {
-      die(
+      return fail(
         `Invalid --limit "${values.limit}": must be a positive integer.`,
         json,
         "INVALID_LIMIT",
@@ -147,7 +154,7 @@ async function main(): Promise<void> {
     limit = n;
   }
   if (command === "assets" && limit !== undefined && limit > 100) {
-    die(
+    return fail(
       'Invalid --limit "' + limit + '": assets accepts values from 1 to 100.',
       json,
       "INVALID_LIMIT",
@@ -158,7 +165,7 @@ async function main(): Promise<void> {
     typeof values.query === "string" &&
     values.query.length > 500
   ) {
-    die(
+    return fail(
       "Invalid --query: public asset queries are limited to 500 characters.",
       json,
       "INVALID_QUERY",
@@ -169,7 +176,7 @@ async function main(): Promise<void> {
     typeof values.kind === "string" &&
     !isAssetKind(values.kind)
   ) {
-    die(
+    return fail(
       'Invalid --kind "' + values.kind + '": must be one of ' + ASSET_KINDS.join(", ") + ".",
       json,
       "INVALID_ASSET_KIND",
@@ -181,7 +188,7 @@ async function main(): Promise<void> {
   if (typeof values.offset === "string") {
     const n = Number(values.offset);
     if (!Number.isSafeInteger(n) || n < 0) {
-      die(
+      return fail(
         'Invalid --offset "' + values.offset + '": must be a non-negative integer.',
         json,
         "INVALID_OFFSET",
@@ -194,7 +201,7 @@ async function main(): Promise<void> {
   let category: StyleCategory | undefined;
   if (typeof values.category === "string") {
     if (!CATEGORIES.includes(values.category as (typeof CATEGORIES)[number])) {
-      die(
+      return fail(
         `Invalid --category "${values.category}": must be one of ${CATEGORIES.join(", ")}.`,
         json,
         "INVALID_CATEGORY",
@@ -209,14 +216,36 @@ async function main(): Promise<void> {
   let result: CommandResult;
   try {
     switch (command) {
+      case "prompt": {
+        const query = positionals.slice(1).join(" ").trim();
+        const browse = values.browse === true;
+        if ((!browse && !query) || query.length > 500) {
+          return fail("Usage: stylekit prompt <task> (1–500 characters) or stylekit prompt --browse", json, "INVALID_QUERY");
+        }
+        if (browse && limit !== undefined && limit > 20) {
+          return fail("Use --limit 1–20 when browsing methods.", json, "INVALID_LIMIT");
+        }
+        const focus = DESIGN_FOCUS.find((kind) => kind === values.focus);
+        if (values.focus !== undefined && !focus) {
+          return fail(`Use --focus ${DESIGN_FOCUS.join("|")}`, json, "INVALID_FOCUS");
+        }
+        const locale = values.locale;
+        if (locale !== undefined && locale !== "en" && locale !== "zh") {
+          return fail("Use --locale en|zh", json, "INVALID_LOCALE");
+        }
+        const prompt = buildDesignPrompt({ query, focus, locale, browse, limit, offset });
+        if ("error" in prompt) return fail(prompt.error, json, "NO_MATCH");
+        result = { ok: true, text: prompt.prompt, json: prompt };
+        break;
+      }
       case "brief": {
-        if (!arg1) die("Provide a known slug: stylekit brief <slug>", json, "UNKNOWN_STYLE");
+        if (!arg1) return fail("Provide a known slug: stylekit brief <slug>", json, "UNKNOWN_STYLE");
         const result = await getImplementationBriefLive(arg1);
         if (!result.data) {
           const message = result.failureKind === "not-found"
             ? `Unknown style "${arg1}".`
             : `Could not retrieve an implementation brief for "${arg1}".${result.fallbackReason ? ` ${result.fallbackReason}` : ""}`;
-          die(message, json, result.failureKind === "not-found" ? "UNKNOWN_STYLE" : "STYLE_BRIEF_UNAVAILABLE");
+          return fail(message, json, result.failureKind === "not-found" ? "UNKNOWN_STYLE" : "STYLE_BRIEF_UNAVAILABLE");
         }
         console.log(JSON.stringify({
           ...result.data,
@@ -227,7 +256,7 @@ async function main(): Promise<void> {
       }
       case "lint": {
         const slug = typeof values.style === "string" ? values.style : arg1;
-        if (!slug) die("Usage: stylekit lint <slug> <files...> | --stdin", json, "INVALID_ARGUMENTS");
+        if (!slug) return fail("Usage: stylekit lint <slug> <files...> | --stdin", json, "INVALID_ARGUMENTS");
         await runLint(slug, [...positionals.slice(typeof values.style === "string" ? 1 : 2), ...(values.files as string[] ?? [])], {
           json, stdin: values.stdin === true, strict: values.strict === true,
           format: values.format as string | undefined, components: values.component as string[] | undefined,
@@ -268,7 +297,7 @@ async function main(): Promise<void> {
         if (!arg1 || !arg2) {
           result = usageFail("stylekit asset <kind> <id>");
         } else if (!isAssetKind(arg1)) {
-          die(
+          return fail(
             'Invalid asset kind "' +
               arg1 +
               '": must be one of ' +
@@ -282,12 +311,12 @@ async function main(): Promise<void> {
         }
         break;
       default:
-        die(`Unknown command: ${command}\n\n${HELP}`, json, "UNKNOWN_COMMAND");
+        return fail(`Unknown command: ${command}\n\n${HELP}`, json, "UNKNOWN_COMMAND");
     }
 
     emit(result, json);
   } catch (err) {
-    die(`Unexpected error: ${(err as Error).message}`, json, "UNEXPECTED_ERROR");
+    return fail(`Unexpected error: ${(err as Error).message}`, json, "UNEXPECTED_ERROR");
   }
 }
 
