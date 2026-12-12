@@ -1,6 +1,6 @@
 ---
 name: stylekit
-description: Apply StyleKit visual styles and public assets when building, restyling, or reviewing UI. Use for named StyleKit styles, visual direction, mobile interface patterns, and component-library selection; preserve the target platform and existing product behavior.
+description: Use StyleKit for visual styles, responsive layouts, animation timing, interaction feedback, and public assets when building, restyling, or reviewing UI. Preserve the target platform and existing product behavior.
 ---
 
 # StyleKit
@@ -25,11 +25,20 @@ On `UPDATED`, reread this file. Other statuses continue with the installed instr
 | --- | --- |
 | Build new UI | Choose a direction, load its spec, implement the actual content and states. |
 | Restyle or fix existing UI | Preserve behavior, routing, and data; change the relevant visual decisions. |
+| Change layout, animation or interaction | Use the scoped prompt below. Keep the current visual style unless a change was requested. |
 | Compare or recommend libraries | Identify the platform, compare suitable candidates with official sources; implement only if requested. |
 | Review consistency | Inspect the existing result against the saved spec; report concrete findings. |
 | Retrieve an asset or template | Follow [assets](references/assets.md); use exact returned `kind/id`, availability, and license. |
 
 For mobile screens, responsive interactions, or libraries such as ChunUI, read [mobile UI](references/mobile-ui.md). Establish Web/H5, React Native/Expo, SwiftUI, or Flutter before choosing components. A mobile-looking browser page is still a web implementation.
+
+## Scoped web UI prompts
+
+When available, call `stylekit_design_prompt` once with the requested patterns, e.g. `{"query":"masonry, staggered cards, hover lift"}`. Use `focus` only to limit the answer to `layout`, `animation` or `interaction`. The installed CLI equivalent is `stylekit prompt "瀑布流，依次淡入，悬停抬升" --json`. Use one transport, not both.
+
+For an open-ended request or no match, explore a short page of names with `{"browse":true,"focus":"animation","query":"scroll"}` or `stylekit prompt --browse --focus animation scroll`. Pick an ID, then use it as the query. Avoid listing the catalog for a known pattern.
+
+Apply the returned `prompt` to the actual task. For source code only, use `stylekit_get_asset` with a returned `assetKind` as `kind` and its `id`. When the tool is absent, use [assets](references/assets.md) instead. Check narrow screens, keyboard, touch and reduced motion as relevant. Skip style selection for a scoped change.
 
 ## Understand and select
 

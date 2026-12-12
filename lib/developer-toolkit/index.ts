@@ -67,36 +67,36 @@ export const developerToolkitManifest = Object.freeze({
     {
       id: "core",
       state: "public-beta",
-      publicVersion: "1.0.0-beta.7",
-      repositoryVersion: "1.0.0-beta.7",
+      publicVersion: "1.0.0-beta.8",
+      repositoryVersion: "1.0.0-beta.8",
       command: "npm install stylekit-core@beta",
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/core#readme",
-      verifiedAt: "2026-10-07",
-      evidence: "GitHub main and npm's beta dist-tag both report 1.0.0-beta.7; npm's latest dist-tag remains beta.3, so the setup command targets @beta. Existing lockfiles still need an explicit dependency update",
+      verifiedAt: "2026-12-12",
+      evidence: "Core releases use the npm beta tag. Check beta rather than latest when updating a pinned version.",
     },
     {
       id: "cli",
       state: "public-beta",
-      publicVersion: "0.3.1",
-      repositoryVersion: "0.3.1",
+      publicVersion: "0.4.0",
+      repositoryVersion: "0.4.0",
       command:
-        "npx -y --prefer-online stylekit-cli@latest add synthwave",
+        "npx -y --prefer-online stylekit-cli@latest prompt \"kanban, drag to reorder\"",
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/cli#readme",
-      verifiedAt: "2026-10-07",
-      evidence: "GitHub main and npm's latest dist-tag both report 0.3.1; an exact package version remains available for reproducible runs",
+      verifiedAt: "2026-12-12",
+      evidence: "Use the latest npm tag to get the current CLI; pin an exact version for reproducible runs.",
     },
     {
       id: "mcp",
       state: "public-beta",
-      publicVersion: "0.6.0",
-      repositoryVersion: "0.6.0",
+      publicVersion: "0.7.0",
+      repositoryVersion: "0.7.0",
       command: `npx ${MCP_NPX_ARGS.join(" ")}`,
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/mcp#readme",
-      verifiedAt: "2026-11-08",
-      evidence: "npm's latest dist-tag and the repository package manifest both report 0.6.0; the configured process resolves latest on client startup, and a running process must be restarted to load an update",
+      verifiedAt: "2026-12-12",
+      evidence: "The local MCP process resolves the latest npm tag on startup. Restart an existing process to update it.",
       clientConfiguration: Object.freeze({
         mcpServers: Object.freeze({
           stylekit: Object.freeze({
@@ -110,11 +110,11 @@ export const developerToolkitManifest = Object.freeze({
       id: "agent-skill",
       state: "public-beta",
       publicVersion: "0.8.0",
-      repositoryVersion: "0.9.0",
+      repositoryVersion: "0.10.0",
       command: "npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit",
       docsUrl: "https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit",
       verifiedAt: "2026-10-07",
-      evidence: "The standalone Skill release is 0.8.0; the consolidated monorepo payload is 0.9.0 at agent-skills/stylekit, with a raw-file updater bound to the canonical repository",
+      evidence: "The standalone release is 0.8.0. The monorepo Skill supports scoped design prompts and nested MCP style briefs.",
     },
   ]),
 } satisfies DeveloperToolkitManifest);

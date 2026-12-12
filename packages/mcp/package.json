@@ -1,8 +1,8 @@
 {
   "name": "stylekit-mcp",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "mcpName": "io.github.AnxForever/stylekit-mcp",
-  "description": "MCP server for StyleKit — search curated design styles and pull tokens, recipes, and shadcn install commands from Claude, Cursor, or Windsurf",
+  "description": "StyleKit MCP server — compose layout, motion and interaction prompts, find styles, get assets and lint UI code from your AI client",
   "type": "module",
   "bin": {
     "stylekit-mcp": "dist/index.js"

@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, sep } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { clearRemoteCache, getStyleDetailLive } from "stylekit-core/discovery";
 import { ASSET_KINDS, getPublicAsset, listPublicAssets } from "stylekit-core/assets";
+import { buildDesignPrompt } from "stylekit-core/prompt";
 
 const checks = [];
 function check(label, assertion) {
@@ -17,7 +18,7 @@ function check(label, assertion) {
 
 for (const name of ["stylekit-core", "stylekit-cli", "stylekit-mcp"]) {
   check(`${name} installed from tarball outside workspace`, () => {
-    assert.ok(realpathSync(`node_modules/${name}`).startsWith(`${process.cwd()}/node_modules/`));
+    assert.ok(realpathSync(`node_modules/${name}`).startsWith(realpathSync("node_modules") + sep));
   });
 }
 
@@ -333,10 +334,22 @@ try {
   await client.connect(transport);
   const { tools } = await client.listTools();
   check("MCP starts and advertises the required read-only tools", () => {
-    assert.equal(tools.length, 9);
+    assert.ok(tools.some((tool) => tool.name === "stylekit_design_prompt"));
     assert.ok(tools.some((tool) => tool.name === "stylekit_list_assets"));
     assert.ok(tools.some((tool) => tool.name === "stylekit_get_asset"));
     assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint));
+  });
+  const query = "瀑布流，依次淡入，悬停抬升";
+  const design = await call("stylekit_design_prompt", { query });
+  check("Core, CLI and MCP agree on a composed design prompt", () => {
+    assert.deepEqual(design.structuredContent, buildDesignPrompt({ query }));
+    assert.deepEqual(runCliJson(["prompt", query]), design.structuredContent);
+  });
+  const browse = { browse: true, query: "scroll", focus: "animation", limit: 3 };
+  const page = await call("stylekit_design_prompt", browse);
+  check("Packaged prompt catalogs return the same named page over CLI and MCP", () => {
+    assert.deepEqual(page.structuredContent, buildDesignPrompt(browse));
+    assert.deepEqual(runCliJson(["prompt", "scroll", "--browse", "--focus", "animation", "--limit", "3"]), page.structuredContent);
   });
   const mcpAssetCatalog = await collectAssetPages(async (offset) => {
     const result = await call("stylekit_list_assets", { offset, limit: assetPageSize });

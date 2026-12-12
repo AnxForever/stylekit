@@ -117,11 +117,12 @@ Exposes search, tokens, component recipes, and a `stylekit_lint_code` tool that
 checks whether generated UI code actually follows the style's rules. See
 [`packages/mcp/README.md`](packages/mcp/README.md).
 
-For an MCP client, copy the one-time JSON configuration from the
-[Developers page](https://www.stylekit.top/en/developers). The client checks npm
-for the latest release whenever it starts the MCP process. A running process
-must be restarted to load an update. Public online assets are fetched on
-request, so new content does not require reinstalling the CLI or MCP package.
+Choose a client on the [Developers page](https://www.stylekit.top/en/developers),
+set it up once and ask your AI: “Use StyleKit for a masonry product grid with
+staggered entrances and hover lift.” Call [MCP](packages/mcp/README.md) tool
+`stylekit_design_prompt` with the task as `query` or run the [CLI](packages/cli/README.md):
+`npx -y --prefer-online stylekit-cli@latest prompt "kanban, staggered cards, drag to reorder"`.
+Explore names with `stylekit prompt --browse --focus animation scroll`.
 
 ## Styles
 

@@ -62,6 +62,7 @@ export async function runLint(slug: string, patterns: string[], options: {
   if (options.stdin && patterns.length) throw new Error("Use either --stdin or file paths, not both.");
   if (!options.stdin && patterns.length === 0) throw new Error("Provide file paths, --files <glob>, or --stdin.");
 
+  const files = options.stdin ? ["<stdin>"] : resolveLintFiles(patterns);
   const briefSource = await getImplementationBriefLive(slug, options.remoteOptions);
   const brief = briefSource.data;
   if (!brief) {
@@ -85,7 +86,6 @@ export async function runLint(slug: string, patterns: string[], options: {
     return;
   }
 
-  const files = options.stdin ? ["<stdin>"] : resolveLintFiles(patterns);
   const reports = files.map((filename) => ({
     file: filename === "<stdin>" ? filename : path.relative(process.cwd(), filename),
     report: lintCodeWithRules(rules, readFileSync(filename === "<stdin>" ? 0 : filename, "utf8"), {

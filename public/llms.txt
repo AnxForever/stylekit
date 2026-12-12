@@ -64,6 +64,10 @@ npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-ski
 
 The repository also contains published public-beta [CLI](https://www.npmjs.com/package/stylekit-cli) and [MCP](https://www.npmjs.com/package/stylekit-mcp) packages. Check each package listing for its current release rather than assuming the repository and npm versions are identical.
 
+## Layout, animation and interaction prompts
+
+Connect to https://www.stylekit.top/mcp (Streamable HTTP). Call `stylekit_design_prompt` with `{"query":"kanban, staggered cards, drag to reorder"}`. The CLI equivalent is `npx -y --prefer-online stylekit-cli@latest prompt "kanban, staggered cards, drag to reorder" --json`. For a short index instead, use `{"browse":true,"focus":"animation","query":"scroll"}`. Only methods with an assetKind have a linked asset.
+
 ## Updating StyleKit tools
 
 Use `npx -y --prefer-online stylekit-cli@latest ...` to run the current CLI.

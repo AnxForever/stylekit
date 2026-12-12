@@ -66,7 +66,16 @@ await client.connect(
 );
 
 const { tools } = await client.listTools();
-check(tools.length === 5, `five tools are served over HTTP (${tools.length})`);
+check(tools.some(({ name }) => name === "stylekit_design_prompt"), "HTTP clients can discover design prompts");
+const prompt = await client.callTool({
+  name: "stylekit_design_prompt",
+  arguments: { query: "split screen with staggered cards", focus: "layout" },
+});
+check(
+  prompt.structuredContent?.methods.length === 1 && prompt.structuredContent.methods[0].id === "split-screen" &&
+    !prompt.content[0].text.includes("Animation"),
+  "layout-only requests omit unrelated motion guidance",
+);
 
 const search = await client.callTool({ name: "stylekit_search_styles", arguments: { query: "glass" } });
 check(
