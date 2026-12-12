@@ -12,11 +12,19 @@ export interface CatalogImpressionContext {
 const IMPRESSION_SELECTOR = "[data-catalog-style-slug][data-catalog-style-rank]";
 const MINIMUM_VISIBLE_RATIO = 0.5;
 const MINIMUM_VISIBLE_MS = 1_000;
+const MAX_TRACKED_IMPRESSIONS = 5_000;
+
+/**
+ * Impressions already reported during this page load. Module scope keeps the
+ * set alive across component remounts, so re-rendering the catalog (filter
+ * change, SPA navigation back, React StrictMode double mount) never reports the
+ * same style at the same rank twice.
+ */
+const reportedImpressions = new Set<string>();
 
 export function observeCatalogImpressions(
   root: HTMLElement,
   context: CatalogImpressionContext,
-  seen: Set<string>,
 ): () => void {
   const timers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
   const visible = new Set<HTMLElement>();
@@ -39,11 +47,12 @@ export function observeCatalogImpressions(
     const data = properties(element);
     if (!data) return;
     const key = `${context.contextKey}:${data.slug}:${data.rank}`;
-    if (seen.has(key)) return;
+    if (reportedImpressions.has(key)) return;
     timers.set(element, setTimeout(() => {
       timers.delete(element);
-      if (document.visibilityState === "hidden" || !visible.has(element) || seen.has(key)) return;
-      seen.add(key);
+      if (document.visibilityState === "hidden" || !visible.has(element) || reportedImpressions.has(key)) return;
+      if (reportedImpressions.size >= MAX_TRACKED_IMPRESSIONS) reportedImpressions.clear();
+      reportedImpressions.add(key);
       trackEvent("catalog_impression", data);
       observer?.unobserve(element);
       visible.delete(element);

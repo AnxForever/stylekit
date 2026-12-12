@@ -73,7 +73,6 @@ describe("catalog impressions", () => {
         filterCount: 2,
         queryPresent: true,
       },
-      new Set(),
     );
 
     const observer = IntersectionObserverMock.instances[0];
@@ -102,7 +101,6 @@ describe("catalog impressions", () => {
     root.innerHTML =
       '<div data-catalog-style-slug="corporate-clean" data-catalog-style-rank="1"></div>';
     const card = root.firstElementChild as HTMLElement;
-    const seen = new Set<string>();
     const context = {
       contextKey: "default",
       sort: "recommended",
@@ -110,10 +108,10 @@ describe("catalog impressions", () => {
       queryPresent: false,
     };
 
-    observeCatalogImpressions(root, context, seen);
+    observeCatalogImpressions(root, context);
     IntersectionObserverMock.instances[0].trigger(card, 1);
     vi.advanceTimersByTime(1_000);
-    observeCatalogImpressions(root, context, seen);
+    observeCatalogImpressions(root, context);
     IntersectionObserverMock.instances[1].trigger(card, 1);
     vi.advanceTimersByTime(1_000);
 
@@ -124,7 +122,7 @@ describe("catalog impressions", () => {
     const root = document.createElement("div");
     root.innerHTML = '<div data-catalog-style-slug="corporate-clean" data-catalog-style-rank="1"></div>';
     const card = root.firstElementChild as HTMLElement;
-    const stop = observeCatalogImpressions(root, { contextKey: "x", sort: null, filterCount: 0, queryPresent: false }, new Set());
+    const stop = observeCatalogImpressions(root, { contextKey: "x", sort: null, filterCount: 0, queryPresent: false });
     const observer = IntersectionObserverMock.instances[0];
     observer.trigger(card, 1);
     vi.advanceTimersByTime(500);
@@ -147,7 +145,7 @@ describe("catalog impressions", () => {
   it("attributes navigation clicks but ignores favorite controls", () => {
     const root = document.createElement("div");
     root.innerHTML = '<div data-catalog-style-slug="corporate-clean" data-catalog-style-rank="2"><a href="/en/styles/corporate-clean">Details</a><button>Favorite</button></div>';
-    const stop = observeCatalogImpressions(root, { contextKey: "dark", surface: "collection", collectionSlug: "dark-mode", sort: null, filterCount: 0, queryPresent: false }, new Set());
+    const stop = observeCatalogImpressions(root, { contextKey: "dark", surface: "collection", collectionSlug: "dark-mode", sort: null, filterCount: 0, queryPresent: false });
     root.querySelector("button")!.click();
     expect(trackEventMock).not.toHaveBeenCalled();
     root.querySelector("a")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
