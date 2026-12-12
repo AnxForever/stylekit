@@ -279,7 +279,11 @@ export function DarkModeFlagshipContent({
                   <CopyButton text={DARK_MODE_QUICK_PROMPT[isZh ? "zh" : "en"]} isZh={isZh} />
                 </div>
                 <p className="text-sm leading-7" style={{ color: INK.body }}>{DARK_MODE_QUICK_PROMPT[isZh ? "zh" : "en"]}</p>
-                <p className="mt-3 text-xs leading-6" style={{ color: INK.muted }}>{isZh ? "把方括号替换成你的页面类型和目标用户，再复制到 AI 编程工具。" : "Replace the bracketed page type and audience before using this in your AI coding tool."}</p>
+                <p className="mt-3 text-xs leading-6" style={{ color: INK.muted }}>
+                  {isZh
+                    ? "把 [页面类型] 和 [目标用户] 换成实际场景，例如“客服工单列表”和“夜班客服”。已有浅色页面时附上代码，要求保留筛选、排序和快捷键。"
+                    : "Replace [page type] and [audience] with a real task, such as a ticket queue for night-shift agents. If you have a light theme, attach the component and ask ChatGPT to preserve filters, sorting and shortcuts."}
+                </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[11px] tracking-[0.1em] uppercase" style={{ color: INK.dim }}>
                 <span>{topic.prompts.length} {isZh ? "条提示词" : "prompts"}</span>

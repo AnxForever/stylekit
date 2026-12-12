@@ -39,6 +39,13 @@ describe("buildStyleFaq", () => {
     expect(faqs.find((f) => f.question.includes("colors"))).toBeUndefined();
   });
 
+  it("keeps the Chinese definition short without cutting decimal values", () => {
+    const faqs = buildStyleFaq({ ...glass, philosophy: "使用 1.5 倍行高。下一段另有用途。" }, "zh");
+    expect(faqs[0].answer).toContain("1.5 倍行高。");
+    expect(faqs[0].answer).not.toContain("下一段");
+    expect(faqs.some((item) => item.answer.includes("。."))).toBe(false);
+  });
+
   it("produces non-empty FAQs for every registered style in both locales", () => {
     for (const style of designStyles) {
       for (const locale of ["en", "zh"] as const) {

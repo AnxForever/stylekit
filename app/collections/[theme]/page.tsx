@@ -12,6 +12,7 @@ import {
 import { serializeJsonLd } from "@/lib/security/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { getSiteBaseUrl } from "@/lib/site-url";
+import { getAlternateLocalePath } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/translations";
 
 const BASE_URL = getSiteBaseUrl();
@@ -57,35 +58,38 @@ export async function generateMetadata({
 export default async function CollectionPage({
   params,
 }: {
-  params: Promise<{ theme: string }>;
+  params: Promise<{ theme: string; locale?: Locale }>;
 }) {
-  const { theme } = await params;
+  const { theme, locale = "en" } = await params;
   const collection = getCollectionBySlug(theme);
   if (!collection) notFound();
 
+  const isZh = locale === "zh";
+  const title = isZh ? collection.titleZh : collection.titleEn;
+  const url = BASE_URL + getAlternateLocalePath(`/collections/${theme}`, locale);
   const styles = getCollectionStyles(collection);
-
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-    { name: "Home", url: BASE_URL },
-    { name: "Collections", url: `${BASE_URL}/collections` },
-    { name: collection.titleEn, url: `${BASE_URL}/collections/${collection.slug}` },
+    { name: isZh ? "首页" : "Home", url: BASE_URL + getAlternateLocalePath("/", locale) },
+    { name: isZh ? "风格合集" : "Collections", url: BASE_URL + getAlternateLocalePath("/collections", locale) },
+    { name: title, url },
   ]);
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: collection.titleEn,
-    description: collection.metaDescriptionEn,
-    url: `${BASE_URL}/collections/${collection.slug}`,
-    isPartOf: { "@type": "WebSite", name: "StyleKit", url: BASE_URL },
+    name: title,
+    description: isZh ? collection.metaDescriptionZh : collection.metaDescriptionEn,
+    inLanguage: isZh ? "zh-CN" : "en",
+    url,
+    isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website`, name: "StyleKit", url: BASE_URL },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: styles.length,
       itemListElement: styles.map((style, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: style.nameEn,
-        url: `${BASE_URL}/styles/${style.slug}`,
+        name: isZh ? style.name : style.nameEn,
+        url: BASE_URL + getAlternateLocalePath(`/styles/${style.slug}`, locale),
       })),
     },
   };

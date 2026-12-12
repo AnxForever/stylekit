@@ -65,18 +65,21 @@ export const STYLE_COLLECTIONS: StyleCollection[] = [
   {
     slug: "anime-manga",
     tag: "anime-aesthetic",
-    titleEn: "Anime & Manga UI Design Styles",
+    titleEn: "Anime UI Library: Manga, Pixel Art & Cyber Anime Styles",
     titleZh: "二次元 / 漫画 UI 设计风格",
-    headlineEn: "Anime & Manga-Inspired UI Styles",
+    headlineEn: "Anime & Manga UI Style Library",
     headlineZh: "二次元与漫画风 UI 设计",
     introEn:
-      "Anime aesthetics bring bold linework, screentone texture, dramatic speed lines, and expressive color into interface design. These styles translate manga and anime visual language into usable UI systems — from shoujo softness to cyber-mecha intensity — with tokens and component recipes that keep the drama legible and on-brand.",
+      "For a story, start with Visual Novel: keep the dialogue panel still while the scene changes. For a game menu, compare the stepped borders of Pixel Anime with the illuminated controls of Mecha. For a comic reader, keep speech bubbles clear of the filters and page controls.",
     introZh:
-      "二次元美学把粗犷的线条、网点质感、夸张的速度线与富有表现力的色彩带进界面设计。这些风格把漫画与动画的视觉语言转化为可用的 UI 系统——从少女漫的柔和到赛博机甲的强烈——配以 tokens 与组件配方，让戏剧感既清晰又统一。",
+      "做剧情阅读页，可以从视觉小说风格开始，切换场景时固定对话框。做游戏菜单，对比像素风的阶梯边框和机甲风的发光控件。做漫画阅读器，把对白气泡留给画面，让翻页和筛选按钮保持清晰。",
     metaDescriptionEn:
-      "Curated anime and manga-inspired UI design styles with bold linework, screentone, and expressive color — turned into usable tokens and components. Copy or install instantly.",
+      "Compare anime UI styles for dialogue panels, game menus and manga readers. Preview the controls, copy component recipes or adapt a prompt for your own interface.",
     metaDescriptionZh:
-      "精选二次元与漫画风 UI 设计风格，粗线条、网点、表现力色彩——转化为可用的 tokens 与组件。可复制或一键安装。",
+      "对比视觉小说、像素动漫和机甲 UI 的对话框、菜单与按钮。预览风格，查看配色和组件代码，复制适合自己项目的前端提示词。",
+    relatedPromptHref: "/prompts/anime-manga",
+    relatedPromptLabelEn: "Anime website prompts",
+    relatedPromptLabelZh: "动漫网页设计提示词",
   },
   {
     slug: "game-ui",
@@ -134,9 +137,9 @@ export const STYLE_COLLECTIONS: StyleCollection[] = [
     headlineEn: "Glassmorphism & Frosted Glass UI Styles",
     headlineZh: "玻璃拟态与磨砂玻璃 UI 风格",
     introEn:
-      "Glassmorphism layers translucent surfaces over rich backgrounds — frosted blur, thin light borders, and careful elevation that make interfaces feel physical and premium. Done badly it turns to mud; these styles get the recipe right, with tuned backdrop blur, contrast-safe text on glass, and tokens that keep every layer legible in both light and dark.",
+      "Compare glass styles against the same image. For a reading panel, blur the background and keep the text sharp. For floating controls, use a small highlight to define the edge. Check the lightest and darkest areas of the image before settling on a tint.",
     introZh:
-      "玻璃拟态在丰富的背景上叠加半透明表面——磨砂模糊、细亮边框、讲究的层级，让界面产生实体感与高级感。做不好就是一团浆糊；这些风格把配方调对了：合适的 backdrop blur、玻璃上对比安全的文字，以及让每一层在明暗模式下都清晰的 tokens。",
+      "用同一张底图比较玻璃效果。阅读面板只模糊背景，保持文字清晰；悬浮控件用窄高光勾出边缘。把面板分别移到底图最亮和最暗的位置，检查文字对比度，再决定底色透明度。",
     metaDescriptionEn:
       "Curated glassmorphism design styles — frosted blur, light borders, and legible glass layers with tuned tokens. Copy tokens or install the theme via shadcn.",
     metaDescriptionZh:
