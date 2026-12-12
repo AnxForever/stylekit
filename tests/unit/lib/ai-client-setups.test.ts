@@ -34,12 +34,9 @@ describe("client-specific settings", () => {
   });
 
   it.each(["zh", "en"] as const)("hands off the selected style and its localized reference in %s", (locale) => {
-    const markdown = "# Editorial — Style Reference";
-    const handoff = buildAiStyleHandoff({ slug: "style with spaces", name: "Editorial", locale, markdown });
-    expect(handoff.designDocumentUrl).toBe(`https://www.stylekit.top/api/design/style%20with%20spaces/design.md?locale=${locale}`);
-    expect(handoff.instruction).toContain(handoff.designDocumentUrl);
-    expect(handoff.instruction).toContain("Editorial");
-    expect(handoff.instruction).not.toMatch(/mcp add|npx |npm install/);
-    expect(handoff.designDocumentMarkdown).toBe(markdown);
+    const instruction = buildAiStyleHandoff({ slug: "style with spaces", name: "Editorial", locale });
+    expect(instruction).toContain(`https://www.stylekit.top/api/design/style%20with%20spaces/design.md?locale=${locale}`);
+    expect(instruction).toContain("Editorial");
+    expect(instruction).not.toMatch(/mcp add|npx |npm install/);
   });
 });

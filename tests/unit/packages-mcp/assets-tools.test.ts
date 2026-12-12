@@ -22,7 +22,10 @@ const mocks = vi.hoisted(() => ({
   getPublicAssetLive: vi.fn(),
 }));
 
-vi.mock("../../../packages/mcp/src/data.js", () => mocks);
+vi.mock("../../../packages/mcp/src/data.js", async () => ({
+  ...mocks,
+  ...await vi.importActual<Record<string, unknown>>("@/lib/prompts/design"),
+}));
 
 import { registerStyleKitTools } from "../../../packages/mcp/src/tools";
 
@@ -68,6 +71,16 @@ beforeEach(() => {
 });
 
 describe("public asset MCP tools", () => {
+  it("keeps focused animation discovery scoped and paginated", async () => {
+    const browse = registeredHandler("stylekit_design_prompt");
+    const result = await browse({ browse: true, focus: "animation", locale: "zh", limit: 2 });
+    expect(result.structuredContent).toMatchObject({
+      locale: "zh",
+      nextOffset: 2,
+      methods: [{ kind: "animation" }, { kind: "animation" }],
+    });
+  });
+
   it("returns successful structured JSON and complete JSON text for an empty list page", async () => {
     const page = {
       schemaVersion: "1",

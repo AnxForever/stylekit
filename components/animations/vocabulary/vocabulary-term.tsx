@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import { localizeHref } from "@/lib/i18n/routing";
-import { getAnimationBySlug } from "@/lib/animations";
+import { getAnimationMetaBySlug } from "@/lib/animations/meta";
 import { getVocabularyTermById, type VocabularyTerm } from "@/lib/animations/vocabulary";
 import { MiniPreview } from "@/components/animations/mini-preview";
 
 interface VocabularyTermCardProps {
   term: VocabularyTerm;
-  validSlugs: Set<string>;
 }
 
 /**
@@ -27,17 +26,12 @@ interface VocabularyTermCardProps {
  */
 export function VocabularyTermCard({
   term,
-  validSlugs,
 }: VocabularyTermCardProps) {
   const { t, locale } = useI18n();
 
-  // Pick the first example that's still in the catalog. Otherwise the
-  // term renders without a primary preview but keeps the related list.
-  const primary = term.examplePatterns.find((slug) => validSlugs.has(slug));
-  const primaryMeta = primary ? getAnimationBySlug(primary) : undefined;
-  const relatedPatterns = term.examplePatterns.filter(
-    (slug) => slug !== primary && validSlugs.has(slug),
-  );
+  const [primaryMeta, ...relatedPatterns] = term.examplePatterns
+    .map(getAnimationMetaBySlug)
+    .filter((meta) => meta !== undefined);
 
   return (
     <article
@@ -53,17 +47,17 @@ export function VocabularyTermCard({
         </p>
       </div>
 
-      {primary && (
+      {primaryMeta && (
         <div
           className="flex items-center justify-center h-14 bg-muted/15 border-y border-border/40"
           aria-hidden
         >
-          <MiniPreview slug={primary} />
+          <MiniPreview slug={primaryMeta.slug} />
         </div>
       )}
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.18em] text-muted">
-        {primary && primaryMeta && (
+        {primaryMeta && (
           <Link
             href={localizeHref(`/animations/${primaryMeta.slug}`, locale)}
             className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
@@ -77,19 +71,15 @@ export function VocabularyTermCard({
             {locale === "zh" ? "另见" : "also"}
           </span>
         )}
-        {relatedPatterns.map((slug) => {
-          const meta = getAnimationBySlug(slug);
-          if (!meta) return null;
-          return (
-            <Link
-              key={slug}
-              href={localizeHref(`/animations/${meta.slug}`, locale)}
-              className="hover:text-foreground transition-colors"
-            >
-              {locale === "zh" ? meta.name : meta.nameEn}
-            </Link>
-          );
-        })}
+        {relatedPatterns.map((meta) => (
+          <Link
+            key={meta.slug}
+            href={localizeHref(`/animations/${meta.slug}`, locale)}
+            className="hover:text-foreground transition-colors"
+          >
+            {locale === "zh" ? meta.name : meta.nameEn}
+          </Link>
+        ))}
       </div>
 
       {term.relatedTerms && term.relatedTerms.length > 0 && (

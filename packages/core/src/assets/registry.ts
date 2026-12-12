@@ -116,6 +116,7 @@ function snippetDependencies(language: "css" | "tsx", code: string): string[] {
   return [...dependencies].sort();
 }
 const assets: PublicAssetDetail[] = [];
+const colorPalettes = getAllStyleColors();
 
 // Full style records, plus the complete implementation brief, component recipes,
 // lint rules, tokens, readiness notes, and associated palette when present.
@@ -123,7 +124,7 @@ for (const meta of stylesMeta) {
   const style = getStyleBySlug(meta.slug);
   if (!style) continue;
   const brief = getImplementationBrief(meta.slug);
-  const palette = getAllStyleColors().find((entry) => entry.slug === meta.slug) ?? null;
+  const palette = colorPalettes.find((entry) => entry.slug === meta.slug) ?? null;
   const sourceRef = `lib/styles/${meta.slug}.ts`;
   const sourceUrls = [website(`/api/styles/${meta.slug}`), github(sourceRef), website(style.cover)];
   assets.push(createDetail({
@@ -300,7 +301,6 @@ for (const pairing of fontPairings) {
   }));
 }
 
-const colorPalettes = getAllStyleColors();
 for (const palette of colorPalettes) {
   const sourceRef = "lib/styles/colors.ts";
   const code = cssVars([

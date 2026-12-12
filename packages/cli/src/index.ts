@@ -57,7 +57,7 @@ Flags:
   --offset <n>     Skip assets or prompt methods (zero or greater)
   --kind <kind>    Filter public assets by namespace/kind
   --query <text>   Search public asset metadata
-  --focus <kind>   Limit prompt to layout|animation|interaction
+  --focus <kind>   Limit prompt to ${DESIGN_FOCUS.join("|")}
   --locale <lang>  Prompt language: en|zh (default: detect from task)
   --json           Output JSON (errors included)
   --help, -h       Show this help

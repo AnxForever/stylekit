@@ -4,7 +4,6 @@ import { useState, useMemo } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Search } from "lucide-react";
 import { vocabulary } from "@/lib/animations/vocabulary";
-import { getAnimationBySlug } from "@/lib/animations";
 import { MiniPreviewStyles } from "@/components/animations/mini-preview";
 import { VocabularyCategorySection } from "./vocabulary-category";
 
@@ -20,22 +19,6 @@ export function VocabularyContent() {
   const [query, setQuery] = useState("");
 
   const normalized = query.trim().toLowerCase();
-
-  // Pre-compute the set of valid pattern slugs once so category sections
-  // can quickly verify their example slugs exist before rendering a
-  // preview (and skip missing patterns instead of crashing on a 404).
-  const validSlugs = useMemo(() => {
-    const set = new Set<string>();
-    for (const cat of vocabulary) {
-      for (const term of cat.terms) {
-        for (const slug of term.examplePatterns) {
-          // Touch the lookup so dead slugs surface here at SSR/SSG time.
-          if (getAnimationBySlug(slug)) set.add(slug);
-        }
-      }
-    }
-    return set;
-  }, []);
 
   const filteredCategories = useMemo(() => {
     if (!normalized) return vocabulary;
@@ -101,11 +84,7 @@ export function VocabularyContent() {
           </p>
         ) : (
           filteredCategories.map((category) => (
-            <VocabularyCategorySection
-              key={category.id}
-              category={category}
-              validSlugs={validSlugs}
-            />
+            <VocabularyCategorySection key={category.id} category={category} />
           ))
         )}
       </div>

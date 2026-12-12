@@ -37,7 +37,7 @@ export type {
   Sourced,
 } from "stylekit-core/discovery";
 
-export { buildDesignPrompt } from "stylekit-core/prompt";
+export { buildDesignPrompt, DESIGN_FOCUS } from "stylekit-core/prompt";
 
 export { lintStyleCode, lintCodeWithRules, hasLintableRules } from "stylekit-core/styles";
 

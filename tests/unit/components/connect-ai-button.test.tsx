@@ -63,7 +63,7 @@ describe("one StyleKit connection", () => {
   });
 
   it("hands off a style without making a returning user reconfigure the agent", async () => {
-    const style = { slug: "editorial", name: "Editorial", locale: "en" as const, markdown: "# Private design.md" };
+    const style = { slug: "editorial", name: "Editorial", locale: "en" as const };
     render(<ConnectAiButton styleContext={style} />);
     fireEvent.click(screen.getByRole("button", { name: "Use in agent" }));
     const dialog = within(await screen.findByRole("dialog"));
@@ -73,7 +73,7 @@ describe("one StyleKit connection", () => {
     const text = writeText.mock.calls[0][0];
     expect(text).toContain("editorial");
     expect(text).toContain("/api/design/editorial/design.md?locale=en");
-    expect(text).not.toContain(style.markdown);
+    expect(text).not.toContain("\n");
     expect(text).not.toMatch(/npx |mcp add/);
     fireEvent.click(dialog.getByText("First time? Connect StyleKit"));
     expect(dialog.getByRole("button", { name: "Cursor" })).toBeVisible();

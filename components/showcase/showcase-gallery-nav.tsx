@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
-import { getShowcaseNeighbors } from "@/lib/styles/showcase-sequence";
+import { getShowcaseNeighbors, type ShowcaseSequenceEntry } from "@/lib/styles/showcase-sequence";
 
 /**
  * Floating prev/next gallery navigation for showcase pages.
@@ -12,10 +12,7 @@ import { getShowcaseNeighbors } from "@/lib/styles/showcase-sequence";
  * self-hides on non-showcase routes. Rendered as two edge buttons vertically
  * centered on the viewport sides (standard gallery pager position) so it
  * never overlaps the per-showcase back links and headers at the top of each
- * page, nor ScrollToTop / the mobile bottom nav in the corners. Order and
- * wrap-around come from lib/styles/showcase-sequence.ts, which stays
- * deliberately tiny so the full style meta registry never enters this client
- * bundle.
+ * page. The server layout passes only [slug, label] pairs to the pager.
  *
  * Labels intentionally avoid leading "Back"/arrow glyphs and the anchors set
  * data-back-navigation="false" so the smart-back click interceptor in
@@ -24,19 +21,19 @@ import { getShowcaseNeighbors } from "@/lib/styles/showcase-sequence";
  * own lightboxes. z-40 keeps showcase-internal overlays (lightboxes, modals)
  * able to layer above the pager.
  */
-export function ShowcaseGalleryNav() {
+export function ShowcaseGalleryNav({ sequence }: { sequence: readonly ShowcaseSequenceEntry[] }) {
   const pathname = usePathname();
 
   const match = pathname.match(/^\/(?:en\/|zh\/)?styles\/([^/]+)\/showcase\/?$/);
   if (!match) return null;
 
-  const neighbors = getShowcaseNeighbors(match[1]);
+  const neighbors = getShowcaseNeighbors(match[1], sequence);
   if (!neighbors) return null;
 
   const [prevSlug, prevName] = neighbors.prev;
   const [nextSlug, nextName] = neighbors.next;
 
-  // Quiet by default so the pager never fights 143 different showcase designs:
+  // Quiet by default so the pager never fights individual showcase designs:
   // idle state is a bare translucent chevron with a dark drop shadow (legible
   // on any background, near-invisible presence); the glass pill and the
   // neighbor name only materialize on hover or keyboard focus.

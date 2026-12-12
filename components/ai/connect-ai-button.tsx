@@ -54,7 +54,7 @@ export function ConnectAiButton({ location = "home_hero", className, styleContex
         {styleContext || animation ? (
           <div className="@container min-w-0 space-y-4">
             <CopyRow
-              text={styleContext ? buildAiStyleHandoff(styleContext).instruction : locale === "zh"
+              text={styleContext ? buildAiStyleHandoff(styleContext) : locale === "zh"
                 ? `用 StyleKit 的「${animation?.name}」（${animation?.slug}）实现这个效果。按需获取动画代码，保留现有布局，并适配减少动态效果设置。`
                 : `Use StyleKit's ${animation?.name} (${animation?.slug}) effect. Get the animation code as needed, preserve the layout and respect reduced motion.`}
               label={t("aiAccess.copyForAgent")}

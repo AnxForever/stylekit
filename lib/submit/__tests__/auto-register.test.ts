@@ -14,6 +14,7 @@ const REGISTRY_FILES = [
   "lib/recipes/registry.ts",
   "lib/style-preview/registry.ts",
   "lib/style-preview/delivery.ts",
+  "lib/styles/scenarios.ts",
 ] as const;
 
 const APPROVED_PREVIEW_MODULE = `import type { StylePreviewComponents } from "../types";
@@ -48,6 +49,7 @@ const submission: SubmissionRecord = {
     cardCode: "<div>Card</div>",
     inputCode: "<input />",
     previewModule: APPROVED_PREVIEW_MODULE,
+    scenarios: ["portfolio", "editorial"],
   },
   tokens: {},
   designStyle: {},
@@ -88,6 +90,7 @@ describe("publishStyleToCodebase", () => {
       ["lib/recipes/registry.ts", '"architecture-test-style": architectureTestStyleRecipes'],
       ["lib/style-preview/registry.ts", 'architectureTestStylePreview from "./styles/architecture-test-style"'],
       ["lib/style-preview/delivery.ts", '"architecture-test-style": () => import("./styles/architecture-test-style")'],
+      ["lib/styles/scenarios.ts", '"architecture-test-style": ["portfolio","editorial"]'],
     ] as const;
 
     for (const [relativePath, expectedText] of registryAssertions) {
@@ -256,6 +259,7 @@ describe("style scaffold registration guide", () => {
     expect(guide?.content).toContain("lib/styles/meta-registry.ts");
     expect(guide?.content).toContain("lib/styles/tokens-registry-data.ts");
     expect(guide?.content).toContain("lib/recipes/registry.ts");
+    expect(guide?.content).toContain("lib/styles/scenarios.ts");
     expect(guide?.content).toContain("lib/style-preview/styles/architecture-test-style.tsx");
     expect(guide?.content).toContain("Publication refuses");
     expect(guide?.content).not.toContain("coverPreview: () => (");
