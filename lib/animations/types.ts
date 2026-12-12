@@ -48,6 +48,7 @@ export interface Animation {
   cssProperties: string[];
   isGPUAccelerated: boolean;
   codeSnippets: AnimationCodeSnippet[];
+  attribution?: { source: string; author: string; license: string; url: string };
   previewBg?: "dark" | "light" | "gradient";
   keywords: string[];
   useCases: string[];

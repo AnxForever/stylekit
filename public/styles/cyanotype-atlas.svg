@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Plate I — Chondrus crispus</title>
+  <desc id="desc">A spreading fan of pale forked fronds and a botanical label on Prussian blue paper.</desc>
+  <defs>
+    <filter id="coat" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".011 .018" numOctaves="4" seed="15" result="pigment" />
+      <feTurbulence type="fractalNoise" baseFrequency=".59 .41" numOctaves="3" seed="4" />
+      <feComposite in2="pigment" operator="arithmetic" k2=".48" k3=".52" />
+      <feColorMatrix values=".16 0 0 0 -.04 .52 0 0 0 -.019 .64 0 0 0 .146 0 0 0 0 1" />
+    </filter>
+    <filter id="contact" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".093" numOctaves="3" seed="8" result="fibre" />
+      <feDisplacementMap in="SourceGraphic" in2="fibre" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation=".46" />
+    </filter>
+    <path id="blade" d="M-5 3C-3-19-18-27-16-43S-26-74-20-75C-14-77-12-66-10-54Q-9-47-6-55C-4-62-6-79 1-82Q7-82 3-67C2-53-6-46-5-34Q-4-26 1-31C10-45 7-49 12-62Q18-77 19-66L17-54Q16-46 22-52C30-64 36-59 29-51C16-36 11-28 9-16L5 2Z" />
+    <g id="spray">
+      <path d="M-6 3C-6-24-12-41-32-57L-26-66C-4-45 12-45 21-81L33-77C27-47 6-31 6 1Z" />
+      <use href="#blade" transform="translate(-28 -59) rotate(-25) scale(-.95 .86)" opacity=".92" />
+      <use href="#blade" transform="translate(27 -76) rotate(12) scale(.92 1.02)" opacity=".83" />
+      <use href="#blade" transform="translate(3 -29) rotate(48) scale(.64 .88)" opacity=".68" />
+      <path fill="#a5d2e1" opacity=".52" d="M-3-3Q-4-46-61-102Q-27-74-19-60Q-3-43-3-3M10-47Q28-68 29-104Q33-73 10-47" />
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#f3f1de" />
+  <rect x="14" y="14" width="1172" height="602" fill="#083e78" />
+  <rect x="14" y="14" width="1172" height="602" filter="url(#coat)" opacity=".67" />
+  <g fill="#f3f1de" transform="translate(44 35)" filter="url(#contact)">
+    <path opacity=".91" d="M294 519C293 442 227 431 184 388S167 316 109 299L114 283Q144 288 161 310Q177 329 168 305C141 235 106 234 118 195L132 198C127 221 143 231 169 272Q185 299 183 273L193 269C204 331 166 352 243 398Q277 421 266 395C213 286 228 284 214 212L229 209C247 314 237 260 271 202L283 206C239 308 232 281 275 371Q307 445 317 352C319 308 289 257 309 170L326 172C303 285 334 316 353 246Q375 159 405 192L402 207C366 211 385 251 351 294Q333 316 330 358Q330 393 353 359C406 308 390 264 462 240L465 253C393 298 447 326 348 388C313 409 313 454 355 425C388 403 419 367 444 337L456 344C426 376 416 402 389 418Q464 408 466 375L480 378C475 430 417 418 362 442S310 484 301 519Z" />
+    <path d="M293 514Q289 526 263 531L284 530L278 538Q294 526 302 530L322 535Q305 524 328 528Q300 520 302 511Z" />
+    <path fill="#a5d2e1" opacity=".44" d="M296 499C287 411 184 410 172 331C192 402 283 393 296 499M303 458Q326 383 317 273Q338 377 303 458M263 300Q221 297 223 210Q231 285 263 300M358 427Q423 391 454 339Q430 392 358 427" />
+    <use href="#spray" opacity="0.77" transform="translate(113 292) rotate(-66) scale(0.74 0.63)" />
+    <use href="#spray" opacity="0.95" transform="translate(125 198) rotate(-27) scale(-0.86 0.92)" />
+    <use href="#spray" opacity="0.66" transform="translate(189 281) rotate(8) scale(-0.61 0.69)" />
+    <use href="#spray" opacity="0.92" transform="translate(221 217) rotate(-15) scale(0.96 1.16)" />
+    <use href="#spray" opacity="0.65" transform="translate(276 209) rotate(15) scale(0.77 0.85)" />
+    <use href="#spray" opacity="0.99" transform="translate(317 175) rotate(9) scale(-0.9 0.96)" />
+    <use href="#spray" opacity="0.9" transform="translate(398 199) rotate(40) scale(0.74 1.07)" />
+    <use href="#spray" opacity="0.78" transform="translate(461 247) rotate(25) scale(-0.86 0.96)" />
+    <use href="#spray" opacity="0.95" transform="translate(447 346) rotate(58) scale(-0.85 1.01)" />
+    <use href="#spray" opacity="0.77" transform="translate(471 380) rotate(79) scale(0.88 0.69)" />
+    <use href="#spray" opacity="0.84" transform="translate(214 404) rotate(-72) scale(-0.73 1.08)" />
+    <use href="#spray" opacity="0.58" transform="translate(246 337) rotate(-19) scale(0.76 0.82)" />
+    <use href="#spray" opacity="0.6" transform="translate(335 393) rotate(27) scale(-0.84 0.92)" />
+    <use href="#spray" opacity="0.72" transform="translate(306 458) rotate(-60) scale(-0.6 0.76)" />
+  </g>
+  <g fill="#f3f1de" font-family="Georgia,serif">
+    <path stroke="#a5d2e1" d="M687 134H1120M687 465H1120" />
+    <text x="687" y="111" font-family="monospace" font-size="23" letter-spacing="3">PLATE I</text>
+    <text x="1120" y="111" text-anchor="end" font-size="25">Rhodophyta</text>
+    <text x="682" y="239" font-size="88" font-style="italic">Chondrus</text>
+    <text x="682" y="333" font-size="88" font-style="italic">crispus</text>
+    <text x="688" y="392" font-size="29">Stackhouse</text>
+    <text x="687" y="515" font-size="30">Irish moss</text>
+    <text x="1120" y="515" text-anchor="end" font-size="25">Gigartinaceae</text>
+  </g>
+</svg>

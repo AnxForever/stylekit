@@ -177,6 +177,9 @@ import { softUtility } from "./soft-utility";
 import { quantizedLineField } from "./quantized-line-field";
 import { diffractionFoil } from "./diffraction-foil";
 import { eInk } from "./e-ink";
+import { cyanotypeAtlas } from "./cyanotype-atlas";
+import { transitWayfinding } from "./transit-wayfinding";
+import { recordSleeve } from "./record-sleeve";
 
 
 
@@ -364,6 +367,9 @@ export const rawStyles: DesignStyle[] = [
   quantizedLineField,
   diffractionFoil,
   eInk,
+  cyanotypeAtlas,
+  transitWayfinding,
+  recordSleeve,
 ];
 
 export const styles: DesignStyle[] = rawStyles.map((style) => normalizeStyleRules(style));

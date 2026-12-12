@@ -167,6 +167,9 @@ import { softUtilityTokens } from "./soft-utility-tokens";
 import { quantizedLineFieldTokens } from "./quantized-line-field-tokens";
 import { diffractionFoilTokens } from "./diffraction-foil-tokens";
 import { eInkTokens } from "./e-ink-tokens";
+import { cyanotypeAtlasTokens } from "./cyanotype-atlas-tokens";
+import { transitWayfindingTokens } from "./transit-wayfinding-tokens";
+import { recordSleeveTokens } from "./record-sleeve-tokens";
 
 
 
@@ -338,4 +341,7 @@ export const styleTokensRegistry: Record<string, StyleTokens> = {
   "quantized-line-field": quantizedLineFieldTokens,
   "diffraction-foil": diffractionFoilTokens,
   "e-ink": eInkTokens,
+  "cyanotype-atlas": cyanotypeAtlasTokens,
+  "transit-wayfinding": transitWayfindingTokens,
+  "record-sleeve": recordSleeveTokens,
 };

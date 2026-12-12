@@ -156,6 +156,9 @@ const stylePreviewLoaders: Record<string, StylePreviewLoader> = {
   "quantized-line-field": () => import("./styles/quantized-line-field").then((module) => module.default),
   "diffraction-foil": () => import("./styles/diffraction-foil").then((module) => module.default),
   "e-ink": () => import("./styles/e-ink").then((module) => module.default),
+  "cyanotype-atlas": () => import("./styles/cyanotype-atlas").then((module) => module.default),
+  "transit-wayfinding": () => import("./styles/transit-wayfinding").then((module) => module.default),
+  "record-sleeve": () => import("./styles/record-sleeve").then((module) => module.default),
 };
 
 const previewPromises = new Map<string, Promise<StylePreviewComponents>>();
@@ -315,6 +318,9 @@ export const stylePreviewSlugs = Object.freeze([
   "quantized-line-field",
   "diffraction-foil",
   "e-ink",
+  "cyanotype-atlas",
+  "transit-wayfinding",
+  "record-sleeve",
 ]);
 
 export function loadStylePreview(

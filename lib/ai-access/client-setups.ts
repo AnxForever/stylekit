@@ -1,50 +1,78 @@
 import { AI_ACCESS_ENDPOINT } from "@/lib/ai-access";
 import { getCanonicalDesignDocumentUrl } from "./design-document-url";
 
+/** One server, different client settings. Only the selected setup is shown. */
 export const AI_CLIENT_SETUPS = [
-  {
-    id: "claude-code",
-    name: "Claude Code",
-    format: "command",
-    docsUrl: "https://code.claude.com/docs/en/mcp",
-  },
-  {
-    id: "cursor",
-    name: "Cursor",
-    format: "json",
-    docsUrl: "https://prod.cursor.com/docs/mcp",
-  },
-  {
-    id: "codex-cli",
-    name: "Codex CLI",
-    format: "command",
-    docsUrl: "https://developers.openai.com/learn/docs-mcp",
-  },
-  {
-    id: "vscode",
-    name: "VS Code",
-    format: "json",
-    docsUrl: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
-  },
-  {
-    id: "gemini-cli",
-    name: "Gemini CLI",
-    format: "command",
-    docsUrl: "https://geminicli.com/docs/tools/mcp-server/",
-  },
-  {
-    id: "chatgpt-web",
-    name: "ChatGPT",
-    format: "steps",
-    docsUrl: "https://developers.openai.com/api/docs/guides/custom-mcp-server",
-  },
+  { id: "http", icon: "mcp", name: "MCP", format: "url" },
+  { id: "claude-code", icon: "claudecode", name: "Claude Code", format: "command" },
+  { id: "codex-cli", icon: "codex", name: "Codex CLI", format: "command" },
+  { id: "cursor", icon: "cursor", name: "Cursor", format: "json" },
+  { id: "vscode", icon: "vscode", name: "VS Code", format: "json" },
+  { id: "chatgpt-web", icon: "openai", name: "ChatGPT", format: "url" },
+  { id: "claude", icon: "claude", name: "Claude", format: "url" },
+  { id: "gemini-cli", icon: "gemini", name: "Gemini CLI", format: "command" },
+  { id: "copilot-cli", icon: "githubcopilot", name: "GitHub Copilot CLI", format: "command" },
+  { id: "antigravity", icon: "antigravity", name: "Antigravity CLI", format: "command" },
+  { id: "opencode", icon: "opencode", name: "OpenCode", format: "json" },
+  { id: "windsurf", icon: "windsurf", name: "Windsurf", format: "json" },
+  { id: "cline", icon: "cline", name: "Cline", format: "url" },
+  { id: "kiro", icon: "kiro", name: "Kiro", format: "json" },
+  { id: "openclaw", icon: "openclaw", name: "OpenClaw", format: "json" },
+  { id: "devin", icon: "devin", name: "Devin CLI", format: "command" },
 ] as const;
 
 export type AiClientSetupId = (typeof AI_CLIENT_SETUPS)[number]["id"];
-export type AiClientSetupFormat = (typeof AI_CLIENT_SETUPS)[number]["format"];
 
-const CURSOR_SETUP_PREFIX =
-  "cursor://anysphere.cursor-deeplink/mcp/install?name=stylekit&config=";
+export function getAiClientSetupContent(id: AiClientSetupId): string {
+  const url = AI_ACCESS_ENDPOINT;
+  switch (id) {
+    case "claude-code":
+      return `claude mcp add --scope user --transport http stylekit ${url}`;
+    case "codex-cli":
+      return `codex mcp add stylekit --url ${url}`;
+    case "gemini-cli":
+      return `gemini mcp add --scope user --transport http stylekit ${url}`;
+    case "copilot-cli":
+      return `copilot mcp add --transport http stylekit ${url}`;
+    case "antigravity":
+      return `agy mcp add --type http stylekit ${url}`;
+    case "devin":
+      return `devin mcp add -s user stylekit ${url}`;
+    case "cursor":
+    case "kiro":
+      return JSON.stringify({ mcpServers: { stylekit: { url } } }, null, 2);
+    case "vscode":
+      return JSON.stringify({ servers: { stylekit: { type: "http", url } } }, null, 2);
+    case "windsurf":
+      return JSON.stringify({ mcpServers: { stylekit: { serverUrl: url } } }, null, 2);
+    case "opencode":
+      return JSON.stringify({ mcp: { stylekit: { type: "remote", url } } }, null, 2);
+    case "openclaw":
+      return JSON.stringify({ mcp: { servers: { stylekit: { url, transport: "streamable-http" } } } }, null, 2);
+    case "http":
+    case "chatgpt-web":
+    case "claude":
+    case "cline":
+      return url;
+  }
+}
+
+/** These destinations always leave review and approval to the user. */
+export function getClientSetupLink(id: AiClientSetupId): string | undefined {
+  const url = AI_ACCESS_ENDPOINT;
+  switch (id) {
+    case "cursor": {
+      const config = btoa(JSON.stringify({ url }));
+      return `cursor://anysphere.cursor-deeplink/mcp/install?name=stylekit&config=${encodeURIComponent(config)}`;
+    }
+    case "vscode":
+      return `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: "stylekit", type: "http", url }))}`;
+    case "chatgpt-web":
+      return "https://chatgpt.com/plugins";
+    case "claude":
+      return "https://claude.ai/customize/connectors";
+  }
+}
 
 export interface AiStyleHandoff {
   slug: string;
@@ -59,38 +87,6 @@ export interface AiStyleHandoffText {
   designDocumentMarkdown: string | null;
 }
 
-/** Copy the selected client configuration without touching the user's settings. */
-export function getAiClientSetupContent(id: AiClientSetupId): string {
-  switch (id) {
-    case "claude-code":
-      return `claude mcp add --transport http stylekit ${AI_ACCESS_ENDPOINT}`;
-    case "cursor":
-      return JSON.stringify(
-        { mcpServers: { stylekit: { url: AI_ACCESS_ENDPOINT } } },
-        null,
-        2,
-      );
-    case "codex-cli":
-      return `codex mcp add stylekit --url ${AI_ACCESS_ENDPOINT}`;
-    case "vscode":
-      return JSON.stringify(
-        { servers: { stylekit: { type: "http", url: AI_ACCESS_ENDPOINT } } },
-        null,
-        2,
-      );
-    case "gemini-cli":
-      return `gemini mcp add --transport http stylekit ${AI_ACCESS_ENDPOINT}`;
-    case "chatgpt-web":
-      return AI_ACCESS_ENDPOINT;
-  }
-}
-
-/** Open Cursor's documented install-review screen for the remote HTTP server. */
-export function getCursorInstallReviewUrl(): string {
-  const config = btoa(JSON.stringify({ url: AI_ACCESS_ENDPOINT }));
-  return `${CURSOR_SETUP_PREFIX}${encodeURIComponent(config)}`;
-}
-
 /** Point AI clients at this locale's one canonical style document. */
 export function buildAiStyleHandoff({
   slug,
@@ -99,13 +95,9 @@ export function buildAiStyleHandoff({
   markdown,
 }: AiStyleHandoff): AiStyleHandoffText {
   const designDocumentUrl = getCanonicalDesignDocumentUrl(AI_ACCESS_ENDPOINT, slug, locale);
-  const instruction =
-    locale === "zh"
-      ? `请根据同一个 StyleKit 风格规范「${name}」（${slug}）实现我接下来的需求。此链接返回本页语言的完整 design.md：\n${designDocumentUrl}\n\n请遵循 design.md 的 “Implementation Contract”，并落实与本次任务相关的项目适配和验收要求。\n\n如果已连接 StyleKit MCP，调用 stylekit_get_style，参数为 { "slug": "${slug}", "include": ["brief"] }。MCP brief 中的 structuredContent.brief.designDocument.content 默认是英文；如果需要本页语言版本，请读取上方链接。`
-      : `Use StyleKit's ${JSON.stringify(name)} style (${slug}) to implement my next request. This link returns the complete design.md in this page's language:\n${designDocumentUrl}\n\nFollow the document's “Implementation Contract” for project fit and verification.\n\nIf StyleKit MCP is connected, call stylekit_get_style with { "slug": "${slug}", "include": ["brief"] }. Its structuredContent.brief.designDocument.content defaults to English. Fetch the linked URL when you need this page's language.`;
-
-  // Keep the original Markdown verbatim so the on-page and modal copy actions
-  // always hand over the same single design.md.
+  const instruction = locale === "zh"
+    ? `请用 StyleKit 的「${name}」（${slug}）改造当前页面，保留现有功能。按完整风格规范完成适配和验收：${designDocumentUrl}`
+    : `Apply the StyleKit ${name} style (${slug}) to this page without changing its behavior. Follow the design guide for project fit and verification: ${designDocumentUrl}`;
   return {
     instruction,
     designDocumentUrl,

@@ -58,7 +58,15 @@ Pick one, and the output stops drifting.
 It does not guarantee a production-ready interface. Integration and completeness
 still depend on your project.
 
-## Quick start
+## Connect your agent
+
+[Choose your agent’s logo](https://www.stylekit.top/en/developers) and follow its setup once. For any compatible remote MCP client, add `https://www.stylekit.top/mcp` using Streamable HTTP without an API key.
+
+> Use StyleKit to give my product list an editorial style, a masonry layout, staggered entrances and a subtle hover lift.
+
+Switch styles or motion in the same chat. No theme, CLI or Skill install required.
+
+## Local development
 
 ```bash
 git clone https://github.com/AnxForever/stylekit.git
@@ -72,7 +80,7 @@ Start with the [codebase map](docs/ARCHITECTURE.md), [documentation index](docs/
 Open [localhost:3000](http://localhost:3000). See [`.env.example`](.env.example)
 for optional Supabase and admin configuration.
 
-## Three ways to use it
+## Optional tools
 
 ### 1. Install a style into an existing shadcn project
 
@@ -107,22 +115,9 @@ customizations, run `npx skills@latest remove AnxForever/stylekit-skill`, then
 reinstall with the command above. Add `--global` to both commands for a global
 install. The CLI may replace the old Skill directory.
 
-### 3. Call it over MCP
+### 3. Local stdio-only clients
 
-```bash
-npx -y --prefer-online stylekit-mcp@latest
-```
-
-Exposes search, tokens, component recipes, and a `stylekit_lint_code` tool that
-checks whether generated UI code actually follows the style's rules. See
-[`packages/mcp/README.md`](packages/mcp/README.md).
-
-Choose a client on the [Developers page](https://www.stylekit.top/en/developers),
-set it up once and ask your AI: “Use StyleKit for a masonry product grid with
-staggered entrances and hover lift.” Call [MCP](packages/mcp/README.md) tool
-`stylekit_design_prompt` with the task as `query` or run the [CLI](packages/cli/README.md):
-`npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "kanban, staggered cards, drag to reorder"`.
-Explore names with `stylekit prompt --browse --focus animation scroll`.
+Use `npx -y stylekit-mcp@latest` as the [MCP launch command](packages/mcp/README.md). Skip this if you already connected to the remote server.
 
 ## Styles
 
@@ -136,7 +131,7 @@ Every style ships tokens, component code, AI rules, and a full-page live demo.
 
 ## What else is in here
 
-- **60 animations** with live preview and one-click copy
+- **[Interaction atlas](https://www.stylekit.top/en/animations/interactions)** — try 24 interactions and copy agent prompts. The [animation library](https://www.stylekit.top/en/animations) includes 84 code examples, including 18 adjustable loaders from [UI Moments](https://github.com/guanmo-ai/ui-moments) (Guanmo, MIT).
 - **37 page templates** — SaaS, dashboard, e-commerce, portfolio, blog
 - **Export anywhere** — Tailwind preset, shadcn theme, CSS variables, Figma tokens
 - **IDE rules** — `.cursorrules`, `claude-rules`, `windsurf-rules`

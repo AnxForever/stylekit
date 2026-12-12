@@ -1,41 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0d0b14"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Stars scattered -->
-  <circle cx="100" cy="50" r="1.5" fill="#c9a74e" opacity="0.8"/>
-  <circle cx="200" cy="30" r="1" fill="#c9a74e" opacity="0.6"/>
-  <circle cx="350" cy="60" r="1.5" fill="#c9a74e" opacity="0.7"/>
-  <circle cx="500" cy="40" r="1" fill="#c9a74e" opacity="0.5"/>
-  <circle cx="650" cy="55" r="1.5" fill="#c9a74e" opacity="0.8"/>
-  <circle cx="750" cy="35" r="1" fill="#c9a74e" opacity="0.6"/>
-  <circle cx="80" cy="350" r="1" fill="#c9a74e" opacity="0.5"/>
-  <circle cx="720" cy="360" r="1.5" fill="#c9a74e" opacity="0.6"/>
-  <circle cx="550" cy="370" r="1" fill="#c9a74e" opacity="0.4"/>
-  <circle cx="250" cy="380" r="1" fill="#c9a74e" opacity="0.5"/>
-  <!-- Moon phases -->
-  <circle cx="200" cy="130" r="20" fill="#c9a74e" opacity="0.15"/>
-  <circle cx="280" cy="130" r="25" fill="none" stroke="#c9a74e" stroke-width="1.5" opacity="0.4"/>
-  <circle cx="280" cy="130" r="25" fill="#c9a74e" opacity="0.05"/>
-  <!-- Full moon -->
-  <circle cx="400" cy="120" r="35" fill="#c9a74e" opacity="0.2"/>
-  <circle cx="400" cy="120" r="35" fill="none" stroke="#c9a74e" stroke-width="2"/>
-  <!-- Waning -->
-  <circle cx="520" cy="130" r="25" fill="none" stroke="#c9a74e" stroke-width="1.5" opacity="0.4"/>
-  <path d="M520 105 A25 25 0 0 1 520 155 A15 25 0 0 0 520 105" fill="#c9a74e" opacity="0.15"/>
-  <circle cx="600" cy="130" r="20" fill="none" stroke="#c9a74e" stroke-width="1" opacity="0.3"/>
-  <path d="M600 110 A20 20 0 0 1 600 150 A10 20 0 0 0 600 110" fill="#c9a74e" opacity="0.1"/>
-  <!-- Pentagram star -->
-  <g transform="translate(400,280)">
-    <circle cx="0" cy="0" r="50" fill="none" stroke="#4a1942" stroke-width="1.5"/>
-    <polygon points="0,-50 14.7,20.2 -47.6,-16.2 47.6,-16.2 -14.7,20.2" fill="none" stroke="#c9a74e" stroke-width="1" opacity="0.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Nightjar Almanac — Waxing Gibbous, night eleven of an imagined lunar cycle</title>
+  <defs>
+    <radialGradient id="air" cx="29%" cy="50%" r="70%"><stop stop-color="#5e3859"/><stop offset=".45" stop-color="#2f1638"/><stop offset="1" stop-color="#0d0b14"/></radialGradient>
+    <pattern id="ink" width="7" height="6" patternUnits="userSpaceOnUse"><path stroke="#673849" d="M1 2h1m2 2h2"/></pattern>
+    <path id="star" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15" fill="#ffde98"/>
+    <path id="tick" d="M0-207v14m-8-14v6m16-6v6"/>
+    <g id="quarter">
+      <use href="#tick"/><use href="#tick" transform="rotate(12.857)"/><use href="#tick" transform="rotate(25.714)"/>
+      <use href="#tick" transform="rotate(38.571)"/><use href="#tick" transform="rotate(51.429)"/>
+      <use href="#tick" transform="rotate(64.286)"/><use href="#tick" transform="rotate(77.143)"/>
+      <circle cy="-190" r="4" fill="#dfbd84"/><use href="#star" y="-233"/>
+    </g>
+    <g id="wing" fill="#251932" stroke-width="1.6">
+      <path d="M3 6Q16-11 37-14T89-29C87 4 65 18 41 18C49 42 21 52 27 72Q3 49 3 6Z"/>
+      <path d="M4 9Q26-3 83-21M4 9Q32 13 66 2M4 9Q20 12 41 18M5 10Q21 24 26 57M5 10Q31 27 27 41M16 7Q50 3 54-13M12 10Q24 15 28 26M3 6Q9-15 19-17" fill="none"/>
+      <path d="M38 18Q74 7 87-24M12 1Q44-10 69-17" stroke-width="3" fill="none"/>
+      <circle cx="42" r="7" fill="#c5a16c"/><circle cx="42" r="4"/><path d="M32 20l3 6-6 9-1-10Z" fill="#d9b974"/>
+    </g>
+    <g id="spray" fill="#e1c58c">
+      <path d="M0 100L35 56l66 12 25-49" stroke="#c9a74e" stroke-opacity=".6" fill="none"/>
+      <circle cy="100" r="3"/><circle cx="35" cy="56" r="3"/><circle cx="101" cy="68" r="3"/><circle cx="126" cy="19" r="3"/>
+      <circle cx="161" cy="83" r="2"/><circle cx="76" cy="21" r="2"/><circle cx="27" cy="110" r="1.7"/><circle cx="108" cy="126" r="2"/><circle cx="32" cy="135" r="2"/>
+    </g>
+  </defs>
+  <path fill="url(#air)" d="M0 0h1200v630H0z"/>
+  <use href="#spray" x="65" y="42"/><use href="#spray" transform="translate(609 587) rotate(180)"/>
+  <use href="#star" x="1127" y="82"/><use href="#star" x="92" y="539"/>
+  <g transform="translate(335 315) scale(1.15)" fill="none" stroke="#d4af69">
+    <g opacity=".68">
+      <circle r="214"/><circle r="207"/><circle r="183" stroke-dasharray="2 4"/>
+      <circle r="115"/><circle r="123" stroke-dasharray="1 5"/>
+      <path d="M-241 0H241M0-240V224M-150-150L150 150M150-150L-150 150" opacity=".5"/>
+      <ellipse rx="213" ry="94" transform="rotate(-32)"/><ellipse rx="213" ry="94" transform="rotate(32)"/>
+    </g>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <path fill="#ffdfa3" transform="rotate(128.571)" d="M0-222l8 14-8 30-8-30z"/>
+    <use href="#star" x="101" y="-131"/><use href="#star" x="159" y="44"/><use href="#star" x="-104" y="116"/><use href="#star" x="-156" y="-47"/><use href="#star" x="-36" y="-151"/>
+    <circle r="100" fill="#332442"/>
+    <path d="M0-100a100 100 0 0 1 0 200 62.35 100 0 0 1 0-200Z" fill="#f8e4b2" stroke="none"/>
+    <path d="M-69-45q3-23 28-14t36-6q17-25 31-14t7 28q-11 18 15 23t14 25q-8 11-28 8T6 23q-3 19-21 11t-9-25q8-16-19-22t-26-32M-60 34q13-8 18 12t-8 17q-20-9-10-29M12 60q5-13 24-8t9 17q-21 16-33-9" fill="#946872" opacity=".3" stroke="none"/>
+    <circle r="100" fill="url(#ink)" opacity=".6"/>
+    <g stroke="#a5796d" opacity=".6"><circle cx="-36" cy="-33" r="16"/><circle cx="-44" cy="-42" r="5"/><circle cx="35" cy="45" r="9"/><circle cx="51" cy="55" r="5"/><circle cx="66" cy="-38" r="12"/></g>
+    <g transform="translate(0 144)">
+      <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+      <ellipse cy="14" rx="5" ry="20" fill="#d6b679"/><circle r="6" fill="#211529"/>
+    </g>
   </g>
-  <!-- Mystic triangle -->
-  <polygon points="150,340 180,280 210,340" fill="none" stroke="#4a1942" stroke-width="1.5"/>
-  <circle cx="180" cy="315" r="8" fill="none" stroke="#c9a74e" stroke-width="1" opacity="0.4"/>
-  <polygon points="590,340 620,280 650,340" fill="none" stroke="#4a1942" stroke-width="1.5"/>
-  <circle cx="620" cy="315" r="8" fill="none" stroke="#c9a74e" stroke-width="1" opacity="0.4"/>
-  <!-- Style name -->
-  <text x="400" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#c9a74e" letter-spacing="8">WITCHCORE</text>
-  <line x1="250" y1="225" x2="550" y2="225" stroke="#4a1942" stroke-width="1"/>
+  <g font-family="Georgia, serif">
+    <text x="675" y="154" font-size="26" fill="#e0bc7b" letter-spacing="7">NIGHT XI</text>
+    <text x="666" y="282" font-size="115" fill="#faeacb" letter-spacing="-4">Waxing</text>
+    <text x="667" y="391" font-size="115" fill="#dfbd81" letter-spacing="-4" font-style="italic">Gibbous</text>
+  </g>
+  <path stroke="#d4af69" d="M675 440h421" stroke-opacity=".65"/>
+  <g transform="translate(705 500)" fill="#39264c" stroke="#d4af69" stroke-width="2">
+    <circle r="22"/><circle cx="90" r="22"/><circle cx="180" r="22"/><circle cx="270" r="22" fill="#f8e4b2"/><circle cx="360" r="22"/>
+    <path fill="#f8e4b2" stroke="none" d="M90-22a22 22 0 0 1 0 44zM180-22a22 22 0 0 1 0 44 13.7 22 0 0 1 0-44zM360-22a22 22 0 0 0 0 44z"/>
+    <circle cx="180" r="30" fill="none"/>
   </g>
 </svg>

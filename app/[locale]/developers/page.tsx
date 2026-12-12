@@ -16,9 +16,9 @@ export async function generateMetadata({
   const localized = locale === "zh"
     ? {
         ...baseMetadata,
-        title: "接入 StyleKit MCP、CLI 与 Agent Skill",
-        description: "把 StyleKit 接入 AI 客户端，在对话里使用网页布局、动画、交互动效和视觉风格。",
-        keywords: ["shadcn 主题", "StyleKit 开发者", "React 设计系统", "Tailwind 主题", "设计 tokens"],
+        title: "把 StyleKit 接入 AI 助手",
+        description: "通过一个 MCP 地址连接 StyleKit，在对话中组合风格、布局、动画与交互，无需单独安装或申请密钥。",
+        keywords: ["StyleKit MCP", "AI 助手", "网页设计", "布局", "交互动效"],
       }
     : baseMetadata;
   return localizeMetadata(localized, locale, "/developers");
