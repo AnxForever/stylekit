@@ -16,7 +16,7 @@ export async function generateMetadata({
   const localized = locale === "zh"
     ? {
         ...baseMetadata,
-        title: "把 StyleKit 接入 AI 助手",
+        title: "MCP 接入指南：在 AI 助手中调用网页设计风格",
         description: "通过一个 MCP 地址连接 StyleKit，在对话中组合风格、布局、动画与交互，无需单独安装或申请密钥。",
         keywords: ["StyleKit MCP", "AI 助手", "网页设计", "布局", "交互动效"],
       }

@@ -231,9 +231,9 @@ export default async function StyleDetailPage({
       <div className="container mx-auto px-4 pt-4">
         <Breadcrumb
           items={[
-            { label: "Home", href: "/" },
-            { label: "Styles", href: "/styles" },
-            { label: style.nameEn },
+            { label: locale === "zh" ? "首页" : "Home", href: getAlternateLocalePath("/", locale) },
+            { label: locale === "zh" ? "风格" : "Styles", href: getAlternateLocalePath("/styles", locale) },
+            { label: localizedName },
           ]}
         />
       </div>

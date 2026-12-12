@@ -35,12 +35,11 @@ describe("getStyleSeoOverride", () => {
   });
 
   it("returns empty object for styles without overrides", () => {
-    expect(getStyleSeoOverride("glassmorphism", "en")).toEqual({});
+    expect(getStyleSeoOverride("editorial", "en")).toEqual({});
   });
 
   it("falls back per-field when a locale override is absent", () => {
-    // swiss-style only overrides zh
-    expect(getStyleSeoOverride("swiss-style", "en").title).toBeUndefined();
+    expect(getStyleSeoOverride("bauhaus", "en").title).toBeUndefined();
     expect(getStyleSeoOverride("swiss-style", "zh").title).toContain("国际主义");
   });
 });

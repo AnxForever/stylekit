@@ -23,7 +23,11 @@ export async function GET() {
 
 > Open-source visual style library for AI-generated web interfaces with ${styles.length} curated styles and machine-readable constraints.
 
-StyleKit provides structured design systems that AI can use to generate consistent, high-quality user interfaces.
+Use a style's design.md for its visual rules, component examples and implementation constraints. Layout and motion are separate choices.
+
+- [Connect an agent through MCP](${BASE_URL}/en/developers) · [中文接入指南](${BASE_URL}/zh/developers). One connection covers the catalog.
+- [Animation vocabulary](${BASE_URL}/en/animations/vocabulary) · [动效术语词典](${BASE_URL}/zh/animations/vocabulary). Match motion terms to live examples.
+- [Interaction atlas](${BASE_URL}/en/animations/interactions) · [交互图鉴](${BASE_URL}/zh/animations/interactions). Compare triggers, feedback and reduced-motion behavior.
 
 ## Community
 
