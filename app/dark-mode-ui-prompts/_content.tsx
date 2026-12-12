@@ -275,7 +275,7 @@ export function DarkModeFlagshipContent({
               </p>
               <div id="quick-start" className="mt-7 scroll-mt-16 border p-4 sm:p-5" style={{ borderColor: INK.line, backgroundColor: INK.panel }}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="font-sans text-sm font-medium">{isZh ? "给 ChatGPT 的暗色界面提示词" : "ChatGPT prompt for a dark mode UI"}</h2>
+                  <h2 className="font-sans text-sm font-medium">{isZh ? "先复制这条起步提示词" : "Start with this dark mode prompt"}</h2>
                   <CopyButton text={DARK_MODE_QUICK_PROMPT[isZh ? "zh" : "en"]} isZh={isZh} />
                 </div>
                 <p className="text-sm leading-7" style={{ color: INK.body }}>{DARK_MODE_QUICK_PROMPT[isZh ? "zh" : "en"]}</p>
