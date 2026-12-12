@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Suspense, startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Heart } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { ConnectAiButton } from "@/components/ai/connect-ai-button";
 import { HomeStyleCard } from "@/components/home/home-style-card";
 import { CatalogAnalytics } from "@/components/analytics/catalog-analytics";
 import { FeaturedCarousel } from "@/components/home/featured-carousel";
@@ -386,14 +387,7 @@ export function HomeContent({ styles, stats, thankYouEntries, allowAutomaticThan
                   {t("nav.styles")}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-                <Link
-                  href={localizeHref("/templates", locale)}
-                  prefetch={false}
-                  onClick={() => trackEvent("cta_click", { label: "browse_templates", location: "home_hero" })}
-                  className="inline-flex min-h-11 items-center justify-center border border-foreground/30 px-5 text-sm tracking-wide transition-colors hover:border-foreground hover:bg-background"
-                >
-                  {t("nav.templates")}
-                </Link>
+                <ConnectAiButton />
               </div>
               <ul className="mt-7 flex flex-wrap items-center gap-4" aria-label={t("home.metricAriaLabel")}>
                 {heroStats.map((item) => (

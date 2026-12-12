@@ -4,6 +4,7 @@ import { useDeferredValue, useMemo, useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Search, SlidersHorizontal, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover/popover";
 import { AnimationCard, AnimationCardPreviewStyles } from "@/components/animations/animation-card";
 import type { AnimationMeta, AnimationCategory, AnimationTrigger } from "@/lib/animations/types";
@@ -68,7 +69,7 @@ const validTriggers: AnimationTrigger[] = [
 const validDifficulties = ["beginner", "intermediate", "advanced"] as const;
 
 export function AnimationsContent({ allAnimations }: AnimationsContentProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -94,7 +95,7 @@ export function AnimationsContent({ allAnimations }: AnimationsContentProps) {
       if (diff !== "all") params.set("difficulty", diff);
       if (q.trim()) params.set("q", q.trim());
       const qs = params.toString();
-      router.replace(qs ? `/animations?${qs}` : "/animations", { scroll: false });
+      router.replace(qs ? `?${qs}` : window.location.pathname, { scroll: false });
     },
     [router]
   );
@@ -159,7 +160,7 @@ export function AnimationsContent({ allAnimations }: AnimationsContentProps) {
 
   const isSearching = search !== deferredSearch;
   const hasSecondaryFilters = trigger !== "all" || difficulty !== "all";
-  // With no active filter or search, group by category so 60 animations scan
+  // With no active filter or search, group by category so animations scan
   // as titled sections instead of one undifferentiated wall.
   const isGrouped =
     category === "all" &&
@@ -204,6 +205,17 @@ export function AnimationsContent({ allAnimations }: AnimationsContentProps) {
           <p className="text-base text-muted max-w-2xl">
             {t("animations.description")}
           </p>
+          <div className="mt-5 flex flex-wrap gap-3 text-sm">
+            <LocalizedLink href="/animations/interactions" className="inline-flex min-h-11 items-center bg-foreground px-4 text-background hover:bg-accent">
+              {locale === "zh" ? "体验 24 种交互" : "Try 24 interactions"}
+            </LocalizedLink>
+            <button type="button" className="min-h-11 border border-border px-4 hover:border-foreground" onClick={() => {
+              setCategory("all"); setTrigger("all"); setDifficulty("all"); setSearch("UI Moments");
+              syncURL("all", "all", "all", "UI Moments");
+            }}>
+              UI Moments · {locale === "zh" ? "加载动效" : "Loaders"}
+            </button>
+          </div>
         </div>
       </section>
 

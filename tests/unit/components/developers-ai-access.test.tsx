@@ -17,35 +17,54 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("AI setup", () => {
-  it("shows only the chosen remote configuration and copies the selected command", async () => {
+describe("StyleKit connection guide", () => {
+  it("uses icon-only choices and copies the active client’s global command", async () => {
     state.locale = "en";
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { clipboard: { writeText } });
     render(<DevelopersPage />);
-    const setup = within(screen.getByRole("region", { name: /Choose your client/ }));
-    fireEvent.click(setup.getByRole("button", { name: "Codex CLI" }));
-    expect(setup.queryByText(/claude mcp add/)).not.toBeInTheDocument();
-    fireEvent.click(setup.getByRole("button", { name: "Copy command" }));
+    const group = screen.getByRole("group", { name: "Choose an agent" });
+    expect(group.textContent).toBe("");
+    for (const option of within(group).getAllByRole("button")) expect(option).toHaveAccessibleName();
+    fireEvent.click(within(group).getByRole("button", { name: "Codex CLI" }));
+    fireEvent.click(screen.getByRole("button", { name: "Copy command" }));
     expect(writeText).toHaveBeenCalledWith("codex mcp add stylekit --url https://www.stylekit.top/mcp");
-    expect(await setup.findByText("Copied")).toBeVisible();
-    fireEvent.click(setup.getByRole("button", { name: "Cursor" }));
-    expect(setup.queryByText("Copied")).not.toBeInTheDocument();
-    expect(setup.getByRole("link", { name: /Review and add/ })).toHaveAttribute("href", expect.stringMatching(/^cursor:/));
-    fireEvent.click(setup.getByRole("button", { name: "VS Code" }));
-    expect(setup.getByText(/"servers"/)).toHaveTextContent('"type": "http"');
-    expect(setup.queryByText(/"mcpServers"/)).not.toBeInTheDocument();
+    expect(await screen.findByRole("status")).toHaveTextContent("Copied");
+    fireEvent.click(within(group).getByRole("button", { name: "Cursor" }));
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open and review" })).toHaveAttribute("href", expect.stringMatching(/^cursor:/));
+    const more = within(group).getByRole("button", { name: "More agents" });
+    expect(within(group).queryByRole("button", { name: "VS Code" })).not.toBeInTheDocument();
+    fireEvent.click(more);
+    const choices = within(await screen.findByRole("dialog", { name: "More agents" }));
+    fireEvent.click(choices.getByRole("button", { name: "VS Code" }));
+    expect(more).toHaveAttribute("aria-expanded", "false");
+    expect(within(group).getByRole("button", { name: "VS Code", pressed: true })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Open and review" })).toHaveAttribute("href", expect.stringMatching(/^vscode:/));
+    expect(screen.getByText(/"servers"/)).toHaveTextContent('"type": "http"');
+    expect(screen.queryByText(/codex mcp add/)).not.toBeInTheDocument();
+    fireEvent.click(more);
+    const reopened = await screen.findByRole("dialog", { name: "More agents" });
+    expect(within(reopened).getByRole("button", { name: "Cursor" })).toBeVisible();
+    fireEvent.keyDown(reopened, { key: "Escape" });
+    expect(more).toHaveAttribute("aria-expanded", "false");
+    expect(within(group).getByRole("button", { name: "VS Code", pressed: true })).toBeVisible();
   });
 
-  it("keeps the failing copy selectable in Chinese and clears it when switching clients", async () => {
+  it("provides the same public URL to unlisted clients and web connectors", async () => {
     state.locale = "zh";
     vi.stubGlobal("navigator", { clipboard: { writeText: vi.fn().mockRejectedValue(new Error("denied")) } });
     render(<DevelopersPage />);
-    fireEvent.click(screen.getByRole("button", { name: "复制命令" }));
-    expect(await screen.findByRole("textbox")).toHaveValue("claude mcp add --transport http stylekit https://www.stylekit.top/mcp");
+    const endpoint = "https://www.stylekit.top/mcp";
+    fireEvent.click(screen.getByRole("button", { name: "复制地址" }));
+    expect(await screen.findByRole("textbox")).toHaveValue(endpoint);
+    fireEvent.click(screen.getByRole("button", { name: "更多 Agent" }));
     fireEvent.click(screen.getByRole("button", { name: "ChatGPT" }));
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-    expect(screen.getByText("https://www.stylekit.top/mcp")).toBeVisible();
+    expect(screen.getByRole("link", { name: "打开连接设置" })).toHaveAttribute("href", "https://chatgpt.com/plugins");
+    expect(screen.getByText(endpoint)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "通用 MCP" }));
+    expect(screen.getByText(/Streamable HTTP/)).toBeVisible();
     expect(screen.getByText(/瀑布流布局/)).toBeVisible();
   });
 });

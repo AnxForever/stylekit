@@ -27,6 +27,9 @@ import { developerTerminalSpec } from "./samples/developer-terminal";
 import { distillStyleSpec } from "./samples/distill-style";
 import { diffractionFoilSpec } from "./samples/diffraction-foil";
 import { eInkSpec } from "./samples/e-ink";
+import { cyanotypeAtlasSpec } from "./samples/cyanotype-atlas";
+import { transitWayfindingSpec } from "./samples/transit-wayfinding";
+import { recordSleeveSpec } from "./samples/record-sleeve";
 import { dopamineDesignSpec } from "./samples/dopamine-design";
 import { darkModeSpec } from "./samples/dark-mode";
 import { cyberAnimeSpec } from "./samples/cyber-anime";
@@ -310,6 +313,9 @@ const SPECS: readonly DesignSpec[] = [
   pastelGothSpec,
   vhsAestheticSpec,
   eInkSpec,
+  cyanotypeAtlasSpec,
+  transitWayfindingSpec,
+  recordSleeveSpec,
 ];
 
 const BY_SLUG = new Map(SPECS.map((spec) => [spec.slug, spec]));

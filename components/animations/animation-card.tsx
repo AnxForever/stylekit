@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import Link from "next/link";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { Check, ClipboardCopy } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import type { AnimationMeta } from "@/lib/animations/types";
@@ -48,7 +48,7 @@ export function AnimationCard({ animation }: AnimationCardProps) {
   const name = locale === "zh" ? animation.name : animation.nameEn;
   const secondaryName = locale === "zh" ? animation.nameEn : animation.name;
 
-  const handleCopyCss = useCallback(async () => {
+  const handleCopyCode = useCallback(async () => {
     // Full definitions (code snippets) are intentionally kept out of the list
     // bundle; load them on demand only when someone actually copies.
     const { getAnimationBySlug } = await import("@/lib/animations");
@@ -70,7 +70,7 @@ export function AnimationCard({ animation }: AnimationCardProps) {
       className="group border border-border bg-background transition-colors hover:border-foreground focus-within:border-foreground"
       onMouseEnter={() => setReplayKey((k) => k + 1)}
     >
-      <Link
+      <LocalizedLink
         href={`/animations/${animation.slug}`}
         aria-label={name}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -100,7 +100,7 @@ export function AnimationCard({ animation }: AnimationCardProps) {
             {secondaryName}
           </p>
         </div>
-      </Link>
+      </LocalizedLink>
 
       <div className="flex items-center justify-between px-3 pb-2.5 pt-1.5 md:px-3.5">
         <span className="text-[10px] uppercase tracking-[0.16em] text-muted">
@@ -112,9 +112,9 @@ export function AnimationCard({ animation }: AnimationCardProps) {
           <AddToKitButton type="animation" slug={animation.slug} variant="labeled" />
           <button
             type="button"
-            onClick={handleCopyCss}
-            title={t("animations.copyCss")}
-            aria-label={`${t("animations.copyCss")} - ${name}`}
+            onClick={handleCopyCode}
+            title={t("animations.copyCode")}
+            aria-label={`${t("animations.copyCode")} - ${name}`}
             className="inline-flex items-center gap-1.5 border border-border px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:border-foreground hover:text-foreground"
           >
             {copied ? (
@@ -122,7 +122,7 @@ export function AnimationCard({ animation }: AnimationCardProps) {
             ) : (
               <ClipboardCopy className="h-3 w-3" />
             )}
-            CSS
+            {t("animations.copyCode")}
           </button>
         </div>
       </div>

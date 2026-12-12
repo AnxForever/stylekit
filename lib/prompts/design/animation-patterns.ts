@@ -88,7 +88,7 @@ export const animationPatterns: MethodGuides = {
     en: "In a reserved slot morph a 48px indigo circle into a 120×40px pink rectangle with 12px corners. Interpolate size, radius and color together with cubic-bezier(.4,0,.2,1), then reverse. Keep text unscaled.",
   },
   "progress-bar": {
-    terms: ["进度条填充", "进度条动画", "进度条扫光", "animated progress bar", "progress fill", "progress sheen"],
+    terms: ["动态进度", "进度条填充", "进度条动画", "进度条扫光", "animated progress bar", "animated progress", "progress fill", "progress sheen"],
     zh: "4px 轨道从左向右缓入缓出填充，内部亮带每 1.5s 线性扫过。演示可从 0 到 100%；真实任务按已知进度更新填充和 aria-valuenow，完成或失败即停。",
     en: "Fill a 4px track left to right with ease-in-out and sweep a linear highlight every 1.5s. Use 0–100% for demos only. Bind real fill and aria-valuenow to measured progress; stop on completion or failure.",
   },

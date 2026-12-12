@@ -151,6 +151,9 @@ import softUtilityPreview from "./styles/soft-utility";
 import quantizedLineFieldPreview from "./styles/quantized-line-field";
 import diffractionFoilPreview from "./styles/diffraction-foil";
 import preview144 from "./styles/e-ink";
+import cyanotypeAtlasPreview from "./styles/cyanotype-atlas";
+import transitWayfindingPreview from "./styles/transit-wayfinding";
+import recordSleevePreview from "./styles/record-sleeve";
 
 
 
@@ -311,4 +314,7 @@ export const styleComponents: Record<string, StylePreviewComponents> = {
   "soft-utility": softUtilityPreview,
   "quantized-line-field": quantizedLineFieldPreview,
   "diffraction-foil": diffractionFoilPreview,
+  "cyanotype-atlas": cyanotypeAtlasPreview,
+  "transit-wayfinding": transitWayfindingPreview,
+  "record-sleeve": recordSleevePreview,
 };

@@ -3,12 +3,12 @@ export const dynamic = "force-static";
 
 
 export const metadata = {
-  title: "Zen Garden Showcase - StyleKit",
-  description: "Live demonstration of Zen Garden (Karesansui) design with sand textures, moss greens, and meditative minimalism.",
+  title: "Zen Garden Showcase",
+  description: "Compare three rake patterns around six stones, enter quiet view and compose a garden note.",
 };
 
 const ShowcaseContent = dynamicImport(() => import("./_content"), {
-  loading: () => <div className="min-h-screen" />,
+  loading: () => <div className="min-h-screen bg-[#f5f3ee]" />,
 });
 
 export default function Page() {

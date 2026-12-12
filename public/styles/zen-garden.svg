@@ -1,1 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630"><path fill="#f5f3ee" d="M0 0h1200v630H0z"/><g opacity=".08"><line x1="100" y1="380" x2="1100" y2="380" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="385" x2="1100" y2="385" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="390" x2="1100" y2="390" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="395" x2="1100" y2="395" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="400" x2="1100" y2="400" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="405" x2="1100" y2="405" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="410" x2="1100" y2="410" stroke="#7a7062" stroke-width=".5"/><line x1="100" y1="415" x2="1100" y2="415" stroke="#7a7062" stroke-width=".5"/></g><circle cx="400" cy="320" r="35" fill="#7a7062" opacity=".12"/><circle cx="430" cy="310" r="20" fill="#7a7062" opacity=".08"/><circle cx="750" cy="330" r="45" fill="#4a5548" opacity=".1"/><circle cx="780" cy="350" r="15" fill="#4a5548" opacity=".06"/><circle cx="550" cy="360" r="8" fill="#8a9a7b" opacity=".15"/><rect x="200" y="440" width="800" height="1" fill="#c4bba8" opacity=".3"/><text x="600" y="200" fill="#4a5548" font-family="Georgia, 'SimSun', serif" font-size="68" font-weight="300" text-anchor="middle" opacity=".8">枯山水</text><text x="600" y="250" fill="#8a9a7b" font-family="Georgia, serif" font-size="18" letter-spacing=".35em" text-anchor="middle" opacity=".45">ZEN GARDEN</text><text x="600" y="530" fill="#c4bba8" font-family="Georgia, serif" font-size="12" font-style="italic" letter-spacing=".2em" text-anchor="middle" opacity=".4">Stillness within form</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <title>Still water — a dry landscape in six stones</title>
+  <defs>
+    <!-- The beds share a horizon in all three rake studies. -->
+    <g id="basalt">
+      <path fill="#42493f" d="M423 288l11-39 9-17 9-50 15-22 8-5 6-22 28-15 16-9 13 4 3 6 18 7 12 27 1 24 11 14 3 26 16 32 3 40-9 18-51 12-68-1-41-11z"/>
+      <path fill="#63665b" d="M434 249l9-17 9-50 15-22 8-5 6-22 28-15 16-9 13 4-13 12-12 30-11 3-5 21-9 13-2 23-18 37-7 37-38-1z"/>
+      <path fill="#848373" d="M445 230l7-48 15-22 8-5 6-22 28-15 16-9 8 4-28 17-2 11-15 18-13 8-4 18-14 10z"/>
+      <path fill="#a6a18c" d="M467 160l8-5 6-22 28-15 16-9-10 12-20 9-7 4-5 17zM448 216l6-33 21-16-17 24z"/>
+      <path fill="#555c50" d="M538 113l3 6 18 7 12 27 1 24-9-12-4-27-11 7-7 17-9 8-12 54-11 9 4-42 5-12-7-8 11-34zM499 241l-12 22-9 39 15-12 15-42 24-27-6-18-6 18z"/>
+      <path fill="#303931" d="M547 146l5 9 1 25 7 10 3-22 20 23 3 26 16 32 3 40-9 18-51 12-68-1-41-11-13-19 12-11 9 4 26-30-8 38 13 9 14-9 16-4 17-26 1-22 11-6 6-40z"/>
+      <path fill="#232e29" d="M568 192l2 25 11 28-11-10-17 9-7 30-16 14-22 24 81-14 8-34-21-56z"/>
+      <path fill="none" stroke="#282e28" stroke-width="1.3" d="M510 124l-17 22-4 19-12 12-5 15-13 14-6 28-11 11m85-121-8 11-8 25-9 6-6 23-7 5-5 34-10 15m68-84-3 13-7 4-9 38-14 24-16 17-6 22m72-144 5 27-1 13m-12 4 3 12-3 17-7 12-3 20"/>
+      <path fill="none" stroke="#c4bba8" opacity=".5" d="M494 133l-8 14-2 10m9 16-13 16-5 20-8 10m53-80-9 17-10 6-5 17m-38 39-3 13-13 19-2 12m61-49-15 34-3 17m42-95-8 38-5 8m26-94 17 13 3 12m-15 46-6 25-7 11-4 24"/>
+    </g>
+    <g id="shelf">
+      <path fill="#40483f" d="M-87 4l14-27 21-14 8-17 40-13 25 2 17 7 6 11 23 9 6 19 12 16-5 14-38 7-42 3-59-3-22-6z"/>
+      <path fill="#898677" d="M-81-8l8-15 21-14 8-17 40-13 25 2 17 7-13 2-12 9-13 1-17 12-26 4-20 15z"/>
+      <path fill="#aaa28c" d="M-49-44l5-10 40-13 25 2-41 9-8 7z"/>
+      <path fill="#5e6458" d="M-73-7l23-16 21-5 26-14 18-4 23-12-15 28-22 10-7 8-28 1-13 9z"/>
+      <path fill="#2e3630" d="M-87 4l31 1 34 4 30-14 8-13 27-11 1-18 23 9 6 19 12 16-5 14-38 7-42 3-59-3-22-6z"/>
+      <path fill="none" stroke="#373c33" d="M-12-57l-9 9-14 4-12 12-14 7m65-33-11 6-1 9-21 13-15 5-7 10-12 2m89-35-17 9-7 11-19 3-17 9m83-21-2 12 8 10 2 10"/>
+      <path fill="none" stroke="#b3ac93" d="M-52-34l11-12 15-7m-21 33 14-5 21-14m-7 24 15-10 6-1m13-10 12-9m34 11 5 15"/>
+    </g>
+    <g id="moss">
+      <path fill="#616f51" d="M0 0q3-8 11-6 9-11 19-5 8-6 13-4 17-14 32 0 14-2 16 4 15-1 19 9l-6 4-24 2-11-2-18 5-38-2z"/>
+      <path fill="#8a9a70" d="M1-2q2-6 10-4 9-11 19-5 8-6 13-4 17-14 32 0l9 1-11 6-10-2-6 4-17-2-9 4-9-2-9 4z"/>
+      <path fill="none" stroke="#b4b38b" stroke-width="2" stroke-linecap="round" d="M14-6l3-2m3-1 3-1m9 1 4-2m9-3 1-1m5-1 5-2m4 0h2m4 2 3 1m-16 4h2m23 2h3m-44 6h2"/>
+    </g>
+    <g id="islands">
+      <path fill="#969477" d="M336 308q60-43 152-43 135-4 210 33l-17 15-80 8-30 11-135 7-68-5zM126 451l58-16 53 4 46 15-35 10-89-3zM726 129l64-11 32 8-26 9z"/>
+      <use xlink:href="#shelf" transform="translate(774 120) scale(.53 .54)"/><use xlink:href="#moss" transform="translate(722 130) scale(.36 .4)"/>
+      <use xlink:href="#moss" transform="translate(351 304) scale(1.2 1.3)"/><use xlink:href="#basalt"/>
+      <use xlink:href="#shelf" transform="translate(618 287) scale(.86 1.22)"/>
+      <use xlink:href="#moss" transform="translate(573 308) scale(1.04 .8)"/><use xlink:href="#moss" transform="translate(661 299) scale(.46 .55)"/>
+      <use xlink:href="#moss" transform="translate(472 319) scale(1.1 1.3)"/><use xlink:href="#shelf" transform="translate(434 310) scale(-.83 .77)"/>
+      <use xlink:href="#moss" transform="translate(338 320) scale(.69 .72)"/><use xlink:href="#moss" transform="translate(423 335) scale(.58 .47)"/>
+      <use xlink:href="#shelf" transform="translate(184 445) scale(-.72 .86)"/><use xlink:href="#shelf" transform="translate(250 453) scale(.37 .38)"/><use xlink:href="#moss" transform="translate(114 454) scale(.64 .65)"/><use xlink:href="#moss" transform="translate(193 463) scale(.52 .34)"/>
+      <path stroke="#878571" stroke-linecap="round" stroke-width="3" d="M105 457h4m-16 1h1m197-3h5m-14 5h1m37-147h5m21 17h8m52 11h4m113-3h5m70-13h8m5-3h2m76-13h2m16-2h4m17-174h2m78 1h7"/>
+    </g>
+    <pattern id="grit" patternUnits="userSpaceOnUse" width="149" height="97">
+      <path stroke="#7a7062" stroke-linecap="round" stroke-dasharray=".1 3 1 7 .3 14" opacity=".42" d="M6 19l31 3 14-13 33 5 49-10m-98 36 17-1 31-9 44 11M8 68l49-6 53 11 34-7M14 92l29-7 55 7 20-8"/>
+      <path stroke="#c4bba8" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 7 .2 6 .3 26" opacity=".58" d="M3 7l31 3 44 12 59-7M11 41l24-7 41 13 60 6m-102 0 66 14 42-7M11 83l25-6 53 4 54 8"/>
+    </pattern>
+    <g id="sand" fill="url(#grit)"><ellipse cx="501" cy="294" rx="327" ry="120"/><ellipse cx="199" cy="451" rx="195" ry="86"/><ellipse cx="774" cy="121" rx="122" ry="61"/></g>
+    <g id="ripples" fill="none" stroke="#a99e88" stroke-width="1.5">
+      <g transform="translate(521 300) rotate(-4)">
+        <ellipse rx="193" ry="48" opacity="1"/>
+        <ellipse rx="203" ry="54" opacity="1"/>
+        <ellipse rx="213" ry="60" opacity="1"/>
+        <ellipse rx="223" ry="66" opacity="0.9"/>
+        <ellipse rx="233" ry="72" opacity="0.9"/>
+        <ellipse rx="243" ry="78" opacity="0.8"/>
+        <ellipse rx="253" ry="84" opacity="0.7"/>
+        <ellipse rx="263" ry="90" opacity="0.7"/>
+        <ellipse rx="273" ry="96" opacity="0.6"/>
+        <ellipse rx="283" ry="102" opacity="0.4"/>
+        <ellipse rx="293" ry="108" opacity="0.3"/>
+      </g><g transform="translate(199 450) rotate(5)">
+        <ellipse rx="97" ry="26" opacity="1"/>
+        <ellipse rx="107" ry="32" opacity="1"/>
+        <ellipse rx="117" ry="38" opacity="0.9"/>
+        <ellipse rx="127" ry="44" opacity="0.9"/>
+        <ellipse rx="137" ry="50" opacity="0.8"/>
+        <ellipse rx="147" ry="56" opacity="0.7"/>
+        <ellipse rx="157" ry="62" opacity="0.5"/>
+        <ellipse rx="167" ry="68" opacity="0.4"/>
+      </g><g transform="translate(774 122) rotate(-3)">
+        <ellipse rx="62" ry="18" opacity="1"/>
+        <ellipse rx="72" ry="24" opacity="1"/>
+        <ellipse rx="82" ry="30" opacity="0.9"/>
+        <ellipse rx="92" ry="36" opacity="0.8"/>
+        <ellipse rx="102" ry="42" opacity="0.6"/>
+        <ellipse rx="112" ry="48" opacity="0.4"/>
+      </g>
+    </g>
+    <g id="furrows" fill="none" stroke="#b5a88d" stroke-width="1.4">
+      <path id="row" d="M28 32l810 0m-784 7h842m-868 7h834m-806 7h810"/>
+      <use xlink:href="#row" transform="translate(0 28)"/><use xlink:href="#row" transform="translate(0 56)"/><use xlink:href="#row" transform="translate(0 84)"/><use xlink:href="#row" transform="translate(0 112)"/><use xlink:href="#row" transform="translate(0 140)"/><use xlink:href="#row" transform="translate(0 168)"/><use xlink:href="#row" transform="translate(0 196)"/><use xlink:href="#row" transform="translate(0 224)"/><use xlink:href="#row" transform="translate(0 252)"/><use xlink:href="#row" transform="translate(0 280)"/><use xlink:href="#row" transform="translate(0 308)"/><use xlink:href="#row" transform="translate(0 336)"/><use xlink:href="#row" transform="translate(0 364)"/><use xlink:href="#row" transform="translate(0 392)"/><use xlink:href="#row" transform="translate(0 420)"/><use xlink:href="#row" transform="translate(0 448)"/><use xlink:href="#row" transform="translate(0 476)"/>
+    </g>
+    <g id="current" fill="none" stroke="#ac9f86" stroke-width="1.5">
+      <path id="bend" d="M14 315C284 300 280 140 508 164S684 253 909 119"/>
+      <use xlink:href="#bend" transform="translate(0 8)"/><use xlink:href="#bend" transform="translate(0 16)"/><use xlink:href="#bend" transform="translate(0 24)"/><use xlink:href="#bend" transform="translate(0 32)"/><use xlink:href="#bend" transform="translate(0 40)"/><use xlink:href="#bend" transform="translate(0 48)"/><use xlink:href="#bend" transform="translate(0 56)"/><use xlink:href="#bend" transform="translate(0 64)"/><use xlink:href="#bend" transform="translate(0 72)"/><use xlink:href="#bend" transform="translate(0 80)"/><use xlink:href="#bend" transform="translate(0 88)"/><use xlink:href="#bend" transform="translate(0 96)"/><use xlink:href="#bend" transform="translate(0 104)"/><use xlink:href="#bend" transform="translate(0 112)"/><use xlink:href="#bend" transform="translate(0 120)"/><use xlink:href="#bend" transform="translate(0 128)"/><use xlink:href="#bend" transform="translate(0 136)"/><use xlink:href="#bend" transform="translate(0 144)"/><use xlink:href="#bend" transform="translate(0 152)"/><use xlink:href="#bend" transform="translate(0 160)"/><use xlink:href="#bend" transform="translate(0 168)"/><use xlink:href="#bend" transform="translate(0 176)"/><use xlink:href="#bend" transform="translate(0 184)"/><use xlink:href="#bend" transform="translate(0 192)"/><use xlink:href="#bend" transform="translate(0 200)"/><use xlink:href="#bend" transform="translate(0 208)"/><use xlink:href="#bend" transform="translate(0 216)"/><use xlink:href="#bend" transform="translate(0 224)"/><use xlink:href="#bend" transform="translate(0 232)"/><use xlink:href="#bend" transform="translate(0 240)"/><use xlink:href="#bend" transform="translate(0 248)"/><use xlink:href="#bend" transform="translate(0 256)"/><use xlink:href="#bend" transform="translate(0 264)"/><use xlink:href="#bend" transform="translate(0 272)"/><use xlink:href="#bend" transform="translate(0 280)"/><use xlink:href="#bend" transform="translate(0 288)"/>
+    </g>
+    <g id="study"><use xlink:href="#sand"/><use xlink:href="#ripples"/><use xlink:href="#islands"/></g>
+  </defs>
+  <path fill="#f5f3ee" d="M0 0h1200v630H0z"/>
+  <use xlink:href="#study" transform="translate(192 -14) scale(1.04)"/>
+  <g font-family="Georgia,serif" fill="#4a5548">
+    <text x="84" y="208" font-size="66">砂<tspan x="84" dy="83">紋</tspan></text>
+    <text x="184" y="159" font-size="22" letter-spacing="6" writing-mode="tb">SAMON</text>
+    <path d="M91 331h40v41H91z" fill="none" stroke="#718367" stroke-width="3"/>
+    <path d="M95 342h20m-10-6v32m3-19 7 8m-12-8-9 14m20-23 14 26m-13 0 11-29" fill="none" stroke="#718367" stroke-width="3"/>
+    <text x="80" y="559" font-size="28" letter-spacing="4">01　/　03</text>
+    <text x="1114" y="559" font-size="32" text-anchor="end" font-style="italic">Ripples</text>
+  </g>
+</svg>

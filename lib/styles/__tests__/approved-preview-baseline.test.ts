@@ -6,7 +6,7 @@ import { isPendingStyleSlug } from "@/lib/styles/review-status";
 
 describe("approved preview baseline", () => {
   it("keeps the frozen catalog slug inventory explicit", () => {
-    expect(baseline.baselineCommit).toBe("217dfcb6");
+    expect(baseline.baselineCommit).toBe("7647b35e");
     expect(baseline.slugs).toHaveLength(baseline.count);
     expect(new Set(baseline.slugs).size).toBe(baseline.count);
   });
@@ -36,12 +36,15 @@ describe("approved preview baseline", () => {
       .filter((slug) => !approved.has(slug));
 
     expect(pending.sort()).toEqual([
+      "cyanotype-atlas",
       "diffraction-foil",
       "e-ink",
       "mobile-editorial",
       "pastel-ui",
       "quantized-line-field",
+      "record-sleeve",
       "soft-utility",
+      "transit-wayfinding",
     ]);
     for (const slug of pending) {
       expect(isPendingStyleSlug(slug)).toBe(true);

@@ -53,7 +53,15 @@ StyleKit 把一个视觉方向变成代理真正能照着做的东西：一个�
 
 它不保证产出可以直接上线的界面。集成与完整度仍然取决于你的项目。
 
-## 快速开始
+## 在 Agent 中使用
+
+[选择 Agent 的 Logo](https://www.stylekit.top/zh/developers)，按页面提示连接一次。支持远程 MCP 的客户端也可以直接添加 `https://www.stylekit.top/mcp`，选择 Streamable HTTP，无需密钥。
+
+> 用 StyleKit 设计商品列表：杂志风格，瀑布流布局，卡片依次淡入，悬停时轻微上移。
+
+换风格或动画只需继续对话，不用安装主题、CLI 或 Skill。
+
+## 本地开发
 
 ```bash
 git clone https://github.com/AnxForever/stylekit.git
@@ -66,7 +74,7 @@ pnpm dev
 
 开发前先看[代码目录地图](docs/ARCHITECTURE.md)；按任务查找[文档索引](docs/README.md)。本地缓存、任务产物与工作树的整理方式见[工作区维护](docs/LOCAL_WORKSPACE.md)。
 
-## 三种使用方式
+## 可选工具
 
 ### 1. 把风格装进现有的 shadcn 项目
 
@@ -90,17 +98,9 @@ Claude Code、Cursor、Windsurf 等兼容 Agent Skills 的编码代理可按需�
 
 兼容 Agent 会在执行 Skill 指令时检查更新，最多每 24 小时一次；这不是后台服务。旧版若来自独立的 `AnxForever/stylekit-skill` 仓库，必须迁移一次，因为 Skills CLI 不会自动更换仓库来源。先备份自定义修改，运行 `npx skills@latest remove AnxForever/stylekit-skill`，再运行上方的新安装命令。全局安装时给两条命令都加 `--global`。CLI 可能替换旧 Skill 目录。
 
-### 3. 通过 MCP 调用
+### 3. 仅支持本地 stdio 的客户端
 
-```bash
-npx -y --prefer-online stylekit-mcp@latest
-```
-
-提供风格检索、设计令牌、组件配方，以及一个 `stylekit_lint_code` 工具，用来检查生成的 UI 代码是否真的守住了该风格的规则。见 [`packages/mcp/README.md`](packages/mcp/README.md)。
-
-在[开发者页面](https://www.stylekit.top/zh/developers)选择客户端，按提示配置一次。之后直接问 AI：「用 StyleKit 把商品列表改成瀑布流，卡片依次淡入，悬停抬升。」
-
-[MCP](packages/mcp/README.md) 的 `stylekit_design_prompt` 只需一个 `query`。也可在终端运行 `npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "地图找房，依次淡入，双指缩放"`。用 [CLI](packages/cli/README.md) 的 `prompt --browse --focus animation scroll` 按需查找滚动动画。
+用 `npx -y stylekit-mcp@latest` 作为 MCP 启动命令，详见 [MCP 配置](packages/mcp/README.md)。已连接远程服务的用户无需重复添加。
 
 ## 风格目录
 
@@ -112,7 +112,7 @@ npx -y --prefer-online stylekit-mcp@latest
 
 ## 仓库里还有什么
 
-- **60 个动效** —— 实时预览，一键复制
+- **[交互图鉴](https://www.stylekit.top/zh/animations/interactions)** —— 试用 24 种交互，复制给 Agent 的实现说明；[动画库](https://www.stylekit.top/zh/animations)另有 84 份动效代码，含来自 [UI Moments](https://github.com/guanmo-ai/ui-moments) 的 18 款可调加载动效（Guanmo，MIT）
 - **37 个页面模板** —— SaaS、仪表盘、电商、作品集、博客
 - **随处导出** —— Tailwind preset、shadcn 主题、CSS 变量、Figma tokens
 - **IDE 规则** —— `.cursorrules`、`claude-rules`、`windsurf-rules`

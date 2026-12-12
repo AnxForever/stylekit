@@ -1,4 +1,4 @@
-import { DESIGN_RELEASE } from "@/lib/ai-access";
+import { MCP_NPX_ARGS } from "@/lib/ai-access";
 import { stylesMeta } from "@/lib/styles/meta";
 
 export type DeveloperToolkitState =
@@ -40,11 +40,6 @@ export interface DeveloperToolkitManifest {
   capabilities: readonly DeveloperToolkitCapability[];
 }
 
-const MCP_NPX_ARGS = Object.freeze([
-  "-y",
-  `${DESIGN_RELEASE}/stylekit-mcp.tgz`,
-]);
-
 export const developerToolkitManifest = Object.freeze({
   schemaVersion: 1,
   // Read from the registry rather than written down. This field held 146 for
@@ -69,23 +64,22 @@ export const developerToolkitManifest = Object.freeze({
       state: "public-beta",
       publicVersion: "1.0.0-beta.8",
       repositoryVersion: "1.0.0-beta.8",
-      command: `pnpm add ${DESIGN_RELEASE}/stylekit-core.tgz`,
+      command: "pnpm add stylekit-core@beta",
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/core#readme",
       verifiedAt: "2026-12-12",
-      evidence: "Core with bilingual prompts is available from the pinned GitHub release.",
+      evidence: "The npm beta channel provides Core with bilingual prompts for SDK integrations.",
     },
     {
       id: "cli",
       state: "public-beta",
       publicVersion: "0.4.0",
       repositoryVersion: "0.4.0",
-      command:
-        `npx -y ${DESIGN_RELEASE}/stylekit-cli.tgz prompt "kanban, drag to reorder"`,
+      command: 'npx -y stylekit-cli@latest prompt "kanban, drag to reorder"',
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/cli#readme",
       verifiedAt: "2026-12-12",
-      evidence: "Use the pinned release to run prompt without modifying the current project.",
+      evidence: "The optional CLI can generate a prompt without changing the current project.",
     },
     {
       id: "mcp",
@@ -96,7 +90,7 @@ export const developerToolkitManifest = Object.freeze({
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/mcp#readme",
       verifiedAt: "2026-12-12",
-      evidence: "The local MCP process uses the GitHub release containing stylekit_design_prompt.",
+      evidence: "Clients without remote HTTP support can run the same StyleKit tools via local stdio.",
       clientConfiguration: Object.freeze({
         mcpServers: Object.freeze({
           stylekit: Object.freeze({

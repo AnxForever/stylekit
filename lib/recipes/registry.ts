@@ -162,6 +162,9 @@ import { softUtilityRecipes } from "./soft-utility";
 import { quantizedLineFieldRecipes } from "./quantized-line-field";
 import { diffractionFoilRecipes } from "./diffraction-foil";
 import { eInkRecipes } from "./e-ink";
+import { cyanotypeAtlasRecipes } from "./cyanotype-atlas";
+import { transitWayfindingRecipes } from "./transit-wayfinding";
+import { recordSleeveRecipes } from "./record-sleeve";
 
 
 
@@ -330,6 +333,9 @@ const recipeRegistry: Record<string, StyleRecipes> = {
   "quantized-line-field": quantizedLineFieldRecipes,
   "diffraction-foil": diffractionFoilRecipes,
   "e-ink": eInkRecipes,
+  "cyanotype-atlas": cyanotypeAtlasRecipes,
+  "transit-wayfinding": transitWayfindingRecipes,
+  "record-sleeve": recordSleeveRecipes,
 };
 
 /**
