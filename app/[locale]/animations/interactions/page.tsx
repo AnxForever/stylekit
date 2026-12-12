@@ -7,7 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return metadata;
   return localizeMetadata(locale === "zh" ? {
-    title: "交互图鉴",
+    title: "UI 交互图鉴：24 种动效演示与 AI 实现提示词",
     description: "动手体验 24 种界面交互，找到准确的中英文名称，复制包含触发条件、动效和降级方案的实现提示词。",
   } : metadata, locale, "/animations/interactions");
 }

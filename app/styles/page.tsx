@@ -10,6 +10,7 @@ import { serializeJsonLd } from "@/lib/security/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { getSiteBaseUrl } from "@/lib/site-url";
+import { getAlternateLocalePath, isLocale } from "@/lib/i18n/routing";
 
 export const metadata: Metadata = {
   title: `Browse ${CURATED_STYLE_COUNT} UI Design Styles & AI Prompts`,
@@ -26,13 +27,17 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-static";
 
-export default function StylesPage() {
+export default async function StylesPage({ params }: { params: Promise<{ locale?: string }> }) {
+  const { locale } = await params;
+  const language = isLocale(locale) ? locale : "en";
   const allStyles = getAllStylesMeta();
-  const BASE_URL = getSiteBaseUrl();
-
+  const baseUrl = getSiteBaseUrl();
+  const home = getAlternateLocalePath("/", language);
+  const homeLabel = language === "zh" ? "首页" : "Home";
+  const stylesLabel = language === "zh" ? "风格" : "Styles";
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
-    { name: "Home", url: BASE_URL },
-    { name: "Styles", url: `${BASE_URL}/styles` },
+    { name: homeLabel, url: baseUrl + home },
+    { name: stylesLabel, url: baseUrl + getAlternateLocalePath("/styles", language) },
   ]);
 
   return (
@@ -45,8 +50,8 @@ export default function StylesPage() {
       <div className="container mx-auto px-4 pt-4">
         <Breadcrumb
           items={[
-            { label: "Home", href: "/" },
-            { label: "Styles" },
+            { label: homeLabel, href: home },
+            { label: stylesLabel },
           ]}
         />
       </div>

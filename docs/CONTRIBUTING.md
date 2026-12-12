@@ -105,7 +105,7 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Adding a New Style
 
-This is the most common contribution. A complete style requires **8 new files + 7 modified files**.
+Use `publishStyle` for the scaffold and registry updates. Author and register the full DesignSpec separately.
 
 > For the full step-by-step checklist, see [`STYLE_ADDITION_CHECKLIST.md`](./STYLE_ADDITION_CHECKLIST.md).
 
@@ -118,13 +118,14 @@ New files:
   lib/design-spec/samples/{slug}.ts # Complete bilingual design.md source
   lib/recipes/{slug}.ts             # Component recipes (button, card, input)
   app/styles/{slug}/showcase/page.tsx       # Showcase page wrapper
-  app/styles/{slug}/showcase/_content.tsx   # Showcase content (400+ lines, 12+ sections)
+  app/styles/{slug}/showcase/_content.tsx   # Working example for a real task
   public/styles/{slug}.svg          # Cover image (1200x630)
   lib/style-preview/styles/{slug}.tsx # Approved preview module
 
 Modified files:
   lib/styles/registry.ts            # Register full style definition
-  lib/styles/meta-registry.ts       # Add lightweight metadata
+  lib/styles/meta-registry.ts       # Add metadata; navigation follows this order
+  lib/styles/scenarios.ts           # Register curated scenarios in order of fit
   lib/design-spec/registry.ts       # Register the complete design document
   lib/styles/tokens-registry-data.ts # Register style tokens
   lib/recipes/registry.ts           # Register recipes
@@ -134,7 +135,7 @@ Modified files:
 
 **Key rules:**
 - Slug must be kebab-case and consistent across all files
-- Showcase must have 12+ sections with interactive elements (useState)
+- Choose one to three scenarios. Verify the primary task on mobile, desktop and keyboard; omit unrelated demo sections.
 - Cover SVG must show miniaturized UI components, not just the style name
 - Run the test suite to verify all registrations are correct
 

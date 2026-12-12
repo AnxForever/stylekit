@@ -127,7 +127,7 @@ export function DesignMdSection({
                   location="style_detail"
                   styleContext={
                     slug
-                      ? { slug, name: styleName, locale, markdown }
+                      ? { slug, name: styleName, locale }
                       : undefined
                   }
                 />

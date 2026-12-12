@@ -10,7 +10,7 @@ const resources = (["mcp", "cli", "agent-skill", "registry", "core"] as const).m
 }));
 
 export const metadata: Metadata = {
-  title: "Connect StyleKit to your AI agent",
+  title: "StyleKit MCP Setup for AI Coding Agents",
   description: "One MCP connection for design styles, responsive layouts, animations and interactions. No separate installs or API key.",
 };
 

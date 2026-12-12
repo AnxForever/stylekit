@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import {
   buildDesignPrompt,
+  DESIGN_FOCUS,
   searchStylesLive,
   getStyleDetailLive,
   getTokensLive,
@@ -518,7 +519,7 @@ Returns complete structured JSON and JSON text, preserving the namespace and pro
     },
   );
 
-  const focus = z.enum(["layout", "animation", "interaction"]);
+  const focus = z.enum(DESIGN_FOCUS);
   server.registerTool(
     "stylekit_design_prompt",
     {

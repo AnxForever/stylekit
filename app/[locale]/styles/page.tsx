@@ -21,7 +21,7 @@ export async function generateMetadata({
         ...baseMetadata,
         title: `${CURATED_STYLE_COUNT} 种网页与 UI 设计风格`,
         description:
-          `浏览 ${CURATED_STYLE_COUNT} 种网页设计风格与 UI 风格，包含设计 tokens、组件配方、Tailwind 实现约束和适用于 ChatGPT、Claude、Cursor、v0 的前端提示词。`,
+          `按产品场景浏览 ${CURATED_STYLE_COUNT} 种网页与 UI 设计风格。对比瑞士风格、玻璃拟态等实际界面，查看配色、字体和组件代码，复制 AI 提示词或下载 design.md。`,
         keywords: [
           "前端风格",
           "网页设计风格",

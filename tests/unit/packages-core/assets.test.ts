@@ -184,6 +184,16 @@ describe("public asset registry", () => {
     expect(pack).not.toHaveProperty("code");
   });
 
+  it("keeps bundled style colors and standalone palettes isolated across reads", () => {
+    const palette = getAllStyleColors()[0];
+    const style = getPublicAsset("style", palette.slug)!;
+    const embedded = (style.data as { palette: typeof palette }).palette;
+    expect(embedded).toEqual(palette);
+    embedded.swatches.length = 0;
+    expect(getPublicAsset("palette", palette.slug)?.data).toEqual(palette);
+    expect(getPublicAsset("style", palette.slug)?.data).toHaveProperty("palette", palette);
+  });
+
   it("isolates returned data and rejects invalid pagination", () => {
     const first = getPublicAsset("background", "dot-grid")!;
     const data = first.data as { tags: string[] };

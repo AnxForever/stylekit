@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh StyleKit dashboard aggregates without locking readers
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=postgres
+Environment="PGOPTIONS=-c statement_timeout=480000 -c lock_timeout=5000 -c work_mem=32MB -c jit=off -c max_parallel_workers_per_gather=0"
+ExecStart=/usr/bin/psql -X -v ON_ERROR_STOP=1 -d stylekit_analytics -c "refresh materialized view concurrently private.style_insight_windows;"
+TimeoutStartSec=500
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX

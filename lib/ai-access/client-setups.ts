@@ -78,13 +78,6 @@ export interface AiStyleHandoff {
   slug: string;
   name: string;
   locale: "en" | "zh";
-  markdown: string;
-}
-
-export interface AiStyleHandoffText {
-  instruction: string;
-  designDocumentUrl: string;
-  designDocumentMarkdown: string | null;
 }
 
 /** Point AI clients at this locale's one canonical style document. */
@@ -92,15 +85,9 @@ export function buildAiStyleHandoff({
   slug,
   name,
   locale,
-  markdown,
-}: AiStyleHandoff): AiStyleHandoffText {
+}: AiStyleHandoff): string {
   const designDocumentUrl = getCanonicalDesignDocumentUrl(AI_ACCESS_ENDPOINT, slug, locale);
-  const instruction = locale === "zh"
+  return locale === "zh"
     ? `请用 StyleKit 的「${name}」（${slug}）改造当前页面，保留现有功能。按完整风格规范完成适配和验收：${designDocumentUrl}`
     : `Apply the StyleKit ${name} style (${slug}) to this page without changing its behavior. Follow the design guide for project fit and verification: ${designDocumentUrl}`;
-  return {
-    instruction,
-    designDocumentUrl,
-    designDocumentMarkdown: markdown.trim() ? markdown : null,
-  };
 }

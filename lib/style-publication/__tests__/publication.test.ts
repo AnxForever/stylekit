@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cp, mkdtemp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import ts from "typescript";
@@ -16,6 +16,7 @@ const input: StyleScaffoldInput = {
   name: "架构测试风",
   nameEn: "Architecture Test Style",
   slug: "architecture-test-style",
+  scenarios: ["dashboard", "saas"],
   description: "A style used to verify the publication boundary.",
   category: "modern",
   styleType: "visual",
@@ -89,9 +90,10 @@ describe("style publication public interface", () => {
     const plan = await createStylePublicationPlan(input, rootDir);
 
     expect(plan.slug).toBe(input.slug);
-    expect(plan.writes).toHaveLength(13);
-    expect(plan.writes.filter((write) => write.kind === "generated")).toHaveLength(7);
-    expect(plan.writes.filter((write) => write.kind === "registry")).toHaveLength(6);
+    const generated = plan.writes.filter((write) => write.kind === "generated");
+    expect(generated).toHaveLength(7);
+    expect(generated.some((write) => write.relativePath === "scaffold/REGISTER.md")).toBe(false);
+    expect(plan.writes.filter((write) => write.kind === "registry").map((write) => write.relativePath)).toEqual(registryPaths);
     expect(plan.writes.filter((write) => write.kind === "registry").every((write) => write.previousContent)).toBe(
       true,
     );
@@ -113,6 +115,29 @@ describe("style publication public interface", () => {
     await expect(
       stat(path.join(rootDir, "lib/styles/architecture-test-style.ts")),
     ).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
+  it.each([
+    { scenarios: undefined },
+    { scenarios: [] },
+    { scenarios: ["blog", "blog"] },
+    { scenarios: ["saas", "docs", "marketing", "blog"] },
+    { scenarios: ["unknown"] },
+  ])("rejects invalid scenario selection $scenarios before writing", async ({ scenarios }) => {
+    const result = await publishStyle({ ...input, scenarios: scenarios as StyleScaffoldInput["scenarios"] }, rootDir);
+    expect(result.success).toBe(false);
+    expect(result.errors[0]).toContain("distinct catalog scenarios");
+    expect(result.filesWritten).toEqual([]);
+  });
+
+  it("preserves an existing unquoted scenario key instead of silently overriding it", async () => {
+    const file = path.join(rootDir, STYLE_PUBLICATION_REGISTRIES.scenarios);
+    await writeFile(file, 'const SCENARIO_ASSIGNMENTS = { editorialtest: ["docs"], };\n');
+    const before = await snapshotRegistries(rootDir);
+    const result = await publishStyle({ ...input, slug: "editorialtest" }, rootDir);
+    expect(result.success).toBe(false);
+    expect(result.errors[0]).toContain("style already registered: editorialtest");
+    await expectRegistriesToEqual(rootDir, before);
   });
 
   it("rejects a missing registry projection before writing generated files", async () => {
@@ -159,19 +184,18 @@ describe("style publication public interface", () => {
 
   it("rolls back every completed write when commit fails", async () => {
     const before = await snapshotRegistries(rootDir);
-    let writeCount = 0;
-    const failDuringCommit: typeof writeFile = async (...args) => {
-      writeCount += 1;
-      if (writeCount === 9) {
-        throw new Error("simulated publication write failure");
+    const failAfterScenarioRename: typeof rename = async (from, to) => {
+      await rename(from, to);
+      if (String(from).endsWith(".tmp") && to === path.join(rootDir, STYLE_PUBLICATION_REGISTRIES.scenarios)) {
+        throw new Error("simulated failure after scenarios were replaced");
       }
-      return writeFile(...args);
     };
 
-    const result = await publishStyle(input, rootDir, { writeFile: failDuringCommit });
+    const result = await publishStyle(input, rootDir, { rename: failAfterScenarioRename });
 
     expect(result.success).toBe(false);
-    expect(result.errors[0]).toContain("simulated publication write failure");
+    expect(result.outcome).toBe("rolled-back");
+    expect(result.errors[0]).toContain("simulated failure after scenarios were replaced");
     expect(result.filesWritten).toEqual([]);
     expect(result.registriesPatched).toEqual([]);
     await expectRegistriesToEqual(rootDir, before);

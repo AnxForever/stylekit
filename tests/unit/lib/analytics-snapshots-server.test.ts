@@ -250,6 +250,7 @@ describe("analytics SSR snapshots", () => {
     await Promise.resolve();
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith("https://umami.example.test/overview", expect.objectContaining({ cache: "no-store" }));
     umamiGate.resolve(new Response(JSON.stringify({ overview: { "30d": overviewPayload("2026-10-29T00:00:00.000Z") } }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
