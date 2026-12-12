@@ -20,7 +20,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
 
       - name: Verify release tag
         run: |
@@ -55,7 +54,6 @@ jobs:
       - name: Verify package (dry-run)
         run: pnpm publish "$RUNNER_TEMP/stylekit-cli.tgz" --dry-run --no-git-checks --ignore-scripts
 
-      - name: Publish to npm
-        run: pnpm publish "$RUNNER_TEMP/stylekit-cli.tgz" --provenance --access public --no-git-checks --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # npm trusts this workflow filename via GitHub OIDC. Keep it in sync with the package settings.
+      - name: Publish to npm via OIDC
+        run: pnpm publish "$RUNNER_TEMP/stylekit-cli.tgz" --provenance --access public --no-git-checks --ignore-scripts --registry=https://registry.npmjs.org
