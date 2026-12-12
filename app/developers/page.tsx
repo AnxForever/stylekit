@@ -4,24 +4,21 @@ import { Footer } from "@/components/layout/footer";
 import { DevelopersContent } from "@/components/developers/developers-content";
 import { getDeveloperToolkitCapability, getDeveloperToolkitSetupSnippet } from "@/lib/developer-toolkit";
 
-const alternatives = (["mcp", "cli", "agent-skill", "registry", "core"] as const).map((id) => ({
-  id,
+const resources = (["mcp", "cli", "agent-skill", "registry", "core"] as const).map((id) => ({
   name: { mcp: "MCP · stdio", cli: "CLI", "agent-skill": "Agent Skill", registry: "shadcn", core: "Core SDK" }[id],
-  content: getDeveloperToolkitSetupSnippet(id).content,
   docsUrl: getDeveloperToolkitCapability(id).docsUrl,
 }));
 
 export const metadata: Metadata = {
-  title: "StyleKit for Developers",
-  description:
-    "Connect StyleKit to your AI client with MCP or use the CLI and Agent Skill to work with layouts, animations, interactions and visual styles.",
+  title: "Connect StyleKit to your AI agent",
+  description: "One MCP connection for design styles, responsive layouts, animations and interactions. No separate installs or API key.",
 };
 
 export default function DevelopersPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <DevelopersContent alternatives={alternatives} />
+      <DevelopersContent localConfig={getDeveloperToolkitSetupSnippet("mcp").content} resources={resources} />
       <Footer />
     </div>
   );

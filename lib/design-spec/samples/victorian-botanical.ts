@@ -11,8 +11,8 @@ export const victorianBotanicalSpec: DesignSpec = {
     en: "Pen-drawn foliage on aged paper in dark green and gold — a page from a natural history folio.",
   },
   summary: {
-    zh: "维多利亚植物模仿 19 世纪的自然史图鉴与植物学插图：仿旧纸底（#faf5ef）、暗绿主色（#2d4a2d）、金（#8b6914）作强调、绛红（#6b3a3a）作花的点缀。核心图形是钢笔线描的植物——1px 的细线与不规则的自然曲线，绝不填充成色块。边框是 30% 暗绿的细线呼应线描，圆角克制在 8px，阴影是极淡的暖绿。交互状态把描边换成金色。",
-    en: "Victorian Botanical imitates nineteenth-century natural history plates and botanical illustration: aged paper (#faf5ef), dark green (#2d4a2d) leading, gold (#8b6914) for emphasis and a muted crimson (#6b3a3a) for blossoms. The core graphic is pen-drawn botany — 1px hairlines in natural irregular curves, never filled into blocks. Borders are 30% dark green hairlines echoing the drawing, radii stay restrained at 8px, and shadow is the faintest warm green. Interactive states turn the border gold.",
+    zh: "取一枝可辨认的植物作主图，让枝条斜穿旧纸（#faf5ef）。暗绿刻线交代叶脉，绛红线沿花瓣弯转，金色点到花药为止。把图版号、斜体学名、正体命名人和一则近距离观察写在图旁，勿把整页装进卡片。",
+    en: "Let one identifiable branch cross the aged paper (#faf5ef) diagonally. Cut leaf veins in dark green, curve crimson strokes along the petals and reserve gold for the anthers. Set a plate number, italic binomial, upright author and a close observation beside the print. Keep the sheet unboxed.",
   },
   colors: [
     {
@@ -132,8 +132,8 @@ export const victorianBotanicalSpec: DesignSpec = {
       name: "Plant Plate",
       role: { zh: "植物线描图版（核心组件）", en: "The botanical plate — the core component" },
       construction: {
-        zh: "一个 1:1 或 3:4 的区域，内部用 1px 的暗绿线描出植物（茎、叶、花），线条必须自然弯曲、粗细一致、绝不填充。叶脉用中绿 1px。下方放 13px 等宽的学名（斜体衬线）与编号（如「图版 XII」）。整块零背景、零边框。",
-        en: "A 1:1 or 3:4 area holding a plant drawn in 1px dark green — stem, leaves, blossoms — with naturally curving, even-weight lines and no fill. Veins run 1px in mid green. Below sits the Latin name in 13px italic serif with a plate number such as Plate XII. No ground, no border.",
+        zh: "用正方形画幅容纳一枝山茶，叶缘细齿朝向叶尖，侧脉自中脉分出，花瓣遮住枝叶。依次标出 i 花、ii 花苞、iii 叶；选择部位时放大原画对应区域，同步更新旁注，保留返回整幅图的入口。",
+        en: "Fit the camellia spray into a square. Point each tooth towards the leaf tip, branch the veins from the midrib and let petals mask the stem. Key i to the flower, ii to the bud and iii to a leaf. Enlarge the matching region of the same drawing, change the marginal note and keep the whole plate one action away.",
       },
     },
     {
@@ -149,11 +149,11 @@ export const victorianBotanicalSpec: DesignSpec = {
       name: "Gold Button",
       role: { zh: "行动按钮", en: "Action button" },
       construction: {
-        zh: "暗绿填充、旧纸文字、6px 圆角、1px 金 40% 描边、13px/600、字距 0.18em、padding 12px 28px，阴影 0 2px 8px 暗绿 10%。hover 时描边升到 100%、文字转金；按下时位移 1px 2px。过渡 250ms ease-out。",
-        en: "Dark green fill, aged paper text, 6px radius, a 1px gold border at 40%, 13px/600 at 0.18em, 12px 28px padding, shadow 0 2px 8px at 10% green. Hover takes the border to full and the text to gold; press offsets 1px 2px. 250ms ease-out.",
+        zh: "操作按钮用暗绿底、旧纸字、6px 圆角，最小高度 44px。悬停时只提亮绿底，焦点加金色外框。图版部位用文字加下划线，不用整排实心按钮。",
+        en: "Set paper type on dark green with a 6px radius and a minimum height of 44px. Lighten the ground on hover and outline focus in gold. Use underlined type for figure choices instead of a row of solid buttons.",
       },
       sizes: "padding 12px 28px; label 13px",
-      states: "hover: gold border and text; active: offset 1px 2px",
+      states: "hover: mid green; focus: gold outline; pressed figure: underline",
     },
     {
       name: "Sprig Rule",
@@ -167,29 +167,29 @@ export const victorianBotanicalSpec: DesignSpec = {
       name: "Index Label",
       role: { zh: "图鉴编号", en: "The plate index" },
       construction: {
-        zh: "13px/600、字距 0.18em、暗绿或金。格式固定为「图版 XII · 1836」或「PL. XII」。它是页面上唯一的装饰性文字，模仿图鉴的标注。",
-        en: "13px/600 at 0.18em in dark green or gold, in a fixed form like Plate XII · 1836 or PL. XII. It is the only decorative text the style permits, imitating a folio's annotation.",
+        zh: "图版用大写罗马数字，局部用小写，如 Pl. III / ii. Bud。标本索引逐行展开观察记录，未经核实不写馆藏、采集者或年代。",
+        en: "Use uppercase Roman numerals for plates and lowercase for details: Pl. III / ii. Bud. Open individual observations from the index. Never invent a repository, collector or accession date.",
       },
     },
   ],
   imagery: {
-    zh: "植物学线描、标本摄影、图鉴页面扫描。线描必须 1px 且不填充；照片必须柔和、暖调、去饱和。不使用彩色插画、现代排版与高饱和图像。",
-    en: "Botanical line drawing, specimen photography, scanned folio pages. Line work stays at 1px and unfilled; photographs stay soft, warm and desaturated. No color illustration, modern typesetting or saturated imagery.",
+    zh: "外轮廓约 1.5 个绘图单位，排线约 0.7。叶片一面密刻，另一面留白。花瓣上的短线从基部向外散开。只用纸色遮挡后层，勿用实色块、渐变或旋转椭圆替代刻线。",
+    en: "Use contours about 1.5 drawing units thick and hatching about 0.7. Ink one half of each leaf more densely. Fan short strokes from the base of each petal. Mask overlaps with paper, not blocks of pigment. Avoid gradients and rosettes of rotated ellipses.",
   },
   layout: {
-    zh: "上限 1040px、容器内边距 32px，区块间距 112px。允许不对称双栏（图版在左、说明在右）。留白宽松，线描与文字之间至少 32px，让图版能独立呼吸。",
-    en: "Capped at 1040px with 32px padding, sections 112px apart. An asymmetric pair works well — plate left, description right. Whitespace runs generous with at least 32px between drawing and text, letting each plate breathe.",
+    zh: "图版占左侧约 54%，学名与旁注在右。图录和题签限宽 1040px。窄屏先排学名，再放全图与可换行的局部索引，切换放大部位时维持画幅尺寸。",
+    en: "Give the drawing about 54% of the spread, with the name and notes to its right. Cap the index and label at 1040px. On phones lead with the name, then the full plate and a wrapping figure key. Keep the frame size fixed when changing details.",
   },
   dos: [
     { zh: "旧纸底配暗绿与金", en: "Aged paper with dark green and gold" },
-    { zh: "线描必须 1px 且不填充", en: "Line work is 1px and never filled" },
+    { zh: "用排线疏密表现叶面的明暗", en: "Vary the spacing of incisions to model the leaf" },
     { zh: "边框 1px 的 30% 暗绿", en: "Borders are 1px dark green at 30%" },
     { zh: "hover 把描边换成金", en: "Hover turns the border gold" },
     { zh: "圆角克制在 8px", en: "Radii stay restrained at 8px" },
     { zh: "标注用图版编号", en: "Annotations use plate numbers" },
   ],
   donts: [
-    { zh: "不要给线描填色", en: "Never fill the line drawing" },
+    { zh: "不以实色块代替刻线", en: "Never replace hatching with solid pigment" },
     { zh: "不要用粗边框", en: "No thick borders" },
     { zh: "不要用高饱和图像", en: "No saturated imagery" },
     { zh: "不要用全圆角", en: "No fully rounded corners" },
@@ -207,8 +207,8 @@ export const victorianBotanicalSpec: DesignSpec = {
     },
     prompts: [
       {
-        zh: "做一个维多利亚植物卡片：旧纸 #faf5ef 填充、8px 圆角、1px rgba(45,74,45,0.3) 描边、内边距 32px、box-shadow 0 2px 8px rgba(45,74,45,0.1)。左侧放一个 3:4 的植物线描图版：1px 暗绿线条画出茎与两片叶，叶脉用 #3d5c3d，绝不填充。下方 13px 斜体学名与「图版 XII」标注。标题 34px/600 Cormorant Garamond、字距 0.04em、色 #2d4a2d；正文 16px、行高 1.8。hover 时描边转 #8b6914、阴影扩到 18px。页面底色 #faf5ef。",
-        en: "Build a Victorian botanical card: aged paper #faf5ef fill, 8px radius, a 1px rgba(45,74,45,0.3) border, 32px padding, box-shadow 0 2px 8px rgba(45,74,45,0.1). A 3:4 botanical plate sits on the left: 1px dark green lines drawing a stem and two leaves with #3d5c3d veins and no fill. Below it, a 13px italic Latin name with a Plate XII annotation. The title runs 34px/600 Cormorant Garamond at 0.04em in #2d4a2d with body at 16px on 1.8 leading. Hover turns the border #8b6914 and widens the shadow to 18px. The page ground is #faf5ef.",
+        zh: "在 #faf5ef 纸上刻一枝山茶，主花偏左，花苞在右上方，锯齿叶向下伸展。暗绿 #2d4a2d 刻叶脉，绛红 #6b3a3a 刻瓣纹，花药点金。旁排 Pl. III、斜体 Camellia japonica 与正体 L.。点选 i、ii、iii 分别查看花、花苞、叶的细节与观察手记。",
+        en: "Engrave a camellia on #faf5ef with a flower left of centre, a bud above right and serrated leaves below. Cut veins in #2d4a2d, petal folds in #6b3a3a and anthers in gold. Set Pl. III beside italic Camellia japonica and an upright L. Let the reader inspect the flower, bud and leaf with keyed observations i–iii.",
       },
     ],
   },

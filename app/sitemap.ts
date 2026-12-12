@@ -117,6 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...createLocalizedEntries("/dark-mode-ui-prompts", undefined, "weekly", 0.8),
     ...createLocalizedEntries("/animations", undefined, "weekly", 0.8),
     ...createLocalizedEntries("/animations/vocabulary", undefined, "monthly", 0.6),
+    ...createLocalizedEntries("/animations/interactions", undefined, "monthly", 0.7),
     ...createLocalizedEntries("/templates", undefined, "weekly", 0.7),
     ...createLocalizedEntries("/resources", undefined, "weekly", 0.7),
     ...createLocalizedEntries("/prompt-sites", undefined, "weekly", 0.9),

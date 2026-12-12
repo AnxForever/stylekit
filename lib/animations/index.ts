@@ -71,6 +71,13 @@ import { textScramble } from "./text-scramble";
 import { borderBeam } from "./border-beam";
 import { handwritingReveal } from "./handwriting-reveal";
 import { handDrawnAnnotation } from "./hand-drawn-annotation";
+import { magnifyingDock } from "./magnifying-dock";
+import { segmentedControl } from "./segmented-control";
+import { morphingDialog } from "./morphing-dialog";
+import { expandingToolbar } from "./expanding-toolbar";
+import { imageCompare } from "./image-compare";
+import { stackedNotices } from "./stacked-notices";
+import { momentAnimations } from "./ui-moments";
 import { tilt3d } from "./tilt-3d";
 import { confettiBurst } from "./confetti-burst";
 import { scrollPageTurn } from "./scroll-page-turn";
@@ -137,6 +144,13 @@ export const animations: Animation[] = [
   borderBeam,
   handwritingReveal,
   handDrawnAnnotation,
+  magnifyingDock,
+  segmentedControl,
+  morphingDialog,
+  expandingToolbar,
+  imageCompare,
+  stackedNotices,
+  ...momentAnimations,
 ];
 
 export function getAllAnimations(): Animation[] {

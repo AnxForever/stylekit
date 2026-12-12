@@ -11,8 +11,8 @@ export const zenGardenSpec: DesignSpec = {
     en: "Raked sand, moss and stone — the emptiness is not empty, it has been combed.",
   },
   summary: {
-    zh: "枯山水用白砂、苔藓与石头三种材料构成一个没有水的庭园：界面上就是沙白底（#f5f3ee）、苔绿点缀（#8a9a7b）、纤细到几乎看不见的边框（1px 的 30%），以及大量被「梳理过」的留白——留白在这里是核心结构而不是余量。它的时间感极慢：过渡 1000ms ease-in-out，因为耙纹与苔藓的变化以年为单位。禁令是：不许明亮鲜艳的色彩、不许厚重边框与粗线条、不许快速动画与弹跳、不许密集排列。",
-    en: "Zen Garden builds a garden without water from three materials — sand, moss and stone: a sand-white ground (#f5f3ee), moss as accent (#8a9a7b), borders so fine they nearly vanish (1px at 30%), and an expanse of whitespace that has been combed rather than left over. Emptiness is the structure here, not the remainder. Its sense of time is very slow at 1000ms ease-in-out, because raked lines and moss change by the year. Bright saturated color, heavy borders and thick lines, fast animation and bounce, and dense arrangement are all refused.",
+    zh: "把六块石分为远处一块、中景三块、近处两块。白砂（#f5f3ee）贯通三组，最高的立石稍偏中线；石脚才见苔绿。切换耙纹时保持石位、视角、题字不变，观者才能看出一道弧线怎样改变远近感。",
+    en: "Place six stones in unequal groups: one far away, three in the middle, two close by. Carry sand (#f5f3ee) through the gaps. Stand the tallest stone just off axis and keep moss at its foot. Change the rake marks without moving the stones, title or viewpoint so the eye can compare distances.",
   },
   colors: [
     {
@@ -117,7 +117,7 @@ export const zenGardenSpec: DesignSpec = {
   radii: [
     { element: "cards", value: "0" },
     { element: "buttons", value: "0" },
-    { element: "stones", value: "999px" },
+    { element: "inputs", value: "0" },
   ],
   surfaces: [
     { level: 0, name: "Sand", value: "#f5f3ee", purpose: "页面底" },
@@ -129,11 +129,11 @@ export const zenGardenSpec: DesignSpec = {
       name: "Quiet Button",
       role: { zh: "行动按钮", en: "Action button" },
       construction: {
-        zh: "透明底、无描边（默认 border-color: transparent）、零圆角、衬线 15px、字距 0.28em、padding 12px 32px，文字为石色 70%。hover 时描边转苔绿 30%、文字升到 100%、背景加苔绿 5%、并加一层几乎看不见的苔绿光晕（0 0 20px 苔 5%）。过渡 1000ms ease-in-out。",
-        en: "Transparent fill with a transparent border, zero radius, serif at 15px with 0.28em tracking, 12px 32px padding, text in 70% stone. Hover takes the border to 30% moss, the text to full, adds a 5% moss ground and a barely visible 0 0 20px glow at 5% moss. 1000ms ease-in-out.",
+        zh: "用深石色衬线字，触控高度至少 44px。选中的纹样加实下划线和按下状态，键盘焦点另加外框。静观时仅保留画面与返回键，Esc 退出并还原焦点。",
+        en: "Use dark stone serif text and a target at least 44px high. Underline the selected pattern, expose its pressed state and give keyboard focus a separate outline. Quiet view retains the drawing and a return action. Escape closes it and restores focus.",
       },
       sizes: "padding 12px 32px; label 15px",
-      states: "hover: moss border 30%, text 100%; no motion",
+      states: "Pressed: stone underline; focus: visible outline; hover: light moss wash",
     },
     {
       name: "Stone Card",
@@ -147,39 +147,39 @@ export const zenGardenSpec: DesignSpec = {
       name: "Raked Line",
       role: { zh: "耙纹装饰", en: "The raked line" },
       construction: {
-        zh: "用 repeating-linear-gradient 画 24px 间隔的 1px 沙色 40% 或砂砾 25% 的平行线，覆盖在一个区块上（不透明度 50%），模拟砂纹。线必须是等距的同心弧或直线，绝不杂乱。",
-        en: "A repeating gradient draws parallel 1px lines every 24px in 40% sand or 25% gravel over a section at 50% opacity, imitating raked sand. The lines stay evenly spaced — concentric arcs or straight — and never scatter.",
+        zh: "俯视砂面，把同组的石脚圈入一套扁椭圆，近石两块之间不要穿线。外圈渐淡。切换平行纹、曲纹时只让线层在 1000ms 内淡入淡出；减弱动态时直接切换。",
+        en: "Draw nested flattened contours around each footprint. One loop encloses both near stones; no line divides them. Lighten outer rings. Crossfade only the line layers over 1000ms for straight or flowing furrows. Swap immediately with reduced motion.",
       },
     },
     {
       name: "Moss Cluster",
       role: { zh: "苔与石的点缀", en: "Moss and stone accents" },
       construction: {
-        zh: "由两到三个不同尺寸的圆或不规则块组成（16 到 64px），苔绿或岩色，不透明度 60% 到 80%，紧挨着放在卡片角落或标题旁，像一组石头旁长了苔。单屏最多两处。",
-        en: "Two or three circles or irregular blocks between 16px and 64px in moss or rock at 60% to 80% opacity, placed together at a card corner or beside a heading like stones with moss growing on them. Twice per screen at most.",
+        zh: "沿石脚画短而参差的苔带。苔绿迎光、灰绿压底，留几粒碎石标出边缘。不要在标题旁随意散放圆点。",
+        en: "Break the base of the stone with a low, uneven band of moss. Catch the light in moss green over a grey-green underside. Mark the edge with a few grains, never dots scattered around a heading.",
       },
     },
     {
       name: "Silence Gap",
       role: { zh: "留白区块", en: "The silence gap" },
       construction: {
-        zh: "240px 到 320px 高的空区块，作为真实元素存在。枯山水的核心就是它——没有这块空白，庭园只是几堆石头。",
-        en: "An empty block 240px to 320px tall, existing as a real element. This is the heart of the style: without that emptiness the garden is only a few piles of stone.",
+        zh: "在远石与主石之间保留连续的白砂，不放题签。宽屏的章节间距可到 240px；窄屏收至 64–96px，先保住画面内的留白。",
+        en: "Keep the gravel between the far stone and the main group free of labels. Allow up to 240px between chapters on wide screens and 64–96px on phones. Protect the space inside the drawing first.",
       },
     },
   ],
   imagery: {
-    zh: "枯山水摄影与极简线稿：砂纹、石组、苔、竹篱、远处山影。必须有大量留白，色调压在灰绿与沙之间。不使用鲜艳色彩、密集图案与彩色插画。",
-    en: "Karesansui photography and minimal line art: raked sand, stone groups, moss, bamboo fences, a distant ridge. It needs abundant emptiness with the palette held between grey-green and sand. No vivid color, dense pattern or colorful illustration.",
+    zh: "用斜切的亮面、暗面和细裂隙区分立石与卧石。只能在石脚落苔，避免正圆石头、镜像构图和投影。",
+    en: "Distinguish upright and reclining stones with cut planes of light and shade and fine fissures. Keep moss at ground level. Avoid perfect discs, mirrored groups and drop shadows.",
   },
   layout: {
-    zh: "上限 960px、容器内边距 32px，区块间距 240px。构图像庭园：内容偏一侧、另一侧留白，元素不必对齐网格。禁止密集排列，一屏最多三个元素。",
-    en: "Capped at 960px with 32px padding, sections 240px apart. The composition behaves like a garden — content to one side, emptiness to the other, elements unbound from the grid. Dense arrangement is refused; three elements per screen at most.",
+    zh: "宽屏题字直排靠左，右侧庭园占约七成，纹样选择放在画外。说明文字限宽 960px。窄屏题字横排在画上方，整幅画等比缩小，按钮可换行。",
+    en: "On wide screens set the title vertically at the left and give the garden about 70% of the width. Keep controls outside the drawing. Limit commentary to 960px. On phones turn the title horizontal above the uncut drawing and let the controls wrap.",
   },
   dos: [
     { zh: "沙白底，苔绿点缀", en: "Sand ground with moss accents" },
     { zh: "边框 1px 且只有 30%", en: "Borders are 1px at 30%" },
-    { zh: "留白到 240px，它是核心", en: "Emptiness out to 240px — it is the core" },
+    { zh: "远石与主石之间留出白砂", en: "Leave clear gravel between near and distant groups" },
     { zh: "过渡 1000ms，元素不动", en: "Transitions run 1000ms with nothing moving" },
     { zh: "行高 1.9、字距 0.28em", en: "Leading at 1.9 with 0.28em tracking" },
     { zh: "用耙纹做装饰", en: "Ornament comes from raked lines" },
@@ -189,8 +189,8 @@ export const zenGardenSpec: DesignSpec = {
     { zh: "不要用厚重边框与粗线条", en: "No heavy borders or thick lines" },
     { zh: "不要用快速动画与弹跳", en: "No fast animation or bounce" },
     { zh: "不要密集排列元素", en: "Never arrange elements densely" },
-    { zh: "不要用阴影", en: "No shadows" },
-    { zh: "不要把耙纹画得杂乱", en: "Never let the raked lines scatter" },
+    { zh: "界面不加投影", en: "No drop shadows on controls or notes" },
+    { zh: "同组两石之间不穿线", en: "Never run a furrow through a shared stone bed" },
   ],
   promptGuide: {
     quickColors: {
@@ -203,8 +203,8 @@ export const zenGardenSpec: DesignSpec = {
     },
     prompts: [
       {
-        zh: "做一个枯山水风格卡片：沙色 #f5f3ee 填充、零圆角、1px rgba(196,187,168,0.3) 描边、内边距 40px、无阴影。标题 38px Noto Serif SC 300、字距 0.04em；正文 18px/300、行高 1.9。卡片之间留 240px 空白。hover 时描边升到 rgba(196,187,168,0.55)，其余不变，transition 1000ms ease-in-out。区块上可叠 24px 间隔的 1px 砂纹（不透明度 50%）。页面底色 #f5f3ee。",
-        en: "Build a zen garden card: sand #f5f3ee fill, zero radius, a 1px rgba(196,187,168,0.3) border, 40px padding, no shadow. The title runs 38px Noto Serif SC at weight 300 with 0.04em tracking; body at 18px/300 on 1.9 leading. Leave 240px of emptiness between cards. Hover raises the border to rgba(196,187,168,0.55) and changes nothing else over 1000ms ease-in-out. A section may carry 1px raked lines every 24px at 50% opacity. The page ground is #f5f3ee.",
+        zh: "用沙白 #f5f3ee 作底。三组石错落排开，右上独石，近处双石，主石组略偏右。用灰绿折面和贴地的苔描石，三套扁平砂纹围住石脚。给环纹、平行纹、曲纹各配一个带线样的文字按钮；只切换砂纹，支持静观和键盘返回。",
+        en: "Draw three unequal groups on #f5f3ee: one far right, two close together and a main group just off axis. Cut grey-green facets into the stones. Wrap the moss beds in flattened rings. Pair each rake choice with a line sample and text. Change only the grooves and offer a keyboard-dismissible quiet view.",
       },
     ],
   },

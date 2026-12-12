@@ -17,12 +17,15 @@ const SNAPSHOT_DIRECTORY = path.join(
 describe("approved preview source baseline", () => {
   it("keeps the pending preview lane explicit", () => {
     expect(PENDING_STYLE_SLUGS).toEqual([
+      "cyanotype-atlas",
       "diffraction-foil",
       "e-ink",
       "mobile-editorial",
       "pastel-ui",
       "quantized-line-field",
+      "record-sleeve",
       "soft-utility",
+      "transit-wayfinding",
     ]);
   });
 

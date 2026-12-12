@@ -5,6 +5,7 @@ import { ArrowLeft, Clock, Zap, Code } from "lucide-react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/lib/i18n/context";
 import { AnimationPreview } from "@/components/animations/animation-preview";
+import { ConnectAiButton } from "@/components/ai/connect-ai-button";
 import type { Animation } from "@/lib/animations/types";
 
 interface AnimationDetailContentProps {
@@ -112,9 +113,13 @@ export function AnimationDetailContent({ animation }: AnimationDetailContentProp
         <div className="max-w-5xl mx-auto px-6 md:px-12 py-12 md:py-16">
           {/* Preview */}
           <div className="mb-12 [content-visibility:auto] [contain-intrinsic-size:1px_380px]">
-            <h2 className="text-xs tracking-widest uppercase text-muted mb-4">
-              {t("animations.previewTab")}
-            </h2>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xs tracking-widest uppercase text-muted">{t("animations.previewTab")}</h2>
+              <ConnectAiButton
+                location="animation_detail"
+                animation={{ slug: animation.slug, name: locale === "zh" ? animation.name : animation.nameEn }}
+              />
+            </div>
             <AnimationPreview slug={animation.slug} bg={animation.previewBg} />
           </div>
 
@@ -122,7 +127,9 @@ export function AnimationDetailContent({ animation }: AnimationDetailContentProp
           <div className="mb-12 [content-visibility:auto] [contain-intrinsic-size:1px_420px]">
             <h2 className="text-xs tracking-widest uppercase text-muted mb-4">
               <Code className="w-4 h-4 inline-block mr-2 -mt-0.5" />
-              {t("animations.codeTab")}
+              {animation.attribution?.source === "UI Moments"
+                ? (locale === "zh" ? "默认参数代码" : "Default code")
+                : t("animations.codeTab")}
             </h2>
             <AnimationCodeTabs snippets={animation.codeSnippets} />
           </div>

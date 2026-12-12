@@ -1,37 +1,31 @@
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import {
-  AI_ACCESS_CLIENTS,
-  AI_ACCESS_ENDPOINT,
-  AI_ACCESS_STDIO_COMMAND,
-} from "@/lib/ai-access";
+import { AI_ACCESS_ENDPOINT, MCP_NPX_ARGS } from "@/lib/ai-access";
+import { AI_CLIENT_SETUPS, getAiClientSetupContent } from "@/lib/ai-access/client-setups";
 import { getDeveloperToolkitCapability } from "@/lib/developer-toolkit";
 
-/**
- * The call-to-action ships its own copy of two MCP facts so the home page does
- * not import the whole style metadata array into the browser bundle. This suite
- * is the guard: a version or endpoint change that forgets `lib/ai-access` fails
- * here instead of advertising a command that no longer installs anything.
- */
-describe("AI access facts", () => {
-  it("mirrors the MCP capability printed on the developers page", () => {
-    const mcp = getDeveloperToolkitCapability("mcp");
-
-    // The hosted endpoint is documented on /developers rather than carried on
-    // the capability record, so this only asserts the shape and the stdio
-    // fallback that the capability does publish.
-    expect(AI_ACCESS_ENDPOINT).toMatch(/^https:\/\/[a-z0-9.-]+\/mcp$/);
-    expect(AI_ACCESS_STDIO_COMMAND).toBe(mcp.command);
+describe("unified MCP connection", () => {
+  it("ships a distinct locally available mark and accessible name for every choice", async () => {
+    const marks = new Set<string>();
+    const names = new Set<string>();
+    for (const { icon, name } of AI_CLIENT_SETUPS) {
+      expect(name.trim()).toBeTruthy();
+      expect(marks.has(icon), icon).toBe(false);
+      expect(names.has(name), name).toBe(false);
+      marks.add(icon);
+      names.add(name);
+      const svg = await readFile(`public/ai-clients/${icon}.svg`, "utf8");
+      expect(svg).toMatch(/<svg\b/);
+    }
   });
 
-  it("uses an https endpoint that clients can reach without a token", () => {
-    expect(AI_ACCESS_ENDPOINT.startsWith("https://")).toBe(true);
-    expect(AI_ACCESS_ENDPOINT.endsWith("/mcp")).toBe(true);
-  });
-
-  it("lists distinct client names and keeps the reel short enough to read", () => {
-    expect(new Set(AI_ACCESS_CLIENTS).size).toBe(AI_ACCESS_CLIENTS.length);
-    expect(AI_ACCESS_CLIENTS).toContain("Claude Code");
-    expect(AI_ACCESS_CLIENTS).toContain("Cursor");
-    expect(AI_ACCESS_CLIENTS.length).toBeLessThanOrEqual(6);
+  it("uses the same hosted server for every choice; stdio is a separate fallback", () => {
+    expect(AI_ACCESS_ENDPOINT).toBe("https://www.stylekit.top/mcp");
+    for (const { id } of AI_CLIENT_SETUPS) {
+      const setup = getAiClientSetupContent(id);
+      expect(setup.split(AI_ACCESS_ENDPOINT)).toHaveLength(2);
+      expect(setup).not.toMatch(/npx |stylekit-mcp@|npm install|\/styles\//);
+    }
+    expect(getDeveloperToolkitCapability("mcp").command).toBe(`npx ${MCP_NPX_ARGS.join(" ")}`);
   });
 });

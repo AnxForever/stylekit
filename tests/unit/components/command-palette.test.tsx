@@ -28,6 +28,7 @@ describe("command palette tool discovery", () => {
     [" 渐变 ", "/zh/resources?tab=gradients"],
     ["shadow", "/zh/resources?tab=shadows"],
     ["MCP", "/zh/developers"],
+    ["OpenCode", "/zh/developers"],
     ["导出", "/zh/kit"],
     ["ChunUI", "/zh/mobile"],
   ])("opens the live destination for %s", (query, destination) => {
