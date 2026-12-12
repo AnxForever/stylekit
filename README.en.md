@@ -121,7 +121,7 @@ Choose a client on the [Developers page](https://www.stylekit.top/en/developers)
 set it up once and ask your AI: “Use StyleKit for a masonry product grid with
 staggered entrances and hover lift.” Call [MCP](packages/mcp/README.md) tool
 `stylekit_design_prompt` with the task as `query` or run the [CLI](packages/cli/README.md):
-`npx -y --prefer-online stylekit-cli@latest prompt "kanban, staggered cards, drag to reorder"`.
+`npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "kanban, staggered cards, drag to reorder"`.
 Explore names with `stylekit prompt --browse --focus animation scroll`.
 
 ## Styles

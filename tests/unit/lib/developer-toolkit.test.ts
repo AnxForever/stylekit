@@ -6,9 +6,9 @@ import {
 } from "@/lib/developer-toolkit";
 
 describe("Developer Toolkit capability manifest", () => {
-  it("uses the intended distribution tags and gives a read-only first CLI task", () => {
-    expect(getDeveloperToolkitCapability("cli").command).toContain("stylekit-cli@latest prompt");
-    expect(getDeveloperToolkitCapability("core").command).toBe("npm install stylekit-core@beta");
+  it("uses installable packages for the first read-only CLI task and the SDK", () => {
+    expect(getDeveloperToolkitCapability("cli").command).toMatch(/^npx -y https:.*\/stylekit-cli\.tgz prompt /);
+    expect(getDeveloperToolkitCapability("core").command).toMatch(/^pnpm add https:.*\/stylekit-core\.tgz$/);
     expect(getDeveloperToolkitCapability("agent-skill").command).toContain("/tree/main/agent-skills/stylekit");
   });
 
@@ -21,7 +21,7 @@ describe("Developer Toolkit capability manifest", () => {
       mcpServers: {
         stylekit: {
           command: "npx",
-          args: ["-y", "--prefer-online", "stylekit-mcp@latest"],
+          args: ["-y", expect.stringMatching(/^https:.*\/stylekit-mcp\.tgz$/)],
         },
       },
     });

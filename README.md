@@ -100,7 +100,7 @@ npx -y --prefer-online stylekit-mcp@latest
 
 在[开发者页面](https://www.stylekit.top/zh/developers)选择客户端，按提示配置一次。之后直接问 AI：「用 StyleKit 把商品列表改成瀑布流，卡片依次淡入，悬停抬升。」
 
-[MCP](packages/mcp/README.md) 的 `stylekit_design_prompt` 只需一个 `query`。也可在终端运行 `npx -y --prefer-online stylekit-cli@latest prompt "地图找房，依次淡入，双指缩放"`。用 [CLI](packages/cli/README.md) 的 `prompt --browse --focus animation scroll` 按需查找滚动动画。
+[MCP](packages/mcp/README.md) 的 `stylekit_design_prompt` 只需一个 `query`。也可在终端运行 `npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "地图找房，依次淡入，双指缩放"`。用 [CLI](packages/cli/README.md) 的 `prompt --browse --focus animation scroll` 按需查找滚动动画。
 
 ## 风格目录
 

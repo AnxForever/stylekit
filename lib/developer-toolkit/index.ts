@@ -1,3 +1,4 @@
+import { DESIGN_RELEASE } from "@/lib/ai-access";
 import { stylesMeta } from "@/lib/styles/meta";
 
 export type DeveloperToolkitState =
@@ -41,8 +42,7 @@ export interface DeveloperToolkitManifest {
 
 const MCP_NPX_ARGS = Object.freeze([
   "-y",
-  "--prefer-online",
-  "stylekit-mcp@latest",
+  `${DESIGN_RELEASE}/stylekit-mcp.tgz`,
 ]);
 
 export const developerToolkitManifest = Object.freeze({
@@ -69,11 +69,11 @@ export const developerToolkitManifest = Object.freeze({
       state: "public-beta",
       publicVersion: "1.0.0-beta.8",
       repositoryVersion: "1.0.0-beta.8",
-      command: "npm install stylekit-core@beta",
+      command: `pnpm add ${DESIGN_RELEASE}/stylekit-core.tgz`,
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/core#readme",
       verifiedAt: "2026-12-12",
-      evidence: "Core releases use the npm beta tag. Check beta rather than latest when updating a pinned version.",
+      evidence: "Core with bilingual prompts is available from the pinned GitHub release.",
     },
     {
       id: "cli",
@@ -81,11 +81,11 @@ export const developerToolkitManifest = Object.freeze({
       publicVersion: "0.4.0",
       repositoryVersion: "0.4.0",
       command:
-        "npx -y --prefer-online stylekit-cli@latest prompt \"kanban, drag to reorder\"",
+        `npx -y ${DESIGN_RELEASE}/stylekit-cli.tgz prompt "kanban, drag to reorder"`,
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/cli#readme",
       verifiedAt: "2026-12-12",
-      evidence: "Use the latest npm tag to get the current CLI; pin an exact version for reproducible runs.",
+      evidence: "Use the pinned release to run prompt without modifying the current project.",
     },
     {
       id: "mcp",
@@ -96,7 +96,7 @@ export const developerToolkitManifest = Object.freeze({
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/mcp#readme",
       verifiedAt: "2026-12-12",
-      evidence: "The local MCP process resolves the latest npm tag on startup. Restart an existing process to update it.",
+      evidence: "The local MCP process uses the GitHub release containing stylekit_design_prompt.",
       clientConfiguration: Object.freeze({
         mcpServers: Object.freeze({
           stylekit: Object.freeze({
