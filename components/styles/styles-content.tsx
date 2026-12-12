@@ -64,7 +64,6 @@ export function StylesContent({ allStyles }: StylesContentProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const catalogGridRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
-  const seenCatalogImpressionsRef = useRef(new Set<string>());
   const hasMountedQuerySyncRef = useRef(false);
   const hasMountedVisibleCountRef = useRef(false);
 
@@ -573,7 +572,6 @@ export function StylesContent({ allStyles }: StylesContentProps) {
         filterCount: deferredFilterCount,
         queryPresent: trimmedDeferredSearchQuery.length > 0,
       },
-      seenCatalogImpressionsRef.current,
     );
   }, [
     catalogImpressionContextKey,
