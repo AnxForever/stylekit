@@ -26,6 +26,11 @@ export const STYLE_SCENARIOS: StyleScenario[] = [
   "creative",
 ];
 
+export function isStyleScenarioList(value: unknown): value is StyleScenario[] {
+  return Array.isArray(value) && value.length >= 1 && value.length <= 3 &&
+    value.every((item) => STYLE_SCENARIOS.includes(item)) && new Set(value).size === value.length;
+}
+
 const SCENARIO_LABELS: Record<StyleScenario, { zh: string; en: string }> = {
   saas: { zh: "SaaS / B2B", en: "SaaS / B2B" },
   dashboard: { zh: "Dashboard", en: "Dashboard" },

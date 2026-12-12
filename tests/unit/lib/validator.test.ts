@@ -43,6 +43,13 @@ function validFormData() {
 }
 
 describe("wizardFormSchema", () => {
+  it("preserves ordered scenario choices without requiring them for community drafts", () => {
+    const draft = validFormData();
+    expect(wizardFormSchema.parse(draft).scenarios).toBeUndefined();
+    const scenarios = ["portfolio", "creative"];
+    expect(wizardFormSchema.parse({ ...draft, scenarios }).scenarios).toEqual(scenarios);
+    expect(wizardFormSchema.safeParse({ ...draft, scenarios: ["blog", "blog"] }).success).toBe(false);
+  });
   // ── Full valid submission ─────────────────────────────────────────
   it("accepts a complete valid submission", () => {
     const result = wizardFormSchema.safeParse(validFormData());

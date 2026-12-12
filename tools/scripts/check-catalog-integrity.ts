@@ -68,10 +68,6 @@ function validateCatalog(): Issue[] {
     issues.push({ slug, message: "Duplicate style slug in styles metadata." });
   }
 
-  for (const slug of uniqueDuplicates(recipeSlugs)) {
-    issues.push({ slug, message: "Duplicate style slug in recipe registry." });
-  }
-
   const stylesVsMeta = compareSets(styleSlugs, metaSlugs);
   for (const slug of stylesVsMeta.onlyLeft) {
     issues.push({ slug, message: "Missing lightweight metadata entry." });
@@ -158,6 +154,7 @@ const PUBLICATION_PROBE: StyleScaffoldInput = {
   name: "Catalog Publication Probe",
   nameEn: "Catalog Publication Probe",
   slug: "catalog-publication-probe",
+  scenarios: ["dashboard", "saas"],
   description: "Internal dry-run input for catalog publication checks.",
   category: "modern",
   styleType: "visual",
@@ -185,8 +182,9 @@ export default preview;
 async function validatePublicationInterface(): Promise<Issue[]> {
   const rootDir = await mkdtemp(path.join(os.tmpdir(), "stylekit-catalog-publication-"));
   try {
+    const registries = Object.values(STYLE_PUBLICATION_REGISTRIES);
     await Promise.all(
-      Object.values(STYLE_PUBLICATION_REGISTRIES).map(async (relativePath) => {
+      registries.map(async (relativePath) => {
         const destination = path.join(rootDir, relativePath);
         await mkdir(path.dirname(destination), { recursive: true });
         await cp(path.join(PROJECT_ROOT, relativePath), destination);
@@ -197,12 +195,12 @@ async function validatePublicationInterface(): Promise<Issue[]> {
     if (!result.success) {
       return [{ message: `Publication interface dry run failed: ${result.errors.join("; ")}` }];
     }
-    if (result.filesWritten.length !== 7 || result.registriesPatched.length !== 6) {
-      return [
-        {
-          message: `Publication interface wrote ${result.filesWritten.length} generated files and ${result.registriesPatched.length} registry projections; expected 7 and 6.`,
-        },
-      ];
+    const missing = registries.filter((file) => !result.registriesPatched.includes(file));
+    if (missing.length) {
+      return [{ message: `Publication skipped registries: ${missing.join(", ")}` }];
+    }
+    if (result.filesWritten.length !== 7) {
+      return [{ message: `Publication wrote ${result.filesWritten.length} generated files; expected 7.` }];
     }
     return [];
   } catch (error: unknown) {

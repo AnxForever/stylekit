@@ -1,5 +1,6 @@
 import type { GeneratedFile } from "@/lib/generator/types";
 import type { StyleCategory, StyleTag, StyleType } from "@/lib/styles/meta";
+import type { StyleScenario } from "@/lib/styles/scenarios";
 
 export interface StyleScaffoldInput {
   name: string;
@@ -21,9 +22,14 @@ export interface StyleScaffoldInput {
   inputCode: string;
   /** Product-approved preview module source. Empty values produce a blocked TODO scaffold. */
   previewModule?: string;
+  /** Ordered by fit. Optional for drafts, required for catalog publication. */
+  scenarios?: StyleScenario[];
 }
 
-export function generateStyleScaffoldFiles(input: StyleScaffoldInput): GeneratedFile[] {
+export function generateStyleScaffoldFiles(
+  input: StyleScaffoldInput,
+  { includeGuide = true } = {},
+): GeneratedFile[] {
   const slug = input.slug.trim();
   if (!slug) {
     throw new Error("Missing slug for scaffold generation.");
@@ -36,11 +42,6 @@ export function generateStyleScaffoldFiles(input: StyleScaffoldInput): Generated
   const styleFile = generateStyleFile(input, exportName);
   const tokensFile = generateTokensFile(input, tokensExportName);
   const coverSvg = generateCoverSvg(input);
-  const registerGuide = generateRegisterGuideMarkdown(input, {
-    exportName,
-    tokensExportName,
-    recipesExportName,
-  });
   const recipeFile = generateRecipeFile(input, slug, recipesExportName);
   const showcasePage = generateShowcasePage(input);
   const showcaseContent = generateShowcaseContent(input, slug);
@@ -50,7 +51,11 @@ export function generateStyleScaffoldFiles(input: StyleScaffoldInput): Generated
     { name: `lib/styles/${slug}.ts`, content: styleFile, type: "ts" },
     { name: `lib/styles/${slug}-tokens.ts`, content: tokensFile, type: "ts" },
     { name: `public/styles/${slug}.svg`, content: coverSvg, type: "svg" },
-    { name: `scaffold/REGISTER.md`, content: registerGuide, type: "md" },
+    ...(includeGuide ? [{
+      name: "scaffold/REGISTER.md",
+      content: generateRegisterGuideMarkdown(input, { exportName, tokensExportName, recipesExportName }),
+      type: "md" as const,
+    }] : []),
     { name: `lib/recipes/${slug}.ts`, content: recipeFile, type: "ts" },
     { name: `app/styles/${slug}/showcase/page.tsx`, content: showcasePage, type: "ts" },
     { name: `app/styles/${slug}/showcase/_content.tsx`, content: showcaseContent, type: "ts" },
@@ -339,7 +344,7 @@ function generateRegisterGuideMarkdown(
     `},`,
     "```",
     ``,
-    `### 3) Register Tokens (Optional, Recommended)`,
+    `### 3) Register Tokens`,
     ``,
     `File: \`lib/styles/tokens-registry-data.ts\``,
     ``,
@@ -391,6 +396,12 @@ function generateRegisterGuideMarkdown(
     ``,
     `"${slug}",`,
     "```",
+    ``,
+    `### 7) Choose scenarios`,
+    ``,
+    `Set \`scenarios\` to one to three distinct IDs from \`lib/styles/scenarios.ts\`, best fit first.`,
+    `Publication registers them alongside the style. Showcase navigation follows metadata order.`,
+    `Author and register the full bilingual DesignSpec separately before release.`,
     ``,
     `## Verify`,
     ``,

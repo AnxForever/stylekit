@@ -6,7 +6,6 @@ import { VocabularyTermCard } from "./vocabulary-term";
 
 interface VocabularyCategorySectionProps {
   category: VocabularyCategory;
-  validSlugs: Set<string>;
 }
 
 /**
@@ -16,7 +15,6 @@ interface VocabularyCategorySectionProps {
  */
 export function VocabularyCategorySection({
   category,
-  validSlugs,
 }: VocabularyCategorySectionProps) {
   const { t, locale } = useI18n();
   const anchorId = `vocab-${category.id}`;
@@ -40,11 +38,7 @@ export function VocabularyCategorySection({
 
       <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
         {category.terms.map((term) => (
-          <VocabularyTermCard
-            key={term.id}
-            term={term}
-            validSlugs={validSlugs}
-          />
+          <VocabularyTermCard key={term.id} term={term} />
         ))}
       </div>
     </section>
