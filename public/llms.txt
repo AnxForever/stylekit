@@ -66,11 +66,11 @@ The repository also contains published public-beta [CLI](https://www.npmjs.com/p
 
 ## Layout, animation and interaction prompts
 
-Connect to https://www.stylekit.top/mcp (Streamable HTTP). Call `stylekit_design_prompt` with `{"query":"kanban, staggered cards, drag to reorder"}`. The CLI equivalent is `npx -y --prefer-online stylekit-cli@latest prompt "kanban, staggered cards, drag to reorder" --json`. For a short index instead, use `{"browse":true,"focus":"animation","query":"scroll"}`. Only methods with an assetKind have a linked asset.
+Connect to https://www.stylekit.top/mcp (Streamable HTTP). Call `stylekit_design_prompt` with `{"query":"kanban, staggered cards, drag to reorder"}`. The CLI equivalent is `npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "kanban, staggered cards, drag to reorder" --json`. For a short index instead, use `{"browse":true,"focus":"animation","query":"scroll"}`. Only methods with an assetKind have a linked asset.
 
 ## Updating StyleKit tools
 
-Use `npx -y --prefer-online stylekit-cli@latest ...` to run the current CLI.
+Use the [pinned release](https://github.com/AnxForever/stylekit/releases/tag/mcp-v0.7.0) for scoped prompts. The hosted tool requires no package install.
 For an MCP client, add this once to its MCP server configuration:
 
 ```json
@@ -78,15 +78,13 @@ For an MCP client, add this once to its MCP server configuration:
   "mcpServers": {
     "stylekit": {
       "command": "npx",
-      "args": ["-y", "--prefer-online", "stylekit-mcp@latest"]
+      "args": ["-y", "https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-mcp.tgz"]
     }
   }
 }
 ```
 
-The CLI checks npm when invoked. An MCP client checks npm when it starts the configured process; restart a running server or client to load a release. Public online asset content is fetched on demand and does not require reinstalling these packages. Replace `@latest` with an exact published version for reproducible runs.
-
-Install or update a direct Core dependency with `npm install stylekit-core@beta` or `pnpm add stylekit-core@beta`. Moving this npm dist-tag does not update versions already recorded in a project's manifest or lockfile. Use an exact version for reproducible builds.
+Install Core with `pnpm add https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-core.tgz`. Change the release URL to update a pinned package, then restart any local MCP process.
 
 A compatible coding agent checks GitHub when it runs the StyleKit Skill instructions, at most once every 24 hours. This is not a background service. The canonical source is `AnxForever/stylekit/agent-skills/stylekit`. For old installations from `AnxForever/stylekit-skill`, back up edits, remove the exact old source with `npx skills@latest remove AnxForever/stylekit-skill`, then reinstall with the command above; add `--global` to both commands for a global installation. The Skills CLI does not migrate sources automatically.
 

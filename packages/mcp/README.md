@@ -8,7 +8,7 @@ The server runs locally over stdio using the official MCP SDK. It bundles `style
 
 All tools are read-only. To use the hosted server, connect to
 `https://www.stylekit.top/mcp` over Streamable HTTP. For a local process use
-`npx -y --prefer-online stylekit-mcp@latest`. Restart an older local process
+`npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-mcp.tgz`. Restart an older local process
 if `tools/list` does not include `stylekit_design_prompt`.
 
 | Tool | What it does |
@@ -43,7 +43,7 @@ Add this configuration once to your MCP client:
   "mcpServers": {
     "stylekit": {
       "command": "npx",
-      "args": ["-y", "--prefer-online", "stylekit-mcp@latest"]
+      "args": ["-y", "https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-mcp.tgz"]
     }
   }
 }
@@ -53,12 +53,7 @@ Add this configuration once to your MCP client:
 - **Cursor**: `.cursor/mcp.json`
 - **Windsurf**: the Windsurf MCP config
 
-When the client starts the MCP process, `npx` checks npm for the current
-`latest` release, including when the package is already cached. A running MCP
-process does not replace itself; restart the server or client to load an update.
-For a reproducible setup, replace `stylekit-mcp@latest` with an exact published
-version such as `stylekit-mcp@0.7.0`. The [npm caching options](https://docs.npmjs.com/cli/v11/commands/npm-exec/#a-note-on-caching)
-describe how `--prefer-online` handles cached packages.
+The local command pins a specific release. To change versions, update the URL and restart the client.
 
 To run a locally built copy instead, point your client at the absolute path:
 
