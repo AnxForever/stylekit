@@ -52,6 +52,9 @@ function ReportCoverage({ data }: { data: StyleInsights }) {
       <p>
         范围：{formatDate(data.range.start)} 至 {formatDate(data.range.end)}（上海时间）；
         更新：{formatDate(data.generatedAt)}。
+        {data.collectionHealth && Date.parse(data.range.end) - Date.parse(data.range.start) >= 7 * 86_400_000
+          ? " 长周期报表每 10 分钟刷新一次。"
+          : null}
       </p>
     </div>
   );
