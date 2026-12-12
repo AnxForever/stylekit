@@ -39,7 +39,7 @@ including health. Do not expose either port publicly.
    The connection string must target `stylekit_analytics` on PostgreSQL
    loopback using the dedicated runtime role and its generated credential.
 
-5. Install the three systemd unit templates after reviewing the local Node and
+5. Install the systemd unit templates after reviewing the local Node and
    PostgreSQL executable paths. Start the service and retention timer. The
    retention service runs as PostgreSQL's local administrative OS account;
    the network runtime role cannot execute cleanup, alter or delete data.
@@ -47,6 +47,16 @@ including health. Do not expose either port publicly.
    tunnel endpoint and `ANALYTICS_BACKEND_TOKEN` to the same generated token.
    Do not set `NEXT_PUBLIC_` aliases. A failed self-hosted write must not fall
    back to Supabase, otherwise counts and quota usage diverge silently.
+
+For existing dedicated installations, save the current reporting function before
+upgrading. Generate the reporting-only transaction with `node tools/analytics-server/schema.mjs --reports-only reports.sql`, then apply it as the database owner with
+`psql -X -v ON_ERROR_STOP=1 -d stylekit_analytics -f reports.sql`. Enable and
+start `stylekit-analytics-reports.timer` after installation or upgrade.
+The 7-, 30- and 90-day dashboard totals refresh every ten minutes. Their range
+and update time are the actual snapshot cutoff, not the time the page opened.
+Windows over twenty minutes old are not served. The 24-hour report, historical
+queries and prompt copies remain live. For rollback, stop the report timer and
+restore the saved public function without touching event records.
 
 ## Fixed API
 

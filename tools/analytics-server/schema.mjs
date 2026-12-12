@@ -18,21 +18,23 @@ export function extractFunction(source, qualifiedName) {
   return source.slice(start, end + 4);
 }
 
-export async function loadSchema(projectRoot = root) {
-  const [accuracy, prompts] = await Promise.all([
+export async function loadSchema(projectRoot = root, { reportsOnly = false } = {}) {
+  const [accuracy, windows] = await Promise.all([
     readFile(path.join(projectRoot, "lib/supabase/migrations/044_analytics_accuracy.sql"), "utf8"),
-    readFile(path.join(projectRoot, "lib/supabase/migrations/043_style_prompt_copy_analytics.sql"), "utf8"),
+    readFile(path.join(projectRoot, "tools/analytics-server/report-windows.sql"), "utf8"),
   ]);
-  const insights = extractFunction(accuracy, "public.admin_analytics_style_insights");
-  const copies = extractFunction(prompts, "public.admin_analytics_prompt_copies");
-  const cleanup = extractFunction(accuracy, "private.cleanup_analytics_events");
-
-  return `-- Generated from the reviewed 043/044 report functions. Do not hand edit.
+  const compute = extractFunction(accuracy, "public.admin_analytics_style_insights")
+    .replace("function public.", "function private.");
+  const reports = `${compute}\n${windows}`;
+  const begin = `-- Generated from the reviewed 043/044 report functions. Do not hand edit.
 -- Apply as the owner of the dedicated stylekit_analytics database only.
 -- The operator creates stylekit_analytics_runtime with separate credentials.
 begin;
 set local lock_timeout = '5s';
-set local statement_timeout = '60s';
+set local statement_timeout = '480s';
+set local work_mem = '32MB';
+set local jit = off;
+set local max_parallel_workers_per_gather = 0;
 
 do $$ begin
   if current_database() <> 'stylekit_analytics' then
@@ -41,8 +43,14 @@ do $$ begin
   if to_regrole('stylekit_analytics_runtime') is null then
     raise exception 'Create the dedicated stylekit_analytics_runtime role first';
   end if;
-end $$;
+end $$;`;
 
+  if (reportsOnly) return `${begin}\n${reports}\ncommit;\n`;
+
+  const prompts = await readFile(path.join(projectRoot, "lib/supabase/migrations/043_style_prompt_copy_analytics.sql"), "utf8");
+  const copies = extractFunction(prompts, "public.admin_analytics_prompt_copies");
+  const cleanup = extractFunction(accuracy, "private.cleanup_analytics_events");
+  return `${begin}
 revoke create on schema public from public;
 create schema if not exists private;
 revoke all on schema private from public, stylekit_analytics_runtime;
@@ -73,7 +81,7 @@ create index if not exists idx_analytics_prompt_copy_scan
   on public.analytics_events(created_at, style_slug, session_id)
   where event_type = 'prompt_copy';
 
-${insights}
+${reports}
 
 ${copies}
 
@@ -102,11 +110,9 @@ grant insert(event_id, visitor_id, session_id, event_type, event_data, style_slu
 grant select(event_id) on public.analytics_events to stylekit_analytics_runtime;
 grant usage on sequence public.analytics_events_id_seq to stylekit_analytics_runtime;
 
-revoke all on function public.admin_analytics_style_insights(timestamptz, timestamptz) from public;
 revoke all on function public.admin_analytics_prompt_copies(timestamptz, timestamptz) from public;
 revoke all on function public.analytics_storage_health() from public;
 revoke all on function private.cleanup_analytics_events(interval, integer) from public, stylekit_analytics_runtime;
-grant execute on function public.admin_analytics_style_insights(timestamptz, timestamptz) to stylekit_analytics_runtime;
 grant execute on function public.admin_analytics_prompt_copies(timestamptz, timestamptz) to stylekit_analytics_runtime;
 grant execute on function public.analytics_storage_health() to stylekit_analytics_runtime;
 commit;
@@ -114,8 +120,9 @@ commit;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const schema = await loadSchema();
-  const output = process.argv[2];
+  const reportsOnly = process.argv[2] === "--reports-only";
+  const schema = await loadSchema(root, { reportsOnly });
+  const output = process.argv[reportsOnly ? 3 : 2];
   if (output) await writeFile(path.resolve(output), schema, { flag: "wx" });
   else process.stdout.write(schema);
 }
