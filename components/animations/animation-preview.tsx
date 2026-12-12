@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { Component, type ComponentType, type ErrorInfo, type ReactNode } from "react";
 import { PreviewContainer } from "@/lib/animations/previews/_shared";
+import { loaderMetadata } from "@/lib/animations/ui-moments/catalog";
 
 const CHUNK_RELOAD_STORAGE_KEY = "stylekit:animation-preview-chunk-reload";
 type PreviewBg = "dark" | "light" | "gradient";
@@ -210,9 +211,17 @@ const previewMap: Record<string, ComponentType> = {
   "border-beam": dp(() => import("@/lib/animations/border-beam/preview").then((m) => m.BorderBeamPreview)),
   "handwriting-reveal": dp(() => import("@/lib/animations/handwriting-reveal/preview").then((m) => m.HandwritingRevealPreview)),
   "hand-drawn-annotation": dp(() => import("@/lib/animations/hand-drawn-annotation/preview").then((m) => m.HandDrawnAnnotationPreview)),
+  "magnifying-dock": dp(() => import("@/lib/animations/magnifying-dock/preview").then((m) => m.MagnifyingDockPreview)),
+  "segmented-control": dp(() => import("@/lib/animations/segmented-control/preview").then((m) => m.SegmentedControlPreview)),
+  "morphing-dialog": dp(() => import("@/lib/animations/morphing-dialog/preview").then((m) => m.MorphingDialogPreview)),
+  "expanding-toolbar": dp(() => import("@/lib/animations/expanding-toolbar/preview").then((m) => m.ExpandingToolbarPreview)),
+  "image-compare": dp(() => import("@/lib/animations/image-compare/preview").then((m) => m.ImageComparePreview)),
+  "stacked-notices": dp(() => import("@/lib/animations/stacked-notices/preview").then((m) => m.StackedNoticesPreview)),
   "underline-draw": dp(() => import("@/lib/animations/underline-draw/preview").then((m) => m.UnderlineDrawPreview)),
   "zoom-in": dp(() => import("@/lib/animations/zoom-in/preview").then((m) => m.ZoomInPreview)),
 };
+
+const LoaderPreview = dynamic(() => import("./loader-preview").then((m) => m.LoaderPreview));
 
 interface AnimationPreviewProps {
   slug: string;
@@ -220,6 +229,13 @@ interface AnimationPreviewProps {
 }
 
 export function AnimationPreview({ slug, bg = "light" }: AnimationPreviewProps) {
+  if (slug.endsWith("-loader") && loaderMetadata.some((item) => item.slug === slug)) {
+    return (
+      <PreviewErrorBoundary key={slug} bg={bg}>
+        <LoaderPreview slug={slug} />
+      </PreviewErrorBoundary>
+    );
+  }
   const Preview = previewMap[slug];
 
   if (!Preview) {

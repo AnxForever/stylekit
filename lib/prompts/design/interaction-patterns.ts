@@ -63,7 +63,7 @@ export const interactionPatterns: MethodGuides = {
   },
   "editable-grid": {
     standalone: true,
-    terms: ["单元格编辑", "可编辑表格", "表格行内编辑", "双击编辑", "表格编辑", "可编辑单元格", "inline cell editing", "editable table", "spreadsheet navigation", "edit a cell", "editing cells", "editable data grid"],
+    terms: ["行内编辑", "inline editing", "单元格编辑", "可编辑表格", "表格行内编辑", "双击编辑", "表格编辑", "可编辑单元格", "inline cell editing", "editable table", "spreadsheet navigation", "edit a cell", "editing cells", "editable data grid"],
     zh: "数据网格只保留一个 Tab 入口，方向键移到相邻单元格。Enter、F2 或轻触编辑按钮进入输入框并让出方向键。保存后回到该格，Escape 还原；校验失败保留草稿并说明原因。",
     en: "Give the grid one Tab stop and move between cells with arrows. Enter, F2 or a tap on Edit focuses the field and yields arrows to it. Return to the cell after saving, restore on Escape and keep invalid drafts with an explanation.",
   },
@@ -125,7 +125,7 @@ export const interactionPatterns: MethodGuides = {
   },
   "box-select": {
     standalone: true,
-    terms: ["矩形框选", "画布框选", "框选多个", "拉框多选", "框选对象", "框选", "多选框选", "box selection", "selection rectangle", "drag to select", "marquee selection", "box select objects"],
+    terms: ["多选与框选", "矩形框选", "画布框选", "框选多个", "拉框多选", "框选对象", "框选", "多选框选", "box selection", "selection rectangle", "drag to select", "marquee selection", "box select objects"],
     zh: "选择工具在空白处拖出矩形时预览相交的对象和数量，松开确认，按住 Shift 追加。Escape 或 pointercancel 恢复原选区；也可用对象列表中的复选框逐项选择。",
     en: "With Select active, drag from blank space to preview intersecting objects and their count. Release to select, holding Shift to add. Escape or pointercancel restores the prior set. Offer equivalent checkboxes in an object list.",
   },
@@ -385,7 +385,7 @@ export const interactionPatterns: MethodGuides = {
   },
   "pane-resizer": {
     standalone: true,
-    terms: ["拖动分隔条", "可调整分隔线", "分隔条拖拽", "调整面板宽度", "resizable panes", "draggable divider", "window splitter", "resize handle for panes"],
+    terms: ["可调整面板", "可调整分割面板", "拖动分隔条", "可调整分隔线", "分隔条拖拽", "调整面板宽度", "resizable panes", "draggable divider", "window splitter", "resize handle for panes"],
     zh: "将垂直分隔条设为具名可聚焦的 separator，指定垂直方向。拖动或按左右键调整主面板宽度，同步 aria-valuenow 和范围。Enter 折叠或恢复原宽，另提供缩窄、加宽和还原按钮。",
     en: "Use a named focusable separator with vertical orientation. Drag or press Left/Right to change the primary pane width. Sync aria-valuenow and bounds. Enter collapses or restores the previous size. Offer Narrow, Widen and Restore buttons.",
   },

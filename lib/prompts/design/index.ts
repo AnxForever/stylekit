@@ -3,6 +3,8 @@ import type { Locale } from "@/lib/i18n/translations";
 import { getStyleMetaBySlug } from "@/lib/styles/meta";
 import { animationPatterns } from "./animation-patterns";
 import { interactionPatterns } from "./interaction-patterns";
+import { interfacePatterns } from "./interface-patterns";
+import { loaders } from "@/lib/animations/ui-moments/catalog";
 import { layoutPatterns } from "./layout-patterns";
 import { layouts } from "./layouts";
 import { animations, interactions } from "./motion";
@@ -75,10 +77,16 @@ function indexMethods(kind: DesignFocus, ...sources: Record<string, MethodGuide>
   return methods;
 }
 
+const loaderGuides = Object.fromEntries(loaders.map((item) => [item.slug, {
+  terms: [item.name + "加载", item.nameEn + " loader"],
+  zh: `异步任务开始时显示「${item.name}」加载指示。${item.description}预留 ${item.size}px，完成或失败后停止，状态文本只播报一次。`,
+  en: `Show the ${item.nameEn} loader during the pending state. ${item.descriptionEn} Reserve ${item.size}px, announce loading once and stop on success or failure.`,
+}]));
+
 const catalog = [
   ...indexMethods("layout", layouts, layoutPatterns),
-  ...indexMethods("animation", animations, animationPatterns),
-  ...indexMethods("interaction", interactions, interactionPatterns),
+  ...indexMethods("animation", animations, animationPatterns, loaderGuides),
+  ...indexMethods("interaction", interactions, interactionPatterns, interfacePatterns),
 ];
 
 function matchTask(query: string, focus?: DesignFocus): Method[] {

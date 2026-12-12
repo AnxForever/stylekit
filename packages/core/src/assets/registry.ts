@@ -169,16 +169,18 @@ for (const recipe of getAllRecipes()) {
 }
 
 for (const animation of animations) {
-  const sourceRef = `lib/animations/${animation.slug}/index.ts`;
+  const sourceRef = animation.attribution?.source === "UI Moments"
+    ? "lib/animations/ui-moments/motifs.ts"
+    : `lib/animations/${animation.slug}/index.ts`;
   const websiteUrl = website(`/animations/${animation.slug}`);
   const codeSnippets = animation.codeSnippets.map((snippet) => ({
     ...snippet,
     dependencies: snippetDependencies(snippet.language, snippet.code),
   }));
   const dependencies = [...new Set(codeSnippets.flatMap((snippet) => snippet.dependencies))].sort();
-  const upstreamAttribution: AssetAttribution | undefined = animation.slug === "border-beam"
+  const upstreamAttribution: AssetAttribution | undefined = animation.attribution ?? (animation.slug === "border-beam"
     ? { source: "border-beam", author: "Jakub Antalík", license: "MIT", url: "https://github.com/Jakubantalik/border-beam" }
-    : undefined;
+    : undefined);
   assets.push(createDetail({
     id: animation.slug,
     kind: "animation",

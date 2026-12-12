@@ -1810,5 +1810,41 @@
     "enHeadings": 39,
     "zhBullets": 93,
     "enBullets": 81
+  },
+  "cyanotype-atlas": {
+    "zh": 8058,
+    "en": 10914,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 72,
+    "enBullets": 60
+  },
+  "transit-wayfinding": {
+    "zh": 8448,
+    "en": 11322,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 77,
+    "enBullets": 64
+  },
+  "record-sleeve": {
+    "zh": 7918,
+    "en": 10646,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 75,
+    "enBullets": 64
   }
 }

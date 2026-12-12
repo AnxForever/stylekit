@@ -1,10 +1,17 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { loaders } from "@/lib/animations/ui-moments/catalog";
+import { motifs } from "@/lib/animations/ui-moments/motifs";
+import { loaderCSS } from "@/lib/animations/ui-moments/snippets";
+
+const loaderStyles = Object.values(motifs).map(loaderCSS).join("\n");
+
 /**
  * Mini preview: CSS-only keyframe animations used by animation cards
  * and the vocabulary page. Lighter than the full AnimationPreview
  * component (which is a real imported component) but covers the
- * 48 catalog slugs with infinite auto-looping visuals — ideal for
+ * catalog slugs with small, non-interactive visuals — ideal for
  * contexts where the reader does not interact with the card
  * (hover-only previews stay static, so we lean on keyframe-driven
  * loops here).
@@ -16,6 +23,20 @@ export const previewPanelClass =
 export function MiniPreviewStyles() {
   return (
     <style>{`
+      ${loaderStyles}
+      .sk-motif { --color: currentColor; }
+      .sk-motif span, .sk-motif span::before, .sk-motif span::after {
+        animation-play-state: paused !important;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .group:is(:hover, :focus-within) .sk-motif span,
+        .group:is(:hover, :focus-within) .sk-motif span::before,
+        .group:is(:hover, :focus-within) .sk-motif span::after { animation-play-state: running !important; }
+        .sk-studio-move { animation: sk-studio-move 2.4s ease-in-out infinite alternate; }
+        .sk-studio-grow { animation: sk-studio-grow 1.6s ease-in-out infinite alternate; }
+      }
+      @keyframes sk-studio-move { 0%,20% { transform: translateX(0); } 80%,100% { transform: translateX(30px); } }
+      @keyframes sk-studio-grow { 0%,20% { transform: scale(.72); } 80%,100% { transform: scale(1.08); } }
       /* Animations-index card canvas: subtle dot grid so the motion reads
          against a drafting-table surface instead of a flat void. */
       .sk-preview-canvas {
@@ -578,7 +599,43 @@ export function MiniPreviewStyles() {
 }
 
 export function MiniPreview({ slug }: { slug: string }) {
+  if (slug.endsWith("-loader")) {
+    const loader = loaders.find((item) => item.slug === slug);
+    if (loader) {
+      const motif = motifs[slug];
+      return (
+        <div className="sk-motif text-current" aria-hidden>
+          <span className={motif.className} style={{ "--period": loader.seconds + "s", "--size": "60px" } as CSSProperties}>
+            {motif.parts.map((part, i) => <span key={i} className={part} />)}
+          </span>
+        </div>
+      );
+    }
+  }
   switch (slug) {
+    case "magnifying-dock":
+    case "expanding-toolbar":
+      return <div className="flex items-end gap-1.5 rounded-lg border border-border bg-background p-2">
+        {["#d94f36", "#156861", "#cb891c", "#2462aa"].map((color, i) => (
+          <span key={color} className={`sk-studio-grow size-4 ${slug === "magnifying-dock" ? "rounded-full" : "rounded-sm"}`} style={{ backgroundColor: color, animationDelay: -0.4 * i + "s" }} />
+        ))}
+      </div>;
+    case "segmented-control":
+      return <div className="relative flex gap-1 rounded-full border border-border bg-background p-1">
+        <span className="sk-studio-move absolute inset-y-1 left-1 w-7 rounded-full bg-foreground" />
+        {[0, 1].map((i) => <span key={i} className="relative grid h-5 w-7 place-items-center"><span className="size-2 rounded-full bg-orange-500" /></span>)}
+      </div>;
+    case "image-compare":
+      return <div className="relative h-14 w-24 overflow-hidden bg-[#233559]">
+        <span className="absolute inset-x-0 top-5 h-12 -rotate-12 bg-[#f29455]" />
+        <span className="sk-studio-move absolute inset-y-0 left-6 w-full border-l-2 border-white bg-cyan-900/65" />
+      </div>;
+    case "morphing-dialog":
+    case "stacked-notices":
+      return <div className="relative grid h-16 w-24 place-items-center">
+        {slug === "stacked-notices" && <span className="absolute h-7 w-16 -translate-y-2 border border-foreground/40 bg-background" />}
+        <span className="sk-studio-grow relative grid w-20 gap-1 border border-border bg-background p-2 shadow-sm"><span className="h-1 w-7 bg-foreground" /><span className="h-1 w-12 bg-foreground/30" /></span>
+      </div>;
     case "fade-in-up":
       return (
         <div className="relative h-16 w-24 overflow-hidden rounded-md border border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-zinc-950">

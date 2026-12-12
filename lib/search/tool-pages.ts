@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/translations";
+import { AI_CLIENT_SETUPS } from "@/lib/ai-access/client-setups";
 
 // Only live tools belong here. The former foundation simulators now redirect
 // to articles; indexing their old component files would promise a broken flow.
@@ -53,6 +54,13 @@ const TOOL_PAGES = [
     keywords: ["color", "colors", "palette", "hex", "rgb", "颜色", "色彩", "配色"],
   },
   {
+    id: "interactions", href: "/animations/interactions",
+    zh: "交互图鉴", en: "Interaction Atlas",
+    descriptionZh: "体验控件、手势和反馈，复制交互设计提示词",
+    descriptionEn: "Try controls, gestures and feedback and copy implementation prompts",
+    keywords: ["交互图鉴", "交互动效", "微交互", "interactive", "microinteraction", "interaction atlas"],
+  },
+  {
     id: "kit", href: "/kit",
     zh: "我的设计套件", en: "My Design Kit",
     descriptionZh: "收集风格与资源，导出 AI 提示词、规范和代码",
@@ -61,10 +69,13 @@ const TOOL_PAGES = [
   },
   {
     id: "developers", href: "/developers",
-    zh: "开发工具与包", en: "Developer Tools & Packages",
-    descriptionZh: "配置 CLI、MCP 与 Agent Skill，在开发工具中使用 StyleKit",
-    descriptionEn: "Set up the CLI, MCP and Agent Skill in your development tools",
-    keywords: ["developer", "developers", "cli", "mcp", "skill", "npm", "安装", "开发工具", "工具"],
+    zh: "连接 StyleKit", en: "Connect StyleKit",
+    descriptionZh: "接入 AI 助手，直接调用风格、布局、动画与交互动效",
+    descriptionEn: "One connection for styles, layouts, animations and interactions",
+    keywords: [
+      "agent", "ai", "connect", "developer", "developers", "cli", "mcp", "skill", "npm", "安装", "接入", "连接", "开发工具", "工具",
+      ...AI_CLIENT_SETUPS.map(({ name }) => name),
+    ],
   },
 ] as const;
 

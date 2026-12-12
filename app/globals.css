@@ -663,19 +663,6 @@ html.theme-transition::view-transition-new(root) {
   50% { transform: translateY(-6px); }
 }
 
-/* The compact agent reels pause on each supported tool. */
-@keyframes ai-reel {
-  0%, 42% { transform: translateY(0); }
-  50%, 92% { transform: translateY(-1.15em); }
-  100% { transform: translateY(-2.3em); }
-}
-
-@keyframes ai-icon-reel {
-  0%, 42% { transform: translateY(0); }
-  50%, 92% { transform: translateY(-1rem); }
-  100% { transform: translateY(-2rem); }
-}
-
 @theme inline {
   --animate-home-reveal-up-strong: home-reveal-up-strong 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-home-reveal-up: home-reveal-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -687,27 +674,6 @@ html.theme-transition::view-transition-new(root) {
   --animate-home-segment-pulse: home-segment-pulse 1.8s ease-in-out infinite;
   --animate-home-quick-jump-pop: home-quick-jump-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-home-support-float: home-support-float 5.2s ease-in-out infinite;
-}
-
-/* Two supported clients, with enough time to read each name or icon. */
-.ai-reel-track {
-  animation: ai-reel 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  will-change: transform;
-}
-
-.ai-icon-reel-track {
-  animation: ai-icon-reel 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  will-change: transform;
-}
-
-.ai-icon-reel-item {
-  background-color: currentColor;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
-  -webkit-mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
 }
 
 @media (max-width: 767px) {
@@ -889,11 +855,4 @@ input[type="range"] { cursor: pointer; }
     animation: none !important;
   }
 
-  /* The reel would otherwise step through names at 0.01ms and land on a blank
-     frame; pin it to the first client instead. */
-  .ai-reel-track,
-  .ai-icon-reel-track {
-    animation: none !important;
-    transform: none !important;
-  }
 }

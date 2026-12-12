@@ -169,6 +169,9 @@ export const SHOWCASE_SEQUENCE: readonly ShowcaseSequenceEntry[] = [
   ["quantized-line-field", "Quantized Line Field"],
   ["diffraction-foil", "Diffraction Foil"],
   ["e-ink", "E-Ink"],
+  ["cyanotype-atlas", "Cyanotype Atlas"],
+  ["transit-wayfinding", "Transit Wayfinding"],
+  ["record-sleeve", "Record Sleeve"],
 ];
 
 export function getShowcaseNeighbors(slug: string): ShowcaseNeighbors | null {

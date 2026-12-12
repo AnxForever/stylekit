@@ -1,5 +1,5 @@
 {
-  "baselineCommit": "217dfcb6",
+  "baselineCommit": "7647b35e",
   "algorithm": "sha256",
   "files": {
     "components/home/featured-carousel.tsx": "8d74ccd23b6af86b4c79c293bd382e166711a6a50fefc98a70b48b97bd084cfc",
@@ -12,8 +12,8 @@
     "lib/liquid-glass/index.ts": "e4520792bc831fe121b4386a728ba910fe92e1119ce2accd1de95f0349cab9aa",
     "lib/liquid-glass/optics.ts": "fef453f0bd71dd45826e586b764551060f3be7581657fa784856742ddce8a200",
     "lib/style-components.tsx": "2ee32bee110d37e2d62191cc1b036f5579f99ba4c1c10524a46b4e24fbaa53f2",
-    "lib/style-preview/delivery.ts": "85014f17448abf56d7e3349291f4b5b7c9a942a47f3c3b5ac851fc42f64a8934",
-    "lib/style-preview/registry.ts": "4911c069e91ccd9d4ea77c749208ce4d63239363f99afb23a2699f7554df8999",
+    "lib/style-preview/delivery.ts": "b277425a1026191ed7e93a100c22a83d40c4489554aec583377b3bf3dc76e743",
+    "lib/style-preview/registry.ts": "3f21cc4d60b4e5134983aaecb6c23401e0d72b785a662c7ac3dab3b3b703198a",
     "lib/style-preview/styles/acid-graphics.tsx": "b0c672fd7c5ddd5a51425086eb032b48c94bc3e369c0ff6e631c3dc8dbcbeb93",
     "lib/style-preview/styles/african-textile.tsx": "721d7bbb1d6e3069a800dcd2e74e86d7d482251fe84bed34fe9c1aecaee7c278",
     "lib/style-preview/styles/anti-design.tsx": "abbb86110665bcc994760fd077f8253a4813ac779a09f23d0f6dda085e40a1f7",
@@ -147,20 +147,20 @@
     "lib/style-preview/styles/tropical-paradise.tsx": "6973173989f6f36181780cb81301a14ffb44ebf9cb74057fb38655839c2da375",
     "lib/style-preview/styles/ukiyo-e-digital.tsx": "164f221910cce6a7bef818cae66732fe6252820c95fb989c77a4d69d36227ab6",
     "lib/style-preview/styles/vaporwave.tsx": "a55f95be75b22df8716182a2175f14b4b141ca497df1db8aa05715a62e271278",
-    "lib/style-preview/styles/vhs-aesthetic.tsx": "f845d948e62548c1dd8636e44d39ee15ad97705b6f77afb6abd1b36ede8ebfbb",
-    "lib/style-preview/styles/victorian-botanical.tsx": "c20696f4900cb260ba5c0e4a4897fdb34fc1f30a822e916a90be381814b75468",
+    "lib/style-preview/styles/vhs-aesthetic.tsx": "429733f26e43999ff56e849a0ad81ad32753ea4b160edf746dcf9769fd721fe4",
+    "lib/style-preview/styles/victorian-botanical.tsx": "44166ce7e63c4536e35c1a6046c7f2b51a126d805e8631544eac529f80c1f890",
     "lib/style-preview/styles/visual-novel.tsx": "306d8d789aeaffb132d3e7f13c10fa4c19eb71ff13dc9d74a1cf28e166fc130e",
     "lib/style-preview/styles/wabi-sabi.tsx": "63db7a327f5c763ee31f21be6f0ae37de6a82bfe915541bad181ea73dd5f2e8c",
     "lib/style-preview/styles/warm-dashboard.tsx": "cc84e7adf6c00f10d56ce53e66ecfd25a2d0374d59b0448691eb065d87460cdd",
     "lib/style-preview/styles/warm-organic.tsx": "086b0af0be705c175e534a9f4e212b740d795ab59617c5c6342c841b75f55f4f",
     "lib/style-preview/styles/watercolor-art.tsx": "8c0ddeab4e925a7ce40a2427a7b1bce7c63d09d3eb9587f07d8f57d0752678cb",
     "lib/style-preview/styles/watercolor-style.tsx": "8859127f942b0c4a4af56a8d1451fe9ebf0c59ce3a3a9323ee21db03629e3628",
-    "lib/style-preview/styles/witchcore.tsx": "51233994ac0792ec702e2cfac391b15660ec75d26ea36ba9837de947793d99e9",
+    "lib/style-preview/styles/witchcore.tsx": "a0d7ffda6c39f8860135ec100af782ea707dfaac9c28ee52bb894a5942db43fe",
     "lib/style-preview/styles/y2k.tsx": "51392ce235da661753a5b477cc174845dddb35b35769aaf3c6da61c6dbed8847",
     "lib/style-preview/styles/z-pattern-layout.tsx": "45735dc9271bc545c30dfa994303ae911adac343307c522808962de987face78",
-    "lib/style-preview/styles/zen-garden.tsx": "b10338b2e55a267e8be31f8e6bcb458092aabbab3b2aee39f6aef76ec884c5d8",
+    "lib/style-preview/styles/zen-garden.tsx": "5075c383bb0e77f2e4d0de0e6e31f6b14a7eeef0bcfd733232a54dc24470c56c",
     "lib/style-preview/types.ts": "38a0dd83e6f52a5e903d1c2f5735bf2bdbb843b65d6ba8ee42aafd1509b41348",
-    "lib/styles/meta-registry.ts": "e78bdf5b0f0d8f94eb7c86539b14812dea6b631d979fe7065cac371c330dc83d",
+    "lib/styles/meta-registry.ts": "9158015e3ee604a9a110c4991bc36b447901c3e58fd494c4b05ca8a100b38c86",
     "public/styles/liquid-glass/glacier.webp": "e7d34c4c4e35fc9a2d7bc6e818f4c7d05c605dac262364a4635c48028b5d646f"
   }
 }

@@ -8,7 +8,10 @@
  * Slugs that are not in the registry are ignored, so removing a style from the
  * list (or retiring it) never breaks the order.
  */
-export const CATALOG_LEAD_SLUGS: readonly string[] = ["quantized-line-field"];
+export const CATALOG_LEAD_SLUGS: readonly string[] = [
+  "cyanotype-atlas", "transit-wayfinding", "record-sleeve", "zen-garden",
+  "vhs-aesthetic", "victorian-botanical", "witchcore", "quantized-line-field",
+];
 
 /**
  * Move the listed styles to the front, in the order listed above. Stability is

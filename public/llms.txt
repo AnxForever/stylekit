@@ -1,14 +1,16 @@
 # StyleKit
 
-> StyleKit is an open-source visual style library for AI-generated web interfaces. Its catalog currently contains 151 curated visual and layout styles. Every catalog style includes machine-readable design tokens, component recipes, AI rules, and React + Tailwind examples.
+> StyleKit is an open-source visual style library for AI-generated web interfaces. Its catalog currently contains 154 curated visual and layout styles. Every catalog style includes machine-readable design tokens, component recipes, AI rules, and React + Tailwind examples.
 
 StyleKit helps developers give ChatGPT, Claude, Claude Code, Codex, and other coding tools concrete visual constraints instead of relying on a vague style name. The public site supports English and Chinese style discovery; some editorial content is English-only and is identified as such by its canonical URL.
 
 ## Start Here
 
-- [English style catalog](https://www.stylekit.top/en/styles): Browse all 151 UI and web design styles.
+- [Connect StyleKit](https://www.stylekit.top/en/developers): one Streamable HTTP MCP server at https://www.stylekit.top/mcp. No API key or per-asset installation. Reuse the existing connection for all design requests.
+
+- [English style catalog](https://www.stylekit.top/en/styles): Browse all 154 UI and web design styles.
 - [Whole catalog as one Markdown table](https://www.stylekit.top/all-styles.md): Every style with its Chinese name, category, and one-line definition.
-- [Whole catalog as one JSON file](https://www.stylekit.top/api/styles/all.json): Names, descriptions, colors, design tokens, and AI rules for all 151 styles in a single request.
+- [Whole catalog as one JSON file](https://www.stylekit.top/api/styles/all.json): Names, descriptions, colors, design tokens, and AI rules for all 154 styles in a single request.
 - [中文前端风格库](https://www.stylekit.top/zh/styles): 浏览网页设计风格、UI 风格与实现约束。
 - [UI design prompt library](https://www.stylekit.top/en/ui-prompts): Copy prompt structures for websites, dashboards, landing pages, dark mode, and Tailwind UI.
 - [中文 UI 与前端提示词](https://www.stylekit.top/zh/ui-prompts): 面向 ChatGPT、Claude、Claude Code 与 Codex 的提示词入口。
@@ -50,13 +52,13 @@ Example resources:
 - [Corporate Clean style](https://www.stylekit.top/en/styles/corporate-clean)
 - [Corporate SaaS prompt](https://www.stylekit.top/en/prompts/corporate-saas)
 
-Install a registry theme in a compatible shadcn project:
+Only if the user wants to modify project theme files, install a registry theme in a compatible shadcn project:
 
 ```bash
 npx shadcn add https://www.stylekit.top/r/neo-brutalist.json
 ```
 
-Install the StyleKit knowledge skill in a compatible coding-agent environment:
+Optional: install the StyleKit knowledge skill in a compatible coding-agent environment:
 
 ```bash
 npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit
@@ -66,25 +68,13 @@ The repository also contains published public-beta [CLI](https://www.npmjs.com/p
 
 ## Layout, animation and interaction prompts
 
-Connect to https://www.stylekit.top/mcp (Streamable HTTP). Call `stylekit_design_prompt` with `{"query":"kanban, staggered cards, drag to reorder"}`. The CLI equivalent is `npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "kanban, staggered cards, drag to reorder" --json`. For a short index instead, use `{"browse":true,"focus":"animation","query":"scroll"}`. Only methods with an assetKind have a linked asset.
+[Interaction atlas](https://www.stylekit.top/en/animations/interactions): try 24 interactions and copy implementation instructions. Use the named pattern in a design prompt. Ask for animation code only if the result has an assetKind.
 
-## Updating StyleKit tools
+Call `stylekit_design_prompt` with `{"query":"kanban, staggered cards, drag to reorder"}`. For a short index instead, use `{"browse":true,"focus":"animation","query":"scroll"}`. Use `stylekit_get_style` for named styles and `stylekit_get_asset` with kind and id for assets. Only methods with an assetKind have a linked asset.
 
-Use the [pinned release](https://github.com/AnxForever/stylekit/releases/tag/mcp-v0.7.0) for scoped prompts. The hosted tool requires no package install.
-For an MCP client, add this once to its MCP server configuration:
+## Optional tools
 
-```json
-{
-  "mcpServers": {
-    "stylekit": {
-      "command": "npx",
-      "args": ["-y", "https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-mcp.tgz"]
-    }
-  }
-}
-```
-
-Install Core with `pnpm add https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-core.tgz`. Change the release URL to update a pinned package, then restart any local MCP process.
+For local stdio-only clients, use `npx -y stylekit-mcp@latest` as the server command instead of HTTP. The standalone CLI and Core SDK are not required for the MCP connection.
 
 A compatible coding agent checks GitHub when it runs the StyleKit Skill instructions, at most once every 24 hours. This is not a background service. The canonical source is `AnxForever/stylekit/agent-skills/stylekit`. For old installations from `AnxForever/stylekit-skill`, back up edits, remove the exact old source with `npx skills@latest remove AnxForever/stylekit-skill`, then reinstall with the command above; add `--global` to both commands for a global installation. The Skills CLI does not migrate sources automatically.
 

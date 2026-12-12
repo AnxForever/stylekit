@@ -44,7 +44,7 @@ export const animations: MethodGuides = {
     en: "As the heading enters view, uncover each line bottom to top and lift it 12px with ease-out, offsetting lines by 120ms. Expose the heading as one accessible string.",
   },
   "counter-roll": {
-    terms: ["数字滚动", "数字递增", "数字跳动", "数字增长", "count up", "animated counter", "number counter"],
+    terms: ["动态数字", "数字滚动", "数字递增", "数字跳动", "数字增长", "count up", "animated counter", "number counter"],
     zh: "指标首次进入视口时，数字从 0 向目标值滚动并缓出。固定数位宽度，辅助技术只读最终值，后续数据更新直接替换。",
     en: "Roll digits from zero to the metric once on viewport entry with ease-out. Use tabular figures, expose only the final value to assistive technology and replace subsequent updates immediately.",
   },
@@ -129,7 +129,7 @@ export const interactions: MethodGuides = {
     en: "On activation expand and fade a single ripple from the contact point or the center for keyboard activation. Clean up on finish or cancel, retain :active and focus rings, and never defer the action.",
   },
   "drag-physics": {
-    terms: ["拖放", "拖拽", "拖动排序", "看板排序", "drag", "reorder", "sortable"],
+    terms: ["拖拽排序", "drag to reorder", "拖放", "拖拽", "拖动排序", "看板排序", "drag", "reorder", "sortable"],
     zh: "拖动手柄捕获指针，按边界限制位移，松开吸附到目标位；pointercancel 或 Escape 时还原。触屏保留页面滚动，提供键盘可用的上移、下移按钮并播报新位置。",
     en: "Capture the pointer on a drag handle, clamp movement and snap on drop. Restore on pointercancel or Escape. Preserve touch scrolling, provide keyboard-accessible move up/down buttons and announce the new position.",
   },

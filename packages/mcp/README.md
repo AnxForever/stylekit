@@ -2,14 +2,11 @@
 
 MCP server for [StyleKit](https://stylekit.top) — search design styles and retrieve templates, assets, tokens, recipes, and lint checks from Claude, Cursor, or Windsurf.
 
-The server runs locally over stdio using the official MCP SDK. It bundles `stylekit-core`; the published process depends on `@modelcontextprotocol/sdk` and `zod`, and needs network access only for live catalogue data and remote assets. It is MIT-licensed.
+[Connect your agent](https://www.stylekit.top/en/developers) once to `https://www.stylekit.top/mcp` (Streamable HTTP, no API key). The same connection serves styles, layouts, animation code and interactions. No package or theme installation is needed.
 
 ## Tools
 
-All tools are read-only. To use the hosted server, connect to
-`https://www.stylekit.top/mcp` over Streamable HTTP. For a local process use
-`npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-mcp.tgz`. Restart an older local process
-if `tools/list` does not include `stylekit_design_prompt`.
+All tools are read-only. If you use the optional local stdio server, restart it to pick up an update.
 
 | Tool | What it does |
 |------|--------------|
@@ -43,7 +40,7 @@ Add this configuration once to your MCP client:
   "mcpServers": {
     "stylekit": {
       "command": "npx",
-      "args": ["-y", "https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-mcp.tgz"]
+      "args": ["-y", "stylekit-mcp@latest"]
     }
   }
 }
@@ -53,7 +50,7 @@ Add this configuration once to your MCP client:
 - **Cursor**: `.cursor/mcp.json`
 - **Windsurf**: the Windsurf MCP config
 
-The local command pins a specific release. To change versions, update the URL and restart the client.
+Use this only for clients that cannot connect over HTTP. For reproducible installs, replace `@latest` with the desired release version.
 
 To run a locally built copy instead, point your client at the absolute path:
 

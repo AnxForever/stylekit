@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowRight, Check, Code2, Copy, Download, Eye } from "lucide-react";
+import { Check, Code2, Copy, Download, Eye } from "lucide-react";
 import { useId, useState } from "react";
 import { ClipboardFeedback } from "@/components/ui/clipboard-feedback";
 import { useClipboard } from "@/lib/hooks/use-clipboard";
 import { useI18n } from "@/lib/i18n/context";
 import { trackEvent } from "@/lib/analytics/events";
-import { LocalizedLink } from "@/components/i18n/localized-link";
 import { ConnectAiButton } from "@/components/ai/connect-ai-button";
 import { DesignMarkdown } from "@/components/style-preview/design-md-content";
 
@@ -61,8 +60,8 @@ export function DesignMdSection({
         <p className="text-muted mb-8 max-w-2xl">
           {hasSpec
             ? zh
-              ? "一份文档说明这套风格的配色职责、字体规则、间距与组件构造。复制或下载后直接交给 Claude Code 或 Codex。"
-              : "One document describes the colour roles, type rules, spacing and component construction behind this style. Copy or download it into Claude Code or Codex."
+              ? "已连接 StyleKit？在对话中说出风格名称即可使用。也可以在这里预览、复制或下载完整规范。"
+              : "Already connected? Ask your agent for this style by name. You can also preview, copy or download the full design guide."
             : zh
               ? "这份 design.md 还在整理中，完成后会自动出现在这里。"
               : "This design.md is still being written and will appear here once it lands."}
@@ -131,7 +130,6 @@ export function DesignMdSection({
                       ? { slug, name: styleName, locale, markdown }
                       : undefined
                   }
-                  variant="document"
                 />
               </div>
             </div>
@@ -166,15 +164,6 @@ export function DesignMdSection({
               </p>
             ) : null}
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
-              <LocalizedLink
-                href="/developers"
-                className="group inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-accent"
-              >
-                {zh ? "查看接入文档" : "Read the setup docs"}
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </LocalizedLink>
-            </div>
           </>
         ) : null}
       </div>

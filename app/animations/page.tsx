@@ -10,8 +10,8 @@ import { applyRequestMetadata } from "@/lib/i18n/metadata";
 export const dynamic = "force-static";
 
 export const animationsMetadata: Metadata = {
-  title: "CSS Animation Patterns | Copy-Ready Code Snippets",
-  description: "Browse CSS animation patterns with code snippets ready to copy. Each animation includes CSS keyframes and Tailwind utility classes for modern web projects.",
+  title: "Animations and UI Interactions | StyleKit",
+  description: "Try UI interactions, tune loading indicators and copy CSS or React examples for web projects.",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const localized = context.locale === "zh"
     ? {
         title: "CSS 动画效果与可复制代码",
-        description: "浏览可直接复制的 CSS 动画效果。每个动画都包含 CSS 关键帧与 Tailwind 工具类，适合现代网页项目。",
+        description: "体验交互图鉴、调节加载动效，复制 CSS 或 React 示例到项目中。",
       }
     : animationsMetadata;
 
