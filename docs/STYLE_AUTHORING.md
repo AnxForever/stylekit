@@ -25,10 +25,12 @@ import { publishStyle } from "@/lib/style-publication";
 const result = await publishStyle(input, process.cwd());
 ```
 
-`input` is a `StyleScaffoldInput` and must include an explicitly authored, product-approved
-`previewModule` with `coverPreview`. The publication module plans every generated file and all six
-registry projections before it writes, then rolls back completed writes if commit fails. Callers
-must not invoke the internal plan or commit modules directly.
+`input` is a `StyleScaffoldInput`. Provide a product-approved `previewModule` with `coverPreview`
+and `scenarios` containing one to three distinct IDs from `STYLE_SCENARIOS`, best fit first. Drafts
+can omit these fields. Supply them before publishing previously submitted drafts. The publisher
+plans the scaffold and all registries, including `lib/styles/scenarios.ts`, before writing and rolls
+back completed writes if the commit fails. Showcase navigation derives from metadata order.
+Use the public publication interface rather than calling the internal plan or commit modules.
 
 The registry paths below remain useful for review and recovery, but normal publication should not
 patch them independently.

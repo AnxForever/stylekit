@@ -71,5 +71,6 @@ function buildScaffoldInput(submission: SubmissionRecord): StyleScaffoldInput {
     cardCode,
     inputCode,
     previewModule,
+    scenarios: fd.scenarios as StyleScaffoldInput["scenarios"],
   };
 }

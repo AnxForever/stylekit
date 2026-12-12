@@ -1,5 +1,9 @@
 import { MCP_NPX_ARGS } from "@/lib/ai-access";
 import { stylesMeta } from "@/lib/styles/meta";
+import corePackage from "@/packages/core/package.json";
+import cliPackage from "@/packages/cli/package.json";
+import mcpPackage from "@/packages/mcp/package.json";
+import skillRelease from "@/agent-skills/stylekit/scripts/release-manifest.json";
 
 export type DeveloperToolkitState =
   | "repository-preview"
@@ -63,7 +67,7 @@ export const developerToolkitManifest = Object.freeze({
       id: "core",
       state: "public-beta",
       publicVersion: "1.0.0-beta.8",
-      repositoryVersion: "1.0.0-beta.8",
+      repositoryVersion: corePackage.version,
       command: "pnpm add stylekit-core@beta",
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/core#readme",
@@ -74,7 +78,7 @@ export const developerToolkitManifest = Object.freeze({
       id: "cli",
       state: "public-beta",
       publicVersion: "0.4.0",
-      repositoryVersion: "0.4.0",
+      repositoryVersion: cliPackage.version,
       command: 'npx -y stylekit-cli@latest prompt "kanban, drag to reorder"',
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/cli#readme",
@@ -85,7 +89,7 @@ export const developerToolkitManifest = Object.freeze({
       id: "mcp",
       state: "public-beta",
       publicVersion: "0.7.0",
-      repositoryVersion: "0.7.0",
+      repositoryVersion: mcpPackage.version,
       command: `npx ${MCP_NPX_ARGS.join(" ")}`,
       docsUrl:
         "https://github.com/AnxForever/stylekit/tree/main/packages/mcp#readme",
@@ -104,8 +108,8 @@ export const developerToolkitManifest = Object.freeze({
       id: "agent-skill",
       state: "public-beta",
       publicVersion: "0.8.0",
-      repositoryVersion: "0.10.0",
-      command: "npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit",
+      repositoryVersion: skillRelease.version,
+      command: `npx skills@latest add https://github.com/${skillRelease.repository}/tree/${skillRelease.branch}/agent-skills/stylekit`,
       docsUrl: "https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit",
       verifiedAt: "2026-10-07",
       evidence: "The standalone release is 0.8.0. The monorepo Skill supports scoped design prompts and nested MCP style briefs.",

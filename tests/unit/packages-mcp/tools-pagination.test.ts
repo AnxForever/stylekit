@@ -31,7 +31,10 @@ const mocks = vi.hoisted(() => ({
   SITE_URL: "https://www.stylekit.top",
 }));
 
-vi.mock("../../../packages/mcp/src/data.js", () => mocks);
+vi.mock("../../../packages/mcp/src/data.js", async () => ({
+  ...mocks,
+  ...await vi.importActual<Record<string, unknown>>("@/lib/prompts/design"),
+}));
 
 import { registerStyleKitTools } from "../../../packages/mcp/src/tools";
 

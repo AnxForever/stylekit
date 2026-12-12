@@ -961,26 +961,23 @@ export function StylesContent({ allStyles }: StylesContentProps) {
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
               {locale === "zh"
-                ? "网页与 UI 设计风格由配色、排版、布局和组件处理共同决定。先按产品场景筛选，再查看实际预览、色板、字体和实现规则；确定方向后，可以用提示词或模板继续构建页面。"
-                : "Start with a product scenario, then open a style to compare its palette, typography, component recipes, and AI implementation rules. Move from a visual direction to prompts or a runnable template when you are ready to build."}
+                ? "先看用户要完成的任务。需要对照数据时，优先比较列对齐和数字层级；展示作品时，先看图片比例和留白。选好方向后，下载 design.md，把配色、排版和组件规则交给 AI。"
+                : "Start with the task. For a dashboard, compare column alignment and number hierarchy. For a portfolio, compare image proportions and whitespace. Download design.md to give your agent the chosen palette, type and component rules."}
             </p>
-            {locale === "zh" && (
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-                按场景起步：
-                <LocalizedLink href="/styles/corporate-clean" className="text-foreground underline underline-offset-4 hover:no-underline">
-                  企业简洁风
-                </LocalizedLink>
-                适合需要清晰层级的产品页面；
-                <LocalizedLink href="/styles/editorial" className="text-foreground underline underline-offset-4 hover:no-underline">
-                  Editorial
-                </LocalizedLink>
-                侧重内容排版；
-                <LocalizedLink href="/styles/neo-brutalist" className="text-foreground underline underline-offset-4 hover:no-underline">
-                  新野兽派
-                </LocalizedLink>
-                适合需要鲜明视觉个性的展示页。
-              </p>
-            )}
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              <LocalizedLink href="/styles/swiss-style" className="text-foreground underline underline-offset-4 hover:no-underline">
+                {locale === "zh" ? "瑞士国际主义风格" : "Swiss International Style"}
+              </LocalizedLink>
+              {locale === "zh" ? "用网格组织密集信息；" : " uses grids to organize dense information. "}
+              <LocalizedLink href="/styles/editorial" className="text-foreground underline underline-offset-4 hover:no-underline">
+                {locale === "zh" ? "编辑杂志风" : "Editorial design"}
+              </LocalizedLink>
+              {locale === "zh" ? "用字号和留白引导阅读；" : " guides reading with type and space. "}
+              <LocalizedLink href="/styles/glassmorphism" className="text-foreground underline underline-offset-4 hover:no-underline">
+                {locale === "zh" ? "玻璃拟态" : "Glassmorphism"}
+              </LocalizedLink>
+              {locale === "zh" ? "用半透明面板区分前后层次，选用时要检查背景变化后的文字对比度。" : " separates layers with translucent panels. Check text contrast against changing backgrounds."}
+            </p>
           </div>
           <nav aria-label={locale === "zh" ? "设计资源导航" : "Design resource navigation"} className="grid gap-2 text-sm">
             <LocalizedLink href="/collections" className="border border-border px-4 py-3 transition-colors hover:border-foreground">

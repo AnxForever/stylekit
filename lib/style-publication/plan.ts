@@ -1,6 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
+import { isStyleScenarioList } from "@/lib/styles/scenarios";
 import {
   generateStyleScaffoldFiles,
   slugToExportName,
@@ -15,6 +16,7 @@ export const STYLE_PUBLICATION_REGISTRIES = {
   recipes: "lib/recipes/registry.ts",
   previewRegistry: "lib/style-preview/registry.ts",
   previewDelivery: "lib/style-preview/delivery.ts",
+  scenarios: "lib/styles/scenarios.ts",
 } as const;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -33,8 +35,7 @@ export async function createStylePublicationPlan(
   const normalizedInput = normalizeInput(input);
   validateInput(normalizedInput);
 
-  const generatedWrites = generateStyleScaffoldFiles(normalizedInput)
-    .filter((file) => file.name !== "scaffold/REGISTER.md")
+  const generatedWrites = generateStyleScaffoldFiles(normalizedInput, { includeGuide: false })
     .map<PublicationWrite>((file) => ({
       relativePath: file.name,
       content: file.content,
@@ -81,6 +82,16 @@ export async function createStylePublicationPlan(
       registryContents,
       (content) => patchPreviewDeliveryRegistry(content, normalizedInput.slug),
     ),
+    createRegistryWrite(
+      STYLE_PUBLICATION_REGISTRIES.scenarios,
+      registryContents,
+      (content) => insertRegistryEntry(
+        content,
+        "SCENARIO_ASSIGNMENTS",
+        { key: normalizedInput.slug, value: JSON.stringify(normalizedInput.scenarios) },
+        STYLE_PUBLICATION_REGISTRIES.scenarios,
+      ),
+    ),
   ];
 
   assertRegistryProjectionIsConsistent(
@@ -124,6 +135,10 @@ function validateInput(input: StyleScaffoldInput): void {
     if (!HEX_COLOR_RE.test(color)) {
       throw new Error(`Invalid ${label} color: ${color}`);
     }
+  }
+
+  if (!isStyleScenarioList(input.scenarios)) {
+    throw new Error(`Choose 1–3 distinct catalog scenarios for ${input.slug}, best fit first.`);
   }
 
   const previewModule = input.previewModule ?? "";
@@ -186,6 +201,7 @@ function assertRegistryProjectionIsConsistent(
         content.includes(`from "./${slug}"`) && content.includes(`\n  ${exportName},`),
     ],
     [STYLE_PUBLICATION_REGISTRIES.meta, (content) => content.includes(`slug: "${slug}"`)],
+    [STYLE_PUBLICATION_REGISTRIES.scenarios, (content) => content.includes(`"${slug}": [`)],
     [
       STYLE_PUBLICATION_REGISTRIES.tokens,
       (content) => content.includes(`"${slug}": ${exportName}Tokens`),
@@ -338,11 +354,20 @@ function insertImportBeforeRegistry(
 function insertRegistryEntry(
   content: string,
   variableName: string,
-  kind: "array" | "object",
-  entry: string,
+  item: string | { key: string; value: string },
   label: string,
 ): string {
+  const kind = typeof item === "string" ? "array" : "object";
   const { collection } = findRegistryCollection(content, variableName, kind, label);
+  // Catch duplicate keys before evaluation, including unquoted property names.
+  if (typeof item !== "string" && ts.isObjectLiteralExpression(collection)) {
+    for (const { name } of collection.properties) {
+      if (name && (ts.isIdentifier(name) || ts.isStringLiteral(name)) && name.text === item.key) {
+        throw new Error(`${label}: style already registered: ${item.key}`);
+      }
+    }
+  }
+  const entry = typeof item === "string" ? item : `  "${item.key}": ${item.value},`;
   const index = collection.getEnd() - 1;
   const prefix = content.slice(0, index);
   const separator = prefix.endsWith("\n") ? "" : "\n";
@@ -378,7 +403,6 @@ function patchStylesRegistry(content: string, slug: string, exportName: string):
   return insertRegistryEntry(
     withImport,
     "rawStyles",
-    "array",
     `  ${exportName},`,
     label,
   );
@@ -406,7 +430,7 @@ function patchMetaRegistry(content: string, input: StyleScaffoldInput): string {
     `    keywords: ${JSON.stringify(input.keywords)},`,
     "  },",
   ].join("\n");
-  return insertRegistryEntry(content, "stylesMeta", "array", entry.trimStart(), label);
+  return insertRegistryEntry(content, "stylesMeta", entry.trimStart(), label);
 }
 
 function patchTokensRegistry(
@@ -427,8 +451,7 @@ function patchTokensRegistry(
   return insertRegistryEntry(
     withImport,
     "styleTokensRegistry",
-    "object",
-    `  "${slug}": ${tokensExportName},`,
+    { key: slug, value: tokensExportName },
     label,
   );
 }
@@ -451,8 +474,7 @@ function patchRecipesRegistry(
   return insertRegistryEntry(
     withImport,
     "recipeRegistry",
-    "object",
-    `  "${slug}": ${recipesExportName},`,
+    { key: slug, value: recipesExportName },
     label,
   );
 }
@@ -475,8 +497,7 @@ function patchPreviewEagerRegistry(
   return insertRegistryEntry(
     withImport,
     "styleComponents",
-    "object",
-    `  "${slug}": ${previewExportName},`,
+    { key: slug, value: previewExportName },
     label,
   );
 }
@@ -489,14 +510,12 @@ function patchPreviewDeliveryRegistry(content: string, slug: string): string {
   const withLoader = insertRegistryEntry(
     content,
     "stylePreviewLoaders",
-    "object",
-    `  "${slug}": () => import("./styles/${slug}").then((module) => module.default),`,
+    { key: slug, value: `() => import("./styles/${slug}").then((module) => module.default)` },
     label,
   );
   return insertRegistryEntry(
     withLoader,
     "stylePreviewSlugs",
-    "array",
     `  "${slug}",`,
     label,
   );

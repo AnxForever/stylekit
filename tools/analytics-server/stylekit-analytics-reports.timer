@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh StyleKit dashboard windows every ten minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

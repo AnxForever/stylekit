@@ -3,11 +3,12 @@
 ## Overview
 
 Complete checklist for adding a new design style to StyleKit.
-**All items are REQUIRED** - do not skip any step.
+Use the checks below to review a complete style. Choose showcase content to match its task.
 
 ## Pre-Flight
 
 - [ ] Define style slug (kebab-case, e.g., `warm-dashboard`)
+- [ ] Choose a real user task and set `scenarios` to 1–3 distinct IDs from `STYLE_SCENARIOS`, best fit first.
 - [ ] Prepare 3-5 primary colors with hex codes
 - [ ] Identify 5-10 characteristic visual traits
 - [ ] Determine styleType: `visual` | `layout`
@@ -160,6 +161,11 @@ publication never invents a generic preview.
 - [ ] `lib/style-preview/delivery.ts`
   - Add the lazy loader and `{slug}` to `stylePreviewSlugs`
 
+### 2.7 Scenario assignment
+
+- [ ] Verify the published `lib/styles/scenarios.ts` entry preserves the order you chose.
+- [ ] Check the gallery filters and both adjacent showcases. Navigation follows the metadata order automatically.
+
 ## Phase 3: Showcase Pages (CREATE)
 
 ### 3.1 Showcase Directory
@@ -193,28 +199,10 @@ publication never invents a generic preview.
 
 ### 3.3 Showcase Content
 
-- [ ] `app/styles/{slug}/showcase/_content.tsx`
-  - `"use client"` directive at top
-  - **400-600 lines minimum**
-  - **12+ distinct sections**
-  - **2+ useState hooks** for interactivity (tabs, dropdowns, pagination, etc.)
-  - Required sections:
-    1. Navigation header
-    2. Hero section with title
-    3. Color palette display
-    4. Typography showcase
-    5. Buttons (4+ variants)
-    6. Cards (3+ variations)
-    7. Form elements (input, textarea, select)
-    8. Tabs or navigation component
-    9. Badges/tags
-    10. Progress bars or indicators
-    11. Alerts (info, success, warning, error)
-    12. Table with data
-    13. Blockquote/testimonial
-    14. Dividers/decorators
-    15. Rules summary (do/don't)
-    16. Footer
+- [ ] In `app/styles/{slug}/showcase/_content.tsx`, demonstrate the chosen task with realistic content. For example, open a series in a photography portfolio, filter orders in a dashboard, or compare sizes on a product page.
+- [ ] Make the style recognizable through typography, composition, imagery and spacing. Compare it to the closest existing style without relying on the name.
+- [ ] Demonstrate only the components the task needs. Keep the required component recipes in phase 1.3 available independently.
+- [ ] Verify the main action and its feedback with a keyboard and a pointer. Respect reduced motion; use client components only where interaction requires them.
 
 ## Phase 4: Visual Assets (CREATE)
 
@@ -223,18 +211,7 @@ publication never invents a generic preview.
 - [ ] `public/styles/{slug}.svg`
   - Dimensions: `1200x630` viewBox
   - **MUST show miniaturized UI components** (NOT just style name)
-  - Four-corner layout with variety of components:
-    - Top-left: Card with heading + text
-    - Top-right: Another card or component
-    - Bottom-left: Buttons or badges
-    - Bottom-right: Form element or card
-  - Central title area with style name
-  - Style-specific effects:
-    - Shadows (drop-shadow, soft, hard)
-    - Gradients
-    - Patterns (grids, dots, textures)
-    - Borders (thick, thin, dashed)
-    - Decorative elements
+  - Show a miniature of the actual scenario. Use the approved preview composition and keep text legible at card size.
 
 **Reference examples:**
 
@@ -263,7 +240,7 @@ publication never invents a generic preview.
 - [ ] Run `pnpm run dev`
 - [ ] Visit `/styles` - verify style appears in gallery with correct cover
 - [ ] Visit `/styles/{slug}` - verify docs page loads
-- [ ] Visit `/styles/{slug}/showcase` - verify showcase renders with all sections
+- [ ] Visit `/styles/{slug}/showcase` and complete the main task in both locales.
 - [ ] Test responsive behavior (mobile/tablet/desktop)
 
 ## File Summary
@@ -281,13 +258,14 @@ publication never invents a generic preview.
 | 2.4 | MODIFY | `lib/recipes/registry.ts` |
 | 2.5 | CREATE | `lib/style-preview/styles/{slug}.tsx` |
 | 2.6 | MODIFY | `lib/style-preview/registry.ts` |
-| 2.7 | MODIFY | `lib/style-preview/delivery.ts` |
+| 2.6 | MODIFY | `lib/style-preview/delivery.ts` |
+| 2.7 | MODIFY | `lib/styles/scenarios.ts` |
 | 3.1 | CREATE | `app/styles/{slug}/showcase/` (directory) |
 | 3.2 | CREATE | `app/styles/{slug}/showcase/page.tsx` |
 | 3.3 | CREATE | `app/styles/{slug}/showcase/_content.tsx` |
 | 4.1 | CREATE | `public/styles/{slug}.svg` |
 
-**Total: 8 new files + 7 modified files per style**
+The publisher creates the scaffold and updates its registries together. Author and register the bilingual DesignSpec separately.
 
 ## Common Mistakes to Avoid
 
@@ -295,28 +273,5 @@ publication never invents a generic preview.
 2. **Cover SVG shows only text** - MUST show UI components
 3. **Missing coverPreview in the preview module** - Required for gallery preview
 4. **Mismatched slugs** - Use exact same slug everywhere
-5. **Missing imports** - Remember to add to index.ts files
-6. **Non-interactive showcase** - Add useState hooks for tabs, dropdowns, etc.
-
-## Quick Copy Template
-
-```bash
-# Create directories
-mkdir -p app/styles/{slug}/showcase
-
-# Files to create
-touch lib/styles/{slug}.ts
-touch lib/styles/{slug}-tokens.ts
-touch lib/recipes/{slug}.ts
-touch app/styles/{slug}/showcase/page.tsx
-touch app/styles/{slug}/showcase/_content.tsx
-touch public/styles/{slug}.svg
-
-# Files to modify
-# - lib/styles/registry.ts
-# - lib/styles/meta-registry.ts
-# - lib/styles/tokens-registry-data.ts
-# - lib/recipes/registry.ts
-# - lib/style-preview/registry.ts
-# - lib/style-preview/delivery.ts
-```
+5. **Missing or generic scenarios** - Choose actual uses of the style rather than matching keywords.
+6. **Decorative controls** - Make actions work or remove controls unrelated to the task.

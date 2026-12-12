@@ -36,9 +36,11 @@ try {
   assert.equal(productionSchema.split(databaseGuard).length, 2);
   await assert.rejects(db.exec(productionSchema), /Bootstrap requires the dedicated stylekit_analytics database/);
   await db.exec("rollback;");
-  // PGlite fixes its current database name to postgres. Only this executable
-  // fixture adjusts the guard; the production generator has no override.
-  const schema = productionSchema.replace(databaseGuard, "current_database() <> 'postgres'");
+  // PGlite uses template1 or postgres depending on the bundled PostgreSQL.
+  // Only this isolated fixture adapts the guard; production has no override.
+  const name = (await db.query("select quote_literal(current_database()) as name")).rows[0].name;
+  const fixtureGuard = `current_database() <> ${name}`;
+  const schema = productionSchema.replace(databaseGuard, fixtureGuard);
   checks.push("production bootstrap rejects any database other than stylekit_analytics before mutation");
   assert.ok(!schema.includes("to service_role"));
   assert.ok(!schema.includes("from public, anon"));
@@ -91,6 +93,27 @@ try {
   checks.push("unrelated roles cannot call reports or health");
 
   await db.exec("reset role;");
+  const upgrade = await loadSchema(undefined, { reportsOnly: true });
+  await db.exec(upgrade.replace(databaseGuard, fixtureGuard));
+  await db.exec("refresh materialized view concurrently private.style_insight_windows");
+  const cached = async (days) => (await db.query(
+    "select public.admin_analytics_style_insights(now() - $1::int * interval '24 hours', now()) as data", [days],
+  )).rows[0].data;
+  await db.exec("set role stylekit_analytics_runtime");
+  await assert.rejects(db.query("select * from private.style_insight_windows"), /permission denied/);
+  await insert("page_view", { at: new Date(now.getTime() - 1500).toISOString() });
+  for (const days of [7, 30, 90]) {
+    const snapshot = await cached(days);
+    assert.equal(snapshot.traffic.pageViews, 1);
+    assert.equal(Date.parse(snapshot.range.end), Date.parse(snapshot.generatedAt));
+    assert.equal(Date.parse(snapshot.range.end) - Date.parse(snapshot.range.start), days * 86400000);
+  }
+  assert.equal((await cached(1)).traffic.pageViews, 2);
+  await db.exec("reset role; refresh materialized view concurrently private.style_insight_windows");
+  const refreshed = await cached(30);
+  assert.equal(refreshed.traffic.pageViews, 2);
+  assert.equal(refreshed.traffic.visitors, 1);
+  checks.push("rolling windows retain real cutoffs, refresh atomically and deduplicate returning visitors");
   const retained = randomUUID();
   const expired = randomUUID();
   await insert("page_view", { eventId: retained, at: new Date(now.getTime() - 89 * 86_400_000).toISOString() });

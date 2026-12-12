@@ -16,6 +16,11 @@ export function getAllStylesMeta(): StyleMeta[] {
   return stylesMeta;
 }
 
+/** Pass only the gallery order and labels from the server layout to the pager. */
+export function getShowcaseSequence() {
+  return stylesMeta.map(({ slug, nameEn }) => [slug, nameEn] as const);
+}
+
 export function getStyleMetaBySlug(slug: string): StyleMeta | undefined {
   return stylesMeta.find((style) => style.slug === slug);
 }

@@ -23,8 +23,17 @@ export const STYLE_SEO_OVERRIDES: Record<string, StyleSeoOverride> = {
     descriptionZh:
       "Stripe 品牌配色（主色 #635bff、深海军蓝 #0a2540）整理为可直接使用的设计 tokens、组件配方和 AI 提示词，稳定复刻 Stripe 式金融科技界面。",
   },
-  // zh queries use "瑞士国际主义(风格)" — align the zh title wording.
+  // Search Console, 28 days ending 2026-12-10: surface the practical examples
+  // behind the glassmorphism and Swiss style landing pages.
+  glassmorphism: {
+    titleEn: "Glassmorphism UI: Frosted Glass CSS, Cards & AI Prompts",
+    descriptionEn: "Build a glassmorphism card with backdrop blur, a translucent fill and a light top edge. Preview the result and copy Tailwind examples and AI prompts.",
+    titleZh: "玻璃拟态 UI：毛玻璃 CSS 效果、卡片示例与 AI 提示词",
+    descriptionZh: "用背景模糊、半透明底色与顶部高光实现毛玻璃卡片。查看实际界面、Tailwind 示例和可复制的 AI 提示词。",
+  },
   "swiss-style": {
+    titleEn: "Swiss International Style: Grid Layouts & Typography for UI",
+    descriptionEn: "Explore Swiss graphic design on the web. See how grids, sans-serif type and asymmetric spacing organize a page, with UI examples and prompts.",
     titleZh: "瑞士国际主义风格 (Swiss International Style) — 网格排版与 AI 提示词",
     descriptionZh:
       "瑞士国际主义（国际主义平面设计风格）：严格网格、无衬线字体、客观排版。包含设计 tokens、组件配方和 AI 提示词指南。",

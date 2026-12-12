@@ -27,7 +27,8 @@ separate files let authors change one style without editing the entire catalog.
 
 The curated style's `DesignSpec` is the source for the complete `design.md`.
 The style detail page renders it on the server and uses that same string for
-preview, clipboard and download. The AI setup dialog reuses the page's string.
+preview, clipboard and download. The AI setup dialog copies a short instruction
+with the canonical URL for the selected style and locale, not the document body.
 The MCP-facing brief adds the shared server document with its independent hash.
 
 ```mermaid
