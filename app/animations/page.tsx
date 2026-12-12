@@ -10,7 +10,7 @@ import { applyRequestMetadata } from "@/lib/i18n/metadata";
 export const dynamic = "force-static";
 
 export const animationsMetadata: Metadata = {
-  title: "Animations and UI Interactions | StyleKit",
+  title: "CSS Animations & UI Interactions with Live Examples",
   description: "Try UI interactions, tune loading indicators and copy CSS or React examples for web projects.",
 };
 

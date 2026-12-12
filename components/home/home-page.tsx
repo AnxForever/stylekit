@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     absolute: `StyleKit — UI Design Prompts & ${CURATED_STYLE_COUNT} Visual Styles`,
   },
   description:
-    `Browse ${CURATED_STYLE_COUNT} visual styles with design tokens, component recipes, and AI prompts. Export to Tailwind, shadcn, Figma, and AI coding tools.`,
+    `Browse ${CURATED_STYLE_COUNT} web design styles with live examples, Tailwind tokens and UI prompts. Connect StyleKit via MCP to combine layouts, animations and interactions.`,
   keywords: [
     "UI design prompts",
     "web design prompts",

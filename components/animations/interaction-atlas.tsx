@@ -9,10 +9,13 @@ import { useClipboard } from "@/lib/hooks/use-clipboard";
 import type { interactionGroups } from "@/lib/animations/interaction-atlas";
 import { InteractionDemo } from "./interaction-demos";
 
-export function InteractionAtlas({ groups }: { groups: typeof interactionGroups }) {
+export function SelectedInteraction({ groups }: { groups: typeof interactionGroups }) {
+  return <InteractionAtlas groups={groups} current={useSearchParams().get("pattern")} />;
+}
+
+export function InteractionAtlas({ groups, current }: { groups: typeof interactionGroups; current: string | null }) {
   const { locale } = useI18n();
   const zh = locale === "zh";
-  const current = useSearchParams().get("pattern");
   const group = groups.find((g) => g.items.some(({ id }) => id === current)) ?? groups[0];
   const item = group.items.find(({ id }) => id === current) ?? group.items[0];
   const { name, hint, prompt } = item[locale];
@@ -31,7 +34,11 @@ export function InteractionAtlas({ groups }: { groups: typeof interactionGroups 
         <ArrowLeft size={15} />{zh ? "动画集合" : "Animations"}
       </LocalizedLink>
       <h1 className="mt-2 text-4xl tracking-tight sm:text-5xl">{zh ? "交互图鉴" : "Interaction atlas"}</h1>
-      <p className="mt-3 leading-7 text-foreground/70">{zh ? "试用效果，找到它的名字，把实现要求复制给 Agent。" : "Try the behavior, learn its name and give your agent the implementation details."}</p>
+      <p className="mt-3 leading-7 text-foreground/70">
+        {zh
+          ? "试用拖拽排序、图片对比滑块等交互，复制包含触发条件、反馈和减少动态效果方案的 AI 提示词。"
+          : "Try drag-to-reorder, image comparison and other UI patterns. Copy a prompt that specifies triggers, feedback and reduced motion."}
+      </p>
       <div role="group" aria-label={zh ? "交互类别" : "Interaction category"} className="mt-7 flex flex-wrap gap-x-5 border-b border-border sm:gap-x-7">
         {groups.map((g) => (
           <button key={g.en} type="button" aria-pressed={group === g} onClick={() => select(g.items[0].id)}

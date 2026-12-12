@@ -68,6 +68,8 @@ The repository also contains published public-beta [CLI](https://www.npmjs.com/p
 
 ## Layout, animation and interaction prompts
 
+[Animation vocabulary](https://www.stylekit.top/en/animations/vocabulary) · [动效术语词典](https://www.stylekit.top/zh/animations/vocabulary) · [中文交互图鉴](https://www.stylekit.top/zh/animations/interactions) · [中文 MCP 接入指南](https://www.stylekit.top/zh/developers)
+
 [Interaction atlas](https://www.stylekit.top/en/animations/interactions): try 24 interactions and copy implementation instructions. Use the named pattern in a design prompt. Ask for animation code only if the result has an assetKind.
 
 Call `stylekit_design_prompt` with `{"query":"kanban, staggered cards, drag to reorder"}`. For a short index instead, use `{"browse":true,"focus":"animation","query":"scroll"}`. Use `stylekit_get_style` for named styles and `stylekit_get_asset` with kind and id for assets. Only methods with an assetKind have a linked asset.
