@@ -20,7 +20,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
 
       - name: Verify release tag and registry version
         run: |
@@ -57,10 +56,9 @@ jobs:
       # --ignore-scripts: core+mcp are already built above; skip prepublishOnly
       # (pnpm run clean && build), whose nested pnpm run would re-trigger the
       # deps-status ignored-builds trap in CI.
-      - name: Publish to npm
-        run: pnpm publish "$RUNNER_TEMP/stylekit-mcp.tgz" --provenance --access public --no-git-checks --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # npm trusts this workflow filename via GitHub OIDC. Keep it in sync with the package settings.
+      - name: Publish to npm via OIDC
+        run: pnpm publish "$RUNNER_TEMP/stylekit-mcp.tgz" --provenance --access public --no-git-checks --ignore-scripts --registry=https://registry.npmjs.org
 
   publish-registry:
     name: Publish to MCP Registry
