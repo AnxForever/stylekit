@@ -124,6 +124,9 @@ const SCENARIO_ASSIGNMENTS: Record<string, StyleScenario[]> = {
   "generative-art": ["creative", "portfolio"],
   "quantized-line-field": ["creative", "portfolio", "marketing"],
   "diffraction-foil": ["creative", "marketing", "portfolio"],
+  "cyanotype-atlas": ["editorial", "portfolio", "creative"],
+  "transit-wayfinding": ["dashboard", "docs"],
+  "record-sleeve": ["creative", "ecommerce", "portfolio"],
   "glitch-art": ["creative", "portfolio"],
   "neo-brutalist-playful": ["creative", "marketing", "portfolio"],
 
