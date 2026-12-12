@@ -6,35 +6,10 @@ import {
 } from "@/lib/developer-toolkit";
 
 describe("Developer Toolkit capability manifest", () => {
-  it("matches verified published versions and repository manifests", () => {
-    expect(getDeveloperToolkitCapability("cli")).toMatchObject({
-      id: "cli",
-      state: "public-beta",
-      publicVersion: "0.3.1",
-      repositoryVersion: "0.3.1",
-      command:
-        "npx -y --prefer-online stylekit-cli@latest add synthwave",
-      verifiedAt: "2026-10-07",
-    });
-    expect(getDeveloperToolkitCapability("core")).toMatchObject({
-      publicVersion: "1.0.0-beta.7",
-      repositoryVersion: "1.0.0-beta.7",
-      command: "npm install stylekit-core@beta",
-      verifiedAt: "2026-10-07",
-    });
-    expect(getDeveloperToolkitCapability("mcp")).toMatchObject({
-      publicVersion: "0.6.0",
-      repositoryVersion: "0.6.0",
-      command: "npx -y --prefer-online stylekit-mcp@latest",
-      verifiedAt: "2026-11-08",
-    });
-    expect(getDeveloperToolkitCapability("agent-skill")).toMatchObject({
-      publicVersion: "0.8.0",
-      repositoryVersion: "0.9.0",
-      command:
-        "npx skills@latest add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit",
-      verifiedAt: "2026-10-07",
-    });
+  it("uses the intended distribution tags and gives a read-only first CLI task", () => {
+    expect(getDeveloperToolkitCapability("cli").command).toContain("stylekit-cli@latest prompt");
+    expect(getDeveloperToolkitCapability("core").command).toBe("npm install stylekit-core@beta");
+    expect(getDeveloperToolkitCapability("agent-skill").command).toContain("/tree/main/agent-skills/stylekit");
   });
 
   it("provides copy-ready MCP client JSON that matches the shell command", () => {

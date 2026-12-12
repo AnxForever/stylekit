@@ -34,6 +34,21 @@ check(
   `--version -> ${packageVersion}`,
 );
 
+r = run(["prompt", "masonry", "staggered", "hover", "--focus", "animation", "--json"]);
+const motion = JSON.parse(r.stdout);
+check(r.code === 0 && motion.methods.length === 1 && motion.methods[0].id === "stagger-children" &&
+  motion.prompt.includes("75ms"), "prompt accepts unquoted words and respects focus");
+r = run(["prompt", "split-screen", "--locale", "zh"]);
+check(r.code === 0 && r.stdout.startsWith("布局：") && r.stdout.includes("768px"), "prompt emits just the requested language as plain text");
+r = run(["prompt", "--browse", "--focus", "animation", "scroll", "--limit", "2", "--json"]);
+const options = JSON.parse(r.stdout);
+check(r.code === 0 && options.nextOffset === 2 && options.methods.every((m) => m.kind === "animation" && m.name),
+  "prompt discovery pages through animation names without emitting full prompts");
+r = run(["prompt", "--browse", "--limit", "21", "--json"]);
+check(r.code === 1 && JSON.parse(r.stderr).code === "INVALID_LIMIT", "method browsing enforces a small page budget");
+r = run(["prompt", "unknown-pattern", "--json"]);
+check(r.code === 1 && !r.stdout && JSON.parse(r.stderr).code === "NO_MATCH", "unmatched prompts do not generate a made-up default");
+
 r = run(["list", "--category", "retro", "--limit", "3"]);
 const listRows = r.stdout.split("\n").filter((l) => l.startsWith("  "));
 check(r.code === 0 && listRows.length === 3, "list --category --limit honors both");

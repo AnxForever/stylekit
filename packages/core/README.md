@@ -20,6 +20,20 @@ instead of the moving `beta` tag.
 
 ## Modules
 
+### Scoped UI prompts
+
+From this build, `buildDesignPrompt` in `stylekit-core/prompt` matches English or
+Chinese patterns locally, at most one per dimension. It returns `{ error }` for
+an unmatched request, not an unrelated style brief.
+
+```ts
+import { buildDesignPrompt } from 'stylekit-core/prompt'
+const result = buildDesignPrompt({ query: 'split screen, scroll reveal, magnetic hover' })
+if ('prompt' in result) console.log(result.prompt)
+const page = buildDesignPrompt({ query: 'scroll', browse: true, focus: 'animation', limit: 5 })
+if ('methods' in page) console.log(page.methods, page.nextOffset)
+```
+
 ### Styles
 
 Design style definitions, metadata, and token system.

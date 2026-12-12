@@ -4,8 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { artifactContents } from "../lib/package-artifact.mjs";
-import { execFileSync } from "node:child_process";
+import { artifactContents, runPnpm } from "../lib/package-artifact.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PACKAGES = ["core", "mcp", "cli"];
@@ -40,7 +39,7 @@ for (const pkg of PACKAGES) {
     const artifact = await fetch(published.dist.tarball, { signal: AbortSignal.timeout(30_000) });
     if (!artifact.ok) throw new Error(`Tarball HTTP ${artifact.status}`);
     writeFileSync(remoteTar, Buffer.from(await artifact.arrayBuffer()));
-    execFileSync("pnpm", ["pack", "--out", localTar], { cwd, stdio: "pipe", timeout: 60_000 });
+    runPnpm(["pack", "--out", localTar], cwd);
     const local = artifactContents(localTar);
     const remote = artifactContents(remoteTar);
     const changed = [...new Set([...local.keys(), ...remote.keys()])].filter((entry) => local.get(entry) !== remote.get(entry));

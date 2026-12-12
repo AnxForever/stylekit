@@ -2,12 +2,12 @@
   "branch": "main",
   "files": {
     "SKILL.md": {
-      "sha256": "63087d4acf0fcf9839ae43c8bff88b1566eaefa7ab7bce9141b885cccc914cdc",
-      "size": 5605
+      "sha256": "326e8c8d0d6245727329e98b93ec93285d4564d1c3b5dd904c98d7c9393be98e",
+      "size": 6668
     },
     "references/assets.md": {
-      "sha256": "6ce907c99d270fad80d6f1755f169c1ab24c5de9de0588bbb8a890acdf7641d8",
-      "size": 5568
+      "sha256": "08d7a055a7a0200cec8e04741345109d3ce3b5088e76de256d3f919d5901b4da",
+      "size": 5577
     },
     "references/design-principles.md": {
       "sha256": "b443f746e4faff55218d00fe2d5757a96a7babe40747e5ed40e52eef8c6d72e6",
@@ -22,8 +22,8 @@
       "size": 6608
     },
     "references/spec-workflow.md": {
-      "sha256": "e0c3e930ca56c4342ea02871cddb6695f0998377c16be0ca055719568b06786a",
-      "size": 3483
+      "sha256": "6602a347202fae5b5071e209bcd1da15ce14ae21fe1ceaddf39f622f6098cdb8",
+      "size": 3547
     },
     "references/style-signatures.md": {
       "sha256": "68abe03fef25448f26d1f07fb9e5e049267fc811d4141443da6b97ad07715f24",
@@ -54,12 +54,12 @@
       "size": 7086
     },
     "scripts/generate-release-manifest.py": {
-      "sha256": "e4fd8d1791b41d9697d79ca781aa9d79bb747b1cb890b08d4ca81a010c996c9b",
-      "size": 5443
+      "sha256": "66d50ca211213f8c6f1ae99742ee3893632a823d2fcf49eebf3c44ce82d8ec97",
+      "size": 5444
     },
     "scripts/spec_input.py": {
-      "sha256": "da42bca67a4d6536b22b3963ca9612bfaa11bc974b34c573fee0ba9f9b374b70",
-      "size": 17210
+      "sha256": "b0b63d74d467a71f4c7de7dd099e5599cf72ac867e6286ad8bbfe0a013814174",
+      "size": 17331
     },
     "scripts/update-skill.py": {
       "sha256": "b57acdbedb4696d616e0a300ec767bfeb1a8c13f502269adfab1ebe9d418358b",
@@ -72,5 +72,5 @@
   },
   "repository": "AnxForever/stylekit",
   "schemaVersion": 1,
-  "version": "0.9.0"
+  "version": "0.10.0"
 }

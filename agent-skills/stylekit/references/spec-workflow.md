@@ -12,7 +12,7 @@ To normalize a previously saved API brief or legacy style response:
 python3 "<skill-root>/scripts/fetch-style.py" "<slug>" --spec "<work-dir>/saved-api-response.json" --json > "<work-dir>/spec.json"
 ```
 
-For an available MCP connection, request `stylekit_get_implementation_brief` and save the complete tool result:
+For an available MCP connection, call `stylekit_get_style` with the selected slug and `include: ["brief"]`. Save the complete tool result, including `structuredContent.brief`:
 
 ```bash
 python3 "<skill-root>/scripts/fetch-style.py" "<slug>" --from-file "<work-dir>/mcp-result.json" --json > "<work-dir>/spec.json"

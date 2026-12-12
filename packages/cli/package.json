@@ -1,7 +1,7 @@
 {
   "name": "stylekit-cli",
-  "version": "0.3.1",
-  "description": "Command-line tool for StyleKit — browse curated design styles and pull tokens, recipes, and shadcn install commands from your terminal",
+  "version": "0.4.0",
+  "description": "StyleKit CLI — compose layout, motion and interaction prompts, browse design styles, inspect assets and lint UI code",
   "type": "module",
   "bin": {
     "stylekit": "dist/index.js"

@@ -16,8 +16,8 @@ export async function generateMetadata({
   const localized = locale === "zh"
     ? {
         ...baseMetadata,
-        title: "StyleKit 开发者工具与 shadcn 主题",
-        description: "通过 shadcn registry 安装 StyleKit 主题，并使用公开 Beta CLI、MCP、Core Package 与 Agent Skill。",
+        title: "接入 StyleKit MCP、CLI 与 Agent Skill",
+        description: "把 StyleKit 接入 AI 客户端，在对话里使用网页布局、动画、交互动效和视觉风格。",
         keywords: ["shadcn 主题", "StyleKit 开发者", "React 设计系统", "Tailwind 主题", "设计 tokens"],
       }
     : baseMetadata;

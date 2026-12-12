@@ -7,6 +7,10 @@
  * {@link PromptContext} so callers can bind a style to a concrete project.
  */
 
+// Scoped implementation instructions for an existing UI; no style change required.
+export { buildDesignPrompt, DESIGN_FOCUS } from "@/lib/prompts/design";
+export type { DesignFocus, DesignPrompt, DesignPromptOptions } from "@/lib/prompts/design";
+
 export type {
   /** Style fields the prompt builders read (rules, do/don't lists, keywords). */
   PromptPairInput,

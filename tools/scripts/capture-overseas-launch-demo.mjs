@@ -113,7 +113,7 @@ async function main() {
     await page.waitForTimeout(2400);
 
     await goto(page, "/en/developers");
-    await page.getByRole("heading", { name: "Use StyleKit in your workflow" }).waitFor();
+    await page.getByRole("main").getByRole("heading", { level: 1 }).waitFor();
     await page.waitForTimeout(2600);
   } finally {
     const video = page.video();

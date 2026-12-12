@@ -10,7 +10,6 @@ type Exception = { slug: string; component: Component; rule: Violation["rule"]; 
 // Exact, reviewed conflicts where the current extractor cannot distinguish a
 // decorative descendant or one explicit interaction state from a container rule.
 const exceptions: Exception[] = [
-  { slug: "bauhaus", component: "card", rule: "forbidden-class", className: "rounded-full", count: 1, reason: "Overlapping yellow geometric ornament; card container is square." },
   { slug: "cyberpunk-neon", component: "input", rule: "forbidden-class", className: "rounded-full", count: 1, reason: "Tiny pulsing cyan status LED; the input itself uses rounded-lg." },
   { slug: "synthwave", component: "button", rule: "forbidden-class", className: "active:bg-white", count: 1, reason: "Explicit Overvoltage press state deliberately flashes white for one state." },
   { slug: "synthwave", component: "button", rule: "forbidden-class", className: "active:text-black", count: 1, reason: "Black label preserves contrast during the authored Overvoltage flash." },

@@ -9,6 +9,7 @@ export default defineConfig({
   platform: "node",
   noExternal: [/^stylekit-core/],
   esbuildOptions(options) {
+    options.charset = "utf8";
     options.minifyWhitespace = true;
   },
   clean: true,
