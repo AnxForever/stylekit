@@ -1,6 +1,4 @@
-// Data-driven FAQ content for style detail pages. Every answer is built from
-// the style's own registry fields so on-page text and FAQPage schema stay
-// truthful and in sync.
+// The visible FAQ and structured data use the same localized answers.
 
 import type { DesignStyle } from "@/lib/styles/types";
 import type { Locale } from "@/lib/i18n/translations";
@@ -23,15 +21,14 @@ function paletteSummary(style: DesignStyle, locale: Locale): string | null {
 }
 
 function firstSentence(text: string): string {
-  const match = /^[^.!?]+[.!?]/.exec(text.trim());
+  const match = /^.*?(?:[。！？]|[.!?](?=\s|$)|\n)/.exec(text.trim());
   return match ? match[0].trim() : text.trim();
 }
 
-function listAnswer(items: string[], max: number): string {
-  return items
-    .slice(0, max)
-    .map((item) => item.replace(/[.;]\s*$/, ""))
-    .join(". ");
+function listAnswer(items: string[], locale: Locale): string {
+  const stop = locale === "zh" ? "。" : ".";
+  return items.slice(0, 3).map((item) => item.replace(/[.;。；]\s*$/, "") + stop)
+    .join(locale === "zh" ? "" : " ");
 }
 
 export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[] {
@@ -52,6 +49,23 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
         : `${description}${philosophy ? ` Its core principle: ${firstSentence(philosophy)}` : ""}`,
   });
 
+  const isZh = locale === "zh";
+  if (style.slug === "glassmorphism") {
+    faqs.push({
+      question: isZh ? "怎样用 CSS 做毛玻璃卡片，又不模糊文字？" : "How do I make a glassmorphism card in CSS without blurring the text?",
+      answer: isZh
+        ? "给卡片设置 background: rgb(255 255 255 / 8%) 和 backdrop-filter: blur(40px)。半透明底色让背景透出来，模糊只作用于卡片背后。不要用 filter: blur()，它会把文字也模糊掉。背景过亮时，先加深面板底色，再检查对比度。"
+        : "Set background: rgb(255 255 255 / 8%) and backdrop-filter: blur(40px) on the card. The translucent fill lets the blurred scene show through. Avoid filter: blur() on the card itself: it also blurs the text. If a bright image washes out white labels, darken the panel and recheck contrast.",
+    });
+  } else if (style.slug === "swiss-style") {
+    faqs.push({
+      question: isZh ? "瑞士国际主义风格的网格怎么适配手机？" : "How does a Swiss grid layout adapt to a phone?",
+      answer: isZh
+        ? "以活动日程为例：桌面端用 12 列网格，日期占 3 列，演讲标题占 6 列，地点占 3 列。手机上改成单列，按日期、标题、地点排列。让所有条目共用一条左对齐线，用字号和间距保留层级。"
+        : "For an event schedule, divide a 12-column grid into three columns for the date, six for the talk and three for the venue. On a phone, stack those fields in reading order. Keep a shared left edge and separate the title from the details with type size and spacing.",
+    });
+  }
+
   const palette = paletteSummary(style, locale);
   if (palette) {
     faqs.push({
@@ -71,8 +85,7 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
           : `How do I apply ${name} correctly?`,
       answer:
         (locale === "zh" ? "关键做法：" : "Key practices: ") +
-        listAnswer(doList, 3) +
-        ".",
+        listAnswer(doList, locale),
     });
   }
 
@@ -83,19 +96,20 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
           ? `${name}风格最常见的错误是什么？`
           : `What are common mistakes with ${name}?`,
       answer:
-        (locale === "zh" ? "应避免：" : "Avoid: ") + listAnswer(dontList, 3) + ".",
+        (locale === "zh" ? "应避免：" : "Avoid: ") +         listAnswer(dontList, locale),
     });
   }
 
+  const example = style.slug === "glassmorphism"
+    ? (isZh
+        ? "把现有登录表单改成毛玻璃卡片。保留字段、标签和校验逻辑，仅对卡片背后的图片做模糊。为不支持背景模糊的浏览器提供不透明底色，并检查明暗两种背景上的焦点和错误提示。"
+        : "Restyle my sign-in form as a glassmorphism card. Preserve its fields, labels and validation. Blur only the image behind the card. Provide an opaque fallback and test focus and error states over light and dark images.")
+    : undefined;
   faqs.push({
-    question:
-      locale === "zh"
-        ? `如何让 AI 生成${name}风格的界面？`
-        : `How do I prompt AI to generate ${name} UI?`,
-    answer:
-      locale === "zh"
-        ? `复制本页提供的 AI 提示词（含设计 tokens 与组件规则），粘贴到 ChatGPT、Claude、Claude Code 或 Codex。提示词中应包含关键词：${keywords.slice(0, 4).join("、")}。`
-        : `Copy the ready-made AI prompt on this page — it bundles the design tokens and component rules — and paste it into ChatGPT, Claude, Claude Code, or Codex. Effective prompts include the keywords: ${keywords.slice(0, 4).join(", ")}.`,
+    question: isZh ? `如何让 AI 生成${name}风格的界面？` : `How do I prompt AI to generate ${name} UI?`,
+    answer: example ?? (isZh
+      ? `复制本页提示词，写明页面任务、保留的功能和需要验证的状态。可选关键词：${keywords.slice(0, 4).join("、")}。`
+      : `Copy the prompt on this page. Specify the task, the behavior to preserve and the states to test. Suggested keywords: ${keywords.slice(0, 4).join(", ")}.`),
   });
 
   return faqs;

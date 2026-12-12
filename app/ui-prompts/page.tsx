@@ -110,8 +110,8 @@ export default async function UiPromptsPage() {
             </h1>
             <p className="text-lg text-muted max-w-3xl mb-8 leading-relaxed">
               {isZh
-                ? "复制包含布局、配色、响应式行为和交互状态的前端提示词，用于 ChatGPT、Claude、Claude Code 或 Codex。先从下面三个完整示例开始，再按页面类型或视觉风格查找更多提示词。"
-                : "Copy AI UI prompts with explicit layout, color, responsive behavior, and interaction states for websites and dashboards. Start with the complete examples below, then explore prompts by page type or visual style."}
+                ? "选一个接近你产品的界面，复制完整提示词，再替换页面内容。比如做订阅仪表盘，先告诉 AI 用户要判断哪个指标，再说明小屏上的显示顺序和数据为空时的操作。"
+                : "Pick a website or dashboard example and copy its prompt into ChatGPT, Claude or your coding agent. For a dashboard, name the decision the reader needs to make, the first metric to show on mobile and the action to offer when there is no data."}
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-muted">
               <span className="border border-border px-3 py-1">
@@ -135,8 +135,8 @@ export default async function UiPromptsPage() {
             </h2>
             <p className="text-muted mb-8 max-w-3xl leading-relaxed">
               {isZh
-                ? "这些是可按需求修改的提示词示例。复制后补充你的产品内容和已有代码；生成结果需要在项目中检查和测试。每条示例都链接到对应专题，便于继续调整。"
-                : "These are prompt examples to adapt to your project. Add your product content and existing code, then review and test the generated result. Each example links to its source collection for further guidance."}
+                ? "修改已有页面时，附上组件代码，并写清哪些行为不能改变，例如“保留表单校验和提交逻辑，只改布局与视觉样式”。"
+                : "For an existing screen, include the component and name what must stay the same. For example: “Keep form validation and submission unchanged. Change only the layout and styling.”"}
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {UI_PROMPT_EXAMPLES.map((example) => (
