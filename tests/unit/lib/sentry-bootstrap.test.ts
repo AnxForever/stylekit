@@ -21,23 +21,18 @@ async function loadConfig() {
 }
 
 describe("sentry client bootstrap", () => {
-  const originalNodeEnv = process.env.NODE_ENV;
-  const originalDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
-
   beforeEach(() => {
     vi.useFakeTimers();
     initMock.mockReset();
     captureExceptionMock.mockReset();
     captureMessageMock.mockReset();
-    process.env.NODE_ENV = "production";
-    process.env.NEXT_PUBLIC_SENTRY_DSN = "https://example@sentry.test/1";
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "https://example@sentry.test/1");
   });
 
   afterEach(() => {
     vi.useRealTimers();
-    process.env.NODE_ENV = originalNodeEnv;
-    if (originalDsn === undefined) delete process.env.NEXT_PUBLIC_SENTRY_DSN;
-    else process.env.NEXT_PUBLIC_SENTRY_DSN = originalDsn;
+    vi.unstubAllEnvs();
   });
 
   it("initialises after load, not during module evaluation", async () => {
@@ -61,7 +56,7 @@ describe("sentry client bootstrap", () => {
   });
 
   it("does not load the SDK outside production", async () => {
-    process.env.NODE_ENV = "development";
+    vi.stubEnv("NODE_ENV", "development");
     await loadConfig();
 
     window.dispatchEvent(new Event("load"));

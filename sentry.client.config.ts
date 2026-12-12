@@ -59,3 +59,5 @@ if (ENABLED) {
   if (document.readyState === "complete") scheduleBoot();
   else window.addEventListener("load", scheduleBoot, { once: true });
 }
+
+export {};
