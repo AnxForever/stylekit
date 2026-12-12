@@ -39,7 +39,8 @@ async function readUmamiOverview(range: AnalyticsRange): Promise<AnalyticsOvervi
   if (!url) return null;
   try {
     const res = await fetch(url, {
-      next: { revalidate: 300 },
+      // The shared overview cache already coalesces reads. Do not replay a stale Next data-cache entry.
+      cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
