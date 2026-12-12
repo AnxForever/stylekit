@@ -57,16 +57,16 @@ export const neumorphismTokens = createStyleTokens({
     background: {
       primary: "bg-[#e0e5ec]",
       secondary: "bg-[#f0f0f3]",
-      accent: ["bg-[#6d5dfc]", "bg-[#ff6b6b]", "bg-[#4ecdc4]", "bg-[#ffe66d]"],
+      accent: ["bg-[#e6e4fa]", "bg-[#fce8e8]", "bg-[#e1f5f3]", "bg-[#fdf6d6]"],
     },
     text: {
       primary: "text-gray-800",
-      secondary: "text-gray-600",
-      muted: "text-gray-400",
+      secondary: "text-gray-700",
+      muted: "text-gray-600",
     },
     button: {
-      primary: "bg-[#6d5dfc] text-white",
-      secondary: "bg-[#e0e5ec] text-gray-700",
+      primary: "bg-[#4f46e5] text-white",
+      secondary: "bg-[#e0e5ec] text-gray-800",
     },
   },
 

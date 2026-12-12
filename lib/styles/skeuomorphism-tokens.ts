@@ -56,16 +56,16 @@ export const skeuomorphismTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-gradient-to-b from-[#e8dfd1] to-[#d4c4a8]",
-      secondary: "bg-[#8b7355]",
-      accent: ["bg-[#b8a88a]", "bg-[#6b5b45]", "bg-[#c9b896]", "bg-[#a0926e]"],
+      secondary: "bg-[#ede5d8]",
+      accent: ["bg-[#e6decb]", "bg-[#e2d8c5]", "bg-[#ebe4d4]", "bg-[#dfd5c1]"],
     },
     text: {
       primary: "text-[#3a2f22]",
-      secondary: "text-[#6b5b45]",
-      muted: "text-[#8b7355]",
+      secondary: "text-[#574937]",
+      muted: "text-[#62533f]",
     },
     button: {
-      primary: "bg-gradient-to-b from-[#b8a88a] to-[#8b7355] text-white",
+      primary: "bg-[#6b563e] text-white",
       secondary: "bg-gradient-to-b from-[#e8dfd1] to-[#d4c4a8] text-[#3a2f22]",
       danger: "bg-gradient-to-b from-[#c0392b] to-[#962d22] text-white",
     },

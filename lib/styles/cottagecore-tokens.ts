@@ -57,18 +57,18 @@ export const cottagecoreTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#faf6f0]",
-      secondary: "bg-[#f5d75f]/10",
-      accent: ["bg-[#5a8f5a]", "bg-[#f5d75f]", "bg-[#8b7355]", "bg-[#d4a0a0]"],
+      secondary: "bg-[#f3eadc]",
+      accent: ["bg-[#e8efe2]", "bg-[#f6e7b2]", "bg-[#eadfd0]", "bg-[#f2dada]"],
     },
     text: {
-      primary: "text-[#8b7355]",
-      secondary: "text-[#5a8f5a]",
-      muted: "text-[#8b7355]/60",
+      primary: "text-[#4f3d28]",
+      secondary: "text-[#3a633a]",
+      muted: "text-[#6b5842]",
     },
     button: {
-      primary: "bg-[#5a8f5a] text-white",
-      secondary: "bg-[#f5d75f]/20 text-[#8b7355] border border-[#8b7355]/40",
-      danger: "bg-[#d4a0a0] text-white",
+      primary: "bg-[#3d6b3d] text-white",
+      secondary: "bg-[#f6e7b2] text-[#4f3d28] border border-[#6b5842]/40",
+      danger: "bg-[#9e3f3f] text-white",
     },
   },
 

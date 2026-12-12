@@ -268,7 +268,7 @@ check(
 );
 check(
   lintBad.structuredContent?.contentSource === brief.structuredContent?.brief?.provenance?.source &&
-    JSON.stringify([...lintBad.structuredContent.ruleSources].sort()) === JSON.stringify([...brief.structuredContent.brief.lintRules.sources].sort()),
+    JSON.stringify(lintBad.structuredContent.ruleSources.toSorted()) === JSON.stringify(brief.structuredContent.brief.lintRules.sources.toSorted()),
   "lint_code uses the same brief rules and reports the distinct content source",
 );
 const strict = await client.callTool({ name: "stylekit_lint_code", arguments: {

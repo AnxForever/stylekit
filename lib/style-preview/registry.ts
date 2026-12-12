@@ -151,6 +151,10 @@ import softUtilityPreview from "./styles/soft-utility";
 import quantizedLineFieldPreview from "./styles/quantized-line-field";
 import diffractionFoilPreview from "./styles/diffraction-foil";
 import preview144 from "./styles/e-ink";
+import swissBauhausPixelPreview from "./styles/swiss-bauhaus-pixel";
+import blueprintCadPreview from "./styles/blueprint-cad";
+import editorialZinePreview from "./styles/editorial-zine";
+import crtTerminalPreview from "./styles/crt-terminal";
 
 
 
@@ -311,4 +315,8 @@ export const styleComponents: Record<string, StylePreviewComponents> = {
   "soft-utility": softUtilityPreview,
   "quantized-line-field": quantizedLineFieldPreview,
   "diffraction-foil": diffractionFoilPreview,
+  "swiss-bauhaus-pixel": swissBauhausPixelPreview,
+  "blueprint-cad": blueprintCadPreview,
+  "editorial-zine": editorialZinePreview,
+  "crt-terminal": crtTerminalPreview,
 };

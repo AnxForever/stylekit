@@ -57,18 +57,18 @@ export const ghibliStyleTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#f4e4bc]",
-      secondary: "bg-[#7cb9a8]",
-      accent: ["bg-[#7cb9a8]", "bg-[#e8c07a]", "bg-[#d4a574]", "bg-[#8fb996]"],
+      secondary: "bg-[#ebd6a4]",
+      accent: ["bg-[#d7ebe4]", "bg-[#f5e3ba]", "bg-[#f2dbc2]", "bg-[#dcebd7]"],
     },
     text: {
-      primary: "text-[#3a3226]",
-      secondary: "text-[#5a4f42]",
-      muted: "text-[#8a7a6a]",
+      primary: "text-[#2d261c]",
+      secondary: "text-[#473d31]",
+      muted: "text-[#574a3c]",
     },
     button: {
-      primary: "bg-[#7cb9a8] text-white",
-      secondary: "bg-[#f4e4bc] text-[#3a3226] border border-[#7cb9a8]/40",
-      danger: "bg-[#c75050] text-white",
+      primary: "bg-[#2f6e5d] text-white",
+      secondary: "bg-[#f4e4bc] text-[#2d261c] border border-[#7cb9a8]/40",
+      danger: "bg-[#b03e3e] text-white",
     },
   },
 

@@ -60,23 +60,23 @@ export const pastelGothTokens = createStyleTokens({
       primary: "bg-[#1a1225]",
       secondary: "bg-[#2d1b3d]",
       accent: [
-        "bg-[#d4a5e3]/10",
-        "bg-[#7ec8c8]/10",
-        "bg-[#f5a5b8]/10",
-        "bg-[#b8a5f5]/10",
+        "bg-[#472959]/40",
+        "bg-[#19474a]/40",
+        "bg-[#572235]/40",
+        "bg-[#332663]/40",
       ],
     },
     text: {
-      primary: "text-[#d4a5e3]",
-      secondary: "text-[#7ec8c8]",
-      muted: "text-[#b8a5f5]/50",
+      primary: "text-[#f2dbf9]",
+      secondary: "text-[#9ae6e6]",
+      muted: "text-[#d4c2fa]",
     },
     button: {
       primary:
-        "bg-[#2d1b3d] text-[#d4a5e3] border border-[#d4a5e3]/30",
+        "bg-[#2d1b3d] text-[#f2dbf9] border border-[#d4a5e3]/30",
       secondary:
-        "bg-[#1a1225] text-[#7ec8c8] border border-[#7ec8c8]/20",
-      danger: "bg-[#f5a5b8]/20 text-[#f5a5b8]",
+        "bg-[#1a1225] text-[#9ae6e6] border border-[#7ec8c8]/20",
+      danger: "bg-[#572235] text-[#f5a5b8]",
     },
   },
 

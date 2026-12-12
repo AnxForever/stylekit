@@ -112,7 +112,7 @@ export async function commitStylePublication(
       ? "conflict"
       : staged.some((entry) => entry.attempted) ? "rolled-back" : "not-applied";
     result.errors.push(message(error));
-    for (const item of [...staged].reverse().filter((entry) => entry.attempted)) {
+    for (const item of staged.toReversed().filter((entry) => entry.attempted)) {
       try {
         const current = await readCurrent(item.target);
         const original = item.write.kind === "registry" ? item.write.previousContent : null;

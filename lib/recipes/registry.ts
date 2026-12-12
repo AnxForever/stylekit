@@ -162,6 +162,10 @@ import { softUtilityRecipes } from "./soft-utility";
 import { quantizedLineFieldRecipes } from "./quantized-line-field";
 import { diffractionFoilRecipes } from "./diffraction-foil";
 import { eInkRecipes } from "./e-ink";
+import { swissBauhausPixelRecipes } from "./swiss-bauhaus-pixel";
+import { blueprintCadRecipes } from "./blueprint-cad";
+import { editorialZineRecipes } from "./editorial-zine";
+import { crtTerminalRecipes } from "./crt-terminal";
 
 
 
@@ -330,6 +334,10 @@ const recipeRegistry: Record<string, StyleRecipes> = {
   "quantized-line-field": quantizedLineFieldRecipes,
   "diffraction-foil": diffractionFoilRecipes,
   "e-ink": eInkRecipes,
+  "swiss-bauhaus-pixel": swissBauhausPixelRecipes,
+  "blueprint-cad": blueprintCadRecipes,
+  "editorial-zine": editorialZineRecipes,
+  "crt-terminal": crtTerminalRecipes,
 };
 
 /**

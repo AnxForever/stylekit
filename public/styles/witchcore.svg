@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#0d0b14"/>
-  <g transform="scale(1.5, 1.575)">
+  <g transform="translate(0, 15) scale(1.5)">
   <!-- Stars scattered -->
   <circle cx="100" cy="50" r="1.5" fill="#c9a74e" opacity="0.8"/>
   <circle cx="200" cy="30" r="1" fill="#c9a74e" opacity="0.6"/>

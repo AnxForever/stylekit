@@ -46,7 +46,7 @@ export const pastelUiTokens: StyleTokens = {
   "colors": {
     "background": {
       "primary": "bg-[#fff8f0]",
-      "secondary": "bg-[#66508f]",
+      "secondary": "bg-[#f4ecff]",
       "accent": [
         "bg-[#d9c7ff]",
         "bg-[#cbefdf]",
@@ -55,14 +55,14 @@ export const pastelUiTokens: StyleTokens = {
       ]
     },
     "text": {
-      "primary": "text-[#66508f]",
-      "secondary": "text-[#d9c7ff]",
-      "muted": "text-zinc-500"
+      "primary": "text-[#332d3d]",
+      "secondary": "text-[#4f4759]",
+      "muted": "text-[#5b5364]"
     },
     "button": {
       "primary": "bg-[#66508f] text-white",
-      "secondary": "bg-[#fff8f0] text-[#66508f]",
-      "danger": "bg-red-500 text-white"
+      "secondary": "bg-[#fff8f0] text-[#332d3d]",
+      "danger": "bg-[#b42318] text-white"
     }
   },
   "forbidden": {

@@ -5,9 +5,9 @@ export const vaporwave: DesignStyle = {
   name: "霓虹复古",
   nameEn: "Neon Retro",
   description:
-    "80-90年代复古未来主义美学，粉紫渐变、霓虹色彩、故障艺术效果。包含蒸汽波、合成波、赛博朋克三种变体。",
+    "80-90年代复古未来主义美学，粉紫青三色渐变、双色重影霓虹发光、透视网格与 CRT 扫描线。",
   descriptionEn:
-    "80s-90s retro-futuristic aesthetics with pink-purple gradients, neon colors, and glitch art effects. Includes Vaporwave, Synthwave, and Cyberpunk variants.",
+    "80s-90s retro-futuristic aesthetics with pink-violet-cyan gradients, dual-color ghosted neon glow, perspective grids, and glitch scanlines.",
   cover: "/styles/vaporwave.svg",
   styleType: "visual",
   tags: ["retro", "high-contrast"],

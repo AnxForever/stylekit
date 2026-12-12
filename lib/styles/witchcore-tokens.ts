@@ -56,18 +56,18 @@ export const witchcoreTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#0d0b14]",
-      secondary: "bg-[#4a1942]",
-      accent: ["bg-[#c9a74e]", "bg-[#7b68ae]", "bg-[#3d8b6e]"],
+      secondary: "bg-[#2b1128]",
+      accent: ["bg-[#241e33]", "bg-[#1f1930]", "bg-[#142922]"],
     },
     text: {
-      primary: "text-[#c9a74e]",
-      secondary: "text-[#7b68ae]",
-      muted: "text-[#c9a74e]/50",
+      primary: "text-[#d9ba68]",
+      secondary: "text-[#b6a4e0]",
+      muted: "text-[#b8a57a]",
     },
     button: {
-      primary: "bg-[#4a1942] text-[#c9a74e] border border-[#c9a74e]/50",
-      secondary: "bg-transparent text-[#7b68ae] border border-[#7b68ae]/50",
-      danger: "bg-[#8b1a1a] text-[#c9a74e]",
+      primary: "bg-[#4a1942] text-[#ebd28b] border border-[#c9a74e]/50",
+      secondary: "bg-transparent text-[#b6a4e0] border border-[#7b68ae]/50",
+      danger: "bg-[#8b1a1a] text-[#ebd28b]",
     },
   },
 

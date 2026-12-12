@@ -1,26 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#f2e8d5"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Diagonal red wedge -->
-  <polygon points="100,400 400,50 450,80 150,400" fill="#cc0000"/>
-  <!-- Bold geometric blocks -->
-  <rect x="300" y="60" width="200" height="60" transform="rotate(-20,400,90)" fill="#1a1a1a"/>
-  <rect x="250" y="160" width="300" height="50" transform="rotate(-20,400,185)" fill="#cc0000"/>
-  <!-- Circle -->
-  <circle cx="600" cy="150" r="80" fill="none" stroke="#1a1a1a" stroke-width="8"/>
-  <circle cx="600" cy="150" r="50" fill="#cc0000"/>
-  <!-- Diagonal lines -->
-  <line x1="0" y1="350" x2="800" y2="100" stroke="#1a1a1a" stroke-width="3"/>
-  <line x1="0" y1="370" x2="800" y2="120" stroke="#1a1a1a" stroke-width="1.5"/>
-  <!-- Triangles -->
-  <polygon points="500,280 580,380 420,380" fill="#1a1a1a"/>
-  <polygon points="650,250 730,350 570,350" fill="none" stroke="#cc0000" stroke-width="4"/>
-  <!-- Small accent rectangles -->
-  <rect x="100" y="50" width="80" height="25" fill="#cc0000"/>
-  <rect x="100" y="85" width="50" height="15" fill="#1a1a1a"/>
-  <!-- Vertical bar -->
-  <rect x="750" y="30" width="15" height="340" fill="#cc0000"/>
-  <!-- Title -->
-  <text x="400" y="385" text-anchor="middle" font-family="'Impact', 'Arial Black', sans-serif" font-size="22" fill="#1a1a1a" font-weight="bold" letter-spacing="4">CONSTRUCTIVISM</text>
-  </g>
+  <rect width="1120" height="550" x="40" y="40" fill="#f2e8d5" stroke="#1a1a1a" stroke-width="5"/>
+
+  <!-- Diagonal Red Constructivist Wedge -->
+  <polygon points="40,590 480,40 585,40 165,590" fill="#cc0000"/>
+  <polygon points="40,470 580,290 610,335 40,530" fill="#1a1a1a"/>
+
+  <!-- Geometric Emblem -->
+  <circle cx="240" cy="200" r="102" fill="#f2e8d5" stroke="#1a1a1a" stroke-width="10"/>
+  <circle cx="240" cy="200" r="60" fill="#cc0000"/>
+  <polygon points="180,490 270,350 360,490" fill="#1a1a1a"/>
+  <rect width="92" height="24" x="86" y="84" fill="#1a1a1a"/>
+  <rect width="58" height="16" x="86" y="120" fill="#cc0000"/>
+
+  <!-- Diagonal Structural Rules -->
+  <line x1="40" y1="360" x2="1160" y2="110" stroke="#1a1a1a" stroke-width="3" opacity="0.25"/>
+  <line x1="40" y1="386" x2="1160" y2="136" stroke="#cc0000" stroke-width="2" opacity="0.4"/>
+
+  <!-- Right Editorial Grid Card -->
+  <rect width="530" height="454" x="592" y="88" fill="#faf3e6" stroke="#1a1a1a" stroke-width="6"/>
+  <rect width="530" height="54" x="592" y="88" fill="#1a1a1a"/>
+  <text x="618" y="122" fill="#f2e8d5" font-family="Impact, Arial Black, sans-serif" font-size="22" letter-spacing="4">ISSUE NO. 1924 // GRID</text>
+
+  <text x="622" y="216" fill="#1a1a1a" font-family="Impact, Arial Black, sans-serif" font-size="52" letter-spacing="2">CONSTRUCTIVISM</text>
+  <rect width="190" height="10" x="622" y="236" fill="#cc0000"/>
+
+  <!-- Manifesto Content Bars -->
+  <rect width="460" height="16" x="622" y="274" fill="#1a1a1a" opacity="0.82"/>
+  <rect width="400" height="14" x="622" y="304" fill="#1a1a1a" opacity="0.45"/>
+  <rect width="430" height="14" x="622" y="330" fill="#1a1a1a" opacity="0.45"/>
+
+  <!-- Modular Metric Strips -->
+  <rect width="218" height="84" x="622" y="372" fill="#1a1a1a"/>
+  <text x="642" y="408" fill="#f2e8d5" font-family="Arial Black, sans-serif" font-size="14" letter-spacing="2">ANGLE</text>
+  <text x="642" y="440" fill="#cc0000" font-family="Impact, Arial Black, sans-serif" font-size="30">-20 DEG</text>
+
+  <rect width="224" height="84" x="860" y="372" fill="#cc0000"/>
+  <text x="880" y="408" fill="#f2e8d5" font-family="Arial Black, sans-serif" font-size="14" letter-spacing="2">ACTION</text>
+  <text x="880" y="440" fill="#ffffff" font-family="Impact, Arial Black, sans-serif" font-size="28">PRODUCE</text>
+
+  <rect width="18" height="454" x="1122" y="88" fill="#cc0000"/>
 </svg>

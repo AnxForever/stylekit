@@ -52,17 +52,17 @@ export const holyGrailLayoutTokens = createStyleTokens({
     background: {
       primary: "bg-[#f1f5f9]",
       secondary: "bg-white",
-      accent: ["bg-[#3b82f6]", "bg-[#10b981]", "bg-[#f59e0b]", "bg-[#ef4444]"],
+      accent: ["bg-[#dbeafe]", "bg-[#d1fae5]", "bg-[#fef3c7]", "bg-[#fee2e2]"],
     },
     text: {
       primary: "text-[#1e293b]",
-      secondary: "text-gray-600",
-      muted: "text-gray-400",
+      secondary: "text-gray-700",
+      muted: "text-gray-600",
     },
     button: {
-      primary: "bg-[#3b82f6] text-white",
-      secondary: "bg-gray-100 text-gray-700",
-      danger: "bg-[#ef4444] text-white",
+      primary: "bg-[#1d4ed8] text-white",
+      secondary: "bg-gray-100 text-gray-800",
+      danger: "bg-[#b91c1c] text-white",
     },
   },
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#0a0a1a"/>
-  <g transform="scale(1.5, 1.575)">
+  <g transform="translate(0, 15) scale(1.5)">
   <!-- Rain effect -->
   <line x1="50" y1="0" x2="50" y2="20" stroke="#00f0ff" stroke-width="0.5" opacity="0.3"/>
   <line x1="120" y1="30" x2="120" y2="55" stroke="#00f0ff" stroke-width="0.5" opacity="0.2"/>

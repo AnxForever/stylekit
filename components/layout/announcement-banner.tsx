@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
+import { stripLocaleFromPathname } from "@/lib/i18n/routing";
 import type { SiteAnnouncement } from "@/lib/site-announcements";
 import { getAnnouncementDismissalKeys, hasAnnouncementDismissal } from "@/lib/site-announcement-dismissal";
 
@@ -23,6 +24,7 @@ export function AnnouncementBanner({
 }) {
   const { t, locale } = useI18n();
   const pathname = usePathname();
+  const routePath = stripLocaleFromPathname(pathname || "/");
   // Render the banner in the initial HTML so it occupies its final 40px before
   // first paint. A head bootstrap hides previously dismissed announcements
   // before the body is painted, avoiding the full-page layout shift caused by
@@ -36,7 +38,8 @@ export function AnnouncementBanner({
   const isIsolatedSurface =
     pathname.includes("/admin") ||
     pathname.startsWith("/validation/") ||
-    pathname.startsWith("/workspace");
+    pathname.startsWith("/workspace") ||
+    routePath.startsWith("/templates/");
   const isAnnouncementRoute =
     announcement !== null &&
     (pathname === announcement.ctaHref || pathname?.endsWith("/changelog"));

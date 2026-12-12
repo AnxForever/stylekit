@@ -51,18 +51,18 @@ export const parallaxSectionsTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1e3a5f]",
-      secondary: "bg-white/90",
-      accent: ["bg-[#3b82f6]", "bg-[#93c5fd]", "bg-[#0ea5e9]"],
+      secondary: "bg-[#264b78]",
+      accent: ["bg-[#1d4ed8]", "bg-[#163152]", "bg-[#0369a1]"],
     },
     text: {
       primary: "text-white",
-      secondary: "text-[#1e3a5f]",
-      muted: "text-white/60",
+      secondary: "text-[#dbeafe]",
+      muted: "text-[#bfdbfe]",
     },
     button: {
       primary: "bg-white/20 backdrop-blur-md text-white border border-white/30",
       secondary: "bg-[#1e3a5f] text-white",
-      danger: "bg-red-500/80 backdrop-blur-md text-white",
+      danger: "bg-red-700 backdrop-blur-md text-white",
     },
   },
 

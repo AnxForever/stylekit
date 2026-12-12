@@ -6,6 +6,8 @@ export const dopamineDesign: DesignStyle = {
   nameEn: "Dopamine Design",
   description:
     "高饱和度霓虹配色、大胆排版、充满能量感的视觉冲击力。2025-2026 年度设计趋势，用色彩直接刺激多巴胺分泌，让界面充满快乐和兴奋。",
+  descriptionEn:
+    "High-saturation neon color palettes, bold typography, and energetic visual impact -- a vibrant design trend using expressive color and playful micro-interactions to spark delight.",
   cover: "/styles/dopamine-design.svg",
   styleType: "visual",
   tags: ["high-contrast"],

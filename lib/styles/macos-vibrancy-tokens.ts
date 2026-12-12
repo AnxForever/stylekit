@@ -61,18 +61,18 @@ export const macosVibrancyTokens = createStyleTokens({
       secondary: "bg-[#2c2c2e]",
       accent: [
         "bg-[#3a3a3c]",
-        "bg-blue-600",
-        "bg-indigo-600",
+        "bg-[#1e40af]",
+        "bg-[#3730a3]",
       ],
     },
     text: {
-      primary: "text-white/95",
-      secondary: "text-white/70",
-      muted: "text-white/40",
+      primary: "text-[#f5f5f7]",
+      secondary: "text-[#d1d1d6]",
+      muted: "text-[#aeaeb2]",
     },
     button: {
-      primary: "bg-[#3a3a3c] text-white/90",
-      secondary: "bg-transparent text-white/70 border border-white/12",
+      primary: "bg-[#3a3a3c] text-[#f5f5f7]",
+      secondary: "bg-transparent text-[#d1d1d6] border border-white/12",
     },
   },
 

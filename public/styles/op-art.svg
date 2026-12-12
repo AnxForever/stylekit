@@ -1,37 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#ffffff"/>
-  <g transform="scale(1.5, 1.575)">
-  <!-- Concentric circles - left group -->
-  <g transform="translate(250,200)">
-    <circle r="160" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="145" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="130" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="115" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="100" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="85" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="70" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="55" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="40" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="25" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="10" fill="#000000"/>
-  </g>
-  <!-- Concentric circles - right group offset -->
-  <g transform="translate(550,200)">
-    <circle r="160" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="145" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="130" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="115" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="100" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="85" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="70" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="55" fill="none" stroke="#000000" stroke-width="5"/>
-    <circle r="40" fill="none" stroke="#000000" stroke-width="10"/>
-    <circle r="25" fill="none" stroke="#000000" stroke-width="5"/>
+  <rect width="1116" height="546" x="42" y="42" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+
+  <!-- Left True Circular Op-Art Optical Concentric Pattern -->
+  <g transform="translate(340, 315)">
+    <circle r="236" stroke="#000000" stroke-width="14"/>
+    <circle r="210" stroke="#000000" stroke-width="8"/>
+    <circle r="184" stroke="#000000" stroke-width="14"/>
+    <circle r="158" stroke="#000000" stroke-width="8"/>
+    <circle r="132" stroke="#000000" stroke-width="14"/>
+    <circle r="106" stroke="#000000" stroke-width="8"/>
+    <circle r="80" stroke="#000000" stroke-width="14"/>
+    <circle r="54" stroke="#000000" stroke-width="8"/>
+    <circle r="28" stroke="#000000" stroke-width="14"/>
     <circle r="10" fill="#ff3300"/>
   </g>
-  <!-- Red accent line -->
-  <line x1="400" y1="0" x2="400" y2="400" stroke="#ff3300" stroke-width="2"/>
-  <!-- Title -->
-  <text x="400" y="390" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, sans-serif" font-size="16" fill="#000000" font-weight="bold" letter-spacing="6">OP ART</text>
+
+  <!-- Vertical Red Optical Split -->
+  <line x1="614" y1="42" x2="614" y2="588" stroke="#ff3300" stroke-width="6"/>
+
+  <!-- Right High-Contrast Typographic UI Showcase -->
+  <rect width="142" height="34" x="664" y="102" fill="#ff3300"/>
+  <text x="735" y="124" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="900" letter-spacing="2" text-anchor="middle">ILLUSION // 64</text>
+
+  <text x="664" y="218" fill="#000000" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="900" letter-spacing="-2">OP ART</text>
+  <text x="664" y="262" fill="#4b5563" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">KINETIC MONOCHROME &amp; RHYTHM</text>
+
+  <!-- Optical Checkerboard Matrix Strip -->
+  <g transform="translate(664, 304)">
+    <rect width="44" height="44" fill="#000000"/>
+    <rect width="44" height="44" x="88" fill="#000000"/>
+    <rect width="44" height="44" x="176" fill="#000000"/>
+    <rect width="44" height="44" x="264" fill="#000000"/>
+    <rect width="44" height="44" x="352" fill="#000000"/>
+    <rect width="44" height="44" x="44" y="44" fill="#000000"/>
+    <rect width="44" height="44" x="132" y="44" fill="#000000"/>
+    <rect width="44" height="44" x="220" y="44" fill="#000000"/>
+    <rect width="44" height="44" x="308" y="44" fill="#000000"/>
+    <rect width="44" height="44" x="396" y="44" fill="#ff3300"/>
+    <rect width="440" height="88" stroke="#000000" stroke-width="3"/>
   </g>
+
+  <!-- CTA Buttons -->
+  <rect width="212" height="58" x="664" y="452" fill="#000000"/>
+  <text x="770" y="487" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="2" text-anchor="middle">OPTICAL GRID</text>
+  <rect width="208" height="58" x="896" y="452" stroke="#000000" stroke-width="4"/>
+  <text x="1000" y="487" fill="#000000" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="2" text-anchor="middle">CONTRAST</text>
 </svg>

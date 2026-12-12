@@ -58,17 +58,17 @@ export const outrunTokens = createStyleTokens({
     background: {
       primary: "bg-[#0a0a0a]",
       secondary: "bg-[#1a0a2e]",
-      accent: ["bg-[#ff006e]", "bg-[#00d4ff]", "bg-[#a020f0]", "bg-[#ff6b35]"],
+      accent: ["bg-[#2e0b23]", "bg-[#0a2938]", "bg-[#240d3d]", "bg-[#33160c]"],
     },
     text: {
-      primary: "text-[#ff006e]",
+      primary: "text-[#ff4d97]",
       secondary: "text-[#00d4ff]",
-      muted: "text-[#a020f0]/70",
+      muted: "text-[#c084fc]",
     },
     button: {
-      primary: "bg-gradient-to-r from-[#ff006e] to-[#a020f0] text-white",
+      primary: "bg-[#c80054] text-white",
       secondary: "bg-[#00d4ff]/10 text-[#00d4ff] border border-[#00d4ff]/50",
-      danger: "bg-[#ff006e] text-white",
+      danger: "bg-[#c80054] text-white",
     },
   },
 

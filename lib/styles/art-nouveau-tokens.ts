@@ -59,12 +59,12 @@ export const artNouveauTokens = createStyleTokens({
     background: {
       primary: "bg-[#f5f0e1]",
       secondary: "bg-[#e8dcc8]",
-      accent: ["bg-[#2d5016]", "bg-[#c9a227]", "bg-[#8b6db5]"],
+      accent: ["bg-[#e3ebdc]", "bg-[#f4ebd0]", "bg-[#ebe4f2]"],
     },
     text: {
       primary: "text-[#2d5016]",
-      secondary: "text-[#c9a227]",
-      muted: "text-[#2d5016]/60",
+      secondary: "text-[#6b5212]",
+      muted: "text-[#4a5934]",
     },
     button: {
       primary: "bg-[#2d5016] text-[#f5f0e1] border-2 border-[#c9a227]",

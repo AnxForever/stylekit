@@ -61,26 +61,26 @@ export const maximalismTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1a0a2e]",
-      secondary: "bg-[#d4145a]",
+      secondary: "bg-[#2e1042]",
       accent: [
-        "bg-[#ffbe0b]",
-        "bg-[#3a86ff]",
-        "bg-[#8338ec]",
-        "bg-[#06d6a0]",
+        "bg-[#332705]",
+        "bg-[#0d2447]",
+        "bg-[#251147]",
+        "bg-[#052e23]",
       ],
     },
     text: {
       primary: "text-white",
       secondary: "text-[#ffbe0b]",
-      muted: "text-[#8338ec]/70",
+      muted: "text-[#d8b4fe]",
     },
     button: {
       primary:
-        "bg-gradient-to-r from-[#d4145a] to-[#8338ec] text-white border-4 border-[#ffbe0b] shadow-[4px_4px_0px_#ffbe0b,8px_8px_0px_#3a86ff]",
+        "bg-[#a80f46] text-white border-4 border-[#ffbe0b] shadow-[4px_4px_0px_#ffbe0b,8px_8px_0px_#3a86ff]",
       secondary:
         "bg-transparent text-[#06d6a0] border-4 border-[#06d6a0] shadow-[4px_4px_0px_#06d6a0]",
       danger:
-        "bg-[#d4145a] text-white border-4 border-[#ffbe0b] shadow-[4px_4px_0px_#ffbe0b]",
+        "bg-[#a80f46] text-white border-4 border-[#ffbe0b] shadow-[4px_4px_0px_#ffbe0b]",
     },
   },
 

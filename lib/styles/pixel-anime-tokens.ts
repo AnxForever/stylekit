@@ -58,17 +58,17 @@ export const pixelAnimeTokens = createStyleTokens({
     background: {
       primary: "bg-[#2d1b69]",
       secondary: "bg-[#1a1040]",
-      accent: ["bg-[#4a90d9]", "bg-[#ff6b6b]", "bg-[#ffd93d]", "bg-[#50c878]"],
+      accent: ["bg-[#19304d]", "bg-[#421822]", "bg-[#362c0b]", "bg-[#123320]"],
     },
     text: {
       primary: "text-[#e0e0ff]",
       secondary: "text-[#ffd93d]",
-      muted: "text-[#e0e0ff]/50",
+      muted: "text-[#c4b5fd]",
     },
     button: {
-      primary: "bg-[#4a90d9] text-white shadow-[4px_4px_0px_#1a1040]",
-      secondary: "bg-[#ff6b6b] text-white shadow-[4px_4px_0px_#1a1040]",
-      danger: "bg-[#ff6b6b] text-white",
+      primary: "bg-[#1d5fa3] text-white shadow-[4px_4px_0px_#1a1040]",
+      secondary: "bg-[#b82525] text-white shadow-[4px_4px_0px_#1a1040]",
+      danger: "bg-[#b82525] text-white",
     },
   },
 

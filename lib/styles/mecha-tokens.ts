@@ -57,18 +57,18 @@ export const mechaTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1a2744]",
-      secondary: "bg-[#4a5c3a]",
-      accent: ["bg-[#fbbf24]", "bg-[#ef4444]"],
+      secondary: "bg-[#243459]",
+      accent: ["bg-[#2a3b2c]", "bg-[#312329]"],
     },
     text: {
       primary: "text-[#fbbf24]",
-      secondary: "text-[#4a5c3a]",
-      muted: "text-[#4a5c3a]/70",
+      secondary: "text-[#e2e8f0]",
+      muted: "text-[#b6c5a7]",
     },
     button: {
       primary: "bg-[#fbbf24] text-[#1a2744] border-2 border-[#1a2744]",
-      secondary: "bg-[#4a5c3a] text-[#fbbf24] border-2 border-[#fbbf24]/50",
-      danger: "bg-[#ef4444] text-white border-2 border-[#ef4444]",
+      secondary: "bg-[#243459] text-[#fbbf24] border-2 border-[#fbbf24]/50",
+      danger: "bg-[#b91c1c] text-white border-2 border-[#ef4444]",
     },
   },
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#1e3a5f"/>
-  <g transform="scale(1.5, 1.575)">
+  <g transform="translate(0, 15) scale(1.5)">
   <!-- Grid lines -->
   <g stroke="#4a90d9" opacity="0.15" stroke-width="0.5">
     <line x1="0" y1="40" x2="800" y2="40"/><line x1="0" y1="80" x2="800" y2="80"/>

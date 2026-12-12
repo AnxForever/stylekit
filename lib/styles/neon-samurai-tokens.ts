@@ -58,17 +58,17 @@ export const neonSamuraiTokens = createStyleTokens({
     background: {
       primary: "bg-[#080818]",
       secondary: "bg-[#111122]",
-      accent: ["bg-[#dc2626]", "bg-[#a020f0]", "bg-[#38bdf8]", "bg-[#fbbf24]"],
+      accent: ["bg-[#7f1d1d]", "bg-[#4c1d95]", "bg-[#0c4a6e]", "bg-[#5e330d]"],
     },
     text: {
       primary: "text-white",
-      secondary: "text-[#dc2626]",
-      muted: "text-white/40",
+      secondary: "text-[#fca5a5]",
+      muted: "text-[#cbd5e1]",
     },
     button: {
-      primary: "bg-[#dc2626] text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]",
-      secondary: "bg-[#080818] text-[#dc2626] border-[#dc2626] shadow-[0_0_10px_rgba(220,38,38,0.3)]",
-      danger: "bg-[#a020f0] text-white shadow-[0_0_15px_rgba(160,32,240,0.5)]",
+      primary: "bg-[#b91c1c] text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]",
+      secondary: "bg-[#080818] text-[#fca5a5] border-[#dc2626] shadow-[0_0_10px_rgba(220,38,38,0.3)]",
+      danger: "bg-[#7e22ce] text-white shadow-[0_0_15px_rgba(160,32,240,0.5)]",
     },
   },
 

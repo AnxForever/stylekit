@@ -63,6 +63,28 @@ async function main() {
 
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
+  // Template child routes inherit request-based metadata even when their
+  // demo content is static. They are not all listed individually in sitemap.
+  const canonicalOrigin = new URL(canonicalUrls[0]).origin;
+  for (const locale of ["en", "zh"]) {
+    for (const route of [
+      "/templates/yohaku-blog/about",
+      "/templates/anx-blog/blog",
+      "/templates/recipe-cooking/recipes",
+      "/templates/auth-pages/login",
+      "/templates/saas-landing/pricing",
+      "/templates/calendar-schedule/agenda",
+    ]) {
+      const pathname = `/${locale}${route}`;
+      const response = await fetchManual(pathname);
+      const canonicals = extractLinks(await response.text(), "canonical");
+      const expected = `${canonicalOrigin}${pathname}`;
+      if (response.status !== 200 || canonicals.length !== 1 || canonicals[0] !== expected) {
+        issues.push(`${pathname}: expected 200 with canonical ${expected}, got ${response.status} / ${canonicals.join(", ") || "none"}`);
+      }
+    }
+  }
+
   const redirectChecks = [
     ["/en/prompts", "/en/ui-prompts"],
     ["/zh/prompts/landing-page", "/zh/landing-page-prompts"],

@@ -1,1 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1200 630"><path fill="#fff" d="M0 0h1200v630H0z"/><g transform="scale(3.0, 2.1)"><pattern id="a" width="8" height="8" x="0" y="0" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#000" fill-opacity=".1"/></pattern><path fill="url(#a)" d="M0 0h1200v630H0z"/><path fill="#fff" stroke="#1a1a1a" stroke-width="6" d="M60 50h280v180H60z"/><path stroke="#1a1a1a" stroke-dasharray="0" stroke-width="3" d="M72 62h280v180H72z" opacity=".3"/><path fill="#fc0" stroke="#1a1a1a" stroke-width="3" d="m280 10 8 18 20-3-13 15 13 15-20-3-8 18-8-18-20 3 13-15-13-15 20 3z"/><text y="5" fill="#1a1a1a" font-family="Arial Black, sans-serif" font-size="12" font-weight="900" text-anchor="middle" transform="translate(280 40)">POW!</text><g transform="translate(200 100)"><ellipse fill="#fff" stroke="#1a1a1a" stroke-width="4" rx="90" ry="40"/><path fill="#fff" stroke="#1a1a1a" stroke-width="4" d="M-20 35 0 60l10-25z"/><text y="-5" fill="#1a1a1a" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" text-anchor="middle">COMIC</text><text y="15" fill="#666" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">Manga Style</text></g><path fill="#f33" stroke="#1a1a1a" stroke-width="4" d="M140 172h120v36H140z"/><path stroke="#1a1a1a" stroke-width="2" d="M144 176h120v36H144z" opacity=".3"/><text y="6" fill="#fff" font-family="Arial Black, sans-serif" font-size="16" font-weight="900" text-anchor="middle" transform="translate(200 190)">READ NOW!</text><g stroke="#1a1a1a" stroke-width="2" opacity=".15"><path d="M60 140H40M60 150H30M60 160H40M340 140h20M340 150h30M340 160h20"/></g><text x="200" y="270" fill="#666" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Bold ink lines &amp; action panels</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="benday" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2" fill="#111827" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#fffbeb"/>
+  <rect width="1200" height="630" fill="url(#benday)"/>
+
+  <!-- Left Comic Panel (Hard Ink Shadow) -->
+  <rect width="580" height="466" x="90" y="92" fill="#111827" rx="6"/>
+  <rect width="580" height="466" x="78" y="80" fill="#ffffff" stroke="#111827" stroke-width="6" rx="6"/>
+
+  <!-- Speech Bubble -->
+  <ellipse cx="368" cy="236" rx="205" ry="96" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+  <polygon points="325,326 355,376 385,328" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+  <rect width="64" height="14" x="324" y="318" fill="#ffffff"/>
+  <text x="368" y="232" fill="#111827" font-family="Arial Black, Impact, sans-serif" font-size="46" font-weight="900" text-anchor="middle">COMIC UI</text>
+  <text x="368" y="272" fill="#374151" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Ink Borders &amp; Halftone</text>
+
+  <!-- Primary Action Button inside Left Panel -->
+  <rect width="260" height="64" x="242" y="424" fill="#111827" rx="4"/>
+  <rect width="260" height="64" x="234" y="416" fill="#ef4444" stroke="#111827" stroke-width="5" rx="4"/>
+  <text x="364" y="456" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="22" font-weight="900" text-anchor="middle">READ ISSUE!</text>
+
+  <!-- Starburst POW Badge -->
+  <polygon points="620,42 642,88 692,76 660,116 698,154 648,152 630,198 604,154 554,162 586,120 554,82 604,90" fill="#facc15" stroke="#111827" stroke-width="5"/>
+  <text x="626" y="130" fill="#111827" font-family="Arial Black, sans-serif" font-size="24" font-weight="900" text-anchor="middle">POW!</text>
+
+  <!-- Right Stacked Story Panels -->
+  <rect width="420" height="218" x="708" y="92" fill="#111827" rx="6"/>
+  <rect width="420" height="218" x="696" y="80" fill="#3b82f6" stroke="#111827" stroke-width="6" rx="6"/>
+  <!-- Speed Lines -->
+  <line x1="720" y1="140" x2="820" y2="140" stroke="#ffffff" stroke-width="4" opacity="0.45"/>
+  <line x1="720" y1="164" x2="790" y2="164" stroke="#ffffff" stroke-width="4" opacity="0.45"/>
+  <rect width="340" height="58" x="736" y="212" fill="#ffffff" stroke="#111827" stroke-width="4" rx="4"/>
+  <text x="760" y="248" fill="#111827" font-family="Arial Black, sans-serif" font-size="20" font-weight="900">CHAPTER 01: ACTION</text>
+
+  <rect width="420" height="218" x="708" y="340" fill="#111827" rx="6"/>
+  <rect width="420" height="218" x="696" y="328" fill="#facc15" stroke="#111827" stroke-width="6" rx="6"/>
+  <rect width="160" height="160" x="724" y="356" fill="#ffffff" stroke="#111827" stroke-width="4" rx="4"/>
+  <circle cx="804" cy="436" r="44" fill="#ef4444" stroke="#111827" stroke-width="4"/>
+  <rect width="174" height="22" x="912" y="374" fill="#111827" rx="3"/>
+  <rect width="144" height="16" x="912" y="414" fill="#111827" opacity="0.3" rx="3"/>
+  <rect width="160" height="16" x="912" y="444" fill="#111827" opacity="0.3" rx="3"/>
+  <rect width="140" height="36" x="912" y="482" fill="#ffffff" stroke="#111827" stroke-width="4" rx="4"/>
+  <text x="982" y="506" fill="#111827" font-family="Arial Black, sans-serif" font-size="14" text-anchor="middle">NEXT PAGE</text>
+</svg>

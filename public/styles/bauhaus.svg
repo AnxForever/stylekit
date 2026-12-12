@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630"><path fill="#fff" d="M0 0h1200v630H0z"/><g stroke="#e5e5e5"><path d="M0 157.5h1200M0 315h1200M0 472.5h1200M300 0v630M600 0v630M900 0v630"/></g><circle cx="250" cy="200" r="120" fill="#fc0"/><path fill="red" d="m900 100 150 250H750z"/><path fill="#00f" d="M150 380h180v180H150z"/><path fill="#000" d="M500 150h300v20H500zM500 200h200v10H500zM800 400h20v150h-20zM850 450h150v20H850z"/><circle cx="950" cy="180" r="30" fill="red"/><path fill="#fc0" d="M400 450h60v60h-60z"/><circle cx="700" cy="500" r="40" fill="#00f"/><text x="600" y="340" fill="#000" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="900" text-anchor="middle">BAUHAUS</text><text x="600" y="400" fill="#666" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="400" letter-spacing=".3em" text-anchor="middle">FORM FOLLOWS FUNCTION</text><text x="600" y="580" fill="#999" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing=".2em" text-anchor="middle">1919 — WEIMAR — DESSAU — BERLIN</text><path stroke="#000" stroke-width="3" d="M200 550h200M800 550h200"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8f7f2"/>
+
+  <!-- Architectural Rule Grid -->
+  <g stroke="#e4e2d8" stroke-width="1.5">
+    <path d="M0 157.5H1200 M0 315H1200 M0 472.5H1200 M300 0V630 M600 0V630 M900 0V630"/>
+  </g>
+
+  <!-- Outer Frame -->
+  <rect width="1104" height="534" x="48" y="48" fill="none" stroke="#111111" stroke-width="6"/>
+  <line x1="510" y1="48" x2="510" y2="582" stroke="#111111" stroke-width="6"/>
+
+  <!-- Left Geometric Bauhaus Artwork -->
+  <circle cx="235" cy="220" r="118" fill="#facc15"/>
+  <polygon points="355,108 468,312 242,312" fill="#e11d48"/>
+  <rect width="158" height="158" x="112" y="346" fill="#1d4ed8"/>
+  <circle cx="380" cy="436" r="64" fill="#111111"/>
+  <rect width="260" height="22" x="112" y="88" fill="#111111"/>
+
+  <!-- Right Editorial & UI Form Composition -->
+  <rect width="136" height="32" x="558" y="98" fill="#e11d48"/>
+  <text x="626" y="119" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="900" letter-spacing="2" text-anchor="middle">1919 WEIMAR</text>
+
+  <text x="558" y="218" fill="#111111" font-family="Helvetica, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="-2">BAUHAUS</text>
+  <text x="562" y="256" fill="#4b5563" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="5">FORM FOLLOWS FUNCTION</text>
+  <line x1="558" y1="284" x2="1104" y2="284" stroke="#111111" stroke-width="4"/>
+
+  <!-- Modular UI Blocks -->
+  <rect width="168" height="96" x="558" y="316" fill="#111111"/>
+  <text x="580" y="356" fill="#facc15" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="800">CIRCLE</text>
+  <text x="580" y="388" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="900">01</text>
+
+  <rect width="168" height="96" x="746" y="316" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+  <text x="768" y="356" fill="#1d4ed8" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="800">TRIANGLE</text>
+  <text x="768" y="388" fill="#111111" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="900">02</text>
+
+  <rect width="170" height="96" x="934" y="316" fill="#facc15" stroke="#111111" stroke-width="4"/>
+  <text x="956" y="356" fill="#111111" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="800">SQUARE</text>
+  <text x="956" y="388" fill="#111111" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="900">03</text>
+
+  <!-- Primary Action & Input Strip -->
+  <rect width="336" height="58" x="558" y="454" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+  <text x="580" y="490" fill="#6b7280" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600">DESSAU ARCHIVE SEARCH</text>
+  <rect width="188" height="58" x="916" y="454" fill="#1d4ed8" stroke="#111111" stroke-width="4"/>
+  <text x="1010" y="490" fill="#ffffff" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="2" text-anchor="middle">EXPLORE</text>
+</svg>

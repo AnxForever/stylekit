@@ -52,12 +52,12 @@ export const shopifyCleanTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f7f7f8]",
-      accent: ["bg-[#008060]", "bg-[#1a1a1a]"],
+      accent: ["bg-[#e3f1eb]", "bg-[#eceef0]"],
     },
     text: {
       primary: "text-[#1a1a1a]",
-      secondary: "text-[#6b7280]",
-      muted: "text-[#9ca3af]",
+      secondary: "text-[#4b5563]",
+      muted: "text-[#5c6370]",
     },
     button: {
       primary: "bg-[#008060] text-white hover:bg-[#006e52]",

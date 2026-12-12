@@ -53,12 +53,12 @@ export const developerTerminalTokens = createStyleTokens({
     background: {
       primary: "bg-[#0A0E12]",
       secondary: "bg-[#0D141B]",
-      accent: ["bg-[#4AF626]", "bg-[#8BE9FD]", "bg-[#FF79C6]", "bg-[#FFB86C]"],
+      accent: ["bg-[#102612]", "bg-[#10242B]", "bg-[#291422]", "bg-[#291F12]"],
     },
     text: {
       primary: "text-[#4AF626]",
       secondary: "text-[#8BE9FD]",
-      muted: "text-[#6272A4]",
+      muted: "text-[#8C9CC9]",
     },
     button: {
       primary: "bg-[#4AF626] text-[#0A0E12] hover:bg-[#3FD41F]",

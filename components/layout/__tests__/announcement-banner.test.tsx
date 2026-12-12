@@ -108,6 +108,25 @@ describe("AnnouncementBanner", () => {
     expect(screen.queryByRole("banner")).not.toBeInTheDocument();
   });
 
+  it.each(["", "/en", "/zh"])("isolates template demos and restores the banner on the %s directory", (prefix) => {
+    const banner = <AnnouncementBanner announcements={{ en: enAnnouncement, zh: zhAnnouncement }} />;
+    usePathnameMock.mockReturnValue(`${prefix}/templates/yohaku-blog`);
+    const { rerender } = render(banner);
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+
+    for (const path of ["/templates/yohaku-blog/about", "/templates/chat-messaging/messages/design-team/"]) {
+      usePathnameMock.mockReturnValue(`${prefix}${path}`);
+      rerender(<AnnouncementBanner announcements={{ en: enAnnouncement, zh: zhAnnouncement }} />);
+      expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+    }
+
+    for (const path of ["/templates", "/templates/", "/templates-gallery/example"]) {
+      usePathnameMock.mockReturnValue(`${prefix}${path}`);
+      rerender(<AnnouncementBanner announcements={{ en: enAnnouncement, zh: zhAnnouncement }} />);
+      expect(screen.getByRole("banner")).toBeInTheDocument();
+    }
+  });
+
   it("shows changed content after the visitor dismissed the previous revision", async () => {
     dismissAnnouncement(zhAnnouncement);
     const updated = { ...zhAnnouncement, id: "site-announcement:zh-CN:revision-2", title: "重要公告" };

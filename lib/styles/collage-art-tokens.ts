@@ -62,22 +62,22 @@ export const collageArtTokens = createStyleTokens({
       primary: "bg-[#f5f0e8]",
       secondary: "bg-[#ebe4d8]",
       accent: [
-        "bg-[#e74c3c]",
-        "bg-[#3498db]",
-        "bg-[#f39c12]",
-        "bg-[#9b59b6]",
+        "bg-[#fae3e0]",
+        "bg-[#e1effa]",
+        "bg-[#fdf0d5]",
+        "bg-[#f1e4f7]",
       ],
     },
     text: {
       primary: "text-[#2d2d2d]",
-      secondary: "text-[#e74c3c]",
-      muted: "text-[#2d2d2d]/50",
+      secondary: "text-[#b02a1c]",
+      muted: "text-[#57534e]",
     },
     button: {
       primary:
-        "bg-[#e74c3c] text-white border-2 border-[#2d2d2d] shadow-[4px_4px_0px_#2d2d2d]",
+        "bg-[#b83227] text-white border-2 border-[#2d2d2d] shadow-[4px_4px_0px_#2d2d2d]",
       secondary:
-        "bg-[#3498db] text-white border-2 border-[#2d2d2d] shadow-[4px_4px_0px_#2d2d2d]",
+        "bg-[#1d6fa5] text-white border-2 border-[#2d2d2d] shadow-[4px_4px_0px_#2d2d2d]",
       danger:
         "bg-[#f39c12] text-[#2d2d2d] border-2 border-[#2d2d2d] shadow-[4px_4px_0px_#9b59b6]",
     },

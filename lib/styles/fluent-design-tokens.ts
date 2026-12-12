@@ -56,15 +56,15 @@ export const fluentDesignTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f3f2f1]",
-      accent: ["bg-[#0078d4]", "bg-[#106ebe]", "bg-[#005a9e]", "bg-[#deecf9]"],
+      accent: ["bg-[#e1effa]", "bg-[#d6e9f8]", "bg-[#eae8e6]", "bg-[#deecf9]"],
     },
     text: {
       primary: "text-[#323130]",
-      secondary: "text-[#605e5c]",
-      muted: "text-[#a19f9d]",
+      secondary: "text-[#484644]",
+      muted: "text-[#605e5c]",
     },
     button: {
-      primary: "bg-[#0078d4] text-white",
+      primary: "bg-[#005a9e] text-white",
       secondary: "bg-white text-[#323130] border border-[#8a8886]",
       danger: "bg-[#a4262c] text-white",
     },

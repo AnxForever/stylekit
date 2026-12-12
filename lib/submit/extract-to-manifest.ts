@@ -403,7 +403,7 @@ export function extractedStyleToManifest(
   // Leave at least 32 KiB for form edits and the API envelope. Fonts are the
   // optional bulk: retain their source references if the full sample is large.
   const manifestBudget = 480 * 1024;
-  for (const font of [...(previewAssets?.fonts ?? [])].reverse()) {
+  for (const font of (previewAssets?.fonts ?? []).toReversed()) {
     if (new TextEncoder().encode(JSON.stringify(result.manifest)).length <= manifestBudget) break;
     delete font.dataUrl;
   }

@@ -57,12 +57,12 @@ export const materialDesignTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f5f5f5]",
-      accent: ["bg-[#6200ee]", "bg-[#03dac6]", "bg-[#018786]", "bg-[#bb86fc]"],
+      accent: ["bg-[#ede7f6]", "bg-[#e0f7fa]", "bg-[#e0f2f1]", "bg-[#f3e5f5]"],
     },
     text: {
       primary: "text-[#212121]",
-      secondary: "text-[#757575]",
-      muted: "text-[#9e9e9e]",
+      secondary: "text-[#525252]",
+      muted: "text-[#616161]",
     },
     button: {
       primary: "bg-[#6200ee] text-white",

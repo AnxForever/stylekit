@@ -70,22 +70,40 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Workflow
 
-1. **Fork** the repo and create a branch from `dev`:
+1. **Always branch from latest `dev`** (never from stale topic branches or `main`):
    ```bash
-   git checkout -b feat/your-feature
+   git switch dev
+   git pull origin dev
+   git switch -c feat/your-feature
    ```
 
-2. **Branch naming** convention:
+2. **Branch naming** convention (short topic slugs; avoid piling up stale date-suffixed branches):
    - `feat/<topic>` — new feature or style
    - `fix/<topic>` — bug fix
    - `docs/<topic>` — documentation
    - `refactor/<topic>` — code improvement
 
-3. **Make your changes** with focused, atomic commits.
+3. **Make your changes** with focused, Conventional Commit messages.
 
-4. **Run validation** (see [Local Validation](#local-validation)).
+4. **Run local validation** (see [Local Validation](#local-validation)).
 
-5. **Open a PR** against `dev`.
+5. **Open a PR** targeting `dev` (use "Automatically delete head branches" on GitHub).
+
+6. **Post-merge cleanup** (mandatory before starting the next task):
+   ```bash
+   # If you used a temporary worktree, remove it first:
+   git worktree remove <worktree-path>
+
+   # Sync dev and remove the merged local & stale remote-tracking branch:
+   git switch dev
+   git pull origin dev
+   git fetch --prune
+   git branch -d feat/your-feature
+   ```
+
+7. **Release cycle (`dev` -> `main`)**:
+   Maintainers periodically promote validated `dev` into `main` via a release PR,
+   never cherry-picking unverified topic branches directly onto `main`.
 
 ## Code Style
 

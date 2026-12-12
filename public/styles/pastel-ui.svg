@@ -1,12 +1,61 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel App UI cover: a soft community feed with lilac, mint and coral">
+  <defs>
+    <linearGradient id="p-img" x1="700" y1="250" x2="1060" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cbefdf"/>
+      <stop offset="1" stop-color="#ffe49a"/>
+    </linearGradient>
+  </defs>
+
   <rect width="1200" height="630" fill="#fff8f0"/>
-  <rect x="96" y="96" width="1008" height="438" rx="36" fill="#d9c7ff" opacity="0.18"/>
-  <rect x="124" y="132" width="952" height="368" rx="28" fill="#cbefdf" opacity="0.14"/>
-  <rect x="156" y="168" width="888" height="296" rx="22" fill="#fff8f0" stroke="#66508f" stroke-width="6"/>
-  <rect x="196" y="210" width="240" height="18" rx="9" fill="#66508f" opacity="0.9"/>
-  <rect x="196" y="248" width="140" height="14" rx="7" fill="#66508f" opacity="0.6"/>
-  <rect x="196" y="422" width="200" height="16" rx="8" fill="#66508f" opacity="0.35"/>
-  <rect x="420" y="406" width="400" height="44" rx="22" fill="#d9c7ff" opacity="0.25" stroke="#66508f" stroke-width="4"/>
-  <text x="600" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="72" text-anchor="middle" fill="#0f172a" font-weight="700">Pastel App UI</text>
-  <text x="600" y="392" font-family="system-ui, -apple-system, sans-serif" font-size="22" text-anchor="middle" fill="#0f172a" opacity="0.75" letter-spacing="6">PASTEL-UI</text>
+  <circle cx="1090" cy="70" r="250" fill="#d9c7ff" opacity="0.28"/>
+  <circle cx="120" cy="608" r="230" fill="#cbefdf" opacity="0.45"/>
+
+  <!-- left -->
+  <text x="96" y="150" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#9d8bbd">PASTEL APP UI</text>
+
+  <text x="96" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" fill="#66508f">Soft color,</text>
+  <text x="96" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" fill="#66508f">clear mood.</text>
+
+  <text x="96" y="370" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="18" fill="#7a6a86">Warm cream surfaces, lilac and mint accents,</text>
+  <text x="96" y="398" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="18" fill="#7a6a86">and hierarchy that never has to shout.</text>
+
+  <!-- avatars -->
+  <g>
+    <circle cx="112" cy="452" r="17" fill="#ffb5a7"/>
+    <circle cx="142" cy="452" r="17" fill="#cbefdf"/>
+    <circle cx="172" cy="452" r="17" fill="#ffe49a"/>
+    <circle cx="186" cy="452" r="8" fill="#66508f"/>
+    <text x="206" y="458" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="13" font-weight="600" fill="#6f5f7d">2.4k members posting today</text>
+  </g>
+
+  <!-- feed card -->
+  <rect x="690" y="104" width="400" height="452" rx="32" fill="#ffffff"/>
+  <rect x="690" y="104" width="400" height="452" rx="32" fill="none" stroke="#f0e6da" stroke-width="1.5"/>
+
+  <circle cx="728" cy="150" r="19" fill="#ffe49a"/>
+  <text x="728" y="155" text-anchor="middle" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#7b6420">MC</text>
+  <text x="760" y="148" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="15" font-weight="700" fill="#3d3346">Mia Chen</text>
+  <text x="760" y="166" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="11.5" fill="#a396ae">2m ago · baking</text>
+  <text x="1058" y="155" text-anchor="end" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="18" font-weight="700" fill="#c3b7cc">···</text>
+
+  <text x="722" y="208" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="15" font-weight="600" fill="#3d3346">Weekend bake, first try.</text>
+  <text x="722" y="230" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="13" fill="#8d7f99">The crumb finally opened up.</text>
+
+  <rect x="722" y="250" width="336" height="172" rx="22" fill="url(#p-img)"/>
+  <circle cx="800" cy="330" r="44" fill="#ffb5a7"/>
+  <path d="M760 392 Q820 300 890 392" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.9" fill="none"/>
+  <circle cx="980" cy="300" r="22" fill="#ffffff" opacity="0.85"/>
+
+  <g font-family="-apple-system, ui-sans-serif, sans-serif">
+    <text x="722" y="456" font-size="12.5" font-weight="700" fill="#66508f">128 likes</text>
+    <text x="806" y="456" font-size="12.5" fill="#a396ae">·</text>
+    <text x="820" y="456" font-size="12.5" fill="#8d7f99">12 comments</text>
+  </g>
+
+  <rect x="952" y="438" width="106" height="34" rx="17" fill="#66508f"/>
+  <text x="1005" y="460" text-anchor="middle" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Save</text>
+
+  <rect x="722" y="492" width="336" height="1" fill="#f0e6da"/>
+  <rect x="722" y="510" width="336" height="30" rx="15" fill="#fff8f0"/>
+  <text x="740" y="530" font-family="-apple-system, ui-sans-serif, sans-serif" font-size="12" fill="#a396ae">Write a kind comment…</text>
 </svg>

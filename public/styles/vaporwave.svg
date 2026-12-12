@@ -1,1 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="none" viewBox="0 0 1200 630"><defs><linearGradient id="a" x1="0" x2="0" y1="0" y2="630" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1a0533"/><stop offset="40%" stop-color="#4a1942"/><stop offset="70%" stop-color="#ff71ce"/><stop offset="100%" stop-color="#01cdfe"/></linearGradient><linearGradient id="b" x1="600" x2="600" y1="280" y2="480" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff71ce"/><stop offset="50%" stop-color="#ff9de6"/><stop offset="100%" stop-color="#01cdfe"/></linearGradient><filter id="c" width="200%" height="200%" x="-50%" y="-50%"><feGaussianBlur result="blur" stdDeviation="8"/><feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path fill="url(#a)" d="M0 0h1200v630H0z"/><g stroke="#ff71ce" opacity=".6"><path d="M0 400h1200M0 440h1200M0 480h1200M0 520h1200M0 560h1200M0 600h1200M600 380v250M400 380 200 630M800 380l200 250M500 380 400 630M700 380l100 250M300 380 0 630M900 380l300 250"/></g><circle cx="600" cy="380" r="120" fill="url(#b)" filter="url(#c)"/><path fill="#1a0533" d="M480 340h240v8H480zM480 360h240v6H480zM480 380h240v5H480zM480 400h240v4H480z" opacity=".3"/><text x="600" y="180" fill="#ff71ce" filter="url(#c)" font-family="system-ui, -apple-system, sans-serif" font-size="80" font-weight="700" text-anchor="middle">VAPORWAVE</text><text x="600" y="230" fill="#01cdfe" filter="url(#c)" font-family="system-ui, -apple-system, sans-serif" font-size="32" text-anchor="middle">アエステティック</text><text x="100" y="100" fill="#ff71ce" font-family="system-ui" font-size="48" opacity=".5">永</text><text x="1050" y="100" fill="#01cdfe" font-family="system-ui" font-size="48" opacity=".5">遠</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="vw-sky" x1="0" y1="0" x2="0" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a0533"/>
+      <stop offset="48%" stop-color="#4a1942"/>
+      <stop offset="100%" stop-color="#2b0c4e"/>
+    </linearGradient>
+    <linearGradient id="vw-sun" x1="600" y1="270" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff71ce"/>
+      <stop offset="55%" stop-color="#ffb86c"/>
+      <stop offset="100%" stop-color="#01cdfe"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#vw-sky)"/>
+  <!-- Perspective Grid Floor -->
+  <g stroke="#01cdfe" stroke-opacity="0.35">
+    <path d="M0 430h1200M0 470h1200M0 515h1200M0 565h1200M600 410v220M440 410L240 630M760 410l200 220M280 410L0 600M920 410l280 190"/>
+  </g>
+  <!-- Retro Sun -->
+  <circle cx="600" cy="360" r="105" fill="url(#vw-sun)" opacity="0.85"/>
+  <rect x="490" y="360" width="220" height="7" fill="#2b0c4e"/>
+  <rect x="490" y="382" width="220" height="8" fill="#2b0c4e"/>
+  <rect x="490" y="404" width="220" height="10" fill="#2b0c4e"/>
+
+  <!-- Top-left Retro Window 95 Player Card -->
+  <rect x="64" y="64" width="276" height="196" fill="#240b3e" stroke="#01cdfe" stroke-width="2.5"/>
+  <rect x="64" y="64" width="276" height="32" fill="#ff71ce"/>
+  <text x="80" y="85" font-family="monospace" font-size="13" font-weight="700" fill="#1a0533">AESTHETIC.EXE</text>
+  <rect x="294" y="72" width="16" height="16" fill="#ffffff" stroke="#1a0533" stroke-width="2"/>
+  <rect x="316" y="72" width="16" height="16" fill="#ffffff" stroke="#1a0533" stroke-width="2"/>
+  <text x="86" y="132" font-family="monospace" font-size="18" font-weight="700" fill="#01cdfe">TRACK 04 · 1995</text>
+  <rect x="86" y="152" width="232" height="10" fill="#ff71ce" fill-opacity="0.28"/>
+  <rect x="86" y="152" width="164" height="10" fill="#01cdfe"/>
+  <rect x="86" y="190" width="110" height="40" fill="#ff71ce"/>
+  <text x="141" y="215" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#1a0533">PLAY</text>
+  <rect x="208" y="190" width="110" height="40" fill="none" stroke="#01cdfe" stroke-width="2"/>
+  <text x="263" y="215" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#01cdfe">PAUSE</text>
+
+  <!-- Top-right Pastel Neon Badges -->
+  <rect x="860" y="64" width="276" height="196" fill="#240b3e" stroke="#ff71ce" stroke-width="2.5"/>
+  <rect x="860" y="64" width="276" height="32" fill="#01cdfe"/>
+  <text x="876" y="85" font-family="monospace" font-size="13" font-weight="700" fill="#1a0533">SYNTH.DLL</text>
+  <rect x="886" y="118" width="106" height="34" fill="#b967ff"/>
+  <text x="939" y="140" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#1a0533">VHS</text>
+  <rect x="1006" y="118" width="106" height="34" fill="#05ffa1"/>
+  <text x="1059" y="140" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#1a0533">CHROME</text>
+  <rect x="886" y="176" width="226" height="54" fill="#1a0533" stroke="#b967ff" stroke-width="2"/>
+  <text x="999" y="209" font-family="monospace" font-size="14" text-anchor="middle" fill="#ff71ce">432 Hz · DREAM</text>
+
+  <!-- Bottom-left Swatch Strip -->
+  <rect x="64" y="392" width="276" height="174" fill="#240b3e" stroke="#b967ff" stroke-width="2.5"/>
+  <rect x="90" y="424" width="44" height="44" fill="#ff71ce"/>
+  <rect x="148" y="424" width="44" height="44" fill="#01cdfe"/>
+  <rect x="206" y="424" width="44" height="44" fill="#b967ff"/>
+  <rect x="264" y="424" width="44" height="44" fill="#05ffa1"/>
+  <rect x="90" y="492" width="218" height="44" fill="#ff71ce"/>
+  <text x="199" y="520" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#1a0533">CONNECT CRT</text>
+
+  <!-- Bottom-right Terminal Input -->
+  <rect x="860" y="392" width="276" height="174" fill="#240b3e" stroke="#01cdfe" stroke-width="2.5"/>
+  <text x="886" y="432" font-family="monospace" font-size="13" fill="#05ffa1">C:\PLAZA&gt; LOAD_STYLE</text>
+  <rect x="886" y="454" width="224" height="46" fill="#1a0533" stroke="#ff71ce" stroke-width="2"/>
+  <text x="904" y="483" font-family="monospace" font-size="14" fill="#ffffff">macintosh_plus_</text>
+  <rect x="886" y="514" width="120" height="24" fill="#01cdfe" fill-opacity="0.22"/>
+
+  <!-- Center Hero Frame -->
+  <rect x="364" y="138" width="472" height="178" fill="#1a0533" fill-opacity="0.88" stroke="#ff71ce" stroke-width="3"/>
+  <rect x="364" y="138" width="472" height="30" fill="#b967ff"/>
+  <text x="600" y="158" font-family="monospace" font-size="13" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#1a0533">VIRTUAL PLAZA · 1995</text>
+  <text x="600" y="236" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ff71ce">VAPORWAVE</text>
+  <text x="600" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="20" letter-spacing="4" text-anchor="middle" fill="#01cdfe">NEON PASTEL · RETRO GRID</text>
+</svg>

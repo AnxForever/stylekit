@@ -56,16 +56,16 @@ export const sketchStyleTokens = createStyleTokens({
     background: {
       primary: "bg-[#f5f0e8]",
       secondary: "bg-[#e8e2d8]",
-      accent: ["bg-[#2c2c2c]", "bg-[#6b6b6b]", "bg-[#a0a0a0]"],
+      accent: ["bg-[#dcd5c9]", "bg-[#e5dfd4]", "bg-[#ede8df]"],
     },
     text: {
-      primary: "text-[#2c2c2c]",
-      secondary: "text-[#5a5a5a]",
-      muted: "text-[#8a8a8a]",
+      primary: "text-[#222222]",
+      secondary: "text-[#4a4a4a]",
+      muted: "text-[#595959]",
     },
     button: {
       primary: "bg-[#2c2c2c] text-[#f5f0e8]",
-      secondary: "bg-transparent text-[#2c2c2c] border-2 border-dashed border-[#2c2c2c]",
+      secondary: "bg-transparent text-[#222222] border-2 border-dashed border-[#2c2c2c]",
       danger: "bg-[#8b3a3a] text-[#f5f0e8]",
     },
   },

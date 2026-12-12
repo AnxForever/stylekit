@@ -109,11 +109,11 @@ export function sortCatalogStyles<T extends SortableStyle>(
 ): T[] {
   if (sort === "recommended") return orderByCatalogPriority(styles);
 
-  if (sort === "latest") return [...styles].reverse();
+  if (sort === "latest") return styles.toReversed();
 
   const catalogMean = catalogRatingMean(stats);
 
-  return [...styles].sort((left, right) => {
+  return styles.toSorted((left, right) => {
     const leftStats = stats?.[left.slug];
     const rightStats = stats?.[right.slug];
 

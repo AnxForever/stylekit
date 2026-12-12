@@ -52,17 +52,17 @@ export const naturalOrganicTokens = createStyleTokens({
     background: {
       primary: "bg-[#faf6f1]",
       secondary: "bg-white",
-      accent: ["bg-[#8b9d77]", "bg-[#d4a373]", "bg-stone-800"],
+      accent: ["bg-[#e9efe2]", "bg-[#f5eadc]", "bg-[#edeae4]"],
     },
     text: {
-      primary: "text-stone-800",
-      secondary: "text-stone-600",
-      // Using stone-600 for WCAG AA compliance (7.22:1)
-      muted: "text-stone-600",
+      primary: "text-[#292524]",
+      secondary: "text-[#57534e]",
+      // Using stone-600 hex for WCAG AA compliance (7.22:1)
+      muted: "text-[#57534e]",
     },
     button: {
-      primary: "bg-stone-800 text-stone-50",
-      secondary: "bg-transparent text-stone-800 border border-stone-300",
+      primary: "bg-[#292524] text-[#fafaf9]",
+      secondary: "bg-transparent text-[#292524] border border-stone-300",
       danger: "bg-red-700 text-white",
     },
   },

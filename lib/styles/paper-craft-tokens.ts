@@ -58,17 +58,17 @@ export const paperCraftTokens = createStyleTokens({
     background: {
       primary: "bg-[#fdf6ee]",
       secondary: "bg-white",
-      accent: ["bg-[#e85d75]", "bg-[#5cb8a5]", "bg-[#f5c040]", "bg-[#6b7fb5]"],
+      accent: ["bg-[#fce2e6]", "bg-[#ddf1ec]", "bg-[#fef2cf]", "bg-[#e3e8f5]"],
     },
     text: {
-      primary: "text-[#2d2d2d]",
-      secondary: "text-[#666666]",
-      muted: "text-[#b0a898]",
+      primary: "text-[#262626]",
+      secondary: "text-[#4f4f4f]",
+      muted: "text-[#5c5346]",
     },
     button: {
-      primary: "bg-[#e85d75] text-white",
-      secondary: "bg-white text-[#2d2d2d] border-2 border-[#2d2d2d]",
-      danger: "bg-red-500 text-white",
+      primary: "bg-[#be2948] text-white",
+      secondary: "bg-white text-[#262626] border-2 border-[#2d2d2d]",
+      danger: "bg-red-600 text-white",
     },
   },
 

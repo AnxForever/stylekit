@@ -370,7 +370,15 @@ export function TemplateAgentBridge() {
       ...(planValue(entry.value) !== undefined
         ? { value: planValue(entry.value) }
         : {}),
-      ...(typeof entry.checked === "boolean" ? { checked: entry.checked } : {}),
+      ...(typeof entry.checked === "boolean" || entry.checked === "indeterminate"
+        ? { checked: entry.checked }
+        : {}),
+      ...(Array.isArray(entry.items) ? { items: entry.items } : {}),
+      ...(typeof entry.disabled === "boolean" ? { disabled: entry.disabled } : {}),
+      ...(typeof entry.required === "boolean" ? { required: entry.required } : {}),
+      ...(typeof entry.min === "number" ? { min: entry.min } : {}),
+      ...(typeof entry.max === "number" ? { max: entry.max } : {}),
+      ...(Array.isArray(entry.buttons) ? { buttons: entry.buttons } : {}),
     }));
 
     try {
@@ -386,10 +394,14 @@ export function TemplateAgentBridge() {
       }
 
       const planReport = await runPlan(agent, payload.plan.steps);
-      await runAgentScenario(agent, RESET_SCENARIO);
+      const resetReport = await runAgentScenario(agent, RESET_SCENARIO);
       setAi({
         status: "done",
-        report: planReport,
+        report: {
+          ...planReport,
+          ok: planReport.ok && resetReport.ok,
+          steps: [...planReport.steps, ...resetReport.steps],
+        },
         steps: payload.plan.steps.length,
         source: payload.source,
         model: payload.model,
@@ -397,11 +409,17 @@ export function TemplateAgentBridge() {
         elapsedMs: Date.now() - startedAt,
       });
     } catch (error) {
-      await runAgentScenario(agent, RESET_SCENARIO);
-      setAi({
-        status: "error",
-        message: error instanceof Error ? error.message : "规划请求失败",
-      });
+      let message = error instanceof Error ? error.message : "规划请求失败";
+      try {
+        const resetReport = await runAgentScenario(agent, RESET_SCENARIO);
+        if (!resetReport.ok) {
+          const detail = resetReport.steps.find((step) => !step.ok)?.detail;
+          message += "；恢复默认状态失败" + (detail ? `：${detail}` : "");
+        }
+      } catch {
+        message += "；恢复默认状态失败";
+      }
+      setAi({ status: "error", message });
     }
   }, []);
 

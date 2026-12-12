@@ -57,17 +57,17 @@ export const steampunkTokens = createStyleTokens({
     background: {
       primary: "bg-[#2a1f15]",
       secondary: "bg-[#3d2b1f]",
-      accent: ["bg-[#b5a642]", "bg-[#b87333]", "bg-[#4a4a4a]"],
+      accent: ["bg-[#544a1c]", "bg-[#5e3717]", "bg-[#4a4a4a]"],
     },
     text: {
       primary: "text-[#f5f0e1]",
-      secondary: "text-[#b5a642]",
-      muted: "text-[#b87333]/70",
+      secondary: "text-[#ebd475]",
+      muted: "text-[#e5a86b]",
     },
     button: {
-      primary: "bg-gradient-to-b from-[#b5a642] to-[#8a7d32] text-[#2a1f15]",
-      secondary: "bg-transparent text-[#b87333] border-2 border-[#b87333]",
-      danger: "bg-gradient-to-b from-[#8b2500] to-[#5a1800] text-[#f5f0e1] shadow-[0_0_10px_rgba(139,37,0,0.3)]",
+      primary: "bg-[#705e1e] text-[#f5f0e1]",
+      secondary: "bg-transparent text-[#e5a86b] border-2 border-[#b87333]",
+      danger: "bg-[#7a2100] text-[#f5f0e1] shadow-[0_0_10px_rgba(139,37,0,0.3)]",
     },
   },
 

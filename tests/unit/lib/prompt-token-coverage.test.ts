@@ -94,7 +94,10 @@ describe("prompt token coverage", () => {
     });
 
     const tokens = getStyleTokens("editorial");
-    expect(tokens?.colors.background.accent).toEqual(["bg-[#816d70]"]);
+    // The accent COLOR stays Mauve everywhere it is named above; the background
+    // token is the pale surface that text sits on, so the contrast pass tinted
+    // it rather than dropping the documented accent.
+    expect(tokens?.colors.background.accent).toEqual(["bg-[#e8e3dc]"]);
     expect(renderCssVariables(editorialSpec)).toContain("--color-mauve: #816d70;");
     const exportedTokens = JSON.parse(renderDtcg(editorialSpec)) as {
       color: Record<string, { $value: string }>;

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="weave-sky" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#7CC4FA"/>
+      <rect x="6" y="0" width="6" height="18" fill="#4CA4EC" opacity="0.55"/>
+      <rect x="0" y="6" width="18" height="6" fill="#4CA4EC" opacity="0.55"/>
+    </pattern>
+    <pattern id="weave-cobalt" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#2370E8"/>
+      <rect x="0" y="0" width="6" height="6" fill="#5393F5" opacity="0.6"/>
+      <rect x="6" y="6" width="6" height="6" fill="#5393F5" opacity="0.6"/>
+    </pattern>
+    <pattern id="weave-orchid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#F3ACF0"/>
+      <rect x="0" y="4" width="12" height="4" fill="#DC8CE0" opacity="0.55"/>
+      <rect x="4" y="0" width="4" height="12" fill="#DC8CE0" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#FAF9F5"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+
+  <!-- Top-left: Weave-topped Project Card with 4px Bauhaus offset shadow -->
+  <g transform="translate(52 46)">
+    <rect x="4" y="4" width="346" height="196" fill="#0A0A0A"/>
+    <rect width="346" height="196" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="1" y="1" width="344" height="52" fill="url(#weave-cobalt)"/>
+    <line x1="0" y1="53" x2="346" y2="53" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="14" y="15" width="124" height="24" fill="#0A0A0A"/>
+    <text x="24" y="31" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">(01) AGENT OPS</text>
+    <rect x="294" y="9" width="36" height="36" fill="#0A0A0A"/>
+    <rect x="304" y="19" width="16" height="16" fill="#7CC4FA"/>
+    <text x="16" y="88" fill="#0A0A0A" font-family="sans-serif" font-size="20" font-weight="800">CloudLink</text>
+    <text x="16" y="116" fill="#52525B" font-family="sans-serif" font-size="13">Deterministic SSH guardrail for</text>
+    <text x="16" y="135" fill="#52525B" font-family="sans-serif" font-size="13">local AI agent infrastructure.</text>
+    <line x1="16" y1="158" x2="330" y2="158" stroke="#E4E4E7"/>
+    <text x="16" y="180" fill="#52525B" font-family="monospace" font-size="11">RUST · TAURI · REACT · MIT</text>
+  </g>
+
+  <!-- Top-right: Pixel Portrait & Hero Swatch Card -->
+  <g transform="translate(802 46)">
+    <rect x="4" y="4" width="346" height="196" fill="#0A0A0A"/>
+    <rect width="346" height="196" fill="url(#weave-sky)" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="28" y="28" width="136" height="136" fill="#0A0A0A"/>
+    <rect x="24" y="24" width="136" height="136" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <!-- 8x8 Pixel Emblem -->
+    <g transform="translate(46 46)">
+      <rect x="12" y="0" width="68" height="12" fill="#2370E8"/>
+      <rect x="0" y="12" width="92" height="44" fill="#0A0A0A"/>
+      <rect x="18" y="26" width="16" height="16" fill="#7CC4FA"/>
+      <rect x="58" y="26" width="16" height="16" fill="#7CC4FA"/>
+      <rect x="12" y="56" width="68" height="24" fill="#2BA676"/>
+      <rect x="34" y="64" width="24" height="8" fill="#FAF9F5"/>
+    </g>
+    <rect x="184" y="28" width="134" height="34" fill="#0A0A0A"/>
+    <text x="198" y="49" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">$ pixel-grid</text>
+    <rect x="184" y="76" width="134" height="36" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <text x="198" y="99" fill="#0A0A0A" font-family="monospace" font-size="12" font-weight="700">0PX · 4 WEAVES</text>
+    <rect x="184" y="126" width="134" height="34" fill="#F5B700" stroke="#0A0A0A" stroke-width="1.5"/>
+    <text x="198" y="147" fill="#0A0A0A" font-family="monospace" font-size="11" font-weight="700">LIGHT / DARK</text>
+  </g>
+
+  <!-- Bottom-left: Action Buttons & Orchid Weave Strip -->
+  <g transform="translate(52 388)">
+    <rect width="346" height="196" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="1" y="1" width="344" height="40" fill="url(#weave-orchid)"/>
+    <line x1="0" y1="41" x2="346" y2="41" stroke="#0A0A0A" stroke-width="1.5"/>
+    <text x="16" y="26" fill="#0A0A0A" font-family="monospace" font-size="11" font-weight="700">(02) ACTIONS &amp; PALETTE</text>
+    <rect x="16" y="60" width="152" height="44" fill="#0A0A0A"/>
+    <rect x="28" y="78" width="8" height="8" fill="#7CC4FA"/>
+    <text x="46" y="87" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">DEPLOY SPEC</text>
+    <rect x="180" y="60" width="150" height="44" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <text x="255" y="87" text-anchor="middle" fill="#0A0A0A" font-family="monospace" font-size="12" font-weight="700">INSPECT GRID</text>
+    <rect x="16" y="122" width="60" height="52" fill="#7CC4FA" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="82" y="122" width="60" height="52" fill="#2370E8" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="148" y="122" width="60" height="52" fill="#F3ACF0" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="214" y="122" width="60" height="52" fill="#2BA676" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="280" y="122" width="50" height="52" fill="#F5B700" stroke="#0A0A0A" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom-right: Input & 4-Column Metric Strip -->
+  <g transform="translate(802 388)">
+    <rect width="346" height="196" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#52525B" font-family="monospace" font-size="11" font-weight="700">(03) QUERY &amp; TELEMETRY</text>
+    <rect x="16" y="44" width="314" height="44" fill="#FAF9F5" stroke="#0A0A0A" stroke-width="1.5"/>
+    <text x="28" y="71" fill="#52525B" font-family="monospace" font-size="12">Filter skins or repo slug...</text>
+    <rect x="16" y="106" width="314" height="72" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <line x1="94" y1="106" x2="94" y2="178" stroke="#0A0A0A"/>
+    <line x1="173" y1="106" x2="173" y2="178" stroke="#0A0A0A"/>
+    <line x1="252" y1="106" x2="252" y2="178" stroke="#0A0A0A"/>
+    <text x="28" y="138" fill="#0A0A0A" font-family="monospace" font-size="22" font-weight="800">04</text>
+    <text x="28" y="162" fill="#52525B" font-family="monospace" font-size="10">WEAVES</text>
+    <text x="106" y="138" fill="#0A0A0A" font-family="monospace" font-size="22" font-weight="800">00</text>
+    <text x="106" y="162" fill="#52525B" font-family="monospace" font-size="10">RADIUS</text>
+    <text x="185" y="138" fill="#2370E8" font-family="monospace" font-size="22" font-weight="800">28</text>
+    <text x="185" y="162" fill="#52525B" font-family="monospace" font-size="10">PIXELS</text>
+    <text x="264" y="138" fill="#2BA676" font-family="monospace" font-size="22" font-weight="800">02</text>
+    <text x="264" y="162" fill="#52525B" font-family="monospace" font-size="10">MODES</text>
+  </g>
+
+  <!-- Central Specimen Banner -->
+  <g transform="translate(426 238)">
+    <rect x="4" y="4" width="348" height="154" fill="#0A0A0A"/>
+    <rect width="348" height="154" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2"/>
+    <rect x="16" y="16" width="12" height="12" fill="#2370E8"/>
+    <text x="36" y="26" fill="#52525B" font-family="monospace" font-size="11" font-weight="700">(01) · ARCHITECTURAL POSTER</text>
+    <text x="174" y="84" text-anchor="middle" fill="#0A0A0A" font-family="monospace" font-size="26" font-weight="800" letter-spacing="-1">SWISS-BAUHAUS</text>
+    <text x="174" y="112" text-anchor="middle" fill="#2370E8" font-family="monospace" font-size="22" font-weight="800">PIXEL POSTER</text>
+    <text x="174" y="138" text-anchor="middle" fill="#52525B" font-family="monospace" font-size="11">0PX GRID · 6PX WEAVES · HARD SHADOW</text>
+  </g>
+</svg>

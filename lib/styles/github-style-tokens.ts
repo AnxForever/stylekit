@@ -56,15 +56,15 @@ export const githubStyleTokens = createStyleTokens({
     background: {
       primary: "bg-white",
       secondary: "bg-[#f6f8fa]",
-      accent: ["bg-[#0969da]", "bg-[#1f883d]", "bg-[#cf222e]"],
+      accent: ["bg-[#ddf4ff]", "bg-[#dafbe1]", "bg-[#ffebe9]"],
     },
     text: {
       primary: "text-[#1f2328]",
-      secondary: "text-[#656d76]",
-      muted: "text-[#8b949e]",
+      secondary: "text-[#57606a]",
+      muted: "text-[#636c76]",
     },
     button: {
-      primary: "bg-[#1f883d] text-white border border-[#1b7f37]",
+      primary: "bg-[#1a7f37] text-white border border-[#1b7f37]",
       secondary: "bg-[#f6f8fa] text-[#1f2328] border border-[#d0d7de]",
     },
   },

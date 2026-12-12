@@ -61,26 +61,26 @@ export const graffitiStreetTokens = createStyleTokens({
   colors: {
     background: {
       primary: "bg-[#1c1c1e]",
-      secondary: "bg-[#ff2d55]",
+      secondary: "bg-[#2c2c30]",
       accent: [
-        "bg-[#00e5ff]",
-        "bg-[#ffea00]",
-        "bg-[#b620e0]",
-        "bg-[#ff6d00]",
+        "bg-[#0b3d4a]",
+        "bg-[#3d3608]",
+        "bg-[#3b124d]",
+        "bg-[#422108]",
       ],
     },
     text: {
       primary: "text-white",
       secondary: "text-[#00e5ff]",
-      muted: "text-white/60",
+      muted: "text-[#d4d4d8]",
     },
     button: {
       primary:
-        "bg-[#ff2d55] text-white border-4 border-[#1c1c1e] shadow-[4px_4px_0px_#00e5ff]",
+        "bg-[#c81038] text-white border-4 border-[#1c1c1e] shadow-[4px_4px_0px_#00e5ff]",
       secondary:
         "bg-transparent text-[#ffea00] border-4 border-[#ffea00] shadow-[4px_4px_0px_#b620e0]",
       danger:
-        "bg-[#ff6d00] text-white border-4 border-[#1c1c1e] shadow-[4px_4px_0px_#ff2d55]",
+        "bg-[#b84600] text-white border-4 border-[#1c1c1e] shadow-[4px_4px_0px_#ff2d55]",
     },
   },
 

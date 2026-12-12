@@ -56,19 +56,19 @@ export const y2kTokens = createStyleTokens({
 
   colors: {
     background: {
-      primary: "bg-gradient-to-br from-[#e0e0e0] to-[#f5f5f5]",
-      secondary: "bg-[#c0c0c0]",
-      accent: ["bg-[#ff69b4]", "bg-[#00bfff]", "bg-[#c0c0c0]", "bg-[#ff6ec7]"],
+      primary: "bg-[#eff3f8]",
+      secondary: "bg-[#e1e7ef]",
+      accent: ["bg-[#fce7f3]", "bg-[#dbeafe]", "bg-[#e2e8f0]", "bg-[#fae8ff]"],
     },
     text: {
-      primary: "text-[#333333]",
-      secondary: "text-[#ff69b4]",
-      muted: "text-[#808080]",
+      primary: "text-[#1e293b]",
+      secondary: "text-[#be185d]",
+      muted: "text-[#475569]",
     },
     button: {
-      primary: "bg-gradient-to-r from-[#ff69b4] to-[#ff6ec7] text-white",
-      secondary: "bg-gradient-to-b from-[#e8e8e8] to-[#c0c0c0] text-[#333333]",
-      danger: "bg-red-500 text-white",
+      primary: "bg-[#be185d] text-white border border-[#ff69b4]",
+      secondary: "bg-[#e2e8f0] text-[#1e293b]",
+      danger: "bg-red-600 text-white",
     },
   },
 

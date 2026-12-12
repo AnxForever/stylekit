@@ -1,6 +1,5 @@
 "use client";
 
-export const dynamic = "force-static";
 
 import Image from "next/image";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -305,7 +304,7 @@ export default function TemplatesPage() {
 
     if (deferredActiveSort === "recommended") return matchedTemplates;
 
-    const sortedTemplates = [...matchedTemplates].sort((left, right) => {
+    const sortedTemplates = matchedTemplates.toSorted((left, right) => {
       const leftName = pickLocale(locale, left.name).toLowerCase();
       const rightName = pickLocale(locale, right.name).toLowerCase();
       return leftName.localeCompare(rightName);
