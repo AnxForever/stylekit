@@ -12,8 +12,9 @@
 /** Hosted Streamable HTTP endpoint. Live catalogue, no token. */
 export const AI_ACCESS_ENDPOINT = "https://www.stylekit.top/mcp";
 
-/** stdio fallback the desktop clients run locally. */
-export const AI_ACCESS_STDIO_COMMAND = "npx -y --prefer-online stylekit-mcp@latest";
+/** Pinned release artifacts for clients that cannot use hosted HTTP. */
+export const DESIGN_RELEASE = "https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0";
+export const AI_ACCESS_STDIO_COMMAND = `npx -y ${DESIGN_RELEASE}/stylekit-mcp.tgz`;
 
 /**
  * Clients the MCP server is documented to work with, in the order the reel

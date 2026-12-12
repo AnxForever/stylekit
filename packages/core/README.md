@@ -5,18 +5,10 @@ StyleKit core library - design style tokens, recipes, and accessibility helpers 
 ## Installation
 
 ```bash
-npm install stylekit-core@beta
+pnpm add https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-core.tgz
 ```
 
-Use the `beta` dist-tag to receive the current prerelease. npm's `latest` tag
-still points to an older release, so an unqualified `stylekit-core` install
-does not include the newest asset and discovery APIs.
-
-The tag is resolved when you install or update the dependency; moving `beta`
-does not change a version already recorded in `package.json` or a lockfile. To
-update an existing project, resolve the tag again with `npm install stylekit-core@beta`
-or `pnpm add stylekit-core@beta`. For reproducible builds, use an exact version
-instead of the moving `beta` tag.
+This tarball includes the scoped UI prompt catalog. Update the pinned URL to change versions.
 
 ## Modules
 

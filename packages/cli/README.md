@@ -5,13 +5,11 @@ Command-line tool for [StyleKit](https://stylekit.top) — browse design styles,
 ## Usage
 
 ```bash
-npx -y --prefer-online stylekit-cli@latest <command> [args] [flags]
+npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz <command> [args] [flags]
 ```
 
-This checks npm for the latest release whenever you run the command, even if a
-copy is already cached. Use an exact published version (for example
-`stylekit-cli@0.4.0`) when a script needs repeatable output. `--prefer-online`
-behavior is documented in [npm's cache options](https://docs.npmjs.com/cli/v11/commands/npm-exec/#a-note-on-caching).
+The pinned GitHub release includes the prompt command. Use the hosted MCP
+endpoint instead if you do not want to install a package.
 
 ## Commands
 
@@ -43,7 +41,7 @@ Errors use { error, code } plus source metadata when relevant. --help and
 Ask for one combination or browse just the relevant methods:
 
 ```bash
-npx -y --prefer-online stylekit-cli@latest prompt "地图找房，依次淡入，双指缩放"
+npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "地图找房，依次淡入，双指缩放"
 stylekit prompt "split screen, scroll reveal" --focus animation --json
 stylekit prompt --browse --focus animation scroll --limit 5 --json
 stylekit prompt scroll-exploded-view --locale zh
