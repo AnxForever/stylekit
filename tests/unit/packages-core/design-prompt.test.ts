@@ -73,6 +73,21 @@ describe("agent design prompts", () => {
     expect(compose(query).methods.map(({ id }) => id)).toEqual(expected);
   });
 
+  it.each([
+    ["分屏，不要使用悬停发光", ["split-screen"]],
+    ["分屏，不需要添加悬停发光", ["split-screen"]],
+    ["split screen, do not use hover glow", ["split-screen"]],
+    ["split screen, don't use hover glow", ["split-screen"]],
+    ["split screen, don’t add hover glow", ["split-screen"]],
+    ["split screen, avoid using hover glow", ["split-screen"]],
+    ["分屏，不要使用动画，依次淡入", ["split-screen"]],
+    ["split screen, don't use animation, staggered entrance", ["split-screen"]],
+    ["分屏，不要悬停发光；按钮需要悬停发光", ["split-screen", "hover-glow"]],
+    ["split screen, do not use hover glow on cards; use hover glow on buttons", ["split-screen", "hover-glow"]],
+  ] as const)("honors scoped exclusions in %s", (query, expected) => {
+    expect(compose(query).methods.map(({ id }) => id)).toEqual(expected);
+  });
+
   it("picks specific feedback over generic hover and keeps the prompt concise", () => {
     const result = compose("商品列表用瀑布流，卡片依次淡入，悬停发光");
     expect(result.methods.map((m) => m.id)).toEqual(["masonry-flow", "stagger-children", "hover-glow"]);
