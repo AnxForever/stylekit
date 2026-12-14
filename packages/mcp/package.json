@@ -1,6 +1,6 @@
 {
   "name": "stylekit-mcp",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "mcpName": "io.github.AnxForever/stylekit-mcp",
   "description": "StyleKit MCP server — compose layout, motion and interaction prompts, find styles, get assets and lint UI code from your AI client",
   "type": "module",
@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
-    "zod": "^3.25.0"
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "^20",
