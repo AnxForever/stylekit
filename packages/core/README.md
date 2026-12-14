@@ -5,10 +5,10 @@ StyleKit core library - design style tokens, recipes, and accessibility helpers 
 ## Installation
 
 ```bash
-pnpm add https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-core.tgz
+pnpm add stylekit-core@beta
 ```
 
-This tarball includes the scoped UI prompt catalog. Update the pinned URL to change versions.
+This package includes the scoped UI prompt and public asset catalogs. Pin an exact version instead of `@beta` when you need a reproducible dependency update.
 
 ## Modules
 
