@@ -29,6 +29,16 @@ import { templateCatalog } from "@/lib/templates/catalog";
 import { promptTopics } from "@/lib/prompts";
 import { UI_PROMPT_EXAMPLES } from "@/lib/seo/ui-prompt-examples";
 import { componentPatternPreviewSource } from "@/lib/assets/component-pattern-preview-source.generated";
+import { BRAND_ASSETS } from "@/lib/brand/assets";
+import { SHADER_ASSET_CATALOG } from "./shader-catalog.generated";
+import { ROOMS } from "@/lib/mouse-interactions/rooms";
+import { mobileLibraries } from "@/lib/mobile/catalog";
+import { mobileGuidelines, mobilePatterns } from "@/lib/mobile/patterns";
+import { openSourceDesignSites } from "@/lib/resources/open-source-designs";
+import { STYLE_COLLECTIONS, getCollectionStyles } from "@/lib/styles/collections";
+import { vocabulary } from "@/lib/animations/vocabulary";
+import { translations } from "@/lib/i18n/translations";
+import { DEFAULT_LIQUID_GLASS_SETTINGS } from "@/lib/liquid-glass";
 
 const SITE_ORIGIN = "https://www.stylekit.top";
 const GITHUB_ORIGIN = "https://github.com/AnxForever/stylekit/blob/main";
@@ -52,6 +62,7 @@ interface AssetInput<TData = unknown> {
   license?: AssetLicense;
   attribution?: AssetAttribution;
   capabilities?: string[];
+  reference?: AssetSummary["reference"];
   data: TData;
   code?: string | string[];
   codeLanguage?: PublicAssetDetail["codeLanguage"];
@@ -76,6 +87,7 @@ function createDetail<TData>(input: AssetInput<TData>): PublicAssetDetail<TData>
     ...(input.license ? { license: input.license } : {}),
     ...(input.attribution ? { attribution: input.attribution } : {}),
     ...(capabilities.length ? { capabilities: [...capabilities] } : {}),
+    ...(input.reference ? { reference: input.reference } : {}),
   };
   return {
     schemaVersion: ASSET_SCHEMA_VERSION,
@@ -663,6 +675,453 @@ for (const pack of restrictedExperiencePacks) {
   }));
 }
 
+
+const collectionSourceRef = "lib/styles/collections.ts";
+for (const collection of STYLE_COLLECTIONS) {
+  const members = getCollectionStyles(collection);
+  assets.push(createDetail({
+    id: collection.slug,
+    kind: "style-collection",
+    name: collection.titleEn,
+    nameZh: collection.titleZh,
+    description: collection.introEn,
+    tags: [collection.tag, "style-collection", "curated-styles"],
+    sourceRef: collectionSourceRef,
+    websiteUrl: website(`/collections/${collection.slug}`),
+    sourceUrls: [github(collectionSourceRef), website(`/collections/${collection.slug}`)],
+    license: MIT_LICENSE,
+    capabilities: ["curated-style-collection", "member-style-links"],
+    data: {
+      ...collection,
+      memberStyleSlugs: members.map((style) => style.slug),
+      memberCount: members.length,
+    },
+    code: JSON.stringify({ slug: collection.slug, tag: collection.tag, memberStyleSlugs: members.map((style) => style.slug) }, null, 2),
+    codeLanguage: "json",
+    dependencies: [],
+  }));
+}
+
+const animationBySlug = new Map(animations.map((animation) => [animation.slug, animation]));
+for (const category of vocabulary) {
+  for (const term of category.terms) {
+    const sourceRef = "lib/animations/vocabulary.ts";
+    const name = translations.en[term.nameKey];
+    const nameZh = translations.zh[term.nameKey];
+    const definition = translations.en[term.definitionKey];
+    const definitionZh = translations.zh[term.definitionKey];
+    const examples = term.examplePatterns.map((slug) => ({
+      slug,
+      name: animationBySlug.get(slug)?.nameEn ?? slug,
+      url: website(`/animations/${slug}`),
+    }));
+    assets.push(createDetail({
+      id: term.id,
+      kind: "motion-vocabulary",
+      name,
+      nameZh,
+      description: definition,
+      tags: [category.id, "motion-vocabulary", ...term.examplePatterns],
+      sourceRef,
+      websiteUrl: website("/animations/vocabulary"),
+      sourceUrls: [github(sourceRef), website("/animations/vocabulary")],
+      license: MIT_LICENSE,
+      capabilities: ["bilingual-motion-definition", "animation-cross-links"],
+      data: {
+        termId: term.id,
+        name: { en: name, zh: nameZh },
+        definition: { en: definition, zh: definitionZh },
+        category: {
+          id: category.id,
+          name: { en: translations.en[category.nameKey], zh: translations.zh[category.nameKey] },
+          description: { en: translations.en[category.blurbKey], zh: translations.zh[category.blurbKey] },
+        },
+        relatedTerms: [...(term.relatedTerms ?? [])],
+        examples,
+      },
+      dependencies: [],
+    }));
+  }
+}
+
+for (const pattern of mobilePatterns) {
+  const sourceRef = "lib/mobile/patterns.ts";
+  assets.push(createDetail({
+    id: pattern.id,
+    kind: "mobile-pattern",
+    name: pattern.name.en,
+    nameZh: pattern.name.zh,
+    description: pattern.description.en,
+    tags: ["mobile", "mobile-pattern", pattern.id, pattern.styleSlug],
+    sourceRef,
+    websiteUrl: website("/mobile"),
+    sourceUrls: [github(sourceRef), website(`/styles/${pattern.styleSlug}`)],
+    license: MIT_LICENSE,
+    capabilities: ["mobile-layout-pattern", "interaction-checklist", "responsive-guidance"],
+    data: pattern,
+    code: JSON.stringify(pattern, null, 2),
+    codeLanguage: "json",
+    dependencies: [],
+  }));
+}
+
+for (const guideline of mobileGuidelines) {
+  const id = guideline.title.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const sourceRef = "lib/mobile/patterns.ts";
+  assets.push(createDetail({
+    id,
+    kind: "mobile-guideline",
+    name: guideline.title.en,
+    nameZh: guideline.title.zh,
+    description: guideline.body.en,
+    tags: ["mobile", "guideline", guideline.source.toLowerCase().replace(/[^a-z0-9]+/g, "-")],
+    sourceRef,
+    websiteUrl: website("/mobile"),
+    sourceUrls: [github(sourceRef), guideline.url],
+    attribution: { source: guideline.source, url: guideline.url },
+    license: MIT_LICENSE,
+    capabilities: ["mobile-usability-guidance", "external-standard-reference"],
+    data: { ...guideline, id },
+    dependencies: [],
+  }));
+}
+
+for (const library of mobileLibraries) {
+  const description = `${library.summary.en} Best for: ${library.bestFor.en} Caution: ${library.caution.en} Platforms: ${library.platforms.join(", ")}. Checked ${library.checkedAt}.`;
+  const sourceUrls = [library.repository, library.docs];
+  assets.push(createDetail({
+    id: library.id,
+    kind: "mobile-library",
+    name: library.name,
+    description,
+    tags: ["mobile", "external-library", library.category, ...library.platforms, ...library.scenarios],
+    availability: "external",
+    contentLevel: "metadata",
+    websiteUrl: library.docs,
+    sourceUrls,
+    attribution: { source: library.name, license: library.license, url: library.repository },
+    license: { name: library.license },
+    reference: {
+      category: library.category,
+      platforms: [...library.platforms],
+      scenarios: [...library.scenarios],
+      summary: { ...library.summary },
+      bestFor: { ...library.bestFor },
+      caution: { ...library.caution },
+      components: library.components.map((component) => ({ ...component })),
+      checkedAt: library.checkedAt,
+      repositoryUrl: library.repository,
+      demoUrl: library.docs,
+    },
+    capabilities: ["external-mobile-library-reference", "platform-and-license-metadata"],
+    data: {
+      id: library.id,
+      name: library.name,
+      platforms: [...library.platforms],
+      category: library.category,
+      summary: { ...library.summary },
+      bestFor: { ...library.bestFor },
+      caution: { ...library.caution },
+      components: library.components.map((component) => ({ ...component })),
+      license: library.license,
+      repository: library.repository,
+      docs: library.docs,
+      checkedAt: library.checkedAt,
+      scenarios: [...library.scenarios],
+    },
+    dependencies: [],
+  }));
+}
+
+for (const shader of SHADER_ASSET_CATALOG.entries) {
+  const sourceRef = SHADER_ASSET_CATALOG.provenance.source;
+  // The generated snapshot guarantees JSON object defaults, so dynamic parameter keys are safe.
+  const defaultParams = shader.defaultParams as Record<string, unknown>;
+  const props = shader.visibleParamKeys.flatMap((key) => {
+    const value = defaultParams[key];
+    return value === undefined ? [] : [`      ${key}={${JSON.stringify(value)}}`];
+  });
+  if ("defaultImage" in shader) props.push('      image="/your-image.jpg"');
+  const component = shader.componentExportName;
+  const code = [
+    `import { ${component} } from "@paper-design/shaders-react";`,
+    "",
+    "export function ShaderBackground() {",
+    "  return (",
+    `    <${component}`,
+    ...props,
+    '      style={{ width: "100%", height: "100%" }}',
+    "    />",
+    "  );",
+    "}",
+  ].join("\n");
+  assets.push(createDetail({
+    id: shader.id,
+    kind: "shader",
+    name: shader.nameEn,
+    nameZh: shader.nameZh,
+    description: shader.descEn,
+    tags: ["shader", "webgl", "visual-effect", shader.category],
+    sourceRef,
+    websiteUrl: website("/resources?tab=shaders"),
+    sourceUrls: [github(sourceRef), website("/resources?tab=shaders"), "https://www.npmjs.com/package/@paper-design/shaders-react"],
+    attribution: {
+      source: SHADER_ASSET_CATALOG.provenance.dependency,
+      license: SHADER_ASSET_CATALOG.provenance.license,
+      url: "https://www.npmjs.com/package/@paper-design/shaders-react",
+    },
+    license: { name: SHADER_ASSET_CATALOG.provenance.license, url: "https://www.apache.org/licenses/LICENSE-2.0" },
+    capabilities: ["react-webgl-shader", "parameter-presets", "typed-control-metadata"],
+    data: {
+      ...shader,
+      provenance: { ...SHADER_ASSET_CATALOG.provenance },
+      catalogHiddenParamKeys: [...SHADER_ASSET_CATALOG.hiddenParams],
+    },
+    code,
+    codeLanguage: "tsx",
+    dependencies: ["react", SHADER_ASSET_CATALOG.provenance.dependency],
+  }));
+}
+
+const interactionPrimitiveSources: Record<string, string> = {
+  MouseStage: "components/mouse-interactions/primitives/_stage.tsx",
+  FollowAura: "components/mouse-interactions/primitives/_cursor-effects.tsx",
+  Trail: "components/mouse-interactions/primitives/_cursor-effects.tsx",
+  Spotlight: "components/mouse-interactions/primitives/_cursor-effects.tsx",
+  GlitchRGB: "components/mouse-interactions/primitives/_cursor-effects.tsx",
+  Scanline: "components/mouse-interactions/primitives/_cursor-effects.tsx",
+  PressDent: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  Mirror: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  Grid3D: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  Tilt3D: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  MagneticTarget: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  Warp: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  Squish: "components/mouse-interactions/primitives/_physics-effects.tsx",
+  Ripple: "components/mouse-interactions/primitives/_particles.tsx",
+  Confetti: "components/mouse-interactions/primitives/_particles.tsx",
+  EmblemSpin: "components/mouse-interactions/primitives/_particles.tsx",
+  GeometricFragments: "components/mouse-interactions/primitives/_particles.tsx",
+  SpeedLine: "components/mouse-interactions/primitives/_particles.tsx",
+  PaperLayer: "components/mouse-interactions/primitives/_particles.tsx",
+};
+const primitiveRooms = new Map<string, Array<{ room: string; props?: Record<string, unknown> }>>();
+for (const room of ROOMS) {
+  for (const primitive of room.stage?.primitives ?? []) {
+    const examples = primitiveRooms.get(primitive.type) ?? [];
+    examples.push({ room: room.slug, ...(primitive.props ? { props: primitive.props } : {}) });
+    primitiveRooms.set(primitive.type, examples);
+  }
+}
+for (const [type, sourceRef] of Object.entries(interactionPrimitiveSources)) {
+  const examples = primitiveRooms.get(type) ?? [];
+  assets.push(createDetail({
+    id: type.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`).replace(/^-/, ""),
+    kind: "interaction-primitive",
+    name: type,
+    description: `Composable pointer or motion primitive exposed by the StyleKit interaction room library${examples.length ? `; used in ${examples.map((example) => example.room).join(", ")}` : ""}.`,
+    tags: ["interaction", "primitive", type, ...examples.map((example) => example.room)],
+    sourceRef,
+    websiteUrl: website("/animations/interactions"),
+    sourceUrls: [github(sourceRef), github("components/mouse-interactions/primitives.tsx")],
+    license: MIT_LICENSE,
+    capabilities: ["react-interaction-primitive", "room-composition"],
+    data: {
+      type,
+      sourceRef,
+      importPath: "@/components/mouse-interactions/primitives",
+      requiresMouseStage: type !== "MouseStage",
+      roomExamples: examples,
+    },
+    code: JSON.stringify({ importPath: "@/components/mouse-interactions/primitives", component: type, wrapper: "MouseStage", roomExamples: examples }, null, 2),
+    codeLanguage: "json",
+    dependencies: ["react"],
+  }));
+}
+
+for (const room of ROOMS) {
+  const sourceRef = "components/mouse-interactions/rooms/registry.ts";
+  const componentSource = `components/mouse-interactions/rooms/${room.slug}-room.tsx`;
+  const stage = room.stage;
+  assets.push(createDetail({
+    id: room.slug,
+    kind: "interaction-room",
+    name: room.name.en,
+    nameZh: room.name.zh,
+    description: room.tagline.en,
+    tags: ["interaction", "room", ...room.effects.en, ...room.effects.zh],
+    sourceRef,
+    websiteUrl: website("/animations/interactions"),
+    sourceUrls: [github(sourceRef), ...(stage ? [] : [github(componentSource)])],
+    license: MIT_LICENSE,
+    capabilities: [stage ? "json-stage-composition" : "react-room-reference", "interactive-demo", "motion-reference"],
+    data: { ...room },
+    ...(stage ? { code: JSON.stringify(stage, null, 2), codeLanguage: "json" as const } : {}),
+    dependencies: stage ? [] : ["react"],
+  }));
+}
+
+interface VisualEffectAsset {
+  id: string;
+  name: string;
+  nameZh: string;
+  description: string;
+  sourceRef: string;
+  importPath: string;
+  implementationRefs?: string[];
+  props: Record<string, unknown>;
+  usage: string;
+  dependencies: string[];
+  attribution?: AssetAttribution;
+}
+const effectAssets: VisualEffectAsset[] = [
+  {
+    id: "editorial-aura-frame",
+    name: "Editorial Aura Frame",
+    nameZh: "编辑光晕边框",
+    description: "A pointer-aware, reduced-motion-aware Three.js aura rendered around foreground content.",
+    sourceRef: "components/effects/editorial-aura-frame.tsx",
+    implementationRefs: ["components/effects/editorial-aura-frame.module.css"],
+    importPath: "@/components/effects",
+    props: { accent: ["#6366f1", "#fb7185", "#2dd4bf"], intensity: "subtle", interactive: true, reducedMotionFallback: true },
+    usage: 'import { EditorialAuraFrame } from "@/components/effects";\n\nexport function Preview() {\n  return <EditorialAuraFrame intensity="subtle"><div>Content</div></EditorialAuraFrame>;\n}',
+    dependencies: ["react", "three"],
+  },
+  {
+    id: "shader-field",
+    name: "Shader Field",
+    nameZh: "流动着色器背景",
+    description: "A softly animated shader background with restrained pointer bias and reduced-motion fallback.",
+    sourceRef: "components/effects/shader-field.tsx",
+    implementationRefs: ["components/effects/shader-field.module.css"],
+    importPath: "@/components/effects",
+    props: { speed: 1, intensity: 0.7, interactive: true, reducedMotionFallback: true },
+    usage: 'import { ShaderField } from "@/components/effects";\n\nexport function Preview() {\n  return <ShaderField speed={1} intensity={0.7}><div>Content</div></ShaderField>;\n}',
+    dependencies: ["react", "three"],
+  },
+  {
+    id: "constellation-field",
+    name: "Constellation Field",
+    nameZh: "星点粒子背景",
+    description: "A seeded Three.js particle field with configurable density, point size, pointer response, and motion fallback.",
+    sourceRef: "components/effects/constellation-field.tsx",
+    implementationRefs: ["components/effects/constellation-field.module.css"],
+    importPath: "@/components/effects",
+    props: { density: "sparse", pointSize: 2.2, interactive: false, reducedMotionFallback: true },
+    usage: 'import { ConstellationField } from "@/components/effects";\n\nexport function Preview() {\n  return <ConstellationField density="sparse"><div>Content</div></ConstellationField>;\n}',
+    dependencies: ["react", "three"],
+  },
+  {
+    id: "liquid-glass",
+    name: "Liquid Glass",
+    nameZh: "液态玻璃",
+    description: "A refraction surface with a curved rim, neutral center, reduced-transparency fallback, and bounded displacement-map generation.",
+    sourceRef: "components/liquid-glass/liquid-glass.tsx",
+    implementationRefs: ["components/liquid-glass/liquid-glass.module.css", "lib/liquid-glass/index.ts", "lib/liquid-glass/optics.ts"],
+    importPath: "@/components/liquid-glass/liquid-glass",
+    props: { settings: DEFAULT_LIQUID_GLASS_SETTINGS, appearance: "default", radius: 28 },
+    usage: 'import { LiquidGlass } from "@/components/liquid-glass/liquid-glass";\n\nexport function Preview() {\n  return <LiquidGlass appearance="clear" radius={28}><div>Content</div></LiquidGlass>;\n}',
+    dependencies: ["react"],
+  },
+  {
+    id: "fluid-glass",
+    name: "Fluid Glass",
+    nameZh: "流体玻璃交互",
+    description: "An interactive glass material adapter with interruptible spring motion; text remains outside the gel deformation layer.",
+    sourceRef: "components/liquid-glass/fluid-glass.tsx",
+    implementationRefs: ["components/liquid-glass/fluid-glass.module.css", "components/liquid-glass/liquid-glass.tsx", "lib/liquid-glass/index.ts"],
+    importPath: "@/components/liquid-glass/fluid-glass",
+    props: { draggable: true },
+    usage: 'import { FluidGlass } from "@/components/liquid-glass/fluid-glass";\n\nexport function Preview() {\n  return <FluidGlass draggable><div>Content</div></FluidGlass>;\n}',
+    dependencies: ["react"],
+    attribution: { source: "9und30/glassy-liquid", author: "thirtynine", license: "MIT", url: "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5" },
+  },
+  {
+    id: "liquid-fusion",
+    name: "Liquid Fusion",
+    nameZh: "液态融合演示",
+    description: "A standalone WebGL liquid surface and highlight demo for the StyleKit liquid-glass showcase.",
+    sourceRef: "components/liquid-glass/liquid-fusion.tsx",
+    importPath: "@/components/liquid-glass/liquid-fusion",
+    implementationRefs: ["components/liquid-glass/liquid-glass.module.css"],
+    props: { locale: "en" },
+    usage: 'import { LiquidFusion } from "@/components/liquid-glass/liquid-fusion";\n\nexport function Preview() {\n  return <LiquidFusion locale="en" />;\n}',
+    dependencies: ["react"],
+  },
+];
+for (const effect of effectAssets) {
+  const sourceRefs = [effect.sourceRef, ...(effect.implementationRefs ?? [])];
+  assets.push(createDetail({
+    id: effect.id,
+    kind: "visual-effect",
+    name: effect.name,
+    nameZh: effect.nameZh,
+    description: effect.description,
+    tags: ["visual-effect", "react", effect.id],
+    sourceRef: effect.sourceRef,
+    websiteUrl: website(effect.id.includes("glass") ? "/liquid-glass" : "/resources"),
+    sourceUrls: [...sourceRefs.map((sourceRef) => github(sourceRef)), ...(effect.attribution?.url ? [effect.attribution.url] : [])],
+    ...(effect.attribution ? { attribution: effect.attribution } : {}),
+    license: MIT_LICENSE,
+    capabilities: ["reusable-react-visual-effect", ...(effect.dependencies.includes("three") ? ["webgl"] : [])],
+    data: { componentPath: effect.sourceRef, sourceRefs, props: effect.props, importPath: effect.importPath },
+    code: effect.usage,
+    codeLanguage: "tsx",
+    dependencies: [...effect.dependencies],
+  }));
+}
+
+const brandMediaType = (path: string) => path.endsWith(".svg")
+  ? "image/svg+xml"
+  : path.endsWith(".png")
+    ? "image/png"
+    : path.endsWith(".ico")
+      ? "image/x-icon"
+      : "application/manifest+json";
+for (const [key, path] of Object.entries(BRAND_ASSETS)) {
+  const id = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`).replace(/^-/, "");
+  const mediaType = brandMediaType(path);
+  assets.push(createDetail({
+    id,
+    kind: "brand-asset",
+    name: `StyleKit ${key.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`)}`,
+    description: `Versioned StyleKit brand file (${mediaType}); this reference grants no trademark or reuse permission.`,
+    tags: ["brand", "identity", "v3", mediaType],
+    availability: "remote",
+    contentLevel: "remote",
+    sourceRef: "lib/brand/assets.ts",
+    websiteUrl: website(path),
+    sourceUrls: [website(path)],
+    capabilities: ["brand-file-url", "media-type"],
+    data: { key, path, url: website(path), mediaType, brandVersion: "v3", usageNote: "Brand identity asset. Repository MIT licensing does not grant trademark or brand reuse permission." },
+    dependencies: [],
+  }));
+}
+
+for (const site of openSourceDesignSites) {
+  assets.push(createDetail({
+    id: site.slug,
+    kind: "design-reference",
+    name: site.name,
+    description: site.description.en,
+    tags: ["open-source", "design-reference", "external-project", site.license.toLowerCase()],
+    availability: "external",
+    contentLevel: "metadata",
+    websiteUrl: site.demoUrl,
+    sourceUrls: [site.repositoryUrl, site.demoUrl, site.licenseUrl, website(site.previewImage)],
+    attribution: { source: site.name, license: site.license, url: site.repositoryUrl },
+    license: { name: site.license, url: site.licenseUrl, notes: "The linked project's license governs its code and assets; review brand and media terms separately." },
+    reference: {
+      summary: { ...site.description },
+      repositoryUrl: site.repositoryUrl,
+      demoUrl: site.demoUrl,
+      previewImage: website(site.previewImage),
+      licenseUrl: site.licenseUrl,
+    },
+    capabilities: ["external-design-inspiration", "license-pinned-reference"],
+    data: { ...site, previewImage: website(site.previewImage), sourceIncluded: false },
+    dependencies: [],
+  }));
+}
 const duplicateIdCounts = new Map<string, number>();
 for (let index = 0; index < assets.length; index += 1) {
   const detail = assets[index];

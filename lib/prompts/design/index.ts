@@ -53,7 +53,7 @@ const labels = {
 
 // Latin word boundaries without requiring whitespace around Chinese text.
 function normalize(text: string) {
-  return text.normalize("NFKC").toLowerCase().replace(/[a-z0-9]+/g, " $& ").replace(/[-_\s]+/g, " ");
+  return text.normalize("NFKC").toLowerCase().replace(/\bdon['’]t\b/g, "do not").replace(/[a-z0-9]+/g, " $& ").replace(/[-_\s]+/g, " ");
 }
 
 // The style and animation catalogs own asset names and durations. Standalone
@@ -89,12 +89,30 @@ const catalog = [
   ...indexMethods("interaction", interactions, interactionPatterns, interfacePatterns),
 ];
 
+const excludedPrefix = /(?:不要|不用|不需要|无需|禁止|禁用|关闭|去掉|避免|无|\b(?:do not|not|no|without|avoid|disable|remove))(?:\s*(?:使用|添加|加入|采用|任何|use|using|add|adding|any))?\s*$/;
+
+function isRequested(task: string, term: string): boolean {
+  let from = 0;
+  for (;;) {
+    const at = task.indexOf(term, from);
+    if (at < 0) return false;
+    if (!excludedPrefix.test(task.slice(0, at))) return true;
+    from = at + term.length;
+  }
+}
+
 function matchTask(query: string, focus?: DesignFocus): Method[] {
   const task = normalize(query);
   const exact = catalog.find(({ ref }) => ref.id === query && (!focus || ref.kind === focus));
   if (exact) return [exact];
 
-  const staticOnly = /(?:不要|不用|关闭|禁用|去掉|无)(?:任何)?(?:动效|动画)|\b(?:no|without|disable|remove) (?:animations?|motion)\b/.test(task);
+  let staticOnly = false;
+  for (const match of task.matchAll(/动效|动画|\banimations?\b|\bmotion\b/g)) {
+    if (excludedPrefix.test(task.slice(0, match.index))) {
+      staticOnly = true;
+      break;
+    }
+  }
   const matches: { method: Method; term: string }[] = [];
   for (const method of catalog) {
     const { kind } = method.ref;
@@ -103,8 +121,7 @@ function matchTask(query: string, focus?: DesignFocus): Method[] {
     let best = "";
     for (const term of method.terms) {
       if (term.length <= best.length) continue;
-      const at = task.indexOf(term);
-      if (at < 0 || /(?:不要|不用|禁止|禁用|去掉|避免|\bno|\bwithout|\bavoid|\bdisable)\s*$/.test(task.slice(0, at))) continue;
+      if (!isRequested(task, term)) continue;
       best = term;
     }
     if (best) matches.push({ method, term: best });

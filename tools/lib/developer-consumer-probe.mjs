@@ -328,7 +328,15 @@ check("CLI exports a complete reusable brief", () => {
 writeFileSync("cli-brief.json", JSON.stringify(brief, null, 2));
 
 const client = new Client({ name: "stylekit-consumer-check", version: "1.0.0" });
-const transport = new StdioClientTransport({ command: process.execPath, args: [resolve("node_modules/stylekit-mcp/dist/index.js")], stderr: "pipe" });
+// The MCP SDK inherits a safe environment allowlist, so forward the local API URL explicitly.
+const transport = new StdioClientTransport({
+  command: process.execPath,
+  args: [resolve("node_modules/stylekit-mcp/dist/index.js")],
+  stderr: "pipe",
+  env: process.env.STYLEKIT_MCP_BASE_URL
+    ? { STYLEKIT_MCP_BASE_URL: process.env.STYLEKIT_MCP_BASE_URL }
+    : undefined,
+});
 const call = (name, args) => client.callTool({ name, arguments: args }, undefined, { timeout: 20_000 });
 try {
   await client.connect(transport);
@@ -381,10 +389,10 @@ try {
               const detail = coreDetails.get(assetKey(asset));
               return Boolean(detail?.data?.performanceNotes && detail?.data?.accessibilityNotes);
             })
-          : pickAsset(coreCatalog.assets, kind, (asset) => asset.availability === "bundled");
+          : pickAsset(coreCatalog.assets, kind);
     assert.ok(summary, "MCP should have a detail sample for " + kind);
     const result = await call("stylekit_get_asset", { kind: summary.kind, id: summary.id });
-    assert.ok(!result.isError && result.structuredContent, "MCP get_asset must return " + kind + " detail");
+    assert.ok(!result.isError && result.structuredContent, "MCP get_asset must return " + kind + " detail" + (result.content?.[0]?.text ? ": " + result.content[0].text : ""));
     const detail = result.structuredContent;
     assert.equal(detail.schemaVersion, "1", "MCP detail schema for " + kind);
     assert.equal(detail.metadata.kind, kind, "MCP detail kind");

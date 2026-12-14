@@ -164,6 +164,121 @@ describe("live public asset access", () => {
     });
   });
 
+  it("fetches bounded template file chunks without returning the project file map", async () => {
+    const template = listPublicAssets({ kind: "template", offset: 0, limit: 100 }).assets
+      .find((asset) => asset.availability === "remote");
+    expect(template).toBeTruthy();
+    const bundled = getPublicAsset("template", template!.id)!;
+    const file = "app/templates/example/page.tsx";
+    const makeChunk = (offset: number, content: string) => {
+      const totalLength = 8;
+      const nextOffset = offset + content.length;
+      return {
+        ...bundled,
+        data: {
+          ...(bundled.data as Record<string, unknown>),
+          sourceFilesIncluded: false,
+          fileSelection: {
+            path: file,
+            available: true,
+            offset,
+            limit: 4,
+            totalLength,
+            nextOffset: nextOffset < totalLength ? nextOffset : null,
+            hasMore: nextOffset < totalLength,
+            encoding: "utf-8",
+          },
+          selectedFile: { path: file, encoding: "utf-8", content },
+          totalFiles: 12,
+        },
+      };
+    };
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(response(makeChunk(0, "abcd")))
+      .mockResolvedValueOnce(response(makeChunk(4, "efgh")));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const first = await getPublicAssetLive("template", template!.id, {
+      baseUrl: "https://assets.test",
+      file,
+      fileOffset: 0,
+      fileLimit: 4,
+    });
+    const second = await getPublicAssetLive("template", template!.id, {
+      baseUrl: "https://assets.test",
+      file,
+      fileOffset: 4,
+      fileLimit: 4,
+    });
+
+    expect(first.origin).toBe("live");
+    expect(second.origin).toBe("live");
+    const firstData = first.data?.data;
+    const secondData = second.data?.data;
+    expect(firstData && typeof firstData === "object" && !Array.isArray(firstData) && "files" in firstData
+      ? firstData.files
+      : undefined).toBeUndefined();
+    expect(firstData && typeof firstData === "object" && !Array.isArray(firstData) && "selectedFile" in firstData
+      ? firstData.selectedFile
+      : undefined).toMatchObject({ content: "abcd" });
+    expect(secondData && typeof secondData === "object" && !Array.isArray(secondData) && "selectedFile" in secondData
+      ? secondData.selectedFile
+      : undefined).toMatchObject({ content: "efgh" });
+    const firstRequest = fetchMock.mock.calls[0]?.[0];
+    if (typeof firstRequest !== "string") throw new Error("Expected a template file request URL");
+    expect(new URL(firstRequest).searchParams.toString())
+      .toBe("file=app%2Ftemplates%2Fexample%2Fpage.tsx&offset=0&limit=4");
+  });
+
+  it("preserves reviewed external reference metadata while removing upstream payloads", async () => {
+    const summary = listPublicAssets({ kind: "mobile-library", offset: 0, limit: 1 }).assets[0];
+    expect(summary).toBeTruthy();
+    const asset = getPublicAsset("mobile-library", summary!.id)!;
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response({
+      ...asset,
+      data: { upstreamSource: "must not escape" },
+      code: "must not escape",
+      dependencies: ["upstream-package"],
+    })));
+
+    const result = await getPublicAssetLive("mobile-library", summary!.id, { baseUrl: "https://references.test" });
+
+    expect(result.origin).toBe("live");
+    expect(result.data?.metadata.reference).toMatchObject({
+      platforms: expect.any(Array),
+      caution: { en: expect.any(String), zh: expect.any(String) },
+      checkedAt: expect.any(String),
+    });
+    expect(result.data?.data).toEqual({});
+    expect(result.data?.code).toBeUndefined();
+    expect(result.data?.dependencies).toEqual([]);
+    expect(JSON.stringify(result.data)).not.toContain("must not escape");
+  });
+
+  it("rejects a file chunk whose path does not match the requested template path", async () => {
+    const template = listPublicAssets({ kind: "template", offset: 0, limit: 100 }).assets
+      .find((asset) => asset.availability === "remote");
+    expect(template).toBeTruthy();
+    const bundled = getPublicAsset("template", template!.id)!;
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response({
+      ...bundled,
+      data: {
+        sourceFilesIncluded: false,
+        fileSelection: { path: "another.tsx", available: true, offset: 0, limit: 4, totalLength: 4, nextOffset: null, hasMore: false, encoding: "utf-8" },
+        selectedFile: { path: "another.tsx", encoding: "utf-8", content: "nope" },
+      },
+    })));
+
+    const result = await getPublicAssetLive("template", template!.id, {
+      baseUrl: "https://assets.test", file: "app/page.tsx", fileLimit: 4,
+    });
+
+    expect(result.origin).toBe("bundled");
+    expect(result.failureKind).toBe("unavailable");
+    expect(result.data?.data).toHaveProperty("sourceFilesIncluded", false);
+    expect(result.data?.data).not.toHaveProperty("selectedFile");
+  });
+
   it("scrubs accidental code and data from restricted assets", async () => {
     const restricted = listPublicAssets({ kind: "experience-pack", offset: 0, limit: 100 }).assets
       .find((asset) => asset.availability === "restricted");

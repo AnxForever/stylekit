@@ -1,3 +1,5 @@
+import type { RemoteOptions } from "../discovery/remote.js";
+
 export const ASSET_SCHEMA_VERSION = "1" as const;
 
 /** Public asset families exposed by StyleKit's bundled and live catalogues. */
@@ -20,6 +22,17 @@ export const ASSET_KINDS = [
   "prompt",
   "template",
   "experience-pack",
+  "style-collection",
+  "motion-vocabulary",
+  "mobile-pattern",
+  "mobile-guideline",
+  "mobile-library",
+  "shader",
+  "interaction-room",
+  "interaction-primitive",
+  "visual-effect",
+  "brand-asset",
+  "design-reference",
 ] as const;
 
 export const PUBLIC_ASSET_KINDS = ASSET_KINDS;
@@ -49,6 +62,21 @@ export interface AssetAttribution {
   url?: string;
 }
 
+export interface AssetReferenceMetadata {
+  category?: string;
+  platforms?: string[];
+  scenarios?: string[];
+  summary?: { en: string; zh: string };
+  bestFor?: { en: string; zh: string };
+  caution?: { en: string; zh: string };
+  components?: Array<{ en: string; zh: string }>;
+  checkedAt?: string;
+  repositoryUrl?: string;
+  demoUrl?: string;
+  previewImage?: string;
+  licenseUrl?: string;
+}
+
 export interface AssetSummary {
   id: string;
   kind: AssetKind;
@@ -65,6 +93,7 @@ export interface AssetSummary {
   license?: AssetLicense;
   attribution?: AssetAttribution;
   capabilities?: string[];
+  reference?: AssetReferenceMetadata;
 }
 
 export interface PublicAssetDetail<TData = unknown> {
@@ -98,3 +127,12 @@ export interface ListPublicAssetsOptions {
   offset?: number;
   limit?: number;
 }
+
+export type GetPublicAssetOptions = RemoteOptions & {
+  /** One project-relative template file to retrieve without fetching the full project. */
+  file?: string;
+  /** UTF-16 code-unit offset (text), or base64-character offset (binary). */
+  fileOffset?: number;
+  /** Chunk size from 4 to 20,000 characters, in multiples of four. */
+  fileLimit?: number;
+};
