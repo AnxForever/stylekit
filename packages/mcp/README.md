@@ -62,22 +62,40 @@ To run a locally built copy instead, point your client at the absolute path:
 }
 ```
 
+Set `STYLEKIT_MCP_BASE_URL` in the MCP server environment to target a local or self-hosted StyleKit API. The override applies to stdio and HTTP modes; without it, tools use `https://www.stylekit.top`.
+
 ## Public assets
 
 `stylekit_list_assets` accepts optional `kind` and `query` filters plus
 `offset`/`limit`. It returns a structured page with the namespace, content level,
-availability, license and attribution metadata, and whether the page came from
-the live API or bundled snapshot. An offset beyond the last result is an empty
-successful page.
+availability, license, attribution and source metadata, and whether the page
+came from the live API or bundled snapshot. It covers style collections, motion
+vocabulary, mobile patterns and library references, shader presets, interaction
+rooms and primitives, reusable visual effects, versioned brand files, templates
+and reviewed external design references. An offset beyond the last result is an
+empty successful page.
 
-`stylekit_get_asset` returns the complete asset detail as structured data and
-JSON text. `contentLevel` tells you what is actually available: `source` and
-`remote` assets can include source files; `metadata` and `restricted` entries do
-not. `availability` distinguishes bundled, remote, external and restricted
-content. External and restricted entries provide metadata or source links only;
-they are not represented as downloadable full source. Remote templates require
-the live API to return their actual file set; if that source is unavailable, the
-tool reports an error instead of returning a placeholder as code.
+`stylekit_get_asset` returns namespaced detail and provenance. `contentLevel`
+tells you what is actually available: `source` assets include reusable source or
+configuration; `remote` assets resolve to files served by StyleKit; `metadata`
+and `restricted` entries do not include copied source. External project
+references preserve their license, attribution, platform and source URLs without
+mirroring upstream code. Brand file records return canonical URLs and media
+types; they do not grant trademark rights.
+
+Remote templates include their complete file map when it fits the public API
+response limit. For larger projects, request one path at a time:
+
+```json
+{"kind":"template","id":"brutal-landing","file":"app/page.tsx"}
+```
+
+The result contains `data.selectedFile` and `data.fileSelection`. If
+`fileSelection.hasMore` is true, repeat with `fileOffset` set to
+`fileSelection.nextOffset`. Text chunks use UTF-8; binary chunks use base64 and
+can be concatenated before decoding. Chunk limits are 4–20,000 characters.
+Missing paths return a clear tool error. A source outage returns an unavailable
+error instead of treating a download URL as project code.
 
 ## Example
 
@@ -87,6 +105,10 @@ the prompt; `structuredContent.methods` identifies the matches. Use `focus`
 (`layout`, `animation`, `interaction`) to restrict scope or `locale` (`zh`, `en`)
 to override the query language. For source, pass a method's `assetKind` and `id`
 to `stylekit_get_asset` as `kind` and `id`. Methods without an asset are guidance only.
+
+Explicit exclusions such as “不要使用悬停发光” or “don't use hover glow”
+suppress that effect. A global “不要动画” or “without animation” also suppresses
+animation assets; it does not disable functional interaction guidance.
 
 To explore options, pass `{"browse":true,"focus":"animation","query":"scroll"}`.
 The keyword is optional in browse mode. Browse returns names and IDs only (8 by

@@ -20,6 +20,14 @@ import { fontPairings } from "@/lib/typography";
 import { templateCatalog } from "@/lib/templates/catalog";
 import { UI_PROMPT_EXAMPLES } from "@/lib/seo/ui-prompt-examples";
 import { componentPatternPreviewSource } from "@/lib/assets/component-pattern-preview-source.generated";
+import { STYLE_COLLECTIONS } from "@/lib/styles/collections";
+import { vocabulary } from "@/lib/animations/vocabulary";
+import { mobileLibraries } from "@/lib/mobile/catalog";
+import { mobileGuidelines, mobilePatterns } from "@/lib/mobile/patterns";
+import { openSourceDesignSites } from "@/lib/resources/open-source-designs";
+import { ROOMS } from "@/lib/mouse-interactions/rooms";
+import { BRAND_ASSETS } from "@/lib/brand/assets";
+import { SHADER_ASSET_CATALOG } from "@/packages/core/src/assets/shader-catalog.generated";
 import {
   ASSET_KINDS,
   getPublicAsset,
@@ -28,6 +36,11 @@ import {
 } from "@/lib/assets";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+
+function isExampleWithSlug(value: unknown): value is { slug: string } {
+  return value !== null && typeof value === "object" && !Array.isArray(value) &&
+    "slug" in value && typeof value.slug === "string";
+}
 
 function ids(kind: (typeof ASSET_KINDS)[number]): string[] {
   const result = listPublicAssets({ kind, limit: 100 });
@@ -44,6 +57,7 @@ describe("public asset registry", () => {
     expect(ASSET_KINDS).not.toContain("knowledge");
     expect(isAssetKind("component-pattern")).toBe(true);
     expect(isAssetKind("user-kit")).toBe(false);
+    expect(isAssetKind("knowledge")).toBe(false);
 
     const all = listPublicAssets({ limit: 100 });
     expect(all.schemaVersion).toBe("1");
@@ -182,6 +196,87 @@ describe("public asset registry", () => {
     expect(pack.data).not.toHaveProperty("blocks");
     expect(pack.data).not.toHaveProperty("templates");
     expect(pack).not.toHaveProperty("code");
+  });
+
+  it("maps every added public design source into searchable, provenance-aware records", () => {
+    const all = listPublicAssets({ limit: 100 });
+    const vocabularyCount = vocabulary.reduce((count, category) => count + category.terms.length, 0);
+    expect(all.kindCounts["style-collection"]).toBe(STYLE_COLLECTIONS.length);
+    expect(all.kindCounts["motion-vocabulary"]).toBe(vocabularyCount);
+    expect(all.kindCounts["mobile-pattern"]).toBe(mobilePatterns.length);
+    expect(all.kindCounts["mobile-guideline"]).toBe(mobileGuidelines.length);
+    expect(all.kindCounts["mobile-library"]).toBe(mobileLibraries.length);
+    expect(all.kindCounts.shader).toBe(SHADER_ASSET_CATALOG.entries.length);
+    expect(all.kindCounts["interaction-room"]).toBe(ROOMS.length);
+    expect(all.kindCounts["interaction-primitive"]).toBe(19);
+    expect(all.kindCounts["visual-effect"]).toBe(6);
+    expect(all.kindCounts["brand-asset"]).toBe(Object.keys(BRAND_ASSETS).length);
+    expect(all.kindCounts["design-reference"]).toBe(openSourceDesignSites.length);
+
+    const collections = ids("style-collection");
+    expect(collections).toEqual(expect.arrayContaining(STYLE_COLLECTIONS.map((collection) => collection.slug)));
+    for (const collection of STYLE_COLLECTIONS) {
+      expect(getPublicAsset("style-collection", collection.slug)?.data).toHaveProperty("memberStyleSlugs");
+    }
+
+    for (const category of vocabulary) {
+      for (const term of category.terms) {
+        const asset = getPublicAsset("motion-vocabulary", term.id)!;
+        expect(asset.data).toHaveProperty("definition.en", expect.any(String));
+        expect(asset.data).toHaveProperty("definition.zh", expect.any(String));
+        const data = asset.data;
+        if (!data || typeof data !== "object" || Array.isArray(data) || !("examples" in data) || !Array.isArray(data.examples)) {
+          throw new Error(`Motion term ${term.id} has no example list`);
+        }
+        const examples: unknown[] = data.examples;
+        const validExamples = examples.filter(isExampleWithSlug);
+        expect(validExamples).toHaveLength(examples.length);
+        expect(validExamples.every((example) => animations.some((animation) => animation.slug === example.slug))).toBe(true);
+      }
+    }
+
+    const mobileLibrary = getPublicAsset("mobile-library", mobileLibraries[0].id)!;
+    expect(mobileLibrary.metadata.sourceRef).toBeUndefined();
+    expect(mobileLibrary.metadata.reference).toMatchObject({
+      platforms: mobileLibraries[0].platforms,
+      scenarios: mobileLibraries[0].scenarios,
+      caution: mobileLibraries[0].caution,
+      checkedAt: mobileLibraries[0].checkedAt,
+      repositoryUrl: mobileLibraries[0].repository,
+    });
+    expect(mobileLibrary.data).toHaveProperty("license", mobileLibraries[0].license);
+
+    const shader = getPublicAsset("shader", SHADER_ASSET_CATALOG.entries[0].id)!;
+    expect(shader.data).toHaveProperty("presets", expect.any(Array));
+    expect(shader.data).toHaveProperty("visibleParamKeys", expect.any(Array));
+    expect(shader.data).toHaveProperty("provenance.license", "Apache-2.0");
+    expect(shader.code).toContain(SHADER_ASSET_CATALOG.entries[0].componentExportName);
+    expect(shader.dependencies).toContain("@paper-design/shaders-react");
+
+    const brand = ids("brand-asset").map((id) => getPublicAsset("brand-asset", id)!);
+    const brandPaths = brand.map((asset) => {
+      const data = asset.data;
+      if (!data || typeof data !== "object" || Array.isArray(data) || !("path" in data) || typeof data.path !== "string") {
+        throw new Error(`Brand asset ${asset.metadata.id} has no file path`);
+      }
+      return data.path;
+    });
+    expect(brandPaths.sort()).toEqual(Object.values(BRAND_ASSETS).sort());
+    expect(brand.every((asset) => asset.metadata.contentLevel === "remote")).toBe(true);
+
+    const fusion = getPublicAsset("visual-effect", "liquid-fusion")!;
+    expect(fusion.code).toContain("\n");
+    expect(fusion.code).not.toContain("\\n");
+    expect(fusion.sourceUrls).toContain("https://github.com/AnxForever/stylekit/blob/main/components/liquid-glass/liquid-glass.module.css");
+
+    const designReference = getPublicAsset("design-reference", openSourceDesignSites[0].slug)!;
+    expect(designReference.metadata.availability).toBe("external");
+    expect(designReference.metadata.reference).toMatchObject({
+      repositoryUrl: openSourceDesignSites[0].repositoryUrl,
+      demoUrl: openSourceDesignSites[0].demoUrl,
+      licenseUrl: openSourceDesignSites[0].licenseUrl,
+    });
+    expect(designReference.data).toHaveProperty("sourceIncluded", false);
   });
 
   it("keeps bundled style colors and standalone palettes isolated across reads", () => {

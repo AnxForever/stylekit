@@ -67,4 +67,6 @@ export type {
   PublicAssetDetail,
   PublicAssetListResponse,
   ListPublicAssetsOptions,
+  GetPublicAssetOptions,
+  AssetReferenceMetadata,
 } from "stylekit-core/assets";

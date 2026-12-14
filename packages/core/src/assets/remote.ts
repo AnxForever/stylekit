@@ -9,7 +9,9 @@ import {
 } from "./types.js";
 import type {
   AssetKind,
+  AssetReferenceMetadata,
   AssetSummary,
+  GetPublicAssetOptions,
   ListPublicAssetsOptions,
   PublicAssetDetail,
   PublicAssetListResponse,
@@ -62,6 +64,26 @@ function isAttribution(value: unknown): boolean {
     (value.url === undefined || typeof value.url === "string");
 }
 
+function isLocalizedReferenceText(value: unknown): value is { en: string; zh: string } {
+  return isRecord(value) && typeof value.en === "string" && typeof value.zh === "string";
+}
+
+function isAssetReference(value: unknown): value is AssetReferenceMetadata {
+  return isRecord(value) &&
+    (value.category === undefined || typeof value.category === "string") &&
+    (value.platforms === undefined || isStringArray(value.platforms)) &&
+    (value.scenarios === undefined || isStringArray(value.scenarios)) &&
+    (value.summary === undefined || isLocalizedReferenceText(value.summary)) &&
+    (value.bestFor === undefined || isLocalizedReferenceText(value.bestFor)) &&
+    (value.caution === undefined || isLocalizedReferenceText(value.caution)) &&
+    (value.components === undefined || (Array.isArray(value.components) && value.components.every(isLocalizedReferenceText))) &&
+    (value.checkedAt === undefined || typeof value.checkedAt === "string") &&
+    (value.repositoryUrl === undefined || typeof value.repositoryUrl === "string") &&
+    (value.demoUrl === undefined || typeof value.demoUrl === "string") &&
+    (value.previewImage === undefined || typeof value.previewImage === "string") &&
+    (value.licenseUrl === undefined || typeof value.licenseUrl === "string");
+}
+
 function isAssetSummary(value: unknown): value is AssetSummary {
   return isRecord(value) &&
     typeof value.id === "string" && value.id.length > 0 &&
@@ -77,7 +99,8 @@ function isAssetSummary(value: unknown): value is AssetSummary {
     (value.sourceUrls === undefined || isStringArray(value.sourceUrls)) &&
     (value.license === undefined || isLicense(value.license)) &&
     (value.attribution === undefined || isAttribution(value.attribution)) &&
-    (value.capabilities === undefined || isStringArray(value.capabilities));
+    (value.capabilities === undefined || isStringArray(value.capabilities)) &&
+    (value.reference === undefined || isAssetReference(value.reference));
 }
 
 function isCountRecord(value: unknown): value is Record<AssetKind, number> {
@@ -269,6 +292,35 @@ function localFallback(
   };
 }
 
+function hasTemplateFileSelection(
+  value: unknown,
+  file: string,
+  requestedOffset: number,
+  requestedLimit: number,
+): boolean {
+  if (!isRecord(value) || value.schemaVersion !== ASSET_SCHEMA_VERSION || !isRecord(value.metadata) || !isRecord(value.data)) return false;
+  const data = value.data;
+  const selection = data.fileSelection;
+  if (data.sourceFilesIncluded !== false || !isRecord(selection) || selection.path !== file ||
+      typeof selection.totalLength !== "number" || !Number.isSafeInteger(selection.totalLength) || selection.totalLength < 0 ||
+      selection.limit !== requestedLimit || typeof selection.offset !== "number" || !Number.isSafeInteger(selection.offset) ||
+      typeof selection.available !== "boolean" || typeof selection.hasMore !== "boolean") return false;
+  if (!selection.available) {
+    return selection.totalLength === 0 && selection.offset === 0 && selection.hasMore === false &&
+      selection.nextOffset === null && selection.encoding === null && data.selectedFile === null;
+  }
+  const selected = data.selectedFile;
+  if (!isRecord(selected) || selected.path !== file || typeof selected.content !== "string") return false;
+  if (selected.encoding !== "utf-8" && selected.encoding !== "base64") return false;
+  const normalizedOffset = Math.min(requestedOffset, selection.totalLength);
+  if (selection.offset !== normalizedOffset || selected.encoding !== selection.encoding ||
+      selected.content.length > requestedLimit + (selected.encoding === "utf-8" ? 1 : 0)) return false;
+  const nextOffset = selection.offset + selected.content.length;
+  return selection.hasMore
+    ? selection.nextOffset === nextOffset && nextOffset > selection.offset && nextOffset < selection.totalLength
+    : selection.nextOffset === null && nextOffset === selection.totalLength;
+}
+
 function hasCompleteRemoteTemplateSource(asset: PublicAssetDetail): boolean {
   if (asset.metadata.kind !== "template" || asset.metadata.availability !== "remote") return true;
   if (!isRecord(asset.data) || asset.data.sourceFilesIncluded !== true || !isRecord(asset.data.files)) return false;
@@ -321,13 +373,35 @@ export async function listPublicAssetsLive(
 export async function getPublicAssetLive(
   kind: AssetKind,
   id: string,
-  options: RemoteOptions = {},
+  options: GetPublicAssetOptions = {},
 ): Promise<Sourced<PublicAssetDetail | null>> {
   if (!isAssetKind(kind) || !/^[a-z0-9][a-z0-9-]{0,127}$/.test(id)) {
     return { data: null, origin: "bundled", fallbackReason: "invalid public asset kind or id", failureKind: "not-found" };
   }
   const bundled = getPublicAsset(kind, id);
-  const path = `/api/assets/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`;
+  const file = options.file;
+  const fileOffset = options.fileOffset ?? 0;
+  const fileLimit = options.fileLimit ?? 12_000;
+  if ((file === undefined && (options.fileOffset !== undefined || options.fileLimit !== undefined)) ||
+      (file !== undefined && (kind !== "template" || file.length === 0 || file.length > 500 ||
+        file.startsWith("/") || file.includes("\\") || file.includes("\0") ||
+        file.split("/").some((segment) => segment === "" || segment === "." || segment === "..") ||
+        !Number.isSafeInteger(fileOffset) || fileOffset < 0 || !Number.isSafeInteger(fileLimit) ||
+        fileLimit < 4 || fileLimit > 20_000 || fileLimit % 4 !== 0))) {
+    return {
+      data: bundled ? metadataOnly(bundled) : null,
+      origin: "bundled",
+      fallbackReason: "template file selection requires a safe relative path, offset >= 0, and a chunk limit from 4 to 20,000 in multiples of four",
+      failureKind: "unsupported",
+    };
+  }
+  const query = new URLSearchParams();
+  if (file !== undefined) {
+    query.set("file", file);
+    query.set("offset", String(fileOffset));
+    query.set("limit", String(fileLimit));
+  }
+  const path = `/api/assets/${encodeURIComponent(kind)}/${encodeURIComponent(id)}${file !== undefined ? `?${query.toString()}` : ""}`;
   const response = await fetchJson<unknown>(path, options, "not-found");
 
   if ("error" in response) {
@@ -363,6 +437,12 @@ export async function getPublicAssetLive(
 
   if (!isPublicAssetDetail(response.value, kind, id)) {
     return localFallback(bundled, "live asset detail did not match the requested kind/id or schema", "unavailable");
+  }
+  if (file !== undefined) {
+    if (!hasTemplateFileSelection(response.value, file, fileOffset, fileLimit)) {
+      return localFallback(bundled, "remote template file response did not match the requested path or chunk", "unavailable");
+    }
+    return { data: metadataOnly(response.value), origin: "live" };
   }
   if (!hasCompleteRemoteTemplateSource(response.value)) {
     return localFallback(
