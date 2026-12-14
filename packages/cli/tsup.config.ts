@@ -11,6 +11,7 @@ export default defineConfig({
   esbuildOptions(options) {
     options.charset = "utf8";
     options.minifyWhitespace = true;
+    options.minifySyntax = true;
   },
   clean: true,
 });

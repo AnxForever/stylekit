@@ -17,7 +17,13 @@ const mocks = vi.hoisted(() => ({
   rulesFromBrief: vi.fn(),
   hasLintableRules: vi.fn(),
   getImplementationBriefLive: vi.fn(),
-  ASSET_KINDS: ["style", "component-pattern", "template", "experience-pack", "prompt"],
+  ASSET_KINDS: [
+    "style", "recipe", "animation", "background", "gradient", "shadow", "typography", "palette",
+    "component-pattern", "spacing", "layout-grid", "design-principle", "visual-hierarchy", "type-scale",
+    "archetype", "prompt", "template", "experience-pack", "style-collection", "motion-vocabulary",
+    "mobile-pattern", "mobile-guideline", "mobile-library", "shader", "interaction-room",
+    "interaction-primitive", "visual-effect", "brand-asset", "design-reference",
+  ],
   listPublicAssetsLive: vi.fn(),
   getPublicAssetLive: vi.fn(),
 }));
@@ -81,6 +87,17 @@ describe("public asset MCP tools", () => {
     });
   });
 
+  it("omits explicitly excluded effects from the instructions sent to the agent", async () => {
+    const compose = registeredHandler("stylekit_design_prompt");
+    const result = await compose({ query: "split screen, don't use hover glow", locale: "en" });
+    expect(result.isError).toBeUndefined();
+    expect(result.structuredContent?.methods).toEqual([
+      { kind: "layout", id: "split-screen", assetKind: "style" },
+    ]);
+    expect(result.content?.[0]?.text).toContain("768px");
+    expect(result.content?.[0]?.text).not.toContain("Interaction:");
+  });
+
   it("returns successful structured JSON and complete JSON text for an empty list page", async () => {
     const page = {
       schemaVersion: "1",
@@ -112,7 +129,7 @@ describe("public asset MCP tools", () => {
 
     const result = await handler({ kind: "component-pattern", id: metadata.id });
 
-    expect(mocks.getPublicAssetLive).toHaveBeenCalledWith("component-pattern", metadata.id);
+    expect(mocks.getPublicAssetLive).toHaveBeenCalledWith("component-pattern", metadata.id, {});
     expect(result.isError).toBeUndefined();
     expect(result.structuredContent).toMatchObject({
       metadata: { kind: "component-pattern", id: metadata.id },
@@ -153,6 +170,96 @@ describe("public asset MCP tools", () => {
     expect(payload.asset.data.files).toBeUndefined();
     expect(payload.asset.data.sourceFilesIncluded).toBe(false);
     expect(payload.asset.data.downloadUrl).toContain("/download");
+  });
+
+  it("returns one selected template file chunk with a continuation offset", async () => {
+    const templateDetail = {
+      ...detail,
+      metadata: { ...metadata, kind: "template", id: "starter-dashboard", availability: "remote", contentLevel: "remote" },
+      data: {
+        sourceFilesIncluded: false,
+        fileSelection: {
+          path: "app/page.tsx", available: true, offset: 0, limit: 4, totalLength: 8,
+          nextOffset: 4, hasMore: true, encoding: "utf-8",
+        },
+        selectedFile: { path: "app/page.tsx", encoding: "utf-8", content: "expo" },
+      },
+      code: undefined,
+      dependencies: [],
+    };
+    mocks.getPublicAssetLive.mockResolvedValue({ data: templateDetail, origin: "live" });
+    const handler = registeredHandler<{ kind: string; id: string; file: string; fileOffset: number; fileLimit: number }>("stylekit_get_asset");
+
+    const result = await handler({ kind: "template", id: "starter-dashboard", file: "app/page.tsx", fileOffset: 0, fileLimit: 4 });
+
+    expect(mocks.getPublicAssetLive).toHaveBeenCalledWith("template", "starter-dashboard", {
+      file: "app/page.tsx", fileOffset: 0, fileLimit: 4,
+    });
+    expect(result.isError).toBeUndefined();
+    expect(result.structuredContent?.data).toMatchObject({ selectedFile: { content: "expo" } });
+    expect(result.content?.[0]?.text).toContain("Next fileOffset: 4");
+    expect(result.content?.[0]?.text).toContain("expo");
+  });
+
+  it("retains safe external reference metadata in MCP output", async () => {
+    const externalReference = {
+      ...detail,
+      metadata: {
+        ...metadata,
+        kind: "mobile-library",
+        availability: "external",
+        contentLevel: "metadata",
+        reference: {
+          platforms: ["swiftui"],
+          caution: { en: "Check platform constraints.", zh: "检查平台限制。" },
+          checkedAt: "2026-10-04",
+          repositoryUrl: "https://github.com/example/mobile-ui",
+        },
+      },
+      data: { privateSource: "must not escape" },
+      code: "must not escape",
+      dependencies: ["private-package"],
+    };
+    mocks.getPublicAssetLive.mockResolvedValue({ data: externalReference, origin: "live" });
+    const handler = registeredHandler<{ kind: string; id: string }>("stylekit_get_asset");
+
+    const result = await handler({ kind: "mobile-library", id: "mobile-ui" });
+
+    expect(result.structuredContent?.metadata).toMatchObject({
+      reference: { platforms: ["swiftui"], checkedAt: "2026-10-04", repositoryUrl: "https://github.com/example/mobile-ui" },
+    });
+    expect(result.structuredContent?.data).toEqual({});
+    expect(JSON.stringify(result.structuredContent)).not.toContain("must not escape");
+    expect(JSON.stringify(result.structuredContent)).not.toContain("private-package");
+  });
+
+  it("requires a file path when an offset or chunk size is supplied", async () => {
+    const handler = registeredHandler<{ kind: string; id: string; fileLimit: number }>("stylekit_get_asset");
+    const result = await handler({ kind: "template", id: "starter-dashboard", fileLimit: 12000 });
+    expect(result.isError).toBe(true);
+    expect(result.content?.[0]?.text).toContain('Pass "file"');
+    expect(mocks.getPublicAssetLive).not.toHaveBeenCalled();
+  });
+
+  it("returns a clear tool error when a template file path does not exist", async () => {
+    const missingFile = {
+      ...detail,
+      metadata: { ...metadata, kind: "template", id: "starter-dashboard", availability: "remote", contentLevel: "remote" },
+      data: {
+        sourceFilesIncluded: false,
+        fileSelection: { path: "missing.tsx", available: false, offset: 0, limit: 12_000, totalLength: 0, nextOffset: null, hasMore: false, encoding: null },
+        selectedFile: null,
+      },
+      code: undefined,
+      dependencies: [],
+    };
+    mocks.getPublicAssetLive.mockResolvedValue({ data: missingFile, origin: "live" });
+    const handler = registeredHandler<{ kind: string; id: string; file: string }>("stylekit_get_asset");
+
+    const result = await handler({ kind: "template", id: "starter-dashboard", file: "missing.tsx" });
+
+    expect(result.isError).toBe(true);
+    expect(result.content?.[0]?.text).toContain("was not found");
   });
 
   it("keeps the bundled snapshot usable when the live asset detail API is unsupported", async () => {

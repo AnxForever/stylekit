@@ -214,6 +214,22 @@ const ASSET_ATTRIBUTION_SHAPE = z.object({
   url: z.string().optional(),
 });
 
+const LOCALIZED_REFERENCE_TEXT = z.object({ en: z.string(), zh: z.string() });
+const ASSET_REFERENCE_SHAPE = z.object({
+  category: z.string().optional(),
+  platforms: z.array(z.string()).optional(),
+  scenarios: z.array(z.string()).optional(),
+  summary: LOCALIZED_REFERENCE_TEXT.optional(),
+  bestFor: LOCALIZED_REFERENCE_TEXT.optional(),
+  caution: LOCALIZED_REFERENCE_TEXT.optional(),
+  components: z.array(LOCALIZED_REFERENCE_TEXT).optional(),
+  checkedAt: z.string().optional(),
+  repositoryUrl: z.string().optional(),
+  demoUrl: z.string().optional(),
+  previewImage: z.string().optional(),
+  licenseUrl: z.string().optional(),
+});
+
 const ASSET_SUMMARY_SHAPE = z.object({
   id: z.string(),
   kind: z.enum(ASSET_KINDS),
@@ -229,6 +245,7 @@ const ASSET_SUMMARY_SHAPE = z.object({
   license: ASSET_LICENSE_SHAPE.optional(),
   attribution: ASSET_ATTRIBUTION_SHAPE.optional(),
   capabilities: z.array(z.string()).optional(),
+  reference: ASSET_REFERENCE_SHAPE.optional(),
 });
 
 const ASSET_DETAIL_SHAPE = z.object({
@@ -244,13 +261,13 @@ const ASSET_DETAIL_SHAPE = z.object({
   capabilities: z.array(z.string()),
 }).passthrough();
 
-function assetDetailForOutput(detail: PublicAssetDetail): PublicAssetDetail {
+function assetDetailForOutput(detail: PublicAssetDetail, selectedFile?: string): PublicAssetDetail {
   const restricted = detail.metadata.availability === "restricted" ||
     detail.metadata.contentLevel === "restricted";
   const metadataOnly = detail.metadata.availability === "external" ||
     detail.metadata.contentLevel === "metadata" || restricted;
   const incompleteRemoteTemplate = detail.metadata.kind === "template" &&
-    detail.metadata.availability === "remote" && !hasCompleteTemplateFiles(detail);
+    detail.metadata.availability === "remote" && !hasCompleteTemplateFiles(detail, selectedFile);
   if (!metadataOnly && !incompleteRemoteTemplate) {
     return detail;
   }
@@ -258,8 +275,8 @@ function assetDetailForOutput(detail: PublicAssetDetail): PublicAssetDetail {
   // Keep the public identity, license, attribution, and links, but suppress
   // source payloads that are restricted, metadata-only, or incomplete.
   const safeData: Record<string, unknown> = {};
-  if (incompleteRemoteTemplate && detail.data && typeof detail.data === "object" && !Array.isArray(detail.data)) {
-    const data = detail.data as Record<string, unknown>;
+  if (incompleteRemoteTemplate && isRecord(detail.data)) {
+    const data = detail.data;
     if (data.sourceFilesIncluded === false) safeData.sourceFilesIncluded = false;
     if (typeof data.downloadUrl === "string") safeData.downloadUrl = data.downloadUrl;
   }
@@ -286,14 +303,19 @@ function assetDetailForOutput(detail: PublicAssetDetail): PublicAssetDetail {
   };
 }
 
-function hasCompleteTemplateFiles(detail: PublicAssetDetail): boolean {
+function hasCompleteTemplateFiles(detail: PublicAssetDetail, selectedFile?: string): boolean {
   if (detail.metadata.kind !== "template" || detail.metadata.availability !== "remote") return true;
   const data = detail.data;
-  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
-  const record = data as Record<string, unknown>;
-  const files = record.files;
-  if (record.sourceFilesIncluded !== true || !files || typeof files !== "object" || Array.isArray(files)) return false;
-  const fileMap = files as Record<string, unknown>;
+  if (!isRecord(data)) return false;
+  if (selectedFile !== undefined) {
+    const selection = data.fileSelection;
+    const file = data.selectedFile;
+    return isRecord(selection) && selection.path === selectedFile && selection.available === true &&
+      isRecord(file) && file.path === selectedFile && typeof file.content === "string" &&
+      (file.encoding === "utf-8" || file.encoding === "base64");
+  }
+  if (data.sourceFilesIncluded !== true || !isRecord(data.files)) return false;
+  const fileMap = data.files;
   const entries = Object.entries(fileMap);
   if (entries.length === 0 || entries.some(([path, content]) =>
     typeof content !== "string" || path.length === 0 || path.startsWith("/") ||
@@ -308,6 +330,12 @@ function hasCompleteTemplateFiles(detail: PublicAssetDetail): boolean {
   } catch {
     return false;
   }
+}
+
+function getTemplateFileSelection(detail: PublicAssetDetail): Record<string, unknown> | null {
+  if (!isRecord(detail.data)) return null;
+  const selection = detail.data.fileSelection;
+  return isRecord(selection) ? selection : null;
 }
 
 function assetFailure(
@@ -425,7 +453,7 @@ Examples:
     "stylekit_list_assets",
     {
       title: "List public StyleKit assets",
-      description: `Browse StyleKit's public asset catalogue by namespace and query. Use the returned kind/id pair with stylekit_get_asset.
+      description: `Browse every public, reusable StyleKit asset by namespace and query. Kinds include styles, recipes, animations, motion vocabulary, collections, UI patterns, mobile guidance and library references, shader presets, interaction rooms and primitives, reusable visual effects, brand file URLs, templates, and external design references. Use the returned kind/id pair with stylekit_get_asset.
 
 Args:
   - kind (optional): one public namespace such as animation, component-pattern, template, or experience-pack.
@@ -455,6 +483,7 @@ Returns the full JSON page, including availability, contentLevel, license, attri
     },
     async ({ kind, query, offset, limit }) => {
       const page = await listPublicAssetsLive({
+        ...remoteOptions,
         kind: kind as AssetKind | undefined,
         query,
         offset,
@@ -473,16 +502,24 @@ Returns the full JSON page, including availability, contentLevel, license, attri
     "stylekit_get_asset",
     {
       title: "Get a public StyleKit asset",
-      description: `Retrieve one public asset by its exact kind and id. Source is returned only where the asset's contentLevel and license permit it. Remote templates include their actual file set only when the live source is available; if it is down, the tool returns a structured unavailable error with safe metadata and does not treat a download URL as source code. External and restricted assets expose metadata, license, attribution and source links only.
+      description: `Retrieve one public asset by its exact kind and id. Source is returned only where the asset's contentLevel and license permit it. External references expose curated platform, scenario, license, attribution, and source-link metadata without copying upstream code. Restricted assets never expose their source.
+
+Remote templates return the actual project files when the live response fits the catalog limit. For larger projects, select one project-relative file with file and fetch bounded chunks using fileOffset from fileSelection.nextOffset. Text files use UTF-8; binary files use base64. Each chunk is capped at 20,000 characters.
 
 Args:
   - kind: the namespace returned by stylekit_list_assets.
   - id: the exact identifier within that namespace.
+  - file (optional): safe project-relative file path; supported for StyleKit-hosted templates.
+  - fileOffset (optional, default 0): offset returned by the prior chunk; text uses UTF-16 code units and binary base64 uses ASCII characters.
+  - fileLimit (optional, default 12,000): chunk length from 4 to 20,000, in multiples of four.
 
-Returns complete structured JSON and JSON text, preserving the namespace and provenance.`,
+Returns complete structured JSON and JSON text for ordinary assets. File selection returns structured metadata and the selected code/base64 chunk, with nextOffset when more content remains.`,
       inputSchema: {
         kind: z.enum(ASSET_KINDS).describe("Public asset namespace"),
         id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,127}$/).describe("Exact asset id within the namespace"),
+        file: z.string().min(1).max(500).optional().describe("Project-relative template file path"),
+        fileOffset: z.number().int().min(0).optional().describe("Character offset from the previous fileSelection.nextOffset"),
+        fileLimit: z.number().int().min(4).max(20_000).multipleOf(4).optional().describe("Chunk size, multiple of four"),
       },
       outputSchema: {
         ...ASSET_DETAIL_SHAPE.shape,
@@ -491,8 +528,19 @@ Returns complete structured JSON and JSON text, preserving the namespace and pro
       },
       annotations: READ_ONLY,
     },
-    async ({ kind, id }) => {
-      const source = await getPublicAssetLive(kind as AssetKind, id);
+    async ({ kind, id, file, fileOffset, fileLimit }) => {
+      if (file === undefined && (fileOffset !== undefined || fileLimit !== undefined)) {
+        return errorResult('Pass "file" when using "fileOffset" or "fileLimit".');
+      }
+      if (file !== undefined && (kind !== "template" || file.length > 500 || file.startsWith("/") ||
+          file.includes("\\") || file.includes("\0") ||
+          file.split("/").some((segment) => segment === "" || segment === "." || segment === ".."))) {
+        return errorResult('Use a safe project-relative file path with a template asset.');
+      }
+      const source = await getPublicAssetLive(kind as AssetKind, id, {
+        ...remoteOptions,
+        ...(file !== undefined ? { file, fileOffset, fileLimit } : {}),
+      });
       const detail = source.data;
       const hasUnavailableRemoteSource = Boolean(
         detail && source.failureKind === "unavailable" &&
@@ -503,7 +551,13 @@ Returns complete structured JSON and JSON text, preserving the namespace and pro
           hasUnavailableRemoteSource) {
         return assetFailure(kind as AssetKind, id, source, detail ?? undefined);
       }
-      if (!hasCompleteTemplateFiles(detail)) {
+      if (file !== undefined) {
+        const selection = getTemplateFileSelection(detail);
+        if (selection?.available === false) {
+          return errorResult(`Template file "${file}" was not found in "${id}". Use stylekit_list_assets to confirm the template id, then request a path from its project files.`);
+        }
+      }
+      if (!hasCompleteTemplateFiles(detail, file)) {
         return assetFailure(kind as AssetKind, id, {
           origin: source.origin,
           failureKind: "unavailable",
@@ -511,10 +565,21 @@ Returns complete structured JSON and JSON text, preserving the namespace and pro
         }, detail);
       }
       const structured = {
-        ...assetDetailForOutput(detail),
+        ...assetDetailForOutput(detail, file),
         source: source.origin,
         ...(source.fallbackReason ? { fallbackReason: source.fallbackReason } : {}),
       };
+      if (file !== undefined) {
+        const selection = getTemplateFileSelection(detail);
+        const data = isRecord(detail.data) ? detail.data : null;
+        const selected = data && isRecord(data.selectedFile) ? data.selectedFile : null;
+        const content = selected?.content;
+        const encoding = selection?.encoding === "base64" ? "base64" : "UTF-8";
+        const text = typeof content === "string"
+          ? `# ${detail.metadata.name}\n\nFile: \`${file}\` · ${encoding} · offset ${String(selection?.offset ?? 0)} / ${String(selection?.totalLength ?? 0)}\n\n\`\`\`${encoding === "base64" ? "text" : ""}\n${content}\n\`\`\`\n\n${selection?.hasMore ? `Next fileOffset: ${String(selection.nextOffset)}` : "File complete."}`
+          : JSON.stringify(structured);
+        return toolResult(text, structured);
+      }
       return toolResult(JSON.stringify(structured), structured, true);
     },
   );

@@ -67,6 +67,60 @@ await client.connect(
 
 const { tools } = await client.listTools();
 check(tools.some(({ name }) => name === "stylekit_design_prompt"), "HTTP clients can discover design prompts");
+
+if (process.env.STYLEKIT_MCP_BASE_URL) {
+  const brandPage = await client.callTool({
+    name: "stylekit_list_assets",
+    arguments: { kind: "brand-asset", limit: 2 },
+  });
+  const brandSummary = brandPage.structuredContent?.assets?.[0];
+  check(
+    brandPage.isError !== true && brandPage.structuredContent?.source === "live" && brandSummary?.kind === "brand-asset",
+    "configured HTTP asset source lists brand files",
+  );
+  const brand = brandSummary
+    ? await client.callTool({ name: "stylekit_get_asset", arguments: { kind: brandSummary.kind, id: brandSummary.id } })
+    : { isError: true };
+  check(
+    brand.isError !== true && typeof brand.structuredContent?.data?.url === "string" &&
+      typeof brand.structuredContent?.data?.mediaType === "string",
+    "HTTP get_asset returns a canonical brand URL and media type",
+  );
+
+  const references = await client.callTool({
+    name: "stylekit_list_assets",
+    arguments: { kind: "design-reference", limit: 1 },
+  });
+  const referenceSummary = references.structuredContent?.assets?.[0];
+  const reference = referenceSummary
+    ? await client.callTool({ name: "stylekit_get_asset", arguments: { kind: referenceSummary.kind, id: referenceSummary.id } })
+    : { isError: true };
+  check(
+    reference.isError !== true && reference.structuredContent?.metadata?.reference &&
+      reference.structuredContent?.metadata?.availability === "external" &&
+      Object.keys(reference.structuredContent?.data ?? {}).length === 0,
+    "HTTP get_asset returns curated external metadata without upstream source",
+  );
+
+  const templates = await client.callTool({
+    name: "stylekit_list_assets",
+    arguments: { kind: "template", limit: 100 },
+  });
+  const remoteTemplate = templates.structuredContent?.assets?.find((asset) => asset.availability === "remote");
+  const templateChunk = remoteTemplate
+    ? await client.callTool({
+        name: "stylekit_get_asset",
+        arguments: { kind: "template", id: remoteTemplate.id, file: "app/page.tsx", fileLimit: 4 },
+      })
+    : { isError: true };
+  const templateData = templateChunk.structuredContent?.data;
+  check(
+    templateChunk.isError !== true && templateData?.selectedFile?.path === "app/page.tsx" &&
+      typeof templateData.selectedFile.content === "string" && templateData.selectedFile.content.length <= 4 &&
+      templateData.fileSelection?.offset === 0 && templateData.fileSelection?.limit === 4,
+    "HTTP get_asset returns a bounded remote-template file chunk",
+  );
+}
 const prompt = await client.callTool({
   name: "stylekit_design_prompt",
   arguments: { query: "split screen with staggered cards", focus: "layout" },

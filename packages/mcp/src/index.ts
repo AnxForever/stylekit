@@ -45,7 +45,9 @@ async function serveStdio(): Promise<void> {
     version,
   });
 
-  registerStyleKitTools(server);
+  registerStyleKitTools(server, {
+    baseUrl: process.env.STYLEKIT_MCP_BASE_URL || undefined,
+  });
 
   const transport = new StdioServerTransport();
   await server.connect(transport);
