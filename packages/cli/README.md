@@ -1,15 +1,15 @@
 # stylekit-cli
 
-Command-line tool for [StyleKit](https://stylekit.top) — browse design styles, inspect public assets, and pull design tokens, component recipes, and shadcn install commands from your terminal. Discovery uses stylekit-core@beta with a bundled catalogue fallback.
+Command-line tool for [StyleKit](https://stylekit.top) — browse design styles, inspect public assets, and pull design tokens, component recipes, and shadcn install commands from your terminal. The npm package bundles stylekit-core for offline catalogue access.
 
 ## Usage
 
 ```bash
-npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz <command> [args] [flags]
+npx -y stylekit-cli@latest <command> [args] [flags]
 ```
 
-The pinned GitHub release includes the prompt command. Use the hosted MCP
-endpoint instead if you do not want to install a package.
+The npm package includes the prompt and public asset commands. Use the hosted
+MCP endpoint instead if you do not want to install a package.
 
 ## Commands
 
@@ -41,7 +41,7 @@ Errors use { error, code } plus source metadata when relevant. --help and
 Ask for one combination or browse just the relevant methods:
 
 ```bash
-npx -y https://github.com/AnxForever/stylekit/releases/download/mcp-v0.7.0/stylekit-cli.tgz prompt "地图找房，依次淡入，双指缩放"
+npx -y stylekit-cli@latest prompt "地图找房，依次淡入，双指缩放"
 stylekit prompt "split screen, scroll reveal" --focus animation --json
 stylekit prompt --browse --focus animation scroll --limit 5 --json
 stylekit prompt scroll-exploded-view --locale zh
@@ -64,7 +64,7 @@ stylekit assets --kind template --limit 10
 stylekit assets --query "dashboard" --offset 10 --limit 5 --json
 ```
 
-Copy a result's kind and ID from the asset list when running the detail command.
+Copy a result's kind and ID from the asset list when running the detail command. The CLI bundles the public asset catalogue available at its release date; use `https://www.stylekit.top/mcp` to query newly published live assets without upgrading the CLI.
 
 ## License
 

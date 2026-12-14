@@ -280,7 +280,7 @@ importers:
         specifier: ^1.30.0
         version: 1.30.0(zod@3.25.76)
       zod:
-        specifier: ^3.25.0
+        specifier: ^3.25.76
         version: 3.25.76
     devDependencies:
       '@types/node':

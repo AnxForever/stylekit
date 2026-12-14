@@ -1,6 +1,6 @@
 {
   "name": "stylekit-core",
-  "version": "1.0.0-beta.8",
+  "version": "1.0.0-beta.9",
   "description": "StyleKit UI design methods, bilingual implementation prompts, style tokens, recipes and accessibility helpers",
   "type": "module",
   "main": "./dist/index.cjs",
