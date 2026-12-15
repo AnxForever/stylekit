@@ -55,7 +55,8 @@ describe("truthful color query answers", () => {
 
       expect(color.rgbCss).toBe(item.rgb);
       expect(color.hslCss).toBe(item.hsl);
-      expect(metadata.title).toBe(`${color.hex} Hex Color Code: RGB, CSS & Contrast`);
+      expect(metadata.title).toContain(color.hex);
+      expect(metadata.title).toContain("RGB, CSS & Contrast");
       expect(description).toContain(`${item.rgb}; ${item.hsl}`);
       expect(description).toContain("contrast");
       expect(description.length).toBeLessThanOrEqual(200);
@@ -79,6 +80,27 @@ describe("truthful color query answers", () => {
         `in ${color.usedBy.length} curated StyleKit style palettes`
       );
     }
+  });
+  it.each([
+    ["64748b", "Tailwind v3 slate-500"],
+    ["6b7280", "Tailwind v3 gray-500"],
+    ["f1f5f9", "Tailwind v3 slate-100"],
+    ["e63946", "Vivid Red"],
+    ["ccff00", "Electric Lime"],
+  ])("identifies %s and gives consistent text contrast in search and on the page", (hex, label) => {
+    const color = detail(hex);
+    const text = getPreferredTextColor(color);
+    const metadata = buildColorDetailMetadata(color);
+    expect(metadata.title).toContain(`#${hex} ${label}`);
+    expect(metadata.description).toContain(`Use ${text.name} text for ${text.ratio.toFixed(2)}:1 contrast`);
+    expect(getColorAnswer(color)).toContain(label);
+    expect(getColorAnswer(color)).toContain(`${text.ratio.toFixed(2)}:1 contrast`);
+    expect(buildColorDetailJsonLd(color).description).toBe(getColorAnswer(color));
+  });
+  it("distinguishes a Tailwind v3 swatch from the nearest v4 token", () => {
+    const color = detail("64748b");
+    expect(getColorAnswer(color)).toContain("slate-500 (#62748e), not an exact match");
+    expect(buildColorDetailMetadata(color).description).toContain("Nearest Tailwind v4: slate-500 (not exact)");
   });
   it("compares hex values rather than a rounded distance when reporting an exact match", () => {
     const color = detail("ffffff");

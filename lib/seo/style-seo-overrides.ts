@@ -16,12 +16,20 @@ export const STYLE_SEO_OVERRIDES: Record<string, StyleSeoOverride> = {
   // ~331 imp, dominant intent "stripe brand color(s) #635bff #0a2540" — users
   // want the hex codes, not just the style guide.
   "stripe-style": {
-    titleEn: "Stripe Style UI — Brand Colors #635bff, #0a2540, AI Prompts & Tokens",
+    titleEn: "Stripe-Inspired Design System: Colors #635bff & #0a2540",
     descriptionEn:
-      "Stripe's brand palette — primary #635bff, deep navy #0a2540 — as ready-to-use design tokens, component recipes, and AI prompts for building Stripe-style fintech UI.",
+      "Build a Stripe-style payment page with purple buttons, navy text and layered card shadows. Explore the palette, copy design tokens and try the UI examples.",
     titleZh: "Stripe 风格 — 品牌色 #635bff / #0a2540、AI 提示词与设计 Tokens",
     descriptionZh:
       "Stripe 品牌配色（主色 #635bff、深海军蓝 #0a2540）整理为可直接使用的设计 tokens、组件配方和 AI 提示词，稳定复刻 Stripe 式金融科技界面。",
+  },
+  "apple-style": {
+    titleEn: "Apple Style UI: Colors, Typography & Layout Examples",
+    descriptionEn: "Design an Apple-style product page with a #f5f5f7 background, #0071e3 accents and system fonts. Preview the layout and copy the color tokens.",
+  },
+  "frutiger-aero": {
+    titleEn: "Frutiger Aero UI: Glass Panels, Glossy Buttons & CSS",
+    descriptionEn: "Create a Frutiger Aero interface with sky-blue gradients, translucent panels and glossy buttons. Preview the UI and copy Tailwind examples.",
   },
   // Search Console, 28 days ending 2026-12-10: surface the practical examples
   // behind the glassmorphism and Swiss style landing pages.
