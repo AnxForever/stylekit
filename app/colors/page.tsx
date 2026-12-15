@@ -5,6 +5,7 @@ import { ColorsExplorer } from "@/components/colors/colors-explorer";
 import { getAllStyleColors, getUniqueSwatchCount } from "@/lib/styles/colors";
 import { serializeJsonLd } from "@/lib/security/json-ld";
 import { getSiteBaseUrl } from "@/lib/site-url";
+import { DEFAULT_LOCALE, getAlternateLocalePath, getLocaleHtmlLang, isLocale } from "@/lib/i18n/routing";
 import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
 
 const BASE_URL = getSiteBaseUrl();
@@ -26,18 +27,27 @@ export const metadata: Metadata = {
 
 export const revalidate = 86400;
 
-export default function ColorsPage() {
+export default async function ColorsPage({ params }: { params: Promise<{ locale?: string }> }) {
+  const { locale } = await params;
+  const language = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const isZh = language === "zh";
+  const canonical = `${BASE_URL}${getAlternateLocalePath("/colors", language)}`;
   const entries = getAllStyleColors();
   const swatchCount = getUniqueSwatchCount();
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Design Style Color Palettes",
-    description: `Color palettes and hex codes from ${entries.length} design styles, ${swatchCount}+ curated swatches.`,
-    url: `${BASE_URL}/colors`,
+    "@id": `${canonical}#collection-page`,
+    name: isZh ? "设计风格配色与色值" : "Design Style Color Palettes",
+    description: isZh
+      ? `浏览 ${entries.length} 种设计风格的配色，搜索并复制 ${swatchCount} 个精选 Hex 色值。`
+      : `Color palettes and hex codes from ${entries.length} design styles, ${swatchCount}+ curated swatches.`,
+    url: canonical,
+    inLanguage: getLocaleHtmlLang(language),
     isPartOf: {
       "@type": "WebSite",
+      "@id": `${BASE_URL}/#website`,
       name: "StyleKit",
       url: BASE_URL,
     },
@@ -47,8 +57,8 @@ export default function ColorsPage() {
       itemListElement: entries.slice(0, 50).map((entry, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: `${entry.nameEn} palette`,
-        url: `${BASE_URL}/styles/${entry.slug}`,
+        name: isZh ? `${entry.name}色板` : `${entry.nameEn} palette`,
+        url: `${BASE_URL}${getAlternateLocalePath(`/styles/${entry.slug}`, language)}`,
       })),
     },
   };

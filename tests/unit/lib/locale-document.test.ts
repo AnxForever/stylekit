@@ -30,6 +30,12 @@ describe("server-side locale documents", () => {
     expect(getLocaleRouteStrategy("/community/notifications")).toBe("rewrite");
     expect(getIndexableLocalesForPath("/community/aurora")).toEqual(["en", "zh"]);
   });
+  it("keeps the template catalog inside the existing locale document", () => {
+    const page = readFileSync("app/[locale]/templates/page.tsx", "utf8");
+    expect(page).not.toContain("@/app/templates/layout");
+    expect(page).not.toContain("<SiteDocument");
+    expect(page).toContain('localizeMetadata(localized, locale, "/templates")');
+  });
   it("registers mobile design as a localized, indexable page", () => {
     expect(getLocaleRouteStrategy("/mobile")).toBe("filesystem");
     expect(getIndexableLocalesForPath("/mobile")).toEqual(["en", "zh"]);
