@@ -12,6 +12,7 @@ import { serializeJsonLd } from "@/lib/security/json-ld";
 import { generateStyleJsonLd, generateBreadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildStyleFaq, generateFaqJsonLd } from "@/lib/seo/style-faq";
 import { getStyleSeoOverride } from "@/lib/seo/style-seo-overrides";
+import { getPromptTopicsForStyle } from "@/lib/prompts/style-topics";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import { getAlternateLocalePath } from "@/lib/i18n/routing";
 import { localizedString, localizedList } from "@/lib/styles/locale-content";
@@ -212,6 +213,7 @@ export default async function StyleDetailPage({
 
   const faqs = buildStyleFaq(style, locale);
   const faqSchema = generateFaqJsonLd(faqs, canonicalUrl);
+  const relatedPromptTopics = getPromptTopicsForStyle(style);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -228,7 +230,7 @@ export default async function StyleDetailPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <Header />
-      <div className="container mx-auto px-4 pt-4">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-4">
         <Breadcrumb
           items={[
             { label: locale === "zh" ? "首页" : "Home", href: getAlternateLocalePath("/", locale) },
@@ -245,6 +247,7 @@ export default async function StyleDetailPage({
             compatibleStyles={compatibleStyles}
             compatibleLayouts={compatibleLayouts}
             relatedStyles={relatedStyles}
+            relatedPromptTopics={relatedPromptTopics}
             comparison={comparison}
             designMarkdown={designMarkdown}
             hasDesignSpec={Boolean(designSpec)}

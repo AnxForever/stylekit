@@ -13,6 +13,19 @@ export function generatePromptPageSchemas(
   const isZh = locale === "zh";
 
   return {
+    prompts: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${canonicalUrl}#prompts`,
+      name: isZh ? `${topic.titleZh}示例` : `${topic.titleEn} examples`,
+      numberOfItems: topic.prompts.length,
+      itemListElement: topic.prompts.map((prompt, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: isZh ? prompt.titleZh : prompt.titleEn,
+        url: `${canonicalUrl}#prompt-${topic.slug}-${index}`,
+      })),
+    },
     faq: {
       "@context": "https://schema.org",
       "@type": "FAQPage",

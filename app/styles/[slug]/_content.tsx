@@ -20,6 +20,7 @@ import { trackEvent } from "@/lib/analytics/events";
 import { CatalogAnalytics } from "@/components/analytics/catalog-analytics";
 
 import type { DesignStyle } from "@/lib/styles";
+import type { RelatedPromptTopic } from "@/lib/prompts/style-topics";
 import type { StyleVersion } from "@/lib/versioning";
 import type { Locale } from "@/lib/i18n/translations";
 import {
@@ -45,6 +46,7 @@ interface Props {
   compatibleStyles: CompatibleStyleSummary[];
   compatibleLayouts: CompatibleStyleSummary[];
   relatedStyles?: CompatibleStyleSummary[];
+  relatedPromptTopics?: RelatedPromptTopic[];
   comparison?: ComparisonSibling | null;
   /** Complete design.md for this locale, rendered on the server. */
   designMarkdown: string;
@@ -61,6 +63,7 @@ export function StyleDetailContent({
   compatibleStyles,
   compatibleLayouts,
   relatedStyles = [],
+  relatedPromptTopics = [],
   comparison = null,
   designMarkdown,
   hasDesignSpec,
@@ -133,6 +136,9 @@ export function StyleDetailContent({
       href: "#style-feedback",
       label: t("styleDetail.ratingsFeedback"),
     },
+    ...(relatedPromptTopics.length > 0
+      ? [{ href: "#style-prompt-topics", label: locale === "zh" ? "提示词库" : "Prompt libraries" }]
+      : []),
     {
       href: "#style-components",
       label: t("styleDetail.componentPreview"),
@@ -590,6 +596,48 @@ export function StyleDetailContent({
                 </LocalizedLink>
               ))}
             </CatalogAnalytics>
+          </div>
+        </section>
+      )}
+
+      {relatedPromptTopics.length > 0 && (
+        <section id="style-prompt-topics" className="border-b border-border scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-16">
+            <p className="text-xs tracking-widest uppercase text-muted mb-4">
+              {locale === "zh" ? "可复制提示词" : "Copy-ready prompts"}
+            </p>
+            <h2 className="text-2xl md:text-3xl mb-4">
+              {locale === "zh"
+                ? `用提示词实现${primaryStyleName}`
+                : `Build ${primaryStyleName} with a repeatable prompt`}
+            </h2>
+            <p className="max-w-2xl text-muted mb-8">
+              {locale === "zh"
+                ? "这些提示词专题给出页面任务、具体约束和可复制示例。选一个最接近的场景，再把本页的配色与组件规则一起交给 AI。"
+                : "Each prompt guide supplies a page task, concrete constraints and copy-ready examples. Start with the closest scenario, then give the agent this style's colors and component rules."}
+            </p>
+            <div className="grid gap-4 md:grid-cols-3">
+              {relatedPromptTopics.map((topic) => (
+                <LocalizedLink
+                  key={topic.slug}
+                  href={topic.href}
+                  className="group border border-border p-5 transition-colors hover:border-foreground"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                    {topic.promptCount} {locale === "zh" ? "条提示词" : "prompts"}
+                  </p>
+                  <h3 className="mt-2 text-lg font-medium">
+                    {locale === "zh" ? topic.titleZh : topic.titleEn}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {locale === "zh" ? topic.descriptionZh : topic.descriptionEn}
+                  </p>
+                  <span className="mt-4 inline-block text-sm text-foreground">
+                    {locale === "zh" ? "查看并复制 →" : "Open prompt guide →"}
+                  </span>
+                </LocalizedLink>
+              ))}
+            </div>
           </div>
         </section>
       )}
