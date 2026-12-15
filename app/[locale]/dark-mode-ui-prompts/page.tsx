@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Page, {
-  metadata as baseMetadata,
-} from "@/app/dark-mode-ui-prompts/page";
+import { metadata as baseMetadata } from "@/app/dark-mode-ui-prompts/page";
+import { DarkModeUiPromptsContent } from "@/app/dark-mode-ui-prompts/_page-content";
 import { isLocale } from "@/lib/i18n/routing";
 import { getLocalizedPromptMetadata } from "@/lib/seo/prompt-metadata";
 
@@ -27,5 +26,5 @@ export default async function LocalizedDarkModePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  return <Page locale={isLocale(locale) ? locale : "en"} />;
+  return <DarkModeUiPromptsContent locale={isLocale(locale) ? locale : "en"} />;
 }

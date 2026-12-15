@@ -32,6 +32,12 @@ describe("source-backed dark mode answers", () => {
   it("server-renders all FAQ answers even when collapsed, with the same text as structured data", () => {
     const html = renderToStaticMarkup(<DarkModeFlagshipContent topic={topic} relatedStyles={[]} curatedStyleCount={148} doList={[]} dontList={[]} templates={[]} />);
     const schema = generatePromptPageSchemas(topic, "en", "/dark-mode-ui-prompts");
+    expect(schema.prompts.numberOfItems).toBe(topic.prompts.length);
+    expect(schema.prompts.itemListElement[0]).toMatchObject({
+      position: 1,
+      name: topic.prompts[0].titleEn,
+      url: "https://www.stylekit.top/en/dark-mode-ui-prompts#prompt-dark-mode-0",
+    });
     expect(html.match(/<details/g)).toHaveLength(topic.faq.length);
     for (const [index, faq] of topic.faq.entries()) {
       expect(html).toContain(renderToStaticMarkup(<>{faq.answerEn}</>));

@@ -1,6 +1,5 @@
 import { BRAND_ASSETS } from "@/lib/brand/assets";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -47,7 +46,7 @@ export default async function StylesPage({ params }: { params: Promise<{ locale?
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <Header />
-      <div className="container mx-auto px-4 pt-4">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-4">
         <Breadcrumb
           items={[
             { label: homeLabel, href: home },
@@ -56,9 +55,7 @@ export default async function StylesPage({ params }: { params: Promise<{ locale?
         />
       </div>
       <main className="flex-1">
-        <Suspense fallback={<div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-16" />}>
-          <StylesContent allStyles={allStyles} />
-        </Suspense>
+        <StylesContent allStyles={allStyles} />
       </main>
       <Footer />
     </div>

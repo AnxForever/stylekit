@@ -33,6 +33,7 @@ function listAnswer(items: string[], locale: Locale): string {
 
 export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[] {
   const name = locale === "zh" ? style.name : style.nameEn || style.name;
+  const styleName = name.endsWith("风格") ? name : `${name}风格`;
   const description = localizedString(locale, style.description, style.descriptionEn);
   const philosophy = localizedString(locale, style.philosophy, style.philosophyEn);
   const doList = localizedList(locale, style.doList, style.doListEn);
@@ -42,7 +43,7 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
   const faqs: StyleFaqItem[] = [];
 
   faqs.push({
-    question: locale === "zh" ? `什么是${name}风格？` : `What is the ${name} design style?`,
+    question: locale === "zh" ? `什么是${styleName}？` : `What is ${name} in UI design?`,
     answer:
       locale === "zh"
         ? `${description}${philosophy ? ` 它的设计理念：${firstSentence(philosophy)}` : ""}`
@@ -50,7 +51,28 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
   });
 
   const isZh = locale === "zh";
-  if (style.slug === "glassmorphism") {
+  if (style.slug === "stripe-style") {
+    faqs.push({
+      question: isZh ? "怎样用 Stripe 风格的设计令牌搭建付款页？" : "How do I use Stripe-inspired design tokens on a checkout page?",
+      answer: isZh
+        ? "将 #0a2540 用于订单总额和字段标签，将 #635bff 留给主要付款按钮。用浅阴影区分白色订单卡片和背景，把渐变放在表单外。这里的令牌来自 StyleKit，是对 Stripe 视觉风格的独立解读。"
+        : "Use #0a2540 for the order total and field labels. Reserve #635bff for the payment button. Separate the white summary card from the background with a soft shadow and keep gradients outside the form. These tokens are StyleKit’s interpretation of Stripe’s visual style.",
+    });
+  } else if (style.slug === "apple-style") {
+    faqs.push({
+      question: isZh ? "怎样排版 Apple 风格的产品首屏？" : "How do I lay out an Apple-style product hero?",
+      answer: isZh
+        ? "用 #f5f5f7 铺底，居中排列产品名、一句话介绍和主操作。用系统字体和字号区分标题与正文，将 #0071e3 留给主操作。让产品图独占下一行，手机上保持相同的阅读顺序。"
+        : "Center the product name, a one-line benefit and a primary action on #f5f5f7. Use a system font and vary the size for hierarchy. Reserve #0071e3 for the main action. Give the product image its own row and preserve this reading order on mobile.",
+    });
+  } else if (style.slug === "frutiger-aero") {
+    faqs.push({
+      question: isZh ? "怎样用 CSS 做 Frutiger Aero 按钮的高光？" : "How do I make a glossy Frutiger Aero button in CSS?",
+      answer: isZh
+        ? "用 linear-gradient(#87ceeb, #5fb3cc) 铺满圆角按钮。用 ::before 覆盖上半部，让半透明白色向下渐隐。把文字放在高光层上方，使用深色标签，并在最浅和最深的底色上检查对比度。"
+        : "Start with linear-gradient(#87ceeb, #5fb3cc) on a rounded button. Cover the top half with a ::before layer that fades from translucent white to transparent. Place a dark label above the highlight and check contrast at both ends of the gradient.",
+    });
+  } else if (style.slug === "glassmorphism") {
     faqs.push({
       question: isZh ? "怎样用 CSS 做毛玻璃卡片，又不模糊文字？" : "How do I make a glassmorphism card in CSS without blurring the text?",
       answer: isZh
@@ -71,7 +93,7 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
     faqs.push({
       question:
         locale === "zh"
-          ? `${name}风格常用什么配色？`
+          ? `${styleName}常用什么配色？`
           : `What colors does ${name} use?`,
       answer: palette,
     });
@@ -81,7 +103,7 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
     faqs.push({
       question:
         locale === "zh"
-          ? `怎样把${name}风格做对？`
+          ? `怎样把${styleName}做对？`
           : `How do I apply ${name} correctly?`,
       answer:
         (locale === "zh" ? "关键做法：" : "Key practices: ") +
@@ -93,7 +115,7 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
     faqs.push({
       question:
         locale === "zh"
-          ? `${name}风格最常见的错误是什么？`
+          ? `${styleName}最常见的错误是什么？`
           : `What are common mistakes with ${name}?`,
       answer:
         (locale === "zh" ? "应避免：" : "Avoid: ") +         listAnswer(dontList, locale),
@@ -106,7 +128,7 @@ export function buildStyleFaq(style: DesignStyle, locale: Locale): StyleFaqItem[
         : "Restyle my sign-in form as a glassmorphism card. Preserve its fields, labels and validation. Blur only the image behind the card. Provide an opaque fallback and test focus and error states over light and dark images.")
     : undefined;
   faqs.push({
-    question: isZh ? `如何让 AI 生成${name}风格的界面？` : `How do I prompt AI to generate ${name} UI?`,
+    question: isZh ? `如何让 AI 生成${styleName}的界面？` : `How do I prompt AI to generate ${name} UI?`,
     answer: example ?? (isZh
       ? `复制本页提示词，写明页面任务、保留的功能和需要验证的状态。可选关键词：${keywords.slice(0, 4).join("、")}。`
       : `Copy the prompt on this page. Specify the task, the behavior to preserve and the states to test. Suggested keywords: ${keywords.slice(0, 4).join(", ")}.`),

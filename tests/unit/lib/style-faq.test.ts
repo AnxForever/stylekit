@@ -24,6 +24,20 @@ describe("buildStyleFaq", () => {
     }
   });
 
+  it.each([
+    ["stripe-style", "#635bff"],
+    ["apple-style", "#0071e3"],
+    ["frutiger-aero", "linear-gradient"],
+  ])("includes a concrete %s example in the visible and structured FAQ", (slug, example) => {
+    const style = designStyles.find((candidate) => candidate.slug === slug)!;
+    for (const locale of ["en", "zh"] as const) {
+      const faqs = buildStyleFaq(style, locale);
+      expect(faqs[1].answer).toContain(example);
+      expect(generateFaqJsonLd(faqs, `/${locale}/styles/${slug}`).mainEntity[1].acceptedAnswer.text).toBe(faqs[1].answer);
+      expect(faqs.some((faq) => /风格风格|Style design style/.test(faq.question))).toBe(false);
+    }
+  });
+
   it("includes the palette hex values in the colors answer when primary is hex", () => {
     const hexStyle = designStyles.find((s) =>
       /^#[0-9a-f]{6}$/i.test(s.colors.primary) && /^#[0-9a-f]{6}$/i.test(s.colors.secondary)

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Page from "@/app/templates/page";
-import TemplatesLayout from "@/app/templates/layout";
 import { baseTemplateMetadata } from "@/lib/templates/metadata";
 import { isLocale } from "@/lib/i18n/routing";
 import { localizeMetadata } from "@/lib/i18n/metadata";
@@ -22,10 +21,4 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return localizeMetadata(localized, locale, "/templates");
 }
 
-export default function LocalizedTemplatesPage() {
-  return (
-    <TemplatesLayout>
-      <Page />
-    </TemplatesLayout>
-  );
-}
+export default Page;

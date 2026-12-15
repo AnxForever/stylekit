@@ -8,8 +8,40 @@ export const COLOR_REFERENCE_PALETTE = "Tailwind CSS 4.1.18, converted from OKLC
 export const COLOR_REFERENCE_SOURCES = [
   { name: "Tailwind CSS color documentation", href: "https://tailwindcss.com/docs/colors" },
   { name: "Tailwind CSS 4.1.18 reference palette", href: "https://github.com/tailwindlabs/tailwindcss/blob/v4.1.18/packages/tailwindcss/theme.css" },
+  { name: "Tailwind CSS 3.4.17 default colors", href: "https://github.com/tailwindlabs/tailwindcss/blob/v3.4.17/src/public/colors.js" },
   { name: "WCAG 2.2: Contrast (Minimum)", href: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" },
 ] as const;
+
+const FEATURED_TAILWIND_V3_TOKENS: Partial<Record<string, string>> = {
+  "#f8fafc": "slate-50",
+  "#f1f5f9": "slate-100",
+  "#64748b": "slate-500",
+  "#1e293b": "slate-800",
+  "#0f172a": "slate-900",
+  "#f3f4f6": "gray-100",
+  "#6b7280": "gray-500",
+  "#ef4444": "red-500",
+  "#fbbf24": "amber-400",
+  "#38bdf8": "sky-400",
+  "#c4b5fd": "violet-300",
+  "#a78bfa": "violet-400",
+  "#8b5cf6": "violet-500",
+  "#f472b6": "pink-400",
+  "#ec4899": "pink-500",
+};
+
+const FEATURED_COLOR_NAMES: Partial<Record<string, string>> = {
+  "#e63946": "Vivid Red",
+  "#ccff00": "Electric Lime",
+  "#2a9d8f": "Teal",
+  "#2c2c2c": "Charcoal Gray",
+  "#f5f3ee": "Warm Off-White",
+};
+
+function colorLabel(hex: string) {
+  const token = FEATURED_TAILWIND_V3_TOKENS[hex];
+  return token ? `Tailwind v3 ${token}` : FEATURED_COLOR_NAMES[hex];
+}
 
 export interface ColorPairing {
   hex: string;
@@ -56,10 +88,13 @@ export function getPreferredTextColor(detail: ColorDetail) {
 }
 
 export function getColorAnswer(detail: ColorDetail) {
+  const label = colorLabel(detail.hex);
+  const text = getPreferredTextColor(detail);
+  const lead = label ? `${detail.hex} (${label})` : detail.hex;
   const match = isExactTailwindHex(detail)
     ? `It exactly matches the sRGB hex approximation of ${detail.tailwind.token} in the reference Tailwind v4 palette.`
     : `The nearest reference Tailwind v4 token is ${detail.tailwind.token} (${detail.tailwind.hex}), not an exact match.`;
-  return `${detail.hex} is ${detail.rgbCss}, or ${detail.hslCss}. ${match} ${getColorUsageSummary(detail)}`;
+  return `${lead} is ${detail.rgbCss}, or ${detail.hslCss}. On this background, ${text.name} text gives ${text.ratio.toFixed(2)}:1 contrast. ${match} ${getColorUsageSummary(detail)}`;
 }
 
 /** A concise, source-backed statement of where this exact hex occurs. */
@@ -125,8 +160,12 @@ export function buildColorDetailMetadata(detail: ColorDetail): Metadata {
   const tailwindLead = exactToken
     ? `Exact Tailwind v4: ${exactToken}.`
     : `Nearest Tailwind v4: ${detail.tailwind.token} (not exact).`;
-  const title = `${detail.hex} Hex Color Code: RGB, CSS & Contrast`;
-  const description = `${detail.hex}: ${detail.rgbCss}; ${detail.hslCss}. ${getColorMetadataUsageSummary(detail)} ${tailwindLead} Copy CSS, see pairings, and check WCAG contrast.`;
+  const label = colorLabel(detail.hex);
+  const text = getPreferredTextColor(detail);
+  const title = label
+    ? `${detail.hex} ${label}: RGB, CSS & Contrast`
+    : `${detail.hex} Hex Color Code: RGB, CSS & Contrast`;
+  const description = `${detail.hex}: ${detail.rgbCss}; ${detail.hslCss}. Use ${text.name} text for ${text.ratio.toFixed(2)}:1 contrast. ${tailwindLead} ${getColorMetadataUsageSummary(detail)}`;
   return canonicalizeEnglishMetadata({
     title, description,
     openGraph: { title: `${title} | StyleKit`, description, type: "website" },

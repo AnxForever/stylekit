@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { promptTopics, getTopicBySlug } from "@/lib/prompts";
 import { getAllStylesMeta } from "@/lib/styles/meta";
 import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
@@ -75,22 +74,20 @@ export default async function PromptTopicPage({
     .map((s) => allStyles.find((st) => st.slug === s))
     .filter(Boolean);
 
-  const { faq: faqSchema, breadcrumb: breadcrumbSchema } =
+  const { prompts: promptSchema, faq: faqSchema, breadcrumb: breadcrumbSchema } =
     generatePromptPageSchemas(topic, locale, `/prompts/${slug}`);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <div className="container mx-auto px-4 pt-4">
-        <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "UI Prompts", href: "/ui-prompts" },
-            { label: topic.titleEn },
-          ]}
-        />
-      </div>
+      {/* The topic content renders the localized breadcrumb itself. */}
       <main className="flex-1">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(promptSchema),
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
