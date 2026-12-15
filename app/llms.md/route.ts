@@ -5,6 +5,8 @@ import { localizedString } from "@/lib/styles/locale-content";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import { getCanonicalDesignDocumentUrl } from "@/lib/ai-access/design-document-url";
 import { listPromotedCommunityStyles } from "@/lib/styles/community-runtime";
+import { promptTopics } from "@/lib/prompts";
+import { getPromptTopicHref } from "@/lib/prompts/routes";
 
 export const dynamic = "force-dynamic";
 
@@ -36,8 +38,12 @@ Use a style's design.md for its visual rules, component examples and implementat
 
 ## Prompt References
 
-- [Dashboard UI prompts](${BASE_URL}/en/dashboard-prompts): Eight copy-ready examples plus an implementation checklist, method, limits, and source-backed accessibility checks.
-- [中文仪表盘 UI 提示词](${BASE_URL}/zh/dashboard-prompts): 八条可复制示例、实现检查清单、方法说明与来源。
+- [UI prompt library](${BASE_URL}/en/ui-prompts) · [中文提示词库](${BASE_URL}/zh/ui-prompts): Task-based entry points for websites, dashboards, landing pages and implementation prompts.
+${promptTopics.map((topic) => {
+  const path = getPromptTopicHref(topic.slug);
+  const examples = topic.prompts.slice(0, 3).map((prompt) => prompt.titleEn).join("; ");
+  return `- [${topic.titleEn}](${BASE_URL}/en${path}) · [中文](${BASE_URL}/zh${path}): ${topic.descriptionEn} Includes ${topic.prompts.length} copy-ready examples, including ${examples}.`;
+}).join("\n")}
 
 ## Available Styles
 

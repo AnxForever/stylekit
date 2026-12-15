@@ -59,13 +59,17 @@ export default async function TailwindUiPromptsPage({
     .map((slug) => allStyles.find((style) => style.slug === slug))
     .filter(Boolean);
 
-  const { faq: faqSchema, breadcrumb: breadcrumbSchema } =
+  const { prompts: promptSchema, faq: faqSchema, breadcrumb: breadcrumbSchema } =
     generatePromptPageSchemas(topic, locale, "/tailwind-ui-prompts");
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(promptSchema) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}

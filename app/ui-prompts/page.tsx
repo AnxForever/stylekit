@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { PromptTemplatePreviewSection } from "@/components/seo/prompt-template-preview-section";
 import { PromptCopyButton } from "@/app/prompts/[topic]/_prompt-copy-button";
 import { promptTopics } from "@/lib/prompts";
+import { getPromptTopicHref } from "@/lib/prompts/routes";
 import { uiPromptTemplates } from "@/lib/seo/prompt-template-previews";
 import { UI_PROMPT_EXAMPLES } from "@/lib/seo/ui-prompt-examples";
 import { getRequestLocaleContext } from "@/lib/i18n/request";
@@ -47,14 +48,6 @@ const featuredTopicDescriptions: Record<string, string> = {
   "tailwind-ui": "Implementation-oriented prompts for React, Tailwind CSS, shadcn/ui, and utility-first component generation.",
   "dark-mode": "Dark-first prompts for dashboards, product UIs, media apps, and readable low-light interface systems.",
 };
-
-function getTopicHref(slug: string) {
-  if (slug === "dashboard-design") return "/dashboard-prompts";
-  if (slug === "landing-page") return "/landing-page-prompts";
-  if (slug === "tailwind-ui") return "/tailwind-ui-prompts";
-  if (slug === "dark-mode") return "/dark-mode-ui-prompts";
-  return `/prompts/${slug}`;
-}
 
 export default async function UiPromptsPage() {
   const { locale } = await getRequestLocaleContext();
@@ -179,7 +172,7 @@ export default async function UiPromptsPage() {
                   className="border border-border p-6 transition-colors hover:border-foreground"
                 >
                   <LocalizedLink
-                    href={getTopicHref(topic.slug)}
+                    href={getPromptTopicHref(topic.slug)}
                     className="group block min-h-28 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <h3 className="text-lg font-semibold mb-2 group-hover:text-foreground transition-colors">
