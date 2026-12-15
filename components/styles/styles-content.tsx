@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition, useDeferredValue, useMemo, useCallback, useRef, useEffect, useId, type ReactNode } from "react";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
 import { useFavorites } from "@/lib/favorites/context";
 import { StyleCard } from "@/components/home/style-card";
@@ -49,14 +49,9 @@ export function StylesContent({ allStyles }: StylesContentProps) {
   const { favorites } = useFavorites();
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const parsedSearchParams = useMemo(
-    () => parseStylesSearchParams(searchParams),
-    [searchParams]
-  );
   // Visual regression runs (?visual-baseline=1) need every catalog card in the
   // DOM at once; pagination would hide all but the first page from snapshots.
-  const isVisualBaseline = searchParams.get("visual-baseline") === "1";
+  const [isVisualBaseline, setIsVisualBaseline] = useState(false);
   // The server already provides the immutable curated catalog. Re-fetching
   // `/api/styles` on mount duplicated the full metadata payload and delayed
   // the first filter interaction; keep the RSC payload as the single source.
@@ -67,12 +62,12 @@ export function StylesContent({ allStyles }: StylesContentProps) {
   const hasMountedQuerySyncRef = useRef(false);
   const hasMountedVisibleCountRef = useRef(false);
 
-  const [activeType, setActiveType] = useState<TypeFilter>(parsedSearchParams.type);
-  const [activeTags, setActiveTags] = useState<StyleTag[]>(parsedSearchParams.tags);
-  const [showFavorites, setShowFavorites] = useState(parsedSearchParams.showFavorites);
-  const [sortBy, setSortBy] = useState<SortOption>(parsedSearchParams.sort);
-  const [searchQuery, setSearchQuery] = useState(parsedSearchParams.query);
-  const [activeScenario, setActiveScenario] = useState<StyleScenario | "all">(parsedSearchParams.scenario);
+  const [activeType, setActiveType] = useState<TypeFilter>(DEFAULT_TYPE_FILTER);
+  const [activeTags, setActiveTags] = useState<StyleTag[]>([]);
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>("recommended");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeScenario, setActiveScenario] = useState<StyleScenario | "all">("all");
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [tagDropdownOpen, setTagDropdownOpen] = useState(false);
@@ -119,13 +114,19 @@ export function StylesContent({ allStyles }: StylesContentProps) {
   );
 
   useEffect(() => {
-    setActiveType(parsedSearchParams.type);
-    setActiveTags(parsedSearchParams.tags);
-    setShowFavorites(parsedSearchParams.showFavorites);
-    setSortBy(parsedSearchParams.sort);
-    setSearchQuery(parsedSearchParams.query);
-    setActiveScenario(parsedSearchParams.scenario);
-  }, [parsedSearchParams]);
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      const parsed = parseStylesSearchParams(params);
+      setActiveType(parsed.type);
+      setActiveTags(parsed.tags);
+      setShowFavorites(parsed.showFavorites);
+      setSortBy(parsed.sort);
+      setSearchQuery(parsed.query);
+      setActiveScenario(parsed.scenario);
+      setIsVisualBaseline(params.get("visual-baseline") === "1");
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // 点击外部关闭下拉框
   useEffect(() => {
