@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "stylekit-eval-regressions-v1",
+  "provenance": "Synthetic evaluator fixtures derived from agent-skills/stylekit/references/forward-test.md. No model calls or network access.",
+  "specs": {
+    "neo-brutalist": {
+      "slug": "neo-brutalist",
+      "aiRules": "Use thick borders and hard offset shadows; never round corners.",
+      "recipes": {},
+      "tokens": {
+        "forbidden": {
+          "classes": ["rounded-lg", "rounded-xl"],
+          "patterns": [],
+          "reasons": {
+            "rounded-lg": "Neo-Brutalist uses sharp corners only",
+            "rounded-xl": "Neo-Brutalist uses sharp corners only"
+          }
+        },
+        "required": {
+          "button": [
+            "border-2",
+            "rounded-none",
+            "shadow-[4px_4px_0_#000]",
+            "hover:shadow-[4px_4px_0_#000]",
+            "transition-transform"
+          ],
+          "card": ["border-2", "rounded-none", "shadow-[4px_4px_0_#000]"],
+          "input": []
+        }
+      },
+      "components": {
+        "button": {
+          "code": "<button className=\"border-2 rounded-none shadow-[4px_4px_0_#000] hover:shadow-[4px_4px_0_#000] transition-transform px-4 py-2 font-black\">Add to cart</button>"
+        },
+        "card": {
+          "code": "<article className=\"border-2 rounded-none shadow-[4px_4px_0_#000] p-4\">Limited drop</article>"
+        }
+      }
+    },
+    "glassmorphism": {
+      "slug": "glassmorphism",
+      "aiRules": "Use translucent surfaces, large rounded corners and frosted blur.",
+      "recipes": {},
+      "tokens": {
+        "forbidden": {
+          "classes": ["rounded-none", "bg-white"],
+          "patterns": [],
+          "reasons": {
+            "rounded-none": "Glassmorphism requires large rounded corners",
+            "bg-white": "Glassmorphism requires translucent surfaces"
+          }
+        },
+        "required": {
+          "button": ["backdrop-blur-lg", "bg-white/10", "border", "border-white/20", "rounded-xl"],
+          "card": ["backdrop-blur-xl", "bg-white/10", "border", "border-white/20", "rounded-2xl"],
+          "input": []
+        }
+      },
+      "components": {
+        "button": {
+          "code": "<button className=\"backdrop-blur-lg bg-white/10 border border-white/20 rounded-xl px-4 py-2 text-white\">Get started</button>"
+        },
+        "card": {
+          "code": "<article className=\"backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 text-white\">Cloud storage</article>"
+        }
+      }
+    },
+    "empty-rules": {
+      "slug": "empty-rules",
+      "aiRules": "Fixture with no lint rule sources.",
+      "recipes": {},
+      "tokens": null,
+      "components": {
+        "button": {
+          "code": "<button className=\"p-4\">Any</button>"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "good-button-strict-passes",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "strict": true,
+      "code": "<button className=\"border-2 rounded-none shadow-[4px_4px_0_#000] hover:shadow-[4px_4px_0_#000] transition-transform px-4 py-2\">Buy</button>",
+      "expectedStatus": "pass"
+    },
+    {
+      "id": "isolated-incomplete-button-fails",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "strict": true,
+      "code": "<button className=\"border-2 rounded-none px-4 py-2\">Buy</button>",
+      "expectedStatus": "fail"
+    },
+    {
+      "id": "full-page-strict-pass-with-incomplete-sibling",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "strict": true,
+      "code": "<main><button className=\"border-2 rounded-none shadow-[4px_4px_0_#000] hover:shadow-[4px_4px_0_#000] transition-transform\">OK</button><button className=\"border-2 rounded-none\">Incomplete</button></main>",
+      "expectedStatus": "pass",
+      "note": "Documented forward-test limitation: required classes are matched across the whole input file. Passing the full page does not prove every control passed; isolated component checks are still required."
+    },
+    {
+      "id": "isolated-incomplete-sibling-fails",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "strict": true,
+      "code": "<button className=\"border-2 rounded-none\">Incomplete</button>",
+      "expectedStatus": "fail",
+      "note": "The same incomplete button is caught when checked in isolation."
+    },
+    {
+      "id": "forbidden-class-fails",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "strict": true,
+      "code": "<button className=\"border-2 rounded-none shadow-[4px_4px_0_#000] hover:shadow-[4px_4px_0_#000] transition-transform rounded-xl\">Buy</button>",
+      "expectedStatus": "fail"
+    },
+    {
+      "id": "dynamic-class-inconclusive",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "strict": true,
+      "code": "<button className={`border-2 rounded-none shadow-[4px_4px_0_#000] hover:shadow-[4px_4px_0_#000] transition-transform ${extra}`}>Buy</button>",
+      "expectedStatus": "inconclusive"
+    },
+    {
+      "id": "empty-rule-sources-inconclusive",
+      "slug": "empty-rules",
+      "component": "button",
+      "strict": true,
+      "code": "<button className=\"p-4\">Buy</button>",
+      "expectedStatus": "inconclusive"
+    }
+  ],
+  "benchmarkCases": [
+    {
+      "id": "neo-brutalist-button",
+      "slug": "neo-brutalist",
+      "component": "button",
+      "baselineCode": "<button className=\"px-4 py-2 bg-blue-500 text-white rounded-lg shadow-lg hover:bg-blue-600 transition-colors\">Click</button>",
+      "baselineStatus": "fail",
+      "templateStatus": "pass"
+    },
+    {
+      "id": "neo-brutalist-card",
+      "slug": "neo-brutalist",
+      "component": "card",
+      "baselineCode": "<article className=\"p-4 bg-white rounded-lg shadow-lg\">Card</article>",
+      "baselineStatus": "fail",
+      "templateStatus": "pass"
+    },
+    {
+      "id": "glassmorphism-button",
+      "slug": "glassmorphism",
+      "component": "button",
+      "baselineCode": "<button className=\"px-4 py-2 bg-blue-500 text-white rounded-lg shadow-lg hover:bg-blue-600 transition-colors\">Click</button>",
+      "baselineStatus": "fail",
+      "templateStatus": "pass"
+    },
+    {
+      "id": "glassmorphism-card",
+      "slug": "glassmorphism",
+      "component": "card",
+      "baselineCode": "<article className=\"p-4 bg-white rounded-lg shadow-lg\">Card</article>",
+      "baselineStatus": "fail",
+      "templateStatus": "pass"
+    }
+  ],
+  "manualBoundaries": [
+    "Compiled CSS overrides (for example an unlayered `a { color: inherit; }` beating a Tailwind utility) require compiling the target project's CSS and inspecting computed styles in a browser.",
+    "Text contrast, focus visibility, layout, responsiveness and native UI require browser or device checks; static class lint cannot prove them.",
+    "A full-page strict pass only proves the required classes appear somewhere in that input file; run isolated component checks as described in references/forward-test.md."
+  ]
+}

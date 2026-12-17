@@ -14,8 +14,8 @@
       "size": 3784
     },
     "references/forward-test.md": {
-      "sha256": "2a672ea06b402637628c472eaafc959d2e6f80d47874619e0fa6d764211a72a5",
-      "size": 2662
+      "sha256": "c6249551ecc41527db088b303e4466ce53ff9f4ab50a2ff6cf0864f4c0f1c9fe",
+      "size": 3475
     },
     "references/mobile-ui.md": {
       "sha256": "12a6dc3026c091393ff0665adcc5ce28bbf1521fa9322bb0944a0bf7e3d0a63e",
@@ -45,6 +45,10 @@
       "sha256": "85a7b81384a2c53c9bb2f525265344b3dbd813a5732eaf2d389aba5b40aaf94d",
       "size": 13420
     },
+    "scripts/eval-regression.py": {
+      "sha256": "58e51b2306f6e147f77c28cac555f982d168b560526c31277c40568c796c835f",
+      "size": 8643
+    },
     "scripts/fetch-asset.py": {
       "sha256": "84b716abf6219f720f87f365c43c5ac69a5de56d8c064d6d4b53f35aff0a1872",
       "size": 29814
@@ -53,8 +57,12 @@
       "sha256": "623f0f8f208644ba4a4e2d472f0a002ac3ebfb232c00a42eaa59621bbc7856b9",
       "size": 7086
     },
+    "scripts/fixtures/eval-regressions.json": {
+      "sha256": "3c831b236db1805593126bef2d5dd7b3bb53aac9d9132ef4c75f51295e08fba2",
+      "size": 7013
+    },
     "scripts/generate-release-manifest.py": {
-      "sha256": "4bb7e30db7ed31b175969af974789a524ea44960b4eb31b50f1eb49d6a919dc5",
+      "sha256": "0e67fb4142c4fc9b2114b29b93c2dd72829b0a53ee624e9d024446bb2648e59f",
       "size": 5444
     },
     "scripts/spec_input.py": {
@@ -72,5 +80,5 @@
   },
   "repository": "AnxForever/stylekit",
   "schemaVersion": 1,
-  "version": "0.11.0"
+  "version": "0.12.0"
 }
