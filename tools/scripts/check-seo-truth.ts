@@ -41,10 +41,11 @@ const PUBLIC_SEO_SOURCES = [
   "lib/i18n/translations-zh.ts",
   "lib/prompts/topics.ts",
   "lib/seo/site-metadata.ts",
+  "components/seo/ai-intent-page.tsx",
   ".github/ISSUE_TEMPLATE/config.yml",
 ];
 const OVERSTATED_COUNT_PATTERN = /\b(\d{2,4})\s*\+\s*(?:curated\s+)?styles?\b/gi;
-const STALE_PUBLIC_COUNT_PATTERN = /\b(?:135|136|140|143)\s*(?:\+|styles?|visual|种|curated)|\b(?:135|136|140|143)-style/i;
+const STALE_PUBLIC_COUNT_PATTERN = /\b(?:135|136|140|143|146|148|149)\s*(?:\+|styles?|visual|种|curated)|\b(?:135|136|140|143|146|148|149)-style/i;
 // README copy still quotes catalog sizes, so pin every quoted number to the
 // registry that owns it. A claim that is absent is fine (evergreen copy);
 // a claim that disagrees with the registry is drift.
