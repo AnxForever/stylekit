@@ -19,7 +19,9 @@ python3 "<skill-root>/scripts/update-skill.py" --force-check
 
 `--disable` stops automatic and forced checks until re-enabled. For an installation explicitly pinned to a tag or commit, disable updates before the first check: the updater does not detect installer pins and otherwise follows `main`. Do not change a user's deliberate pin or disabled setting.
 
-On `UPDATED`, reopen `SKILL.md` before continuing. `UP_TO_DATE`, `CHECK_DEFERRED`, `UNAVAILABLE`, `LOCAL_CHANGES_PROTECTED`, `DISABLED`, and `BUSY` continue with the installed version. An offline result does not block the user's task. Unexpected errors should be reported without attempting destructive repair. The updater has transaction recovery and rollback; its regression tests cover interrupted writes and preservation of later edits.
+Host-staged copies are read-only to the updater: when the Skill directory contains a `.od-skills` path component (for example an Open Design run staging copy) or the process has `OD_PROJECT_ID` or `OD_DAEMON_URL` set, `--auto` and `--force-check` report `SKIPPED` and write nothing.
+
+On `UPDATED`, reopen `SKILL.md` before continuing. `UP_TO_DATE`, `CHECK_DEFERRED`, `UNAVAILABLE`, `LOCAL_CHANGES_PROTECTED`, `DISABLED`, `BUSY`, and `SKIPPED` continue with the installed version. An offline result does not block the user's task. Unexpected errors should be reported without attempting destructive repair. The updater has transaction recovery and rollback; its regression tests cover interrupted writes and preservation of later edits.
 
 ## Older installations
 

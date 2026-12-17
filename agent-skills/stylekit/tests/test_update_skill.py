@@ -172,6 +172,30 @@ class SkillUpdateTests(unittest.TestCase):
         self.assertIn("CHECK_DEFERRED", output.getvalue())
         fetch.assert_not_called()
 
+    def test_auto_skips_host_staged_copy_under_od_skills(self):
+        staged = Path(self.temporary.name) / ".od-skills" / "stylekit-abc123"
+        staged.mkdir(parents=True)
+        output = io.StringIO()
+        with patch.object(updater, "_open_official_manifest") as fetch:
+            with contextlib.redirect_stdout(output):
+                result = updater._run_auto(staged, force=True)
+        self.assertEqual(result, 0)
+        self.assertIn("SKIPPED", output.getvalue())
+        fetch.assert_not_called()
+        self.assertFalse((staged / updater.STATE_REL).exists())
+        self.assertFalse((staged / updater.LOCK_REL).exists())
+
+    def test_auto_skips_when_open_design_env_is_injected(self):
+        output = io.StringIO()
+        with patch.dict(os.environ, {"OD_PROJECT_ID": "proj-1"}, clear=False):
+            with patch.object(updater, "_open_official_manifest") as fetch:
+                with contextlib.redirect_stdout(output):
+                    result = updater._run_auto(self.root)
+        self.assertEqual(result, 0)
+        self.assertIn("SKIPPED", output.getvalue())
+        fetch.assert_not_called()
+        self.assertFalse((self.root / updater.STATE_REL).exists())
+
     def test_first_run_tampering_is_detected_before_network(self):
         (self.root / "SKILL.md").write_bytes(b"user-edited instructions\n")
         output = io.StringIO()

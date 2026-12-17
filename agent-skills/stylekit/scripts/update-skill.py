@@ -633,7 +633,16 @@ def _status(mode: str, detail: str = "") -> None:
     print("StyleKit Skill update: " + mode + ("; " + detail if detail else ""))
 
 
+def _is_host_staged_copy(root: Path) -> bool:
+    if any(part.casefold() == ".od-skills" for part in root.parts):
+        return True
+    return bool(os.environ.get("OD_PROJECT_ID") or os.environ.get("OD_DAEMON_URL"))
+
+
 def _run_auto(root: Path, force: bool = False) -> int:
+    if _is_host_staged_copy(root):
+        _status("SKIPPED", "host-staged copy is managed by the host; continuing with the installed Skill")
+        return 0
     try:
         with _exclusive_lock(root) as locked:
             if not locked:

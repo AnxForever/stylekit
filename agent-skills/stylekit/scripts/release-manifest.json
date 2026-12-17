@@ -2,8 +2,8 @@
   "branch": "main",
   "files": {
     "SKILL.md": {
-      "sha256": "326e8c8d0d6245727329e98b93ec93285d4564d1c3b5dd904c98d7c9393be98e",
-      "size": 6668
+      "sha256": "3579a8f087c1e2ad5d3072db3e781fef9e0f4a3344df935d47cf83a0258bd0f8",
+      "size": 7716
     },
     "references/assets.md": {
       "sha256": "08d7a055a7a0200cec8e04741345109d3ce3b5088e76de256d3f919d5901b4da",
@@ -30,8 +30,8 @@
       "size": 2841
     },
     "references/updates.md": {
-      "sha256": "e270809f3a63b1e4a61a59e8f7745b0e9c409cc1742774ea89d487a39184d823",
-      "size": 2562
+      "sha256": "7d583eaa8b336a15c69b952e75a142e75d48f45725169120e22ab57a1c249682",
+      "size": 2857
     },
     "scripts/benchmark.py": {
       "sha256": "c50eeffd4838a0ee6d588dcdd39ceb80c96a8e6da6021a7d1db25ff36ec4565b",
@@ -54,7 +54,7 @@
       "size": 7086
     },
     "scripts/generate-release-manifest.py": {
-      "sha256": "66d50ca211213f8c6f1ae99742ee3893632a823d2fcf49eebf3c44ce82d8ec97",
+      "sha256": "4bb7e30db7ed31b175969af974789a524ea44960b4eb31b50f1eb49d6a919dc5",
       "size": 5444
     },
     "scripts/spec_input.py": {
@@ -62,8 +62,8 @@
       "size": 17331
     },
     "scripts/update-skill.py": {
-      "sha256": "b57acdbedb4696d616e0a300ec767bfeb1a8c13f502269adfab1ebe9d418358b",
-      "size": 34598
+      "sha256": "ac7a727cbd62bcbe7945ac2c128dadd244c5a2322f6261d07f0688b967612c5b",
+      "size": 34977
     },
     "scripts/verify-spec.py": {
       "sha256": "cd404dc634a666637b67e2c7d10d811a2219a838f1c32a091cabd7d1b505aeb9",
@@ -72,5 +72,5 @@
   },
   "repository": "AnxForever/stylekit",
   "schemaVersion": 1,
-  "version": "0.10.0"
+  "version": "0.11.0"
 }
