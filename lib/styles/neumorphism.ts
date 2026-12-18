@@ -5,9 +5,9 @@ export const neumorphism: DesignStyle = {
   name: "新拟物派",
   nameEn: "Neumorphism",
   description:
-    "柔和的内凹外凸立体效果，通过双重阴影模拟光源，浅色背景配同色系元素，营造精致的立体感。",
+    "新拟态以同色背景和内凹、外凸双阴影为核心：浅灰元素与背景保持同色系，通过固定光源的明暗阴影呈现柔和的立体感，区别于通用友好界面的 Soft UI。",
   descriptionEn:
-    "Soft concave and convex 3D effects using dual shadows to simulate light sources. Light backgrounds with same-tone elements create a refined sense of depth.",
+    "Neumorphism is defined by same-tone backgrounds and inset/outset dual shadows: light elements share the background color family while a fixed light source creates soft concave and convex depth, unlike general-purpose friendly Soft UI.",
   cover: "/styles/neumorphism.svg",
   styleType: "visual",
   tags: [],
@@ -17,8 +17,8 @@ export const neumorphism: DesignStyle = {
     secondary: "#d1d9e6",
     accent: ["#6d5dfc", "#ff6b6b", "#4ecdc4", "#ffe66d"],
   },
-  keywords: ["立体感", "双重阴影", "柔和", "浅色系", "内凹外凸", "modern", "contemporary", "sleek", "现代", "简洁"],
-  keywordsEn: ["neumorphism", "neomorphism", "soft ui", "soft shadows", "dual shadows", "embossed", "inset shadow", "extruded", "skeuomorphism", "light theme", "3d buttons", "smart home dashboard"],
+  keywords: ["新拟态", "立体感", "同色背景", "内外双阴影", "双重阴影", "柔和", "浅色系", "内凹外凸", "modern", "contemporary", "sleek", "现代", "简洁"],
+  keywordsEn: ["neumorphism", "neomorphism", "same-tone background", "inset outset dual shadows", "soft ui", "soft shadows", "dual shadows", "embossed", "inset shadow", "extruded", "skeuomorphism", "light theme", "3d buttons", "smart home dashboard"],
 
   philosophy: `Neumorphism（新拟物派）是一种介于扁平设计和拟物设计之间的风格，通过柔和的阴影创造出元素从背景中"挤压"或"凹陷"的视觉效果。
 
@@ -26,7 +26,7 @@ export const neumorphism: DesignStyle = {
 - 柔和立体：通过双重阴影（亮/暗）模拟自然光源
 - 同色系统一：元素与背景使用相同或相近的颜色
 - 触感直觉：凸起表示可交互，凹陷表示已激活或输入区
-- 克制装饰：避免过多颜色和对比，保持整体柔和感
+- 克制装饰：用同色背景与内外双阴影保持整体柔和，但正文、占位符和焦点文字必须使用足够不透明的深色并符合 WCAG AA
 
 设计原则：
 - 视觉一致性：所有组件必须遵循统一的视觉语言，从色彩到字体到间距保持谐调
@@ -41,7 +41,7 @@ Core principles:
 - Soft dimensionality: Simulate natural light sources through dual shadows (light/dark)
 - Monochromatic unity: Elements and background use the same or similar colors
 - Tactile intuition: Raised indicates interactive, recessed indicates activated or input area
-- Restrained decoration: Avoid excessive colors and contrast, maintain overall softness`,
+- Restrained decoration: Use same-tone surfaces and inset/outset dual shadows for softness while keeping body, placeholder, and focus text opaque, dark enough, and WCAG AA compliant`,
 
   doList: [
     "使用浅色背景 bg-[#e0e5ec] 或 bg-[#f0f0f3]",
@@ -53,7 +53,7 @@ Core principles:
     "响应式阴影大小 md: 前缀增大",
     "按钮 hover 时减小外阴影（Hover Shadowing，手指靠近遮光效果）：从 shadow-[8px_8px_16px...] 减至 shadow-[4px_4px_8px...]",
     "按钮 active 必须从外凸转为内凹（Extrude to Intrude）：active:shadow-[inset_4px_4px_8px_#b8bcc2,inset_-4px_-4px_8px_#ffffff]，禁止使用 translate 位移",
-    "所有过渡使用 duration-300 ease-in-out（Smooth Molding，软塑料柔韧性）",
+    "过渡明确列出颜色、背景和阴影属性，使用 duration-200 ease-in-out（Smooth Molding，软塑料柔韧性）",
     "输入框 focus 时减小内阴影深度（惰性收缩，非增强）：从 inset 6px 减至 inset 2px，暗示输入通道打开",
     "光源方向始终固定为左上亮、右下暗（Fixed Illuminant）：负 X/Y 偏移 = 白色高光，正 X/Y 偏移 = 暗色阴影",
   ],
@@ -68,7 +68,7 @@ Core principles:
     "Responsive shadow sizes with md: prefix for larger values",
     "Button hover reduces outer shadow (Hover Shadowing, finger approaching blocks light): from shadow-[8px_8px_16px...] down to shadow-[4px_4px_8px...]",
     "Button active must switch from raised to recessed (Extrude to Intrude): active:shadow-[inset_4px_4px_8px_#b8bcc2,inset_-4px_-4px_8px_#ffffff], no translate displacement allowed",
-    "All transitions use duration-300 ease-in-out (Smooth Molding, soft plastic flexibility)",
+    "Use explicit color, background, and shadow transition properties with duration-200 ease-in-out (Smooth Molding, soft plastic flexibility)",
     "Input focus reduces inner shadow depth (inert contraction, not enhancement): from inset 6px down to inset 2px, suggesting the input channel opens",
     "Light source direction always fixed as upper-left bright, lower-right dark (Fixed Illuminant): negative X/Y offset = white highlight, positive X/Y offset = dark shadow",
   ],
@@ -76,7 +76,7 @@ Core principles:
   dontList: [
     "禁止使用纯黑或纯白背景",
     "禁止使用硬边缘阴影 shadow-[Xpx_Xpx_0px]",
-    "禁止使用高对比度配色",
+    "禁止用对比不足的正文牺牲可读性；必要的文字和焦点应保持 WCAG AA 对比度",
     "禁止使用粗边框 border-2 及以上",
     "禁止使用渐变背景 bg-gradient-*",
     "禁止直角 rounded-none",
@@ -89,7 +89,7 @@ Core principles:
   dontListEn: [
     "Do not use pure black or pure white backgrounds",
     "Do not use hard-edge shadows shadow-[Xpx_Xpx_0px]",
-    "Do not use high-contrast color schemes",
+    "Do not sacrifice readable body text for low contrast; keep essential text and focus states at WCAG AA contrast",
     "Do not use thick borders border-2 and above",
     "Do not use gradient backgrounds bg-gradient-*",
     "Do not use sharp corners rounded-none",
@@ -110,7 +110,7 @@ Core principles:
   hover:shadow-[4px_4px_8px_#b8bcc2,-4px_-4px_8px_#ffffff]
   hover:text-gray-800
   active:shadow-[inset_4px_4px_8px_#b8bcc2,inset_-4px_-4px_8px_#ffffff]
-  transition-all duration-300 ease-in-out
+  transition-[color,background-color,box-shadow] duration-200 ease-in-out
 ">
   Squeeze Me
 </button>`,
@@ -122,7 +122,7 @@ Core principles:
   bg-[#e0e5ec] rounded-2xl p-10
   shadow-[10px_10px_20px_#b8bcc2,-10px_-10px_20px_#ffffff]
   hover:shadow-[6px_6px_12px_#b8bcc2,-6px_-6px_12px_#ffffff]
-  transition-shadow duration-300 ease-in-out
+  transition-shadow duration-200 ease-in-out
 ">
   <h3 className="text-gray-800 font-semibold text-lg mb-2">卡片标题</h3>
   <p className="text-gray-600">卡片内容描述文字</p>
@@ -140,8 +140,8 @@ Core principles:
     shadow-[inset_6px_6px_12px_#b8bcc2,inset_-6px_-6px_12px_#ffffff]
     focus:shadow-[inset_2px_2px_4px_#b8bcc2,inset_-2px_-2px_4px_#ffffff]
     focus:outline-none
-    placeholder:text-gray-400
-    transition-all duration-300 ease-in-out
+    placeholder:text-gray-600
+    transition-[color,background-color,box-shadow] duration-200 ease-in-out
   "
 />`,
     },
@@ -186,7 +186,7 @@ Core principles:
       shadow-[6px_6px_12px_#b8bcc2,-6px_-6px_12px_#ffffff]
       hover:shadow-[4px_4px_8px_#b8bcc2,-4px_-4px_8px_#ffffff]
       active:shadow-[inset_4px_4px_8px_rgba(0,0,0,0.2)]
-      transition-all duration-200
+      transition-[color,background-color,box-shadow] duration-200
     ">
       开始探索
     </button>
@@ -276,7 +276,7 @@ Core principles:
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
   background: linear-gradient(135deg, rgba(224, 229, 236, 0.05), transparent);
   pointer-events: none;
 }
@@ -312,10 +312,10 @@ Core principles:
 
   aiRules: `# Neumorphism（新拟物派）设计系统
 
-你是一位专精于 Neumorphism（新拟物派 / Soft UI）风格的前端开发专家。生成的所有代码都必须严格遵守以下规范。
+你是一位专精于 Neumorphism（新拟物派）风格的前端开发专家。生成的所有代码都必须严格遵守以下规范。
 
 ## 风格身份
-- **名称**：Neumorphism / Soft UI（新拟物派）
+- **名称**：Neumorphism（新拟物派；与通用 Soft UI 区分）
 - **分类**：现代、极简
 - **本质**：通过双重阴影模拟光线打在类粘土表面上的效果，营造柔和的立体纵深感
 - **气质**：平静、可触、精致、亲和
@@ -375,12 +375,12 @@ shadow-[inset_8px_8px_16px_#b8bcc2,inset_-8px_-8px_16px_#ffffff]
 ### 交互物理
 - **Extrude to Intrude**：按钮 active 状态必须从凸起切换为凹陷阴影，禁止任何 translate 位移——元素是从表面生长出来的，不会悬浮。
 - **Hover Shadowing**：hover 时阴影必须缩小（16px → 8px），模拟手指靠近遮挡光源。这与常规 hover 相反——阴影应缩小而非放大。
-- **Smooth Molding**：所有过渡都使用 \`duration-300 ease-in-out\`，模拟软橡胶/软塑料般的柔韧弹性。
+- **Smooth Molding**：所有过渡都使用 \`duration-200 ease-in-out\`，模拟软橡胶/软塑料般的柔韧弹性。
 - **Fixed Illuminant**：光源方向固定锁死在左上方，任何阴影配置都不得破坏这一方向。
 
 ### 过渡时长
 \`\`\`
-transition-all duration-300 ease-in-out
+transition-[color,background-color,box-shadow] duration-200 ease-in-out
 \`\`\`
 
 ---
@@ -405,7 +405,7 @@ transition-all duration-300 ease-in-out
 |---------|--------|
 | bg-white, bg-black | 破坏单色系的和谐感 |
 | shadow-[Xpx_Xpx_0px] | 硬边阴影违背柔和美学 |
-| 高对比度配色 | 破坏细腻的立体感知 |
+| 对比不足的正文 | 会牺牲可读性；文字必须满足 WCAG AA |
 | border-2 及以上 | 边框会破坏无缝的表面错觉 |
 | bg-gradient-* | 渐变与扁平光照模拟相冲突 |
 | rounded-none | 直角与柔软材质感相悖 |
@@ -441,14 +441,14 @@ transition-all duration-300 ease-in-out
 - [ ] 输入框使用 inset 阴影，focus 时减小深度
 - [ ] 交互元素上没有使用 translate
 - [ ] 圆角是 rounded-xl 或 rounded-2xl
-- [ ] 过渡使用 duration-300 ease-in-out`,
+- [ ] 过渡使用 duration-200 ease-in-out`,
 
   aiRulesEn: `# Neumorphism Design System
 
-You are an expert frontend developer specializing in Neumorphism (Soft UI) design. Generate all code strictly following these specifications.
+You are an expert frontend developer specializing in Neumorphism, distinct from general-purpose Soft UI. Generate all code strictly following these specifications.
 
 ## Style Identity
-- **Name**: Neumorphism / Soft UI
+- **Name**: Neumorphism (distinct from general-purpose Soft UI)
 - **Category**: Modern, Minimal
 - **Essence**: Soft 3D depth through dual shadows simulating light hitting clay-like surfaces
 - **Mood**: Calm, tactile, premium, approachable
@@ -508,12 +508,12 @@ Soft, consistent curves across all elements
 ### Interaction Physics
 - **Extrude to Intrude**: Button active state MUST switch from raised to recessed shadow. NO translate displacement allowed — elements grow from the surface, they don't float.
 - **Hover Shadowing**: Hover REDUCES shadow size (16px → 8px), simulating finger blocking light. Opposite of typical hover — shadows shrink, not grow.
-- **Smooth Molding**: All transitions use \`duration-300 ease-in-out\`, mimicking soft rubber/plastic flexibility.
+- **Smooth Molding**: All transitions use \`duration-200 ease-in-out\`, mimicking soft rubber/plastic flexibility.
 - **Fixed Illuminant**: Light source LOCKED at upper-left. Never break this direction in any shadow configuration.
 
 ### Transition Timing
 \`\`\`
-transition-all duration-300 ease-in-out
+transition-[color,background-color,box-shadow] duration-200 ease-in-out
 \`\`\`
 
 ---
@@ -538,7 +538,7 @@ transition-all duration-300 ease-in-out
 |---------|--------|
 | bg-white, bg-black | Breaks monochromatic harmony |
 | shadow-[Xpx_Xpx_0px] | Hard shadows violate soft aesthetic |
-| High-contrast colors | Disrupts subtle depth perception |
+| Low-contrast body text | Sacrifices readability; text must meet WCAG AA |
 | border-2 or thicker | Borders break seamless surface illusion |
 | bg-gradient-* | Gradients conflict with flat light simulation |
 | rounded-none | Sharp corners contradict soft material feel |
@@ -574,7 +574,7 @@ Before outputting code, verify:
 - [ ] Inputs use inset shadows, focus reduces depth
 - [ ] No translate on interactive elements
 - [ ] Border radius is rounded-xl or rounded-2xl
-- [ ] Transitions use duration-300 ease-in-out`,
+- [ ] Transitions use duration-200 ease-in-out`,
 
   examplePrompts: [
     {

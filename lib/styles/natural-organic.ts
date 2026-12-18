@@ -5,9 +5,9 @@ export const naturalOrganic: DesignStyle = {
   name: "自然有机风",
   nameEn: "Natural Organic",
   description:
-    "温暖自然的有机风格，大地色系、自然纹理、手工感元素。适合健康品牌、有机食品、环保产品、手工艺品。",
+    "自然有机风以大地色系、自然纹理和手工感元素建立温暖可信的品牌体验，明确适合健康品牌、有机食品、环保品牌与手工艺产品。",
   descriptionEn:
-    "Warm and natural organic style with earth tones, natural textures, and handcrafted elements. Ideal for health brands, organic food, eco-friendly products, and artisan crafts.",
+    "Natural Organic uses earth tones, natural textures, and handcrafted elements to create warm, trustworthy brand experiences for wellness brands, organic food, eco-friendly brands, and artisan products.",
   cover: "/styles/natural-organic.svg",
   styleType: "visual",
   tags: [],
@@ -17,10 +17,10 @@ export const naturalOrganic: DesignStyle = {
     secondary: "#faf6f1",
     accent: ["#8b9d77", "#d4a373", "#e9e0d4", "#75a191"],
   },
-  keywords: ["自然", "有机", "大地色", "手工", "健康", "环保", "可持续", "minimal", "clean", "simple"],
-  keywordsEn: ["organic design", "natural design", "earth tones", "organic shapes", "natural textures", "eco-friendly design", "handcrafted feel", "warm neutrals", "wellness brand", "organic food website", "sustainable branding"],
+  keywords: ["自然", "有机", "大地色", "手工", "健康品牌", "有机食品", "环保品牌", "可持续", "minimal", "clean", "simple"],
+  keywordsEn: ["organic design", "natural design", "earth tones", "organic shapes", "natural textures", "eco-friendly brands", "handcrafted feel", "warm neutrals", "wellness brands", "organic food website", "sustainable branding"],
 
-  philosophy: `Natural Organic 风格从自然界汲取灵感，通过大地色系、有机形状和自然纹理创造温暖亲切的体验。
+  philosophy: `Natural Organic 风格从自然界汲取灵感，通过大地色系、有机形状和自然纹理，为健康、食品和环保品牌创造温暖亲切的体验。
 
 核心理念：
 - 自然和谐：色彩和形状来自自然界
@@ -87,19 +87,19 @@ Core principles:
       description: "Natural Organic 风格的按钮",
       code: `// Primary Button
 <button
-  className="px-10 py-4 bg-stone-800 text-stone-50 hover:bg-[#8b9d77] hover:text-white active:scale-95 transition-all duration-500 ease-in-out font-serif tracking-wide"
+  className="px-10 py-4 bg-stone-800 text-stone-50 hover:bg-[#8b9d77] hover:text-stone-900 active:scale-95 transition-[background-color,color,transform] duration-200 ease-in-out font-serif tracking-wide"
   style={{ borderRadius: "30px 40px 40px 30px / 40px 30px 40px 40px" }}
 >
   Shop Nature
 </button>
 
 // Secondary Button
-<button className="px-6 py-3 bg-transparent text-stone-800 border border-stone-300 rounded-[28px] hover:bg-stone-100 hover:border-stone-400 transition-all duration-500 ease-in-out font-medium">
+<button className="px-6 py-3 bg-transparent text-stone-800 border border-stone-300 rounded-[28px] hover:bg-stone-100 hover:border-stone-400 transition-[background-color,border-color] duration-200 ease-in-out font-medium">
   Learn More
 </button>
 
 // Earthy Accent
-<button className="px-6 py-3 bg-[#8b9d77] text-white rounded-[26px] hover:bg-[#7a8c66] transition-colors duration-500 ease-in-out font-medium">
+<button className="px-6 py-3 bg-[#8b9d77] text-stone-900 rounded-[26px] hover:bg-[#7a8c66] transition-colors duration-200 ease-in-out font-medium">
   Subscribe
 </button>`,
     },
@@ -107,16 +107,16 @@ Core principles:
       name: "卡片",
       description: "Natural Organic 风格的卡片",
       code: `<div
-  className="group bg-[#faf6f1] p-10 border border-stone-200 hover:bg-[#f2ece4] hover:border-stone-300 hover:translate-y-0.5 transition-all duration-700 ease-in-out"
+  className="group bg-[#faf6f1] p-10 border border-stone-200 hover:bg-[#f2ece4] hover:border-stone-300 hover:translate-y-0.5 transition-[background-color,border-color,transform] duration-200 ease-in-out"
   style={{ borderRadius: "40% 60% 70% 30% / 40% 50% 60% 50%" }}
 >
   <div
-    className="w-16 h-16 bg-[#8b9d77]/20 flex items-center justify-center mb-6 group-hover:bg-[#8b9d77]/30 group-hover:scale-105 transition-all duration-700 ease-in-out"
+    className="w-16 h-16 bg-[#8b9d77]/20 flex items-center justify-center mb-6 group-hover:bg-[#8b9d77]/30 group-hover:scale-105 transition-[background-color,transform] duration-200 ease-in-out"
     style={{ borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%" }}
   >
     <Leaf className="w-8 h-8 text-[#8b9d77]" />
   </div>
-  <h3 className="text-2xl font-serif text-stone-800 mb-4 group-hover:text-[#6a7a58] transition-colors duration-500">Organic Roots</h3>
+  <h3 className="text-2xl font-serif text-stone-800 mb-4 group-hover:text-[#6a7a58] transition-colors duration-200">Organic Roots</h3>
   <p className="text-stone-600 leading-relaxed">
     Sourced from sustainable earth and shaped by slow natural rhythms.
   </p>
@@ -129,7 +129,7 @@ Core principles:
   <label className="block text-sm font-medium text-stone-700">Your Email</label>
   <input
     type="email"
-    className="w-full px-5 py-3 bg-white border border-stone-200 rounded-full text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-200 transition-all duration-300"
+    className="w-full px-5 py-3 bg-white border border-stone-200 rounded-full text-stone-800 placeholder:text-stone-600 focus:outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-200 transition-[background-color,border-color,box-shadow] duration-200"
     placeholder="hello@example.com"
   />
 </div>`,
@@ -179,7 +179,7 @@ Core principles:
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
   background: linear-gradient(135deg, rgba(92, 64, 51, 0.05), transparent);
   pointer-events: none;
 }
@@ -221,7 +221,7 @@ MUST USE:
 - Warm background: bg-[#faf6f1], bg-amber-50
 - Organic shapes: rounded-[2rem] and blob-style irregular radii
 - Serif fonts for headings: font-serif
-- Soft transitions: duration-300 to duration-700 with ease-in-out
+- Soft transitions: explicit properties with duration-200 and ease-in-out
 - Natural imagery and icons (leaves, plants, earth)
 
 MUST AVOID:
@@ -247,7 +247,7 @@ TYPOGRAPHY:
 
 - Organic Morphing: 使用不规则圆角（blob）并在交互中缓慢变化，避免工业化标准圆角。
 - Soft Earth Press: hover 可轻微下沉（translate-y-0.5）并加深土色层次，不做漂浮弹跳。
-- Botanical Slowness: 动画节奏建议 duration-500 以上 + ease-in-out，模拟自然生长速度。
+- Botanical Response: 交互使用明确的属性与 duration-200 + ease-in-out，保留自然生长的柔和感而避免迟缓的 UI 反馈。
 - Verdant Tint: 交互时文字/图标向深绿色缓慢过渡，表达植物被光照唤醒的生命感。
 
 ## Layout & Spacing
@@ -279,7 +279,7 @@ MUST USE:
 - Warm background: bg-[#faf6f1], bg-amber-50
 - Organic shapes: rounded-[2rem] and blob-style irregular radii
 - Serif fonts for headings: font-serif
-- Soft transitions: duration-300 to duration-700 with ease-in-out
+- Soft transitions: explicit properties with duration-200 and ease-in-out
 - Natural imagery and icons (leaves, plants, earth)
 
 MUST AVOID:
@@ -305,7 +305,7 @@ TYPOGRAPHY:
 
 - Organic Morphing: Use irregular rounded corners (blob) that slowly change during interaction, avoiding industrial standard rounded corners.
 - Soft Earth Press: Hover can slightly sink (translate-y-0.5) and deepen earth tone layers, no floating or bouncing.
-- Botanical Slowness: Animation rhythm recommends duration-500 and above + ease-in-out, simulating natural growth speed.
+- Botanical Response: Use explicit properties with duration-200 and ease-in-out for interaction, preserving a gentle natural feel without sluggish UI feedback.
 - Verdant Tint: During interaction, text/icons slowly transition toward deep green, expressing the life force of plants awakened by light.`,
 
   examplePrompts: [

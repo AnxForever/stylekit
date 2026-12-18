@@ -40,7 +40,7 @@ export const StyleCard = React.memo(function StyleCard({
   const spotlight = useCardSpotlight();
   const isCompact = variant === "compact";
   const scenarios = getStyleScenarios(style, isCompact ? 2 : 3);
-  const cardClassName = "group relative border border-border motion-safe:transition-[border-color,transform,box-shadow] motion-safe:duration-200 hover:border-foreground focus-within:border-foreground motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md";
+  const cardClassName = "group relative border border-border motion-safe:transition-[border-color,translate,box-shadow] motion-safe:duration-200 motion-safe:ease-sk-out hover:border-foreground focus-within:border-foreground motion-safe:hover:-translate-y-0.5 hover:shadow-[6px_6px_0_color-mix(in_srgb,var(--foreground)_8%,transparent)] motion-safe:active:translate-y-0 active:shadow-[2px_2px_0_color-mix(in_srgb,var(--foreground)_8%,transparent)]";
   const primaryName = locale === "zh" ? style.name : style.nameEn || style.name;
   const secondaryName = locale === "zh" ? style.nameEn : style.name;
   const description = locale === "zh" ? style.description : style.descriptionEn;
