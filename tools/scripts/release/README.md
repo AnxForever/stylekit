@@ -19,6 +19,19 @@ dependency/environment hashes, approved file preimages and candidate hashes.
 Local package scripts can live in the ignored release directory; they must
 exclude environment files, dependencies, build caches and unrelated work.
 
+## Public build environment
+
+`NEXT_PUBLIC_*` and the site-verification keys are compiled into the client
+bundle. Build release artifacts with the manual `workflow_dispatch` release job,
+which validates and inlines the production public environment; a local
+`pnpm run build` without those values produces chunks that read
+`env.NEXT_PUBLIC_*` at runtime and cannot authenticate in the browser.
+
+Staging rejects a candidate whose `.next/static/**/*.js` still references any
+public key configured in `/www/stylekit/.env.production`. The release job runs
+the same check before packaging. If it fires, rebuild the artifact through the
+manual CI workflow instead of deploying the local build.
+
 ## Staging, compatibility check and activation
 
 On the target host, use the same reviewed archive checksum and release ID for

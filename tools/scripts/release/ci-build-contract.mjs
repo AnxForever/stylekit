@@ -108,6 +108,45 @@ export function nextBuildFiles(root) {
   return files.sort((a, b) => a.path.localeCompare(b.path, "en"));
 }
 
+export function publicEnvironmentReferences(root, keys) {
+  if (!Array.isArray(keys) || !keys.length) throw new Error("Public build environment keys are required");
+  if (keys.length > 100 || keys.some((key) => !isPublicBuildKey(key))) {
+    throw new Error("Unexpected public build environment key");
+  }
+  const staticRoot = path.join(root, ".next/static");
+  if (!fs.existsSync(staticRoot) || !fs.statSync(staticRoot).isDirectory()) {
+    throw new Error("Next static assets are missing");
+  }
+  const patterns = keys.map((key) => [
+    key,
+    new RegExp(`(?<![A-Za-z0-9_])(?:env\\.${key}|env\\[["']${key}["']\\])(?![A-Za-z0-9_])`),
+  ]);
+  const references = new Set();
+  function walk(directory) {
+    for (const name of fs.readdirSync(directory)) {
+      const absolute = path.join(directory, name);
+      const stat = fs.lstatSync(absolute);
+      if (stat.isSymbolicLink()) throw new Error("Static asset tree cannot contain links");
+      if (stat.isDirectory()) walk(absolute);
+      else if (name.endsWith(".js")) {
+        const text = fs.readFileSync(absolute, "utf8");
+        for (const [key, pattern] of patterns) {
+          if (pattern.test(text)) references.add(key);
+        }
+      }
+    }
+  }
+  walk(staticRoot);
+  return [...references].sort();
+}
+
+export function assertPublicEnvironmentInlined(root, keys) {
+  const references = publicEnvironmentReferences(root, keys);
+  if (references.length) {
+    throw new Error("Public environment was not inlined at build time: " + references.join(", "));
+  }
+}
+
 export function validateBuildInputs(event, context) {
   if (context.eventName !== "workflow_dispatch" || context.repository !== "AnxForever/stylekit") {
     throw new Error("Release artifacts require a manual run in the upstream repository");
