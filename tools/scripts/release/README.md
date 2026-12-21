@@ -56,5 +56,41 @@ routes must pass before a receipt is written. A failed activation restores the
 previous build, source files and markers. The backup stays under
 `/www/stylekit-backups/<release-id>/`.
 
+## Guarded roots, `public/` assets and the host operator copy
+
+`guarded_target()` accepts `app/`, `components/`, `lib/` and `public/`. Every
+changed file under those roots belongs in `sources/` and `manifest.json`, so
+activation can hash its preimage, reject concurrent changes and restore it on
+failure. Build the source list from the same diff the manifest describes:
+
+```sh
+git diff --name-status --no-renames <base> <candidate> -- app components lib public
+```
+
+A `public/` change left out of the manifest still ships if it is copied by hand,
+but the release neither backs it up nor verifies it, and a rollback silently
+keeps the new asset.
+
+The host runs its own copy of these helpers under
+`/www/stylekit/tools/scripts/release/`, which is not updated by activation.
+Compare before staging and refresh it when it differs:
+
+```sh
+sha256sum tools/scripts/release/activate.py
+ssh stylekit-prod 'sha256sum /www/stylekit/tools/scripts/release/activate.py'
+# on the host: cp -a activate.py activate.py.bak-$(date +%Y%m%d)
+#              then copy the repository version and run:
+python3 -m py_compile activate.py canary.py
+```
+
+Release `61400e9e` hit this: the host copy's `guarded_target()` accepted only
+`app/`, `components/` and `lib/` (191 lines; the repository copy has 219 and
+allows `public/`), so `public/llms.txt` and
+`public/images/onboarding-welcome-grassland.webp` were copied by hand after
+activation and backed up under
+`/www/stylekit-public-backup/release-20261221-61400e9e/`. Manifest-covered files
+roll back from `/www/stylekit-backups/<release-id>/sources/`; an untracked
+public file rolls back from that manual backup directory.
+
 Database migrations are a separate reviewed step. Save the previous function
 definitions before changing them; do not manufacture analytics events for testing.

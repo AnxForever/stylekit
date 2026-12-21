@@ -50,6 +50,14 @@ Concrete loop for work that ships from `dev`:
    the owner commits it.
 9. `main` is covered by the `protect-main` ruleset. Release merges arrive as a
    PR from `dev`; `main` is deployed from the merged commit.
+10. Release helpers run from a host-local copy under
+    `/www/stylekit/tools/scripts/release/`. Compare
+    `sha256sum tools/scripts/release/activate.py` with that copy before staging:
+    it has lagged the repository before. `guarded_target()` accepts `app/`,
+    `components/`, `lib/` and `public/`, so a `public/` change belongs in the
+    release manifest like any other file. Refresh a stale host copy (back up the
+    file, copy the repository version, run `python3 -m py_compile`) before
+    packaging a release that touches `public/`.
 
 ### Verification Before Pushing
 
