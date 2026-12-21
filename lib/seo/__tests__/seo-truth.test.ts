@@ -18,6 +18,7 @@ import {
   HOME_SOCIAL_IMAGE,
 } from "@/lib/seo/site-metadata";
 import { generateRss } from "@/lib/rss";
+import { getLayoutsMetadata } from "@/app/layouts/page";
 
 const BASE_URL = "https://www.stylekit.top";
 
@@ -89,6 +90,15 @@ describe("SEO truth invariants", () => {
       locale: "zh_CN",
       alternateLocale: ["en_US"],
     });
+  });
+
+  it("canonicalizes the layouts catalogue per locale", () => {
+    for (const locale of ["en", "zh"] as const) {
+      const metadata = localizeMetadata(getLayoutsMetadata(locale), locale, "/layouts");
+
+      expect(metadata.alternates?.canonical).toBe(`${BASE_URL}/${locale}/layouts`);
+      expect(metadata.openGraph).toMatchObject({ url: `${BASE_URL}/${locale}/layouts` });
+    }
   });
 
   it("retains a social image when a route only overrides its title", () => {

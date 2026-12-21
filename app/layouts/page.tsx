@@ -8,10 +8,28 @@ import { getAllStylesMeta } from "@/lib/styles/meta";
 import { getRequestLocaleContext } from "@/lib/i18n/request";
 import { applyRequestMetadata } from "@/lib/i18n/metadata";
 import { getAlternateLocalePath, isLocale } from "@/lib/i18n/routing";
+import type { Locale } from "@/lib/i18n/translations";
 
 export const dynamic = "force-static";
 
 const layouts = getAllStylesMeta().filter((item) => item.styleType === "layout");
+
+/**
+ * Title and description per locale. Localized routes pair this with
+ * `localizeMetadata(..., "/layouts")`; the request header path is not available
+ * during static generation, which made every layout route canonicalize to /en.
+ */
+export function getLayoutsMetadata(locale: Locale): Metadata {
+  return locale === "zh"
+    ? {
+        title: `网页布局模式：${layouts.length} 种页面结构`,
+        description: "按内容组织方式比较网页布局：侧栏、便当网格、杂志网格、瀑布流、全屏滚动与横向画廊。",
+      }
+    : {
+        title: `Web Layout Patterns: ${layouts.length} Page Structures`,
+        description: "Compare page structure independently from visual style: sidebars, bento grids, editorial grids, masonry, full-page scroll, and more.",
+      };
+}
 
 export async function generateMetadata({
   params,
@@ -21,18 +39,8 @@ export async function generateMetadata({
   const { locale: routeLocale } = await params;
   const context = await getRequestLocaleContext();
   const locale = isLocale(routeLocale) ? routeLocale : context.locale;
-  const localized =
-    locale === "zh"
-      ? {
-          title: `网页布局模式：${layouts.length} 种页面结构`,
-          description: "按内容组织方式比较网页布局：侧栏、便当网格、杂志网格、瀑布流、全屏滚动与横向画廊。",
-        }
-      : {
-          title: `Web Layout Patterns: ${layouts.length} Page Structures`,
-          description: "Compare page structure independently from visual style: sidebars, bento grids, editorial grids, masonry, full-page scroll, and more.",
-        };
 
-  return applyRequestMetadata(localized, context);
+  return applyRequestMetadata(getLayoutsMetadata(locale), context);
 }
 
 export default async function LayoutsPage({
