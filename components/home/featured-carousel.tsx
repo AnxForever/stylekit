@@ -6,7 +6,7 @@ import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/lib/i18n/context";
 import type { StyleMeta } from "@/lib/styles/meta";
 import { StyleCoverPreview } from "@/components/style-preview/style-cover-preview";
-import { loadStylePreview } from "@/lib/style-preview/delivery";
+import { loadStylePreview } from "@/components/style-preview/delivery";
 import { cn } from "@/lib/utils";
 
 interface FeaturedCarouselProps {

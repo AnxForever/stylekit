@@ -1,82 +1,65 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { Home, Palette, LayoutTemplate, Search } from "lucide-react";
+import { Home, LayoutTemplate, Palette, PlayCircle, Search } from "lucide-react";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/lib/i18n/context";
-import { localizeHref, stripLocaleFromPathname } from "@/lib/i18n/routing";
+import { stripLocaleFromPathname } from "@/lib/i18n/routing";
 import { isMobileBottomNavVisible } from "@/lib/mobile-navigation";
+import { getActiveCatalog, libraries } from "@/lib/nav-config";
+import { openCommandPalette } from "@/lib/search/open-command-palette";
+import { cn } from "@/lib/utils";
+
+const icons = {
+  "/": Home,
+  "/styles": Palette,
+  "/animations": PlayCircle,
+  "/layouts": LayoutTemplate,
+};
+
+const touchTarget =
+  "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 text-xs text-foreground/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { locale } = useI18n();
-  const visiblePath = stripLocaleFromPathname(pathname || "/");
-  const showBottomNav = isMobileBottomNavVisible(pathname || "/");
+  const { locale, t } = useI18n();
+  if (!isMobileBottomNavVisible(pathname)) return null;
+
+  const current = stripLocaleFromPathname(pathname) === "/" ? "/" : getActiveCatalog(pathname);
   const tabs = [
-    {
-      href: "/",
-      icon: Home,
-      label: locale === "zh" ? "首页" : "Home",
-      match: (path: string) => path === "/",
-    },
-    {
-      href: "/styles",
-      icon: Palette,
-      label: locale === "zh" ? "风格" : "Styles",
-      match: (path: string) => path.startsWith("/styles"),
-    },
-    {
-      href: "/templates",
-      icon: LayoutTemplate,
-      label: locale === "zh" ? "模板" : "Templates",
-      match: (path: string) => path.startsWith("/templates"),
-    },
-  ] as const;
-
-  if (!showBottomNav) return null;
-
-  const handleSearchClick = () => {
-    const event = new KeyboardEvent("keydown", {
-      key: "k",
-      metaKey: true,
-      bubbles: true,
-    });
-    document.dispatchEvent(event);
-  };
+    { href: "/" as const, label: locale === "zh" ? "首页" : "Home" },
+    ...libraries.map(({ href, labelKey }) => ({
+      href,
+      label: href === "/animations" && locale === "en" ? "Motion" : t(labelKey),
+    })),
+  ];
 
   return (
     <nav
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-border bg-background/95 supports-[backdrop-filter]:bg-background/75 backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label={locale === "zh" ? "移动导航" : "Mobile navigation"}
     >
-      <div className="flex items-center justify-around h-14 pb-[env(safe-area-inset-bottom)]">
-        {tabs.map((tab) => {
-          const isActive = tab.match(visiblePath);
-          return (
-            <Link
-              key={tab.href}
-              href={localizeHref(tab.href, locale)}
-              prefetch={false}
-              aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-0.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
-                isActive ? "text-foreground" : "text-muted"
-              }`}
-            >
-              <tab.icon className="w-5 h-5" aria-hidden="true" />
-              <span>{tab.label}</span>
-            </Link>
-          );
-        })}
-        <button
-          type="button"
-          onClick={handleSearchClick}
-          className="flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-0.5 text-xs text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-          aria-label={locale === "zh" ? "搜索" : "Search"}
-        >
-          <Search className="w-5 h-5" aria-hidden="true" />
-          <span>{locale === "zh" ? "搜索" : "Search"}</span>
-        </button>
-      </div>
+      {tabs.map(({ href, label }) => {
+        const Icon = icons[href];
+        return (
+          <LocalizedLink
+            key={href}
+            href={href}
+            aria-current={current === href ? "page" : undefined}
+            className={cn(
+              touchTarget,
+              current === href && "font-semibold text-foreground before:absolute before:top-0 before:h-0.5 before:w-7 before:bg-accent"
+            )}
+          >
+            <Icon size={19} strokeWidth={current === href ? 2 : 1.6} aria-hidden />
+            <span>{label}</span>
+          </LocalizedLink>
+        );
+      })}
+      <button type="button" onClick={() => openCommandPalette("mobile_tabs")} className={touchTarget}>
+        <Search size={19} strokeWidth={1.6} aria-hidden />
+        <span>{t("nav.search")}</span>
+      </button>
     </nav>
   );
 }

@@ -212,4 +212,5 @@ export const loaderMetadata: AnimationMeta[] = loaders.map((item) => ({
   tags: ["ui-moments", "loader", item.group.toLowerCase()],
   keywords: ["UI Moments", "加载", "loader", "loading", item.name, item.nameEn, item.slug],
   duration: item.seconds + "s",
+  attribution: { source: "UI Moments", author: "Guanmo", license: "MIT", url: momentsSource },
 }));

@@ -23,7 +23,7 @@ export const rotateIn: Animation = {
     "Achievement badge reveal",
   ],
   relatedAnimations: ["scale-in", "bounce-in"],
-  recommendedStyles: ["playful-pop", "retro-pixel", "neo-brutalist"],
+  recommendedStyles: ["neo-brutalist-playful", "pixel-art", "neo-brutalist"],
   codeSnippets: [
     {
       label: "CSS Keyframes",

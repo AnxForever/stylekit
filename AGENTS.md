@@ -51,11 +51,13 @@ If instructions conflict, follow this order:
 - Never commit secrets, API keys, or real `.env` files.
 - Keep server keys server-side only (never expose via `NEXT_PUBLIC_`).
 
-## Verification Before Final Output
+## Verification
+
+Run the narrowest checks that cover the change. For full repository validation, run:
 
 ```bash
 pnpm run lint
-npx tsc --noEmit
+pnpm run typecheck
 pnpm run test
 pnpm run build
 ```

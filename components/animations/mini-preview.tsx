@@ -29,9 +29,12 @@ export function MiniPreviewStyles() {
         animation-play-state: paused !important;
       }
       @media (prefers-reduced-motion: no-preference) {
-        .group:is(:hover, :focus-within) .sk-motif span,
-        .group:is(:hover, :focus-within) .sk-motif span::before,
-        .group:is(:hover, :focus-within) .sk-motif span::after { animation-play-state: running !important; }
+         .group:is(:hover, :focus-within) .sk-motif span,
+         .group:is(:hover, :focus-within) .sk-motif span::before,
+         .group:is(:hover, :focus-within) .sk-motif span::after { animation-play-state: running !important; }
+         .sk-showcase .sk-motif span,
+         .sk-showcase .sk-motif span::before,
+         .sk-showcase .sk-motif span::after { animation-play-state: running !important; }
         .sk-studio-move { animation: sk-studio-move 2.4s ease-in-out infinite alternate; }
         .sk-studio-grow { animation: sk-studio-grow 1.6s ease-in-out infinite alternate; }
       }
@@ -51,6 +54,8 @@ export function MiniPreviewStyles() {
          loops restart from zero when the user actually engages a card. */
 
       @media (prefers-reduced-motion: reduce) {
+        .sk-mini-loop-word { opacity: 0; }
+        .sk-mini-loop-word:first-child { opacity: 1; }
         .sk-mini-anim {
           animation: none !important;
           transition: none !important;
@@ -458,6 +463,69 @@ export function MiniPreviewStyles() {
         65%, 100% { opacity: 0.9; transform: rotate(-6deg) translateY(0); }
       }
       .sk-mini-ann-note { animation: sk-mini-ann-note 2.5s ease-in-out infinite; }
+
+      @keyframes sk-mini-node-beam {
+        to { stroke-dashoffset: -1; }
+      }
+      .sk-mini-node-beam {
+        stroke-dasharray: 0.18 0.82;
+        animation: sk-mini-node-beam 2.4s linear infinite;
+      }
+      @keyframes sk-mini-list-enter {
+        0% { opacity: 0; transform: translateY(-6px) scale(0.96); }
+        24%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0; transform: translateY(-3px) scale(0.98); }
+      }
+      .sk-mini-list-new { animation: sk-mini-list-enter 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+      @keyframes sk-mini-fan-left {
+        0%, 24%, 100% { transform: translateX(-50%) rotate(-4deg); }
+        58%, 84% { transform: translateX(calc(-50% - 15px)) translateY(3px) rotate(-10deg); }
+      }
+      @keyframes sk-mini-fan-right {
+        0%, 24%, 100% { transform: translateX(-50%) rotate(4deg); }
+        58%, 84% { transform: translateX(calc(-50% + 15px)) translateY(3px) rotate(10deg); }
+      }
+      .sk-mini-fan-left { animation: sk-mini-fan-left 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+      .sk-mini-fan-right { animation: sk-mini-fan-right 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+      @keyframes sk-mini-timeline-fill {
+        0%, 18% { opacity: 0; transform: scaleY(0.01); }
+        48%, 82% { opacity: 1; transform: scaleY(1); }
+        100% { opacity: 0; transform: scaleY(0.01); }
+      }
+      @keyframes sk-mini-timeline-dot {
+        0%, 18% { opacity: 0.3; transform: scale(0.92); }
+        48%, 82% { opacity: 1; transform: scale(1.12); }
+        100% { opacity: 0.3; transform: scale(0.92); }
+      }
+      .sk-mini-timeline-fill { animation: sk-mini-timeline-fill 2.6s cubic-bezier(0.77, 0, 0.175, 1) infinite; transform-origin: top; }
+      .sk-mini-timeline-dot { animation: sk-mini-timeline-dot 2.6s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+      @keyframes sk-mini-text-roll {
+        0%, 20%, 100% { transform: rotateX(0deg); }
+        55%, 78% { transform: rotateX(90deg); }
+      }
+      .sk-mini-text-roll { display: inline-block; animation: sk-mini-text-roll 2.6s cubic-bezier(0.23, 1, 0.32, 1) infinite; transform-origin: 50% 0%; }
+      @keyframes sk-mini-loop-word {
+        0%, 8% { opacity: 0; transform: translateY(5px); }
+        20%, 42% { opacity: 1; transform: translateY(0); }
+        54%, 100% { opacity: 0; transform: translateY(-5px); }
+      }
+      .sk-mini-loop-word { grid-area: 1 / 1; animation: sk-mini-loop-word 4.2s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+      @keyframes sk-mini-scroll-progress {
+        0%, 12% { transform: scaleX(0); }
+        70%, 88% { transform: scaleX(1); }
+        100% { transform: scaleX(0); }
+      }
+      .sk-mini-scroll-progress { animation: sk-mini-scroll-progress 3s linear infinite; transform-origin: left; }
+      @keyframes sk-mini-panel-a {
+        0%, 28%, 100% { opacity: 1; transform: translateX(0); }
+        48%, 78% { opacity: 0; transform: translateX(-8px); }
+      }
+      @keyframes sk-mini-panel-b {
+        0%, 28%, 100% { opacity: 0; transform: translateX(8px); }
+        48%, 78% { opacity: 1; transform: translateX(0); }
+      }
+      .sk-mini-panel-a { animation: sk-mini-panel-a 3.2s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+      .sk-mini-panel-b { animation: sk-mini-panel-b 3.2s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
 
       /* --- Simulated-cursor choreography for pointer-driven effects.
              A tiny cursor dot tours the scene while the effect responds in
@@ -1267,6 +1335,92 @@ export function MiniPreview({ slug }: { slug: string }) {
         <svg className="h-10 w-16 text-zinc-700 dark:text-zinc-200" viewBox="0 0 64 40" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
           <path pathLength="1" className="sk-mini-anim sk-mini-write" d="M14 8 C13 16 12 26 12 32 M12 22 C17 17 23 18 24 23 C25 28 24 31 23 32 M38 20 C38 25 38 29 38 32 M38 12 C38 12.5 38 13 38 13.5 M52 10 C53 18 53 24 52 28" />
         </svg>
+      );
+    case "text-roll":
+      return (
+        <div className="flex gap-0.5 text-[11px] font-semibold text-foreground [perspective:300px]">
+          {["R", "o", "l", "l"].map((character, index) => (
+            <span key={`${character}-${index}`} className="sk-mini-anim sk-mini-text-roll" style={{ animationDelay: `${index * 0.04}s` }}>{character}</span>
+          ))}
+        </div>
+      );
+    case "text-loop":
+      return (
+        <div className="grid w-16 text-[10px] font-medium text-foreground">
+          {["design", "motion", "access"].map((word, index) => (
+            <span key={word} className="sk-mini-anim sk-mini-loop-word" style={{ animationDelay: `${index * -1.4}s` }}>{word}</span>
+          ))}
+        </div>
+      );
+    case "scroll-progress":
+      return (
+        <div className="w-20 space-y-1.5">
+          <div className="h-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"><div className="sk-mini-anim sk-mini-scroll-progress h-full bg-blue-600" /></div>
+          <div className="space-y-1 rounded-[4px] border border-black/10 p-1.5 dark:border-white/10">
+            {[12, 9, 11, 7].map((width) => <div key={width} className="h-1 rounded-full bg-zinc-300 dark:bg-zinc-600" style={{ width }} />)}
+          </div>
+        </div>
+      );
+    case "transition-panel":
+      return (
+        <div className="w-20">
+          <div className="mb-1 flex gap-1"><span className="h-1.5 w-7 rounded-full bg-foreground" /><span className="h-1.5 w-7 rounded-full bg-zinc-300 dark:bg-zinc-600" /></div>
+          <div className="relative h-8 overflow-hidden rounded-[4px] border border-black/10 dark:border-white/10">
+            <div className="sk-mini-anim sk-mini-panel-a absolute inset-0 bg-indigo-100 p-1.5 dark:bg-indigo-500/20"><span className="block h-1 w-10 rounded-full bg-indigo-500" /><span className="mt-1 block h-1 w-12 rounded-full bg-indigo-300" /></div>
+            <div className="sk-mini-anim sk-mini-panel-b absolute inset-0 bg-teal-100 p-1.5 dark:bg-teal-500/20"><span className="block h-1 w-10 rounded-full bg-teal-500" /><span className="mt-1 block h-1 w-12 rounded-full bg-teal-300" /></div>
+          </div>
+        </div>
+      );
+    case "card-spread":
+      return (
+        <div className="relative h-12 w-20">
+          {["#a16207", "#0369a1", "#be123c", "#047857"].map((color, index) => (
+            <span
+              key={color}
+              className={`absolute bottom-0 left-1/2 h-10 w-7 rounded-[4px] border bg-white shadow-sm ${index < 2 ? "sk-mini-anim sk-mini-fan-left" : "sk-mini-anim sk-mini-fan-right"}`}
+              style={{ borderColor: color, zIndex: index + 1 }}
+            >
+              <span className="mx-1 mt-1.5 block h-1 rounded-full" style={{ backgroundColor: color }} />
+              <span className="mx-1 mt-1 block h-1 rounded-full bg-zinc-200" />
+            </span>
+          ))}
+        </div>
+      );
+    case "animated-timeline":
+      return (
+        <div className="flex w-16 flex-col gap-1">
+          {[0, 1, 2].map((index) => (
+            <div key={index} className="relative flex h-3 items-center gap-2">
+              {index < 2 && <span className="absolute left-[5px] top-3 h-3 w-0.5 bg-zinc-200 dark:bg-zinc-700"><span className="sk-mini-anim sk-mini-timeline-fill block h-full w-full bg-teal-600" style={{ animationDelay: `${index * 0.12}s` }} /></span>}
+              <span className="sk-mini-anim sk-mini-timeline-dot relative z-10 size-3 rounded-full border-2 border-teal-700 bg-teal-600" style={{ animationDelay: `${index * 0.12}s` }} />
+              <span className="h-1 flex-1 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+            </div>
+          ))}
+        </div>
+      );
+    case "animated-beam":
+      return (
+        <svg className="h-12 w-20" viewBox="0 0 80 48" fill="none" aria-hidden="true">
+          <path d="M10 34 Q40 2 70 34" stroke="#cbd5e1" strokeWidth="1.5" />
+          <path pathLength="1" className="sk-mini-anim sk-mini-node-beam" d="M10 34 Q40 2 70 34" stroke="#7c3aed" strokeWidth="3" strokeLinecap="round" />
+          <rect x="3" y="25" width="15" height="18" rx="4" fill="#fff" stroke="#38bdf8" />
+          <rect x="62" y="25" width="15" height="18" rx="4" fill="#fff" stroke="#8b5cf6" />
+        </svg>
+      );
+    case "animated-list":
+      return (
+        <div className="w-20 space-y-1">
+          <div className="sk-mini-anim sk-mini-list-new flex h-4 items-center gap-1.5 rounded-[4px] border border-blue-200 bg-blue-50 px-1.5 dark:border-blue-400/30 dark:bg-blue-500/10">
+            <span className="size-2 rounded-full bg-blue-500" />
+            <span className="h-1 w-10 rounded-full bg-blue-400/60" />
+          </div>
+          {[0.7, 0.45].map((opacity) => (
+            <div key={opacity} className="flex h-4 items-center gap-1.5 rounded-[4px] border border-black/10 bg-white px-1.5 dark:border-white/10 dark:bg-zinc-900" style={{ opacity }}>
+              <span className="size-2 rounded-full bg-zinc-400" />
+              <span className="h-1 w-10 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+            </div>
+          ))}
+        </div>
       );
     case "hand-drawn-annotation":
       return (

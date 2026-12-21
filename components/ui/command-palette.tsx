@@ -2,32 +2,22 @@
 
 import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Search, FileText, Palette, Wrench, X } from "lucide-react";
+import { Search, FileText, LayoutTemplate, Palette, PlayCircle, Wrench, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { getAllStylesMeta } from "@/lib/styles/meta";
+import { getCatalogSearchItems, groupSearchResults, type SearchResult } from "@/lib/search/catalog-items";
 import { useI18n } from "@/lib/i18n/context";
 import { trackEvent } from "@/lib/analytics/events";
 import { localizeHref } from "@/lib/i18n/routing";
 import { getToolSearchItems } from "@/lib/search/tool-pages";
 import { useCompositionInput } from "@/lib/hooks/use-composition-input";
 
-interface SearchResult {
-  id: string;
-  type: "style" | "tool" | "page";
-  title: string;
-  description?: string;
-  href: string;
-  keywords?: string[];
-}
-
-function searchScore(item: SearchResult, query: string): number {
-  const title = item.title.toLowerCase();
-  const keywords = item.keywords?.map((keyword) => keyword.toLowerCase()) ?? [];
-  if (title === query || keywords.includes(query)) return 4;
-  if (title.includes(query)) return 3;
-  if (keywords.some((keyword) => keyword.includes(query))) return 2;
-  return item.description?.toLowerCase().includes(query) ? 1 : 0;
-}
+const icons = {
+  tool: Wrench,
+  page: FileText,
+  style: Palette,
+  animation: PlayCircle,
+  layout: LayoutTemplate,
+};
 
 export function CommandPalette() {
   // Default to open since component is only mounted after Cmd+K activation
@@ -48,64 +38,26 @@ export function CommandPalette() {
 
   // Page items for search (i18n aware)
   const pageItems: SearchResult[] = React.useMemo(() => [
-    { id: "styles", type: "page", title: t("search.page.styles"), description: t("search.page.stylesDesc"), href: "/styles", keywords: ["styles", "catalog"] },
+    { id: "styles", type: "page", title: t("search.page.styles"), description: t("search.page.stylesDesc"), href: "/styles", keywords: ["style", "styles", "风格", "风格库", "catalog"] },
+    { id: "animations", type: "page", title: t("nav.animationLibrary"), description: t("animations.description"), href: "/animations", keywords: ["motion", "animation", "animations", "动效", "动效库", "动画", "动画库"] },
+    { id: "layouts", type: "page", title: t("nav.layouts"), description: locale === "zh" ? "比较页面线框和内容结构" : "Compare wireframes and page structure", href: "/layouts", keywords: ["layout", "layouts", "wireframe", "布局", "布局库", "线框"] },
     { id: "component-patterns", type: "page", title: t("search.page.componentPatterns"), description: t("search.page.componentPatternsDesc"), href: "/component-patterns", keywords: ["components", "patterns", "breadcrumb", "accordion", "tabs", "pagination"] },
     { id: "mobile-design", type: "page", title: t("search.page.mobileDesign"), description: t("search.page.mobileDesignDesc"), href: "/mobile", keywords: ["mobile", "responsive", "touch", "mobile ui", "移动端", "手机界面", "底部导航", "组件库", "chunui", "swiftui", "ios", "shipswift", "vant"] },
-    { id: "templates", type: "page", title: t("search.page.templates"), description: t("search.page.templatesDesc"), href: "/templates", keywords: ["templates", "pages"] },
-  ], [t]);
+    { id: "templates", type: "page", title: t("search.page.templates"), description: t("search.page.templatesDesc"), href: "/templates", keywords: ["templates", "pages", "模板"] },
+  ], [t, locale]);
 
-  // Get all styles and convert to search results
-  const styleItems: SearchResult[] = React.useMemo(() => {
-    const styles = getAllStylesMeta();
-    return styles.map((style) => ({
-      id: style.slug,
-      type: "style" as const,
-      // Lead with the name in the current language, but keep both names in the
-      // searchable keywords so users can type either one.
-      title: locale === "zh" ? style.name : style.nameEn || style.name,
-      description: locale === "zh" ? style.nameEn : style.name,
-      href: `/styles/${style.slug}`,
-      keywords: [...style.keywords, style.name, style.nameEn],
-    }));
-  }, [locale]);
-
-  // Combine all searchable items
-  const allItems = React.useMemo(
-    () => [...toolItems, ...pageItems, ...styleItems],
-    [styleItems, toolItems, pageItems]
+  const catalogItems = React.useMemo(() => getCatalogSearchItems(locale), [locale]);
+  const groupedResults = React.useMemo(
+    () => groupSearchResults([...toolItems, ...pageItems, ...catalogItems], query),
+    [toolItems, pageItems, catalogItems, query]
   );
-
-  // Filter results based on query
-  const filteredResults = React.useMemo(() => {
-    if (!query.trim()) {
-      return allItems;
-    }
-
-    const lowerQuery = query.trim().toLowerCase();
-    return allItems
-      .map((item) => ({ item, score: searchScore(item, lowerQuery) }))
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score)
-      .map(({ item }) => item);
-  }, [query, allItems]);
-
-  // Group results by type
-  const groupedResults = React.useMemo(() => {
-    const groups: { type: string; label: string; items: SearchResult[] }[] = [
-      { type: "tool", label: t("search.group.tools"), items: [] },
-      { type: "page", label: t("search.group.pages"), items: [] },
-      { type: "style", label: t("search.group.styles"), items: [] },
-    ];
-
-    filteredResults.forEach((item) => {
-      const group = groups.find((g) => g.type === item.type);
-      if (group) {
-        group.items.push(item);
-      }
-    });
-
-    return groups.filter((g) => g.items.length > 0);
-  }, [filteredResults, t]);
+  const groupLabels = {
+    tool: t("search.group.tools"),
+    page: t("search.group.pages"),
+    style: t("search.group.styles"),
+    animation: t("nav.animations"),
+    layout: t("nav.layouts"),
+  };
 
   // Flatten for keyboard navigation
   const flatResults = React.useMemo(
@@ -143,7 +95,19 @@ export function CommandPalette() {
   // triggers onOpenChange(false) on outside pointerdown). No custom
   // global listener needed — and any added one would need cleanup.
 
-  // Keyboard navigation within dialog
+  function openResult(item: SearchResult) {
+    const trimmedQuery = query.trim();
+    if (trimmedQuery) {
+      trackEvent("search", {
+        query_present: true,
+        query_length: trimmedQuery.length,
+        results_count: flatResults.length,
+      });
+    }
+    router.push(localizeHref(item.href, locale));
+    setOpen(false);
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
 
@@ -158,35 +122,11 @@ export function CommandPalette() {
         break;
       case "Enter":
         e.preventDefault();
-        if (flatResults[activeIndex]) {
-          const trimmedQuery = query.trim();
-          if (trimmedQuery) {
-            trackEvent("search", {
-              query_present: true,
-              query_length: trimmedQuery.length,
-              results_count: filteredResults.length,
-            });
-          }
-          router.push(localizeHref(flatResults[activeIndex].href, locale));
-          setOpen(false);
-        }
+        if (flatResults[activeIndex]) openResult(flatResults[activeIndex]);
         break;
       case "Escape":
         setOpen(false);
         break;
-    }
-  };
-
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "style":
-        return <Palette className="w-4 h-4" />;
-      case "tool":
-        return <Wrench className="w-4 h-4" />;
-      case "page":
-        return <FileText className="w-4 h-4" />;
-      default:
-        return null;
     }
   };
 
@@ -231,7 +171,7 @@ export function CommandPalette() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+              className="-mr-2 grid size-10 place-items-center hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
               aria-label={locale === "zh" ? "关闭搜索" : "Close search"}
             >
               <X className="w-4 h-4 text-muted" aria-hidden="true" />
@@ -254,11 +194,12 @@ export function CommandPalette() {
               groupedResults.map((group) => (
                 <div key={group.type} role="group" aria-labelledby={`${resultsId}-${group.type}`} className="mb-4 last:mb-0">
                   <div id={`${resultsId}-${group.type}`} className="px-2 py-1.5 text-xs font-medium text-muted uppercase tracking-wider">
-                    {group.label}
+                    {groupLabels[group.type]}
                   </div>
                   {group.items.map((item) => {
                     const globalIndex = flatResults.indexOf(item);
                     const isSelected = globalIndex === activeIndex;
+                    const Icon = icons[item.type];
                     return (
                       <button
                         key={item.id}
@@ -268,18 +209,7 @@ export function CommandPalette() {
                         tabIndex={-1}
                         aria-selected={isSelected}
                         onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => {
-                          const trimmedQuery = query.trim();
-                          if (trimmedQuery) {
-                            trackEvent("search", {
-                              query_present: true,
-                              query_length: trimmedQuery.length,
-                              results_count: filteredResults.length,
-                            });
-                          }
-                          router.push(localizeHref(item.href, locale));
-                          setOpen(false);
-                        }}
+                        onClick={() => openResult(item)}
                         onMouseEnter={() => setSelectedIndex(globalIndex)}
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left transition-colors ${
                           isSelected
@@ -288,7 +218,7 @@ export function CommandPalette() {
                         }`}
                       >
                         <span className={isSelected ? "text-background" : "text-muted"}>
-                          {getIcon(item.type)}
+                          <Icon size={16} aria-hidden />
                         </span>
                         <div className="flex-1 min-w-0">
                           <div className="text-sm font-medium truncate">
@@ -309,7 +239,7 @@ export function CommandPalette() {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-border px-4 py-2 flex items-center justify-between text-xs text-foreground/70">
+          <div className="hidden border-t border-border px-4 py-2 text-xs text-foreground/70 sm:block">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1">
                 <kbd className="px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 rounded text-[10px]">Up/Down</kbd>

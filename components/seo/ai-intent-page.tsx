@@ -817,7 +817,7 @@ export function AiIntentPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
       <Header />
-      <div className="container mx-auto px-4 pt-4">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 md:px-12">
         <Breadcrumb items={[{ label: breadcrumbHome, href: "/" }, { label: breadcrumbCurrent }]} />
       </div>
       <main className="flex-1">

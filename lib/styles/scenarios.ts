@@ -33,7 +33,7 @@ export function isStyleScenarioList(value: unknown): value is StyleScenario[] {
 
 const SCENARIO_LABELS: Record<StyleScenario, { zh: string; en: string }> = {
   saas: { zh: "SaaS / B2B", en: "SaaS / B2B" },
-  dashboard: { zh: "Dashboard", en: "Dashboard" },
+  dashboard: { zh: "数据看板", en: "Dashboard" },
   admin: { zh: "后台管理", en: "Admin" },
   portfolio: { zh: "作品集", en: "Portfolio" },
   blog: { zh: "博客内容", en: "Blog" },
@@ -256,7 +256,7 @@ export function getScenarioAssignments(): Readonly<
   return SCENARIO_ASSIGNMENTS;
 }
 
-export function getStyleScenarios(style: StyleMeta, limit = 3): StyleScenario[] {
+export function getStyleScenarios(style: Pick<StyleMeta, "slug">, limit = 3): StyleScenario[] {
   const assigned = SCENARIO_ASSIGNMENTS[style.slug] ?? FALLBACK_SCENARIOS;
   return assigned.slice(0, limit);
 }

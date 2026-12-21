@@ -77,7 +77,7 @@ describe("targeted visual baseline recording", () => {
     for (const dependency of LIQUID_GLASS_PREVIEW_DEPENDENCIES) {
       expect(sourcePaths).toContain(dependency);
     }
-    expect(sourcePaths).toContain("lib/style-preview/styles/liquid-glass.tsx");
+    expect(sourcePaths).toContain("components/style-preview/styles/liquid-glass.tsx");
     expect(sourcePaths).toContain("lib/styles/meta-registry.ts");
     expect(new Set(sourcePaths).size).toBe(sourcePaths.length);
     expect(approvedPreviewSourcePaths(["swiss-style"])).not.toContain("lib/liquid-glass/optics.ts");

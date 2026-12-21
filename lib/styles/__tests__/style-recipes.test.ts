@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getAnimationMetaBySlug } from "@/lib/animations/meta";
 import {
   getAllRecipeTags,
   getAllRecipes,
@@ -30,11 +31,14 @@ describe("style recommendation recipes", () => {
     expect(getRecipeById(styleRecipes[0].id)).toBe(styleRecipes[0]);
   });
 
-  it("references existing visual and layout styles", () => {
+  it("references existing visual, layout, and motion records", () => {
     for (const recipe of styleRecipes) {
       const { visual, layout } = resolveRecipeStyles(recipe);
       expect(visual?.slug, `${recipe.id} missing visual style`).toBe(recipe.visualStyle);
       expect(layout?.slug, `${recipe.id} missing layout style`).toBe(recipe.layout);
+      for (const animation of recipe.animations ?? []) {
+        expect(getAnimationMetaBySlug(animation), `${recipe.id} missing animation ${animation}`).toBeDefined();
+      }
     }
   });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useKit } from "@/lib/kit/context";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -19,7 +19,7 @@ export function KitNavButton() {
   const label = locale === "zh" ? "工具箱" : "Kit";
 
   return (
-    <Link
+    <LocalizedLink
       href="/kit"
       prefetch={false}
       aria-label={`${label} (${count})`}
@@ -44,6 +44,6 @@ export function KitNavButton() {
       <span className="tabular-nums text-foreground">
         {count > 99 ? "99+" : count}
       </span>
-    </Link>
+    </LocalizedLink>
   );
 }

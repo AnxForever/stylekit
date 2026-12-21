@@ -23,7 +23,7 @@ export const glitchText: Animation = {
     "Tech/hacker aesthetic",
   ],
   relatedAnimations: ["typewriter", "text-gradient-flow"],
-  recommendedStyles: ["cyberpunk", "dark-mode", "retro-pixel"],
+  recommendedStyles: ["cyberpunk-neon", "dark-mode", "pixel-art"],
   codeSnippets: [
     {
       label: "CSS Keyframes",

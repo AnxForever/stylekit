@@ -23,7 +23,7 @@ export const elasticScale: Animation = {
     "Game UI element appearance",
   ],
   relatedAnimations: ["bounce-in", "scale-in"],
-  recommendedStyles: ["neo-brutalist", "retro-gaming", "soft-ui"],
+  recommendedStyles: ["neo-brutalist", "pixel-art", "soft-ui"],
   codeSnippets: [
     {
       label: "CSS Keyframes",

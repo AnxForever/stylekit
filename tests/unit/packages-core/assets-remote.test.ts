@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getPublicAsset, listPublicAssets } from "@/packages/core/src/assets/registry";
-import { ASSET_KINDS } from "@/packages/core/src/assets/types";
-import { getPublicAssetLive, listPublicAssetsLive } from "@/packages/core/src/assets/remote";
+import {
+  ASSET_KINDS,
+  getPublicAsset,
+  getPublicAssetLive,
+  listPublicAssets,
+  listPublicAssetsLive,
+} from "@/packages/core/src/assets";
 
 const response = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json" },

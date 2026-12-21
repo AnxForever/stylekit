@@ -21,7 +21,7 @@ import { getSiteBaseUrl } from "@/lib/site-url";
 import { getLocaleDocumentContext, getRequestLocaleContext } from "@/lib/i18n/request";
 import { buildSiteMetadata } from "@/lib/seo/site-metadata";
 import { BRAND_ASSETS } from "@/lib/brand/assets";
-import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
+import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { getShowcaseTypographyProfile } from "@/lib/typography/showcase-profiles";
 import { LazyShowcaseTypographyRuntime } from "@/components/typography/lazy-showcase-typography-runtime";
 import { ShowcaseBackBar } from "@/components/showcase/showcase-back-bar";
@@ -246,7 +246,7 @@ export default async function SiteDocument({
               "@type": "WebApplication",
               "@id": `${BASE_URL}/#webapplication`,
               name: "StyleKit",
-              description: `Open-source visual style library for AI-generated web interfaces with ${CURATED_STYLE_COUNT} curated styles, design tokens, component recipes, and AI prompts.`,
+              description: `Open-source design reference library for AI-generated web interfaces with ${VISUAL_STYLE_COUNT} styles, ${LAYOUT_PATTERN_COUNT} layouts, motion examples, design tokens, and AI prompts.`,
               url: BASE_URL,
               applicationCategory: "DesignApplication",
               operatingSystem: "Web",
@@ -281,7 +281,7 @@ export default async function SiteDocument({
                 "@type": "ImageObject",
                 "url": `${BASE_URL}${BRAND_ASSETS.icon512}`,
               },
-              "description": `Open-source visual style library for AI-generated web interfaces with ${CURATED_STYLE_COUNT} curated styles, design tokens, and AI prompts.`,
+              "description": `Open-source design reference library for AI-generated web interfaces with ${VISUAL_STYLE_COUNT} styles, ${LAYOUT_PATTERN_COUNT} layouts, motion examples, design tokens, and AI prompts.`,
               // The name is generic enough that unrelated projects share it: a
               // Qt Quick styling module, an iOS styling framework, a Chrome
               // extension. The disambiguating description and the aliases in
@@ -333,7 +333,7 @@ export default async function SiteDocument({
         />
       </head>
       <body
-        className={`${publicSans.variable} ${publicDisplay.variable} ${publicMono.variable} antialiased pb-16 md:pb-0`}
+        className={`${publicSans.variable} ${publicDisplay.variable} ${publicMono.variable} antialiased pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0`}
         data-showcase-font={showcaseTypography?.id}
         data-product-font={isProductSurface ? "true" : undefined}
         style={routeFontVariables}

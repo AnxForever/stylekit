@@ -104,7 +104,7 @@ function ShowcaseBackBarInner({ slug }: { slug: string }) {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-none transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-none transition-[translate,opacity] duration-300 ${
         scrolledAway ? "-translate-y-16 opacity-0" : "translate-y-0 opacity-100"
       }`}
     >

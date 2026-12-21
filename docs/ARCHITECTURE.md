@@ -10,6 +10,7 @@ separate files let authors change one style without editing the entire catalog.
 | --- | --- | --- |
 | Pages and HTTP handlers | `app/` | Locale wrappers in `app/[locale]/`; style detail in `app/styles/[slug]/` |
 | Product UI | `components/` | `components/ui/` for shared primitives; feature directories for composed UI |
+| Style previews | `components/style-preview/` | `delivery.ts` for lazy loading, `registry.ts` for eager lookup, `styles/` for renderers. Asset and HTML helpers live in `lib/style-preview/` |
 | Domain behavior | `lib/` | Use the relevant feature entry point rather than adding behavior to pages |
 | Style definitions, metadata and tokens | `lib/styles/` | `registry.ts`, `meta-registry.ts`, `tokens-registry-data.ts` |
 | Component recipes | `lib/recipes/` | `registry.ts` and the style's recipe file |
@@ -22,6 +23,25 @@ separate files let authors change one style without editing the entire catalog.
 | Agent Skill | `agent-skills/stylekit/` | `SKILL.md`, supporting scripts/references, and its verified release manifest |
 | Verification | `tests/`, colocated `__tests__/` | Root Vitest config is `tests/vitest.config.ts`; E2E config is `tests/playwright.config.ts` |
 | Maintainer utilities | `tools/scripts/` | Discover the corresponding command in `package.json` |
+
+## Shared asset catalog
+
+`lib/assets/` owns the public asset types, registry, and generated shader
+catalog. The website's `/api/assets` routes and the `stylekit-core/assets`
+entrypoint both use this source. Core packages a snapshot for offline
+consumers and provides a live client for the website API. Site modules use
+the shared `lib` entrypoints, and ESLint restricts imports from Core except
+for its package metadata.
+
+## Kit sync
+
+Guest kits stay in browser storage. Legacy browser snapshots open in the
+guest kit on sign-out. Signed-in kits use a separate browser snapshot per
+account, and each sync request identifies its expected authenticated account.
+
+Apply Supabase migration `045_user_kit_deletions.sql` before releasing the
+updated sync route. The database retains deleted kit IDs so stale devices
+cannot restore them. The row's `updated_at` value guards concurrent writes.
 
 ## One complete design document
 

@@ -2,11 +2,13 @@
 
 import { useCallback, useState } from "react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
-import { Check, ClipboardCopy } from "lucide-react";
+import { Check, ClipboardCopy, RotateCcw } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import type { AnimationMeta } from "@/lib/animations/types";
 import { MiniPreview, MiniPreviewStyles } from "./mini-preview";
 import { AddToKitButton } from "@/components/kit/add-to-kit-button";
+import { useClipboard } from "@/lib/hooks/use-clipboard";
+import { ClipboardFeedback } from "@/components/ui/clipboard-feedback";
 
 interface AnimationCardProps {
   animation: AnimationMeta;
@@ -39,7 +41,7 @@ export { MiniPreviewStyles as AnimationCardPreviewStyles };
 
 export function AnimationCard({ animation }: AnimationCardProps) {
   const { t, locale } = useI18n();
-  const [copied, setCopied] = useState(false);
+  const { copy, result, isCopied } = useClipboard();
   // Remounting the preview on pointer enter restarts one-shot animations,
   // so hovering a card doubles as "replay".
   const [replayKey, setReplayKey] = useState(0);
@@ -47,6 +49,7 @@ export function AnimationCard({ animation }: AnimationCardProps) {
   const accentColor = categoryAccentColor[animation.category] || "#71717a";
   const name = locale === "zh" ? animation.name : animation.nameEn;
   const secondaryName = locale === "zh" ? animation.nameEn : animation.name;
+  const copied = isCopied(animation.slug);
 
   const handleCopyCode = useCallback(async () => {
     // Full definitions (code snippets) are intentionally kept out of the list
@@ -56,14 +59,8 @@ export function AnimationCard({ animation }: AnimationCardProps) {
     const snippet =
       full?.codeSnippets.find((s) => s.language === "css") ?? full?.codeSnippets[0];
     if (!snippet) return;
-    try {
-      await navigator.clipboard.writeText(snippet.code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // clipboard unavailable; leave the button state untouched
-    }
-  }, [animation.slug]);
+    await copy(snippet.code, animation.slug);
+  }, [animation.slug, copy]);
 
   return (
     <div
@@ -73,6 +70,7 @@ export function AnimationCard({ animation }: AnimationCardProps) {
       <LocalizedLink
         href={`/animations/${animation.slug}`}
         aria-label={name}
+        onFocus={() => setReplayKey((k) => k + 1)}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div className="sk-preview-canvas relative aspect-[4/3] overflow-hidden border-b border-border">
@@ -90,6 +88,11 @@ export function AnimationCard({ animation }: AnimationCardProps) {
           <span className="absolute right-2.5 top-2.5 font-mono text-[10px] tabular-nums tracking-wide text-muted">
             {animation.duration}
           </span>
+          {animation.attribution && (
+            <span className="absolute bottom-2.5 left-2.5 border border-border bg-background/95 px-1.5 py-0.5 font-mono text-[9px] text-muted">
+              {animation.attribution.source} · {animation.attribution.license}
+            </span>
+          )}
         </div>
 
         <div className="min-w-0 px-3 pb-0 pt-2.5 md:px-3.5">
@@ -103,10 +106,21 @@ export function AnimationCard({ animation }: AnimationCardProps) {
       </LocalizedLink>
 
       <div className="flex items-center justify-between px-3 pb-2.5 pt-1.5 md:px-3.5">
-        <span className="text-[10px] uppercase tracking-[0.16em] text-muted">
-          {copied
-            ? t("animations.copied")
-            : t(triggerI18nMap[animation.trigger] as Parameters<typeof t>[0])}
+        <span className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setReplayKey((k) => k + 1)}
+            title={t("animations.replay")}
+            aria-label={`${t("animations.replay")} - ${name}`}
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center border border-border text-muted transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <RotateCcw className="h-3 w-3" />
+          </button>
+          <span className="truncate text-[10px] uppercase tracking-[0.16em] text-muted">
+            {copied
+              ? t("animations.copied")
+              : t(triggerI18nMap[animation.trigger] as Parameters<typeof t>[0])}
+          </span>
         </span>
         <div className="flex items-center gap-1.5">
           <AddToKitButton type="animation" slug={animation.slug} variant="labeled" />
@@ -126,6 +140,11 @@ export function AnimationCard({ animation }: AnimationCardProps) {
           </button>
         </div>
       </div>
+      {result?.state === "failed" && result.id === animation.slug && (
+        <div className="px-3 pb-3 md:px-3.5">
+          <ClipboardFeedback result={result} locale={locale} className="mb-0" />
+        </div>
+      )}
     </div>
   );
 }

@@ -248,14 +248,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-mono-active);
 }
 
-/* English homepage: the same refined serif voice used by Editorial previews.
-   Functional copy remains on the body face to preserve scanning clarity.
-   The first line ("Make AI‑Generated", joined by a non-breaking
-   hyphen) cannot wrap, so the headline takes its size from the hero column
-   (a size container): the line measures 8.5em, and 11.2cqi keeps it inside
-   the column with a few percent to spare. The caps are the sizes the column
-   used before, so the type only shrinks where it used to run under the
-   carousel (every desktop width from 768px to 1440px). */
+/* Size the unbroken English title against its column, including narrow tablets. */
 .home-hero-title-en {
   font-family: var(--font-public-display), "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: min(11.2cqi, 3rem);
@@ -754,27 +747,6 @@ html.theme-transition::view-transition-new(root) {
   to { transform: scaleX(1); }
 }
 
-@keyframes dropdown-enter {
-  from { opacity: 0; transform: scale(0.97) translateY(-4px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@keyframes home-segment-pulse {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
-}
-
-@keyframes home-quick-jump-pop {
-  0% { transform: translateY(-4px) scale(0.995); opacity: 0.78; }
-  70% { transform: translateY(0) scale(1.002); opacity: 1; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-@keyframes home-support-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
 @theme inline {
   --animate-home-reveal-up-strong: home-reveal-up-strong 620ms var(--ease-sk-out) both;
   --animate-home-reveal-up: home-reveal-up 520ms var(--ease-sk-out) both;
@@ -783,10 +755,6 @@ html.theme-transition::view-transition-new(root) {
   --animate-home-style-wipe: home-style-wipe 760ms var(--ease-sk-in-out) both;
   --animate-home-label-in: home-label-in 460ms var(--ease-sk-out) both;
   --animate-home-countdown: home-countdown 5600ms linear both;
-  --animate-dropdown-enter: dropdown-enter 160ms var(--ease-sk-out) both;
-  --animate-home-segment-pulse: home-segment-pulse 1.8s ease-in-out infinite;
-  --animate-home-quick-jump-pop: home-quick-jump-pop 320ms var(--ease-sk-out) both;
-  --animate-home-support-float: home-support-float 5.2s ease-in-out infinite;
 }
 
 @media (max-width: 767px) {
@@ -947,6 +915,89 @@ input[type="range"] { cursor: pointer; }
 .specimen-action:focus-visible {
   outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
   outline-offset: 2px;
+}
+
+/* Composed style + layout preview. Motion packs change the entrance and
+   emphasis inside the canvas; the global reduced-motion rule below disables
+   all of it in one place. */
+.stack-preview [data-reveal] {
+  animation-fill-mode: both;
+}
+
+.stack-preview[data-motion="restrained"] [data-reveal] {
+  animation-name: stack-preview-rise;
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-preview[data-motion="editorial"] [data-reveal] {
+  animation-name: stack-preview-editorial;
+  animation-duration: 680ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stack-preview[data-motion="expressive"] [data-reveal] {
+  animation-name: stack-preview-pop;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stack-preview[data-motion="expressive"] [data-layout="parallax"] [data-reveal],
+.stack-preview[data-motion="editorial"] [data-layout="parallax"] [data-reveal] {
+  animation-name: stack-preview-editorial, stack-preview-float;
+  animation-duration: 680ms, 7s;
+  animation-delay: 0ms, 700ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-in-out;
+  animation-iteration-count: 1, infinite;
+}
+
+@keyframes stack-preview-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stack-preview-editorial {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes stack-preview-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.006) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes stack-preview-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 /* Respect reduced motion preferences */

@@ -12,6 +12,7 @@ const groups = [
     ["expandable-card", "展开卡片", "Expandable card", "点标题展开内页", "Select the heading to unfold the details"],
     ["spotlight-card", "聚光灯卡片", "Spotlight card", "在卡面上移动指针", "Move the pointer over the card"],
     ["tilt-3d", "三维倾斜卡片", "3D tilt card", "从卡片中心移向四角", "Move from the center to each corner"],
+    ["onboarding-card", "迎新卡片", "Onboarding welcome card", "划过 Welcome，根部固定的草茎会从划线两侧弯开再回稳。点击「立即开始」试用下一步。", "Brush across Welcome to bend rooted grass blades away from the path, then select Start now to continue."],
   ]],
   ["菜单与浮层", "Overlays", [
     ["expanding-toolbar", "展开式工具栏", "Expanding toolbar", "展开工具栏，切换工具", "Reveal the toolbar and try a tool"],

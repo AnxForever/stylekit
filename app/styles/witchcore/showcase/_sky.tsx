@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { moonPath } from "@/lib/style-preview/styles/witchcore";
+import { moonPath } from "@/components/style-preview/styles/witchcore";
 import { numerals, plates, stations } from "./_readings";
 import s from "./nightjar.module.css";
 

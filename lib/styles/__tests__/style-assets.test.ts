@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { stylesMeta } from "@/lib/styles/meta";
-import { styleComponents } from "@/lib/style-components";
+import { styleComponents } from "@/components/style-preview/style-components";
 
 describe("style assets", () => {
   it("every stylesMeta cover exists under public/", () => {

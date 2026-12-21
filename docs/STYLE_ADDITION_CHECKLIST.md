@@ -147,7 +147,7 @@ publication never invents a generic preview.
 
 ### 2.5 Preview Module
 
-- [ ] `lib/style-preview/styles/{slug}.tsx`
+- [ ] `components/style-preview/styles/{slug}.tsx`
   - Export preview renderers explicitly authored and approved for this style
   - Keep the existing visual contract unchanged when editing an approved style
   - Include `coverPreview`; add `button`, `card`, and `input` when the style supports them
@@ -156,9 +156,9 @@ publication never invents a generic preview.
 
 ### 2.6 Preview Delivery Registries
 
-- [ ] `lib/style-preview/registry.ts`
+- [ ] `components/style-preview/registry.ts`
   - Add the preview module import and `{slug}` entry
-- [ ] `lib/style-preview/delivery.ts`
+- [ ] `components/style-preview/delivery.ts`
   - Add the lazy loader and `{slug}` to `stylePreviewSlugs`
 
 ### 2.7 Scenario assignment
@@ -256,9 +256,9 @@ publication never invents a generic preview.
 | 2.2 | MODIFY | `lib/styles/meta-registry.ts` |
 | 2.3 | MODIFY | `lib/styles/tokens-registry-data.ts` |
 | 2.4 | MODIFY | `lib/recipes/registry.ts` |
-| 2.5 | CREATE | `lib/style-preview/styles/{slug}.tsx` |
-| 2.6 | MODIFY | `lib/style-preview/registry.ts` |
-| 2.6 | MODIFY | `lib/style-preview/delivery.ts` |
+| 2.5 | CREATE | `components/style-preview/styles/{slug}.tsx` |
+| 2.6 | MODIFY | `components/style-preview/registry.ts` |
+| 2.6 | MODIFY | `components/style-preview/delivery.ts` |
 | 2.7 | MODIFY | `lib/styles/scenarios.ts` |
 | 3.1 | CREATE | `app/styles/{slug}/showcase/` (directory) |
 | 3.2 | CREATE | `app/styles/{slug}/showcase/page.tsx` |

@@ -206,7 +206,7 @@ describe("style publication public interface", () => {
       "lib/recipes/architecture-test-style.ts",
       "app/styles/architecture-test-style/showcase/page.tsx",
       "app/styles/architecture-test-style/showcase/_content.tsx",
-      "lib/style-preview/styles/architecture-test-style.tsx",
+      "components/style-preview/styles/architecture-test-style.tsx",
     ]) {
       await expect(stat(path.join(rootDir, relativePath))).rejects.toMatchObject({ code: "ENOENT" });
     }

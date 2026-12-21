@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { getAllStylesMeta } from "@/lib/styles/meta";
-import { loadStylePreview } from "@/lib/style-preview/delivery";
-import type { StylePreviewComponents } from "@/lib/style-preview/types";
+import { loadStylePreview } from "@/components/style-preview/delivery";
+import type { StylePreviewComponents } from "@/components/style-preview/types";
 import { ChevronDown } from "lucide-react";
 
 type ComponentType = "button" | "card" | "input";

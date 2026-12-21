@@ -7,6 +7,7 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
 import { localizeHref } from "@/lib/i18n/routing";
 import { StyleKitLogo } from "@/components/brand/stylekit-logo";
+import { catalogNav } from "@/lib/nav-config";
 
 const currentYear = new Date().getFullYear();
 
@@ -29,9 +30,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
   // Footer navigation, rebuilt for less density: two lean columns instead of
   // four packed ones. Explore = product surfaces; Learn = reading + updates.
   const exploreLinks: { href: string; label: string; external?: boolean }[] = [
-    { href: "/styles", label: t("nav.styles") },
-    { href: "/templates", label: t("nav.templates") },
-    { href: "/animations", label: t("nav.animations") },
+    ...catalogNav.map(({ href, labelKey }) => ({ href, label: t(labelKey) })),
     { href: "/resources", label: t("nav.resourceLibrary") },
     { href: "/ui-prompts", label: locale === "zh" ? "提示词库" : "Prompts" },
     { href: "/prompt-sites", label: locale === "zh" ? "提示词站对比" : "Prompt sites" },
@@ -227,7 +226,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
                 {locale === "zh" ? "告诉我们哪里还可以更好" : "Tell us what could work better"}
               </span>
             </span>
-            <ArrowRight className="h-4 w-4 text-zinc-500 transition-all duration-200 ease-out group-hover:translate-x-1 group-hover:text-white" />
+            <ArrowRight className="h-4 w-4 text-zinc-500 transition-[color,translate] duration-200 ease-out group-hover:translate-x-1 group-hover:text-white" />
           </Link>
           <Link
             href={localizeHref("/contact#support-maintenance", locale)}
@@ -244,7 +243,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
                 {t("footer.support.body")}
               </span>
             </span>
-            <ArrowRight className="h-4 w-4 text-zinc-500 transition-all duration-200 ease-out group-hover:translate-x-1 group-hover:text-white" />
+            <ArrowRight className="h-4 w-4 text-zinc-500 transition-[color,translate] duration-200 ease-out group-hover:translate-x-1 group-hover:text-white" />
           </Link>
         </div>
 

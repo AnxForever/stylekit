@@ -36,6 +36,7 @@
 
 <p align="center">
   <a href="https://www.stylekit.top/en/styles"><strong>Styles</strong></a> &middot;
+  <a href="https://www.stylekit.top/en/layouts"><strong>Layouts</strong></a> &middot;
   <a href="https://www.stylekit.top/en/templates"><strong>Templates</strong></a> &middot;
   <a href="https://www.stylekit.top/en/animations"><strong>Animations</strong></a> &middot;
   <a href="#contributing"><strong>Contributing</strong></a>
@@ -131,8 +132,9 @@ Every style ships tokens, component code, AI rules, and a full-page live demo.
 
 ## What else is in here
 
-- **[Interaction atlas](https://www.stylekit.top/en/animations/interactions)** — try 24 interactions and copy agent prompts. The [animation library](https://www.stylekit.top/en/animations) includes 84 code examples, including 18 adjustable loaders from [UI Moments](https://github.com/guanmo-ai/ui-moments) (Guanmo, MIT).
+- **[Interaction atlas](https://www.stylekit.top/en/animations/interactions)** — try 25 interactions and copy agent prompts. The [animation library](https://www.stylekit.top/en/animations) includes 92 code examples, including 18 adjustable loaders from [UI Moments](https://github.com/guanmo-ai/ui-moments) and MIT-licensed designs from Animata, Motion Primitives, and Magic UI.
 - **37 page templates** — SaaS, dashboard, e-commerce, portfolio, blog
+- **18 layout patterns** — choose page structure independently from visual style, then pair one style with three recommended layouts, a motion pack, and a complete Design Kit export
 - **Export anywhere** — Tailwind preset, shadcn theme, CSS variables, Figma tokens
 - **IDE rules** — `.cursorrules`, `claude-rules`, `windsurf-rules`
 - **Bilingual** — full English and Chinese, with localized routing

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import baseline from "@/tests/visual/approved-preview-baseline.json";
-import { styleComponents } from "@/lib/style-components";
+import { styleComponents } from "@/components/style-preview/style-components";
 import { stylesMeta } from "@/lib/styles/meta-registry";
 import { isPendingStyleSlug } from "@/lib/styles/review-status";
 

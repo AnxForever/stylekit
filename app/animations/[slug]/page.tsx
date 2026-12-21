@@ -113,7 +113,7 @@ export default async function AnimationDetailPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <Header />
-      <div className="container mx-auto px-4 pt-4">
+      <div className="w-full max-w-5xl mx-auto px-6 md:px-12 pt-4">
         <Breadcrumb
           items={[
             { label: isZh ? "首页" : "Home", href: "/" },

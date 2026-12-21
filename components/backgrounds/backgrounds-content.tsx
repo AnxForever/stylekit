@@ -204,7 +204,7 @@ function BackgroundCard({ background, cssCopied, tailwindCopied, onCopy, locale 
         </div>
 
         {/* Actions overlay the caption on hover/focus, matching its height. */}
-        <div className="absolute inset-x-4 bottom-4 flex items-center gap-2 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
+        <div className="absolute inset-x-4 bottom-4 flex items-center gap-2 opacity-0 translate-y-1 transition-[opacity,translate] duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
           <button
             onClick={() => void onCopy(presentation.css, `${background.id}-css`)}
             className="flex-1 border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-foreground hover:text-foreground"

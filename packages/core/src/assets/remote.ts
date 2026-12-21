@@ -1,21 +1,20 @@
 /** Live-first access to public StyleKit assets, with a bundled snapshot fallback. */
 
 import { STYLEKIT_SITE_URL } from "@/lib/discovery";
-import { getPublicAsset, listPublicAssets } from "./registry.js";
 import {
   ASSET_KINDS,
   ASSET_SCHEMA_VERSION,
+  getPublicAsset,
   isAssetKind,
-} from "./types.js";
-import type {
-  AssetKind,
-  AssetReferenceMetadata,
-  AssetSummary,
-  GetPublicAssetOptions,
-  ListPublicAssetsOptions,
-  PublicAssetDetail,
-  PublicAssetListResponse,
-} from "./types.js";
+  listPublicAssets,
+  type AssetKind,
+  type AssetReferenceMetadata,
+  type AssetSummary,
+  type GetPublicAssetOptions,
+  type ListPublicAssetsOptions,
+  type PublicAssetDetail,
+  type PublicAssetListResponse,
+} from "@/lib/assets";
 import type {
   RemoteOptions,
   Sourced,

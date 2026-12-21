@@ -23,6 +23,12 @@ export const borderBeam: Animation = {
   useCases: ["高亮当前激活的卡片或方案", "AI 输入框 / 搜索框的待命状态", "营销页的重点内容强调"],
   relatedAnimations: ["border-trace", "hover-glow", "background-gradient-shift"],
   recommendedStyles: ["dark-mode", "cyberpunk-neon", "linear-style"],
+  attribution: {
+    source: "border-beam",
+    author: "Jakub Antalík",
+    license: "MIT",
+    url: "https://github.com/Jakubantalik/border-beam",
+  },
   performanceNotes:
     "动画驱动的是注册过 @property 的自定义角度变量，逐帧重绘 conic-gradient；面积很大的元素建议降低刷新频率或改用 hover 触发。",
   accessibilityNotes: "纯装饰效果，建议在 prefers-reduced-motion 下暂停动画。",

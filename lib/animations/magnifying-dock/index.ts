@@ -52,7 +52,7 @@ export const magnifyingDock: Animation = {
   keywords: ["放大式 Dock", "工具栏", "距离衰减", "magnifying dock", "proximity scaling", "tool picker"],
   useCases: ["绘图工具栏", "应用启动栏", "编辑器快捷工具"],
   relatedAnimations: ["proximity-reveal", "hover-lift"],
-  recommendedStyles: ["apple-style", "hand-drawn"],
+  recommendedStyles: ["apple-style", "hand-drawn-doodle"],
   playgroundMode: "js-driven",
   intensity: "medium",
   input: "pointer-fine",

@@ -6,8 +6,8 @@ import { InteractionAtlas, SelectedInteraction } from "@/components/animations/i
 import { interactionGroups } from "@/lib/animations/interaction-atlas";
 
 export const metadata: Metadata = {
-  title: "Interaction Atlas: 24 UI Demos and Implementation Prompts",
-  description: "Try 24 interaction patterns, from a magnifying dock to keyboard-accessible sorting. Copy a focused implementation prompt for your agent.",
+  title: "Interaction Atlas: 25 UI Demos and Implementation Prompts",
+  description: "Try 25 interaction patterns, from a magnifying dock to keyboard-accessible sorting. Copy a focused implementation prompt for your agent.",
 };
 
 export default function InteractionPage() {

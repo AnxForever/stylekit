@@ -58,7 +58,7 @@ export function CommunityStatsCard({ stats }: CommunityStatsCardProps) {
               <div
                 key={idx}
                 className={`relative overflow-hidden rounded-xl bg-gradient-to-br ${item.gradient} 
-                  border border-border/50 p-5 transition-all hover:scale-[1.02] hover:shadow-lg`}
+                  border border-border/50 p-5 transition-[scale,box-shadow] hover:scale-[1.02] hover:shadow-lg`}
               >
                 <div className="flex items-center gap-4">
                   <div className={`p-2.5 rounded-lg bg-background/80 ${item.iconColor}`}>

@@ -23,7 +23,13 @@ export const handDrawnAnnotation: Animation = {
   keywords: ["批注", "annotation", "highlight", "手绘箭头", "marker", "标注"],
   useCases: ["教程 / 文档中强调关键术语", "落地页给卖点补充旁白式注释", "changelog 里圈出新特性"],
   relatedAnimations: ["underline-draw", "handwriting-reveal", "text-reveal"],
-  recommendedStyles: ["hand-drawn", "sketch-style", "notion-style"],
+  recommendedStyles: ["hand-drawn-doodle", "sketch-style", "notion-style"],
+  attribution: {
+    source: "neat-annotations",
+    author: "Maxim Syabro",
+    license: "MIT",
+    url: "https://github.com/syabro/neat-annotations",
+  },
   performanceNotes:
     "高亮扫过用 background-size 动画（触发绘制），箭头用 SVG stroke；两者面积都很小，成本可忽略。",
   accessibilityNotes:
