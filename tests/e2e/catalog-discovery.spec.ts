@@ -33,7 +33,7 @@ test("a scenario opens a matching visual catalog and saves the three distinct ki
   const section = page.locator("#home-style-catalog");
   await section.getByRole("button", { name: "数据看板" }).click();
   await expect(section.locator('a[href="/zh/styles/corporate-clean"]')).toHaveCount(1);
-  await expect(section.locator('a[href="/zh/animations/counter-roll"]')).toHaveCount(1);
+  await expect(section.locator('a[href="/zh/animations/image-compare"]')).toHaveCount(1);
   await expect(section.locator('a[href="/zh/styles/dashboard-layout"]')).toHaveCount(1);
   await section.getByRole("button", { name: "整套加入工具箱" }).click();
   const kit = section.getByRole("link", { name: /查看工具箱/ });
