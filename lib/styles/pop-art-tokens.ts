@@ -130,5 +130,17 @@ export const popArtTokens = createStyleTokens({
       "focus:border-[#ff69b4]",
       "focus:shadow-[4px_4px_0_#ff69b4]",
     ],
+    halftoneCard: [
+      "border-4",
+      "border-black",
+    ],
+  boldCaption: [
+      "font-black",
+      "leading-tight",
+    ],
+  wowBadge: [
+      "font-black",
+      "uppercase",
+    ],
   },
 });

@@ -83,7 +83,6 @@ export const stripeStyleTokens = createStyleTokens({
     reasons: {
       "rounded-3xl": "Stripe style uses moderate rounded corners (rounded-lg or rounded-xl)",
       "shadow-inner": "Stripe style uses outward shadows, not inset shadows",
-      "bg-pink": "Stripe style uses professional colors (purple, blue, gray)",
     },
   },
 

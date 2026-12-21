@@ -107,5 +107,17 @@ export const appleStyleTokens = createStyleTokens({
       "focus:ring-[#0071e3]/30",
       "transition-all",
     ],
+    heading: [
+      "font-bold",
+      "leading-tight",
+    ],
+  badge: [
+      "font-medium",
+      "rounded-full",
+    ],
+  nav: [
+      "backdrop-blur-lg",
+      "border-b",
+    ],
   },
 });

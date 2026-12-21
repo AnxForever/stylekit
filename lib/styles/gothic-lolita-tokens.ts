@@ -120,5 +120,25 @@ export const gothicLolitaTokens = createStyleTokens({
       "focus:shadow-[0_0_12px_rgba(139,26,42,0.4)]",
       "focus:outline-none",
     ],
+    lacePanel: [
+      "border-2",
+      "border-[#4a1a4a]",
+    ],
+  ribbonBadge: [
+      "font-serif",
+      "bg-[#4a1a4a]",
+    ],
+  rosetteBadge: [
+      "font-bold",
+      "font-serif",
+    ],
+  laceDivider: [
+      "bg-gradient-to-r",
+      "from-transparent",
+    ],
+  ornateDropdown: [
+      "border-[#4a1a4a]",
+      "shadow-[0_4px_16px_rgba(74,26,74,0.4)]",
+    ],
   },
 });

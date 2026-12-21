@@ -20,7 +20,21 @@ import {
   type RequiredArrayValues,
 } from "../lib/rewrite-required-arrays";
 
-const components: RequiredComponent[] = ["button", "card", "input"];
+const BASE_COMPONENTS = ["button", "card", "input"];
+// Every recipe id in the catalogue, base three first, so contract alignment
+// covers optional components (nav, badge, heading, style-specific) too.
+const components: RequiredComponent[] = (() => {
+  const ids = new Set<string>();
+  for (const slug of getStylesWithRecipes()) {
+    const recipes = getStyleRecipes(slug);
+    if (!recipes) continue;
+    for (const id of Object.keys(recipes.recipes)) ids.add(id);
+  }
+  return [
+    ...BASE_COMPONENTS.filter((id) => ids.has(id)),
+    ...[...ids].filter((id) => !BASE_COMPONENTS.includes(id)).sort(),
+  ];
+})();
 const root = process.cwd();
 const tokensDirectory = path.join(root, "lib", "styles");
 const curatedFile = path.join(tokensDirectory, "lint-rules.ts");
@@ -82,7 +96,7 @@ function main(): void {
     if (!styleRecipes) throw new Error(`${slug}: recipe registry entry is missing`);
     if (!styleTokens) throw new Error(`${slug}: token registry entry is missing`);
     const curated = getStyleLintRules(slug);
-    const aligned: RequiredArrayValues = { button: [], card: [], input: [] };
+    const aligned: RequiredArrayValues = { ...styleTokens.required };
 
     for (const component of components) {
       const tokenRequired = styleTokens.required[component] ?? [];

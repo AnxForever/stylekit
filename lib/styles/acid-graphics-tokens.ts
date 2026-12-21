@@ -118,5 +118,25 @@ export const acidGraphicsTokens = createStyleTokens({
       "focus:border-[#39ff14]",
       "focus:shadow-[3px_3px_0px_#a020f0]",
     ],
+    warpedBanner: [
+      "font-mono",
+      "tracking-widest",
+    ],
+  scanlineOverlay: [
+      "border-2",
+      "border-[#39ff14]/30",
+    ],
+  glitchBadge: [
+      "font-bold",
+      "font-mono",
+    ],
+  acidProgress: [
+      "border-2",
+      "border-[#39ff14]/40",
+    ],
+  distortionDivider: [
+      "shadow-[2px_0_#ff0000,-2px_0_#00ffff]",
+      "bg-[linear-gradient(90deg,#39ff14,#a020f0,#ff6ec7,#e6ff00)]",
+    ],
   },
 });

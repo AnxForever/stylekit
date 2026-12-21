@@ -126,5 +126,25 @@ export const neonSamuraiTokens = createStyleTokens({
       "focus:border-[#dc2626]",
       "focus:shadow-[0_2px_15px_rgba(56,189,248,0.4)]",
     ],
+    katanaSlash: [
+      "bg-[linear-gradient(105deg,#e2e8f0_0%,#94a3b8_30%,#e2e8f0_50%,#64748b_70%,#e2e8f0_100%)]",
+      "duration-300",
+    ],
+  kamonBadge: [
+      "border-2",
+      "outline-2",
+    ],
+  dojoPanel: [
+      "border-[#dc2626]/20",
+      "border-b-4",
+    ],
+  bushidoAlert: [
+      "font-sans",
+      "tracking-[0.15em]",
+    ],
+  bladeProgress: [
+      "border-[#dc2626]/20",
+      "shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]",
+    ],
   },
 });

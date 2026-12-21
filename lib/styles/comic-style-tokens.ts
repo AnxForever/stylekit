@@ -125,5 +125,17 @@ export const comicStyleTokens = createStyleTokens({
       "focus:shadow-[4px_4px_0px_0px_rgba(26,26,26,1)]",
       "focus:outline-none",
     ],
+    speechBubble: [
+      "font-bold",
+      "border-4",
+    ],
+  actionPanel: [
+      "border-4",
+      "border-[#1a1a1a]",
+    ],
+  halftoneOverlay: [
+      "border-4",
+      "border-[#1a1a1a]",
+    ],
   },
 });

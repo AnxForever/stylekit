@@ -21,12 +21,13 @@ export interface StyleLintRule {
     reasons: Record<string, string>;
   };
 
-  /** Required classes for specific components */
+  /** Required classes for specific components; keys are recipe ids. */
   required: {
     button?: string[];
     card?: string[];
     input?: string[];
     container?: string[];
+    [component: string]: string[] | undefined;
   };
 
   /** Recommended patterns */
@@ -1017,7 +1018,7 @@ export function isForbiddenClass(slug: string, className: string): { forbidden: 
 /**
  * Get required classes for a component in a style
  */
-export function getRequiredClasses(slug: string, component: "button" | "card" | "input" | "container"): string[] {
+export function getRequiredClasses(slug: string, component: string): string[] {
   const rules = styleLintRules[slug];
   if (!rules) return [];
   return rules.required[component] || [];

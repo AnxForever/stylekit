@@ -121,5 +121,40 @@ export const cottagecoreTokens = createStyleTokens({
       "focus:border-[#5a8f5a]/60",
       "focus:shadow-[0_0_12px_rgba(90,143,90,0.2)]",
     ],
+    gardenPanel: [
+      "border-2",
+      "border-[#5a8f5a]/30",
+    ],
+  botanicalBadge: [
+      "font-serif",
+      "border-2",
+    ],
+  seedPacketTag: [
+      "font-serif",
+      "border-[#8b7355]/30",
+    ],
+  masonJarProgress: [
+      "border-2",
+      "border-[#8b7355]/40",
+    ],
+  leafCard: [
+      "border-[#5a8f5a]/30",
+      "rounded-2xl",
+    ],
+  journalOrnament: [
+      "text-[#8b7355]/50",
+    ],
+  gardenTab: [
+      "font-serif",
+      "border-b-2",
+    ],
+  wildflowerAlert: [
+      "font-serif",
+      "rounded-xl",
+    ],
+  harvestTable: [
+      "font-serif",
+      "text-sm",
+    ],
   },
 });

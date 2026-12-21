@@ -124,5 +124,16 @@ export const neumorphismTokens = createStyleTokens({
       "transition-all",
       "duration-200",
     ],
+    heading: [
+      "font-bold",
+      "leading-tight",
+    ],
+    badge: [
+      "font-semibold",
+      "rounded-lg",
+    ],
+    nav: [
+      "bg-[#e0e5ec]",
+    ],
   },
 });

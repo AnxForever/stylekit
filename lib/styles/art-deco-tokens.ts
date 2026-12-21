@@ -118,5 +118,17 @@ export const artDecoTokens = createStyleTokens({
       "focus:shadow-[0_0_15px_rgba(212,175,55,0.2)]",
       "focus:outline-none",
     ],
+    ornateFrame: [
+      "font-serif",
+      "border-2",
+    ],
+  decoSeparator: [
+      "bg-gradient-to-r",
+      "from-transparent",
+    ],
+  goldAccentBadge: [
+      "font-serif",
+      "tracking-[0.2em]",
+    ],
   },
 });

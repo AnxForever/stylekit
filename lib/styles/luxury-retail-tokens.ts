@@ -111,5 +111,17 @@ export const luxuryRetailTokens = createStyleTokens({
       "focus:border-[#1a1a1a]",
       "tracking-wide",
     ],
+    heading: [
+      "font-serif",
+      "leading-tight",
+    ],
+  badge: [
+      "font-light",
+      "tracking-[0.2em]",
+    ],
+  nav: [
+      "border-[#e8e0d4]",
+      "border-b",
+    ],
   },
 });

@@ -152,5 +152,25 @@ export const liquidGlassTokens = createStyleTokens({
       "duration-[420ms]",
       "motion-reduce:transition-none",
     ],
+    glassPanel: [
+      "backdrop-blur-[12px]",
+      "border-white/24",
+    ],
+    refractionBadge: [
+      "backdrop-blur-[8px]",
+      "rounded-full",
+    ],
+    nav: [
+      "backdrop-blur-[8px]",
+      "rounded-full",
+    ],
+    toggle: [
+      "border-0",
+      "rounded-full",
+    ],
+    slider: [
+      "backdrop-blur-[8px]",
+      "border-white/22",
+    ],
   },
 });

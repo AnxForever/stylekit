@@ -88,7 +88,6 @@ export const dataDenseTokens = createStyleTokens({
       "rounded-xl": "Data Dense uses small rounded corners only",
       "shadow-lg": "Data Dense avoids decorative shadows",
       "p-6": "Data Dense uses compact spacing (p-3 or less)",
-      "text-lg": "Data Dense uses small text sizes (text-sm or text-xs)",
     },
   },
 

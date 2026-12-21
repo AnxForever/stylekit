@@ -138,24 +138,27 @@ describe("required array source rewriting", () => {
     expect(next).toContain('"alpha": { required: { button: [\n    "rounded-lg",\n  ], card: [\n    "border-2",\n  ], input: [\n    "focus:ring-1",\n  ] } }');
   });
 
-  it("inserts a missing component array without removing container rules", () => {
+  it("updates curated entries without inventing components or removing container rules", () => {
     const source = `export const styleLintRules = {\n  "editorial": { required: { button: ["font-serif"], card: ["border-b"], container: ["max-w-4xl"] } },\n};\n`;
     const next = rewriteCuratedRequiredArrays(source, "editorial", {
       button: ["font-sans"], card: ["border-b"], input: ["focus:ring-1"],
     }, "lint-rules.ts");
 
     expect(next).toContain('container: ["max-w-4xl"]');
-    expect(next).toContain('input: [\n      "focus:ring-1",\n    ],');
+    expect(next).toContain('button: [\n    "font-sans",\n  ]');
+    expect(next).not.toContain("input:");
   });
 
-  it("aligns inserted component properties with existing multiline required arrays", () => {
-    const source = `export const styleLintRules = {\n  "dark-mode": {\n    required: {\n      button: ["rounded-lg"],\n      card: ["border"],\n    },\n  },\n};\n`;
-    const next = rewriteCuratedRequiredArrays(source, "dark-mode", {
-      button: ["rounded-lg"], card: ["border"], input: ["focus:ring-1"],
-    }, "lint-rules.ts");
+  it("inserts a new token property after the last array with matching indentation", () => {
+    const source = `createStyleTokens({\n  required: {\n    button: ["a"],\n    card: ["b"],\n    input: ["c"],\n  },\n});\n`;
+    const next = rewriteTokenRequiredArrays(source, {
+      button: ["a"], card: ["b"], input: ["c"], nav: ["font-mono", "border-2"],
+    }, "example-tokens.ts");
 
-    expect(next).toContain('\n      input: [\n        "focus:ring-1",\n      ],\n    },');
-    expect(next).not.toContain('\n          input:');
+    expect(next).toContain(
+      '    input: ["c"],\n    nav: [\n      "font-mono",\n      "border-2",\n    ],\n  },',
+    );
+    expect(next).not.toContain("\n  nav:");
   });
 
   it("fails closed when a required array has comments or dynamic entries", () => {

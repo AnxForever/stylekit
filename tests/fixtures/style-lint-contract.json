@@ -345,6 +345,27 @@
               "bg-white"
             ],
             "source": "curated"
+          },
+          "heading": {
+            "classes": [
+              "font-black",
+              "leading-tight"
+            ],
+            "source": "tokens"
+          },
+          "badge": {
+            "classes": [
+              "font-black",
+              "tracking-wider"
+            ],
+            "source": "tokens"
+          },
+          "nav": {
+            "classes": [
+              "border-b-2",
+              "border-black"
+            ],
+            "source": "tokens"
           }
         },
         "exempt": [
@@ -361,7 +382,10 @@
           "bg-white",
           "font-mono",
           "shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
-          "outline-none"
+          "outline-none",
+          "leading-tight",
+          "tracking-wider",
+          "border-b-2"
         ],
         "unsupportedRules": [],
         "recommended": {
@@ -757,6 +781,55 @@
               "ease-out"
             ],
             "source": "curated"
+          },
+          "modal": {
+            "classes": [
+              "backdrop-blur-3xl",
+              "backdrop-saturate-150"
+            ],
+            "source": "tokens"
+          },
+          "pill": {
+            "classes": [
+              "backdrop-blur-xl",
+              "backdrop-saturate-150"
+            ],
+            "source": "tokens"
+          },
+          "toggle": {
+            "classes": [
+              "backdrop-blur-xl",
+              "backdrop-saturate-150"
+            ],
+            "source": "tokens"
+          },
+          "nav": {
+            "classes": [
+              "backdrop-blur-3xl",
+              "backdrop-saturate-150"
+            ],
+            "source": "tokens"
+          },
+          "slider": {
+            "classes": [
+              "backdrop-blur-xl",
+              "ring-1"
+            ],
+            "source": "tokens"
+          },
+          "controlGrid": {
+            "classes": [
+              "backdrop-blur-3xl",
+              "backdrop-saturate-150"
+            ],
+            "source": "tokens"
+          },
+          "controlTile": {
+            "classes": [
+              "backdrop-blur-xl",
+              "backdrop-saturate-150"
+            ],
+            "source": "tokens"
           }
         },
         "exempt": [
@@ -780,7 +853,9 @@
           "outline-none",
           "border-white/50",
           "bg-white/25",
-          "shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+          "shadow-[0_0_20px_rgba(255,255,255,0.15)]",
+          "backdrop-blur-xl",
+          "ring-1"
         ],
         "unsupportedRules": [],
         "recommended": {

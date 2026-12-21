@@ -128,5 +128,28 @@ export const mechaTokens = createStyleTokens({
       "focus:border-[#fbbf24]",
       "focus:shadow-[0_0_8px_rgba(251,191,36,0.4)]",
     ],
+    hazardStripe: [
+      "bg-[repeating-linear-gradient(45deg,#fbbf24_0px,#fbbf24_10px,#1a2744_10px,#1a2744_20px)]",
+    ],
+  militaryPanel: [
+      "border-2",
+      "border-[#4a5c3a]",
+    ],
+  statusBar: [
+      "border-[#4a5c3a]",
+      "bg-[#1a2744]",
+    ],
+  toggleSwitch: [
+      "border-4",
+      "border-[#4a5c3a]",
+    ],
+  rankBadge: [
+      "font-mono",
+      "tracking-widest",
+    ],
+  diagnosticsRow: [
+      "font-mono",
+      "border-[#4a5c3a]/30",
+    ],
   },
 });

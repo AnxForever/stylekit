@@ -113,5 +113,25 @@ export const darkAcademiaTokens = createStyleTokens({
       "focus:border-[#8b7355]",
       "focus:outline-none",
     ],
+    leatherPanel: [
+      "border-2",
+      "border-[#8b7355]/50",
+    ],
+  waxSealBadge: [
+      "font-bold",
+      "font-serif",
+    ],
+  bookSpineTab: [
+      "font-serif",
+      "tracking-wide",
+    ],
+  readingProgress: [
+      "rounded-full",
+      "bg-[#3d2b1f]/20",
+    ],
+  manuscriptCard: [
+      "border-[#8b7355]/30",
+      "shadow-sm",
+    ],
   },
 });

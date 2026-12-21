@@ -120,5 +120,17 @@ export const solarpunkTokens = createStyleTokens({
       "focus:shadow-lg",
       "focus:shadow-green-200/40",
     ],
+    leafPanel: [
+      "backdrop-blur-sm",
+      "border-green-300",
+    ],
+  solarProgress: [
+      "border-green-300/30",
+      "rounded-full",
+    ],
+  ecoAlert: [
+      "backdrop-blur-sm",
+      "border-l-0",
+    ],
   },
 });

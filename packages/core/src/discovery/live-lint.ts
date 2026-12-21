@@ -9,12 +9,10 @@
 import type { ImplementationBrief } from "@/lib/implementation-brief";
 import type {
   MergedRules,
-  StyleLintComponent,
   StyleLintRuleSource,
 } from "@/lib/styles/style-linter";
 
 const RULE_SOURCES = new Set<StyleLintRuleSource>(["curated", "tokens"]);
-const COMPONENTS: StyleLintComponent[] = ["button", "card", "input"];
 const RECOMMENDED_KEYS = ["borderRadius", "shadow", "transition", "spacing"] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -74,8 +72,7 @@ export function rulesFromBrief(brief: ImplementationBrief): MergedRules | null {
   }
 
   const required: MergedRules["required"] = new Map();
-  for (const component of COMPONENTS) {
-    const item = rawRequired[component];
+  for (const [component, item] of Object.entries(rawRequired)) {
     if (item === undefined) continue;
     if (!isRecord(item) || !Array.isArray(item.classes) ||
         !item.classes.every((value) => typeof value === "string") || !isRuleSource(item.source)) return null;

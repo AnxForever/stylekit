@@ -123,5 +123,25 @@ export const cyberWafuuTokens = createStyleTokens({
       "focus:border-[#38bdf8]/60",
       "focus:shadow-[0_0_12px_rgba(56,189,248,0.3)]",
     ],
+    shojiScreen: [
+      "border-[#1e3a5f]/30",
+      "bg-[#080814]/95",
+    ],
+  seigaihaBanner: [
+      "border-b-2",
+      "border-t-2",
+    ],
+  origamiCard: [
+      "border-[#1e3a5f]/25",
+      "bg-[#080814]",
+    ],
+  toriiDivider: [
+      "duration-300",
+      "ease-in-out",
+    ],
+  furoshikiWrap: [
+      "border-[#1e3a5f]/20",
+      "rounded-sm",
+    ],
   },
 });
