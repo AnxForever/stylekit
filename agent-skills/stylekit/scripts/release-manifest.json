@@ -62,7 +62,7 @@
       "size": 7013
     },
     "scripts/generate-release-manifest.py": {
-      "sha256": "0e67fb4142c4fc9b2114b29b93c2dd72829b0a53ee624e9d024446bb2648e59f",
+      "sha256": "cefdd6e755f8860a7eadf95fc94fe857e0185804904d3b872cdfcfb4584d42c0",
       "size": 5444
     },
     "scripts/spec_input.py": {
@@ -80,5 +80,5 @@
   },
   "repository": "AnxForever/stylekit",
   "schemaVersion": 1,
-  "version": "0.12.0"
+  "version": "0.12.1"
 }
