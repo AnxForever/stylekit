@@ -1,5 +1,5 @@
 {
-  "baselineCommit": "7647b35e",
+  "baselineCommit": "2c3f3967",
   "algorithm": "sha256",
   "files": {
     "components/home/featured-carousel.tsx": "acffc1ce58395ff1d53fb76505ea71bd1210c9582b30e3673b68ed067cfab9c3",
