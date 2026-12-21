@@ -31,8 +31,18 @@ import { RecipeCard } from "@/components/recipes/recipe-card";
 import { getRoomBySlug } from "@/components/mouse-interactions/rooms/registry";
 import { GenericRoom } from "@/components/mouse-interactions/rooms/generic-room";
 import { DesignMdSection } from "@/components/style-preview/design-md-section";
+import { DesignStackBuilder } from "@/components/styles/design-stack-builder";
+import type { LayoutRecommendationReason } from "@/lib/styles/layout-recommendations";
+import type { StackPreviewTokens } from "@/lib/styles/stack-preview";
 
-type CompatibleStyleSummary = Pick<DesignStyle, "slug" | "name" | "nameEn">;
+type CompatibleStyleSummary = Pick<DesignStyle, "slug" | "name" | "nameEn"> & {
+  description?: string;
+};
+
+export interface CompatibleLayoutSummary extends CompatibleStyleSummary {
+  reason: LayoutRecommendationReason;
+  sharedScenarios: string[];
+}
 
 /** The nearest sibling, carrying the fields a visible comparison needs. */
 export interface ComparisonSibling extends CompatibleStyleSummary {
@@ -44,7 +54,8 @@ export interface ComparisonSibling extends CompatibleStyleSummary {
 interface Props {
   style: DesignStyle;
   compatibleStyles: CompatibleStyleSummary[];
-  compatibleLayouts: CompatibleStyleSummary[];
+  compatibleLayouts: CompatibleLayoutSummary[];
+  stackPreview: StackPreviewTokens | null;
   relatedStyles?: CompatibleStyleSummary[];
   relatedPromptTopics?: RelatedPromptTopic[];
   comparison?: ComparisonSibling | null;
@@ -62,6 +73,7 @@ export function StyleDetailContent({
   style,
   compatibleStyles,
   compatibleLayouts,
+  stackPreview,
   relatedStyles = [],
   relatedPromptTopics = [],
   comparison = null,
@@ -139,6 +151,9 @@ export function StyleDetailContent({
     ...(relatedPromptTopics.length > 0
       ? [{ href: "#style-prompt-topics", label: locale === "zh" ? "提示词库" : "Prompt libraries" }]
       : []),
+    ...(style.styleType === "visual" && compatibleLayouts.length > 0
+      ? [{ href: "#style-stack", label: locale === "zh" ? "搭配方案" : "Build a kit" }]
+      : []),
     {
       href: "#style-components",
       label: t("styleDetail.componentPreview"),
@@ -174,7 +189,11 @@ export function StyleDetailContent({
       <section className="border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 md:px-12 py-8 md:py-20">
           <div className="mb-4">
-            <ScrollBackButton label={t("styleDetail.backToCatalog")} href="/styles" />
+            {style.styleType === "layout" ? (
+              <ScrollBackButton label={locale === "zh" ? "返回布局库" : "Back to layouts"} href="/layouts" />
+            ) : (
+              <ScrollBackButton label={t("styleDetail.backToCatalog")} href="/styles" />
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-start">
@@ -309,6 +328,26 @@ export function StyleDetailContent({
 
         </div>
       </section>
+
+      {style.styleType === "visual" && stackPreview && compatibleLayouts.length > 0 && (
+        <DesignStackBuilder
+          style={{
+            slug: style.slug,
+            name: style.name,
+            nameEn: style.nameEn,
+            cover: style.cover,
+            tokens: stackPreview,
+          }}
+          layouts={compatibleLayouts.map((layout) => ({
+            slug: layout.slug,
+            name: layout.name,
+            nameEn: layout.nameEn,
+            description: layout.description,
+            reason: layout.reason,
+            sharedScenarios: layout.sharedScenarios,
+          }))}
+        />
+      )}
 
       <section className="sticky top-0 z-20 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/75 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-3">
@@ -448,40 +487,6 @@ export function StyleDetailContent({
                       {getPrimaryName(compatStyle)}
                     </p>
                     <p className="text-xs text-muted">{getSecondaryName(compatStyle)}</p>
-                  </div>
-                </LocalizedLink>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Compatible Layouts (for visual styles only) */}
-      {style.styleType === "visual" && compatibleLayouts.length > 0 && (
-        <section className="border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-16">
-            <p className="text-xs tracking-widest uppercase text-muted mb-4">
-              {t("styleDetail.compatibleLayout")}
-            </p>
-            <h2 className="text-2xl md:text-3xl mb-4">{t("styleDetail.recommendedLayouts")}</h2>
-            <p className="text-muted mb-8 max-w-2xl">
-              {t("styleDetail.compatibleLayoutDesc").replace("{name}", primaryStyleName)}
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {compatibleLayouts.map((layoutStyle) => (
-                <LocalizedLink
-                  key={layoutStyle.slug}
-                  href={`/styles/${layoutStyle.slug}`}
-                  className="group block border border-border hover:border-foreground transition-colors"
-                >
-                  <div className="aspect-square overflow-hidden">
-                    <StyleCoverPreview styleSlug={layoutStyle.slug} />
-                  </div>
-                  <div className="p-3">
-                    <p className="text-sm font-medium group-hover:text-accent transition-colors">
-                      {getPrimaryName(layoutStyle)}
-                    </p>
-                    <p className="text-xs text-muted">{getSecondaryName(layoutStyle)}</p>
                   </div>
                 </LocalizedLink>
               ))}

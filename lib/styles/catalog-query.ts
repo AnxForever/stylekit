@@ -1,7 +1,14 @@
 import { parseCatalogSort } from "./catalog-sort";
 import { STYLE_SCENARIOS, type StyleScenario } from "./scenarios";
-import { STYLE_TAGS, type StyleTag, type StyleType } from "./meta-types";
+import {
+  STYLE_CATEGORIES,
+  STYLE_TAGS,
+  type StyleCategory,
+  type StyleTag,
+  type StyleType,
+} from "./meta-types";
 
+export type CategoryFilter = StyleCategory | "all";
 export type TypeFilter = StyleType | "all";
 
 /** Visual systems lead the catalog; layouts remain addressable with ?type=all. */
@@ -13,6 +20,13 @@ export interface SearchParamsLike {
 
 /** Parse shareable catalogue state against the current category and tag vocabularies. */
 export function parseStylesSearchParams(searchParams: SearchParamsLike | null) {
+  const categoryParam = searchParams?.get("category");
+  const category: CategoryFilter = STYLE_CATEGORIES.includes(
+    categoryParam as StyleCategory
+  )
+    ? (categoryParam as StyleCategory)
+    : "all";
+
   const typeParam = searchParams?.get("type");
   // Visual-regression baselines include layouts as well as visual styles.
   const isBaseline = searchParams?.get("visual-baseline") === "1";
@@ -37,5 +51,5 @@ export function parseStylesSearchParams(searchParams: SearchParamsLike | null) {
     ? (scenarioParam as StyleScenario)
     : "all";
 
-  return { type, tags, showFavorites, sort, query, scenario };
+  return { category, type, tags, showFavorites, sort, query, scenario };
 }

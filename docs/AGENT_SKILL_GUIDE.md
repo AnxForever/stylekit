@@ -44,6 +44,34 @@ Required frontmatter fields:
 | `name` | lowercase, hyphens allowed (`stylekit`, `pr-review`) |
 | `description` | what it does **and when to use it** — see §2 |
 
+### Optional host metadata
+
+Hosts that ignore unknown frontmatter keys keep using `name` and `description`. StyleKit also declares two optional blocks for hosts that read them:
+
+```yaml
+triggers:
+  - stylekit
+  - pick a visual style
+  - 视觉风格
+od:
+  mode: utility
+  surface: web
+  design_system:
+    requires: false
+  craft:
+    requires: [typography, color, anti-ai-slop]
+  critique:
+    policy: opt-in
+  example_prompt: "Apply a StyleKit visual style to the current page..."
+  example_prompt_i18n:
+    zh-CN: "把 StyleKit 的视觉风格应用到当前页面..."
+```
+
+- `triggers`: explicit matching phrases (English and Chinese) for hosts that route by trigger list instead of free-text description matching.
+- `od`: Open Design skill metadata (Open Design's `docs/skills-protocol.md`). `design_system.requires: false` is required for StyleKit because the Skill supplies its own saved spec; leaving it at the default would inject a second `DESIGN.md` and `tokens.css` into the same prompt. `craft.requires` lists the universal rules StyleKit expects to coexist with its own lint rules.
+
+Open Design stages each selected Skill as a real copy under `<project>/.od-skills/<name>-<hash>/` before every run. The bundled updater detects that staging path (or `OD_PROJECT_ID` / `OD_DAEMON_URL`) and reports `SKIPPED` without writing state or network calls.
+
 ---
 
 ## 2. The `description` is a trigger, not a blurb
@@ -141,8 +169,7 @@ use the exact name (`claude-code`, not `claude`) if you pass `--agent`.
 - [ ] Pushed to GitHub (`main`)
 - [ ] `npx skills add https://github.com/AnxForever/stylekit/tree/main/agent-skills/stylekit --list` shows only the StyleKit Skill
 - [ ] Advertise the install command (README, site, `llms.txt`)
-
----
+- [ ] Keep `triggers` (list) and `od` (mapping) valid when editing `SKILL.md`
 
 ## Worked example
 

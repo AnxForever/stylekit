@@ -72,6 +72,7 @@ export interface AnimationMeta {
   trigger: AnimationTrigger;
   difficulty: "beginner" | "intermediate" | "advanced";
   duration: string;
+  attribution?: Animation["attribution"];
   keywords: string[];
   playgroundMode?: PlaygroundMode;
   intensity?: "low" | "medium" | "high";

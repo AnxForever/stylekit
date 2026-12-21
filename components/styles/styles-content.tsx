@@ -1,24 +1,23 @@
 "use client";
 
-import { useState, useTransition, useDeferredValue, useMemo, useCallback, useRef, useEffect, useId, type ReactNode } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useState, useDeferredValue, useMemo, useRef, useEffect } from "react";
+import { FilterRow, LibraryHeading, LibrarySearch } from "@/components/catalog/library-controls";
+import { Button } from "@/components/ui/button";
+import { useLibraryQuery } from "@/lib/hooks/use-library-query";
 import { useI18n } from "@/lib/i18n/context";
 import { useFavorites } from "@/lib/favorites/context";
 import { StyleCard } from "@/components/home/style-card";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Heart, Layers, Paintbrush, Loader2, ChevronDown, Search, X, SlidersHorizontal } from "lucide-react";
+import { Heart, Loader2, SlidersHorizontal } from "lucide-react";
 import type { StyleMeta, StyleTag } from "@/lib/styles/meta";
 import {
   getScenarioLabel,
-  getStyleScenarios,
   STYLE_SCENARIOS,
-  type StyleScenario,
 } from "@/lib/styles/scenarios";
 import { useStyleStats } from "@/lib/swr";
-import { expandQueryTerms, colorIntentMatches, hasTerm } from "@/lib/search/synonyms";
 import { observeCatalogImpressions } from "@/lib/analytics/catalog-impressions";
-import { STYLE_TAGS } from "@/lib/styles/meta-types";
+import { STYLE_CATEGORIES, STYLE_TAGS } from "@/lib/styles/meta-types";
 import {
   clearStyleCatalogReturnUrl,
   STYLE_CATALOG_RETURN_URL_KEY,
@@ -26,15 +25,12 @@ import {
 import {
   DEFAULT_TYPE_FILTER,
   parseStylesSearchParams,
+  type CategoryFilter,
   type TypeFilter,
 } from "@/lib/styles/catalog-query";
-import {
-  isStatsDrivenSort,
-  sortCatalogStyles,
-  type CatalogSortOption,
-} from "@/lib/styles/catalog-sort";
+import { isStatsDrivenSort } from "@/lib/styles/catalog-sort";
+import { selectCatalogStyles } from "@/lib/styles/catalog-filter";
 
-type SortOption = CatalogSortOption;
 const INITIAL_VISIBLE_STYLE_COUNT = 24;
 const VISIBLE_STYLE_COUNT_STEP = 24;
 
@@ -44,37 +40,35 @@ interface StylesContentProps {
 
 export function StylesContent({ allStyles }: StylesContentProps) {
   const { t, locale } = useI18n();
-  const tagTriggerId = useId();
-  const tagListboxId = useId();
   const { favorites } = useFavorites();
-  const router = useRouter();
-  const pathname = usePathname();
-  // Visual regression runs (?visual-baseline=1) need every catalog card in the
-  // DOM at once; pagination would hide all but the first page from snapshots.
-  const [isVisualBaseline, setIsVisualBaseline] = useState(false);
+  const zh = locale === "zh";
+  const [params, replaceFilters] = useLibraryQuery();
+  const { type: activeType, category: activeCategory, tags: activeTags, showFavorites, sort: sortBy, query: searchQuery, scenario: activeScenario } =
+    useMemo(() => parseStylesSearchParams(params), [params]);
+  const isVisualBaseline = params.get("visual-baseline") === "1";
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  function update(changes: Record<string, string | null>) {
+    clearStyleCatalogReturnUrl();
+    replaceFilters(changes);
+  }
+
+  function resetFilters() {
+    update({ type: null, category: null, tags: null, fav: null, sort: null, q: null, scenario: null });
+  }
+
   // The server already provides the immutable curated catalog. Re-fetching
   // `/api/styles` on mount duplicated the full metadata payload and delayed
   // the first filter interaction; keep the RSC payload as the single source.
   const catalogStyles: StyleMeta[] = allStyles;
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const catalogGridRef = useRef<HTMLDivElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
-  const hasMountedQuerySyncRef = useRef(false);
   const hasMountedVisibleCountRef = useRef(false);
 
-  const [activeType, setActiveType] = useState<TypeFilter>(DEFAULT_TYPE_FILTER);
-  const [activeTags, setActiveTags] = useState<StyleTag[]>([]);
-  const [showFavorites, setShowFavorites] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOption>("recommended");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeScenario, setActiveScenario] = useState<StyleScenario | "all">("all");
-  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
-  const [tagDropdownOpen, setTagDropdownOpen] = useState(false);
   const [visibleStyleCount, setVisibleStyleCount] = useState(INITIAL_VISIBLE_STYLE_COUNT);
-  const tagDropdownRef = useRef<HTMLDivElement>(null);
   const activeTagsKey = activeTags.join(",");
   const deferredActiveType = useDeferredValue(activeType);
+  const deferredActiveCategory = useDeferredValue(activeCategory);
   const deferredShowFavorites = useDeferredValue(showFavorites);
   const deferredSortBy = useDeferredValue(sortBy);
   // Popularity signals are only fetched once a sort actually needs them, so the
@@ -95,10 +89,6 @@ export function StylesContent({ allStyles }: StylesContentProps) {
   const deferredActiveScenario = useDeferredValue(activeScenario);
   const trimmedSearchQuery = searchQuery.trim();
   const trimmedDeferredSearchQuery = deferredSearchQuery.trim().toLowerCase();
-  const expandedSearchTerms = useMemo(
-    () => expandQueryTerms(trimmedDeferredSearchQuery),
-    [trimmedDeferredSearchQuery]
-  );
   const deferredActiveTagsKey = useDeferredValue(activeTagsKey);
   const deferredActiveTags = useMemo(
     () => (
@@ -108,39 +98,6 @@ export function StylesContent({ allStyles }: StylesContentProps) {
     ),
     [deferredActiveTagsKey]
   );
-  const styleScenarios = useMemo(
-    () => new Map(catalogStyles.map((style) => [style.slug, getStyleScenarios(style)])),
-    [catalogStyles]
-  );
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const params = new URLSearchParams(window.location.search);
-      const parsed = parseStylesSearchParams(params);
-      setActiveType(parsed.type);
-      setActiveTags(parsed.tags);
-      setShowFavorites(parsed.showFavorites);
-      setSortBy(parsed.sort);
-      setSearchQuery(parsed.query);
-      setActiveScenario(parsed.scenario);
-      setIsVisualBaseline(params.get("visual-baseline") === "1");
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  // 点击外部关闭下拉框
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (tagDropdownRef.current && !tagDropdownRef.current.contains(event.target as Node)) {
-        setTagDropdownOpen(false);
-      }
-    };
-    if (tagDropdownOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [tagDropdownOpen]);
-
   // 页面加载时恢复滚动位置
   // 重要：在 state 状态确定后才恢复滚动，避免state改变时被打断
   useEffect(() => {
@@ -187,87 +144,39 @@ export function StylesContent({ allStyles }: StylesContentProps) {
     );
   }, [visibleStyleCount, catalogStyles.length]);
 
-  // 兜底恢复 filter 状态：当从 showcase 直接跳到 /styles 时（绕过 ScrollBackButton）
+  // Preserve the catalog state when a showcase links back without a query.
   useEffect(() => {
-    const savedUrl = sessionStorage.getItem(STYLE_CATALOG_RETURN_URL_KEY);
-    if (savedUrl) {
-      const current = window.location.search;
-      if (!current) {
-        try {
-          const url = new URL(savedUrl);
-          if (url.search) {
-            sessionStorage.removeItem(STYLE_CATALOG_RETURN_URL_KEY);
-            router.replace(url.pathname + url.search, { scroll: false });
-          }
-        } catch {
-          // ignore invalid URL
-        }
+    const saved = sessionStorage.getItem(STYLE_CATALOG_RETURN_URL_KEY);
+    if (!saved || window.location.search) return;
+    try {
+      const url = new URL(saved, window.location.origin);
+      if (url.origin === window.location.origin && url.search) {
+        clearStyleCatalogReturnUrl();
+        replaceFilters(Object.fromEntries(url.searchParams));
       }
+    } catch {
+      // A stale return URL must not prevent browsing the catalog.
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [replaceFilters]);
 
-  useEffect(() => {
-    const handleGlobalSearchShortcut = (event: KeyboardEvent) => {
-      if (event.key !== "/") return;
+  const typeFilters = [
+    { key: "all", label: t("styles.typeAll") },
+    { key: "visual", label: t("styles.typeVisual") },
+    { key: "layout", label: t("styles.typeLayout") },
+  ] as const satisfies readonly { key: TypeFilter; label: string }[];
 
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-
-      event.preventDefault();
-      searchInputRef.current?.focus();
-    };
-
-    window.addEventListener("keydown", handleGlobalSearchShortcut);
-    return () => window.removeEventListener("keydown", handleGlobalSearchShortcut);
-  }, []);
-
-  const syncToUrl = useCallback(
-    (
-      type: TypeFilter,
-      tags: StyleTag[],
-      fav: boolean,
-      sort: SortOption,
-      query: string,
-      scenario: StyleScenario | "all"
-    ) => {
-      // Explicitly changed filters replace a snapshot saved by an earlier card visit.
-      clearStyleCatalogReturnUrl();
-      const sp = new URLSearchParams();
-      if (type && type !== DEFAULT_TYPE_FILTER) sp.set("type", type);
-      if (tags.length > 0) sp.set("tags", tags.join(","));
-      if (fav) sp.set("fav", "1");
-      if (sort !== "recommended") sp.set("sort", sort);
-      if (query.trim().length > 0) sp.set("q", query.trim());
-      if (scenario !== "all") sp.set("scenario", scenario);
-
-      const qs = sp.toString();
-      const newUrl = qs ? `${pathname}?${qs}` : pathname;
-
-      router.replace(newUrl, { scroll: false });
-    },
-    [pathname, router]
+  const categoryLabels: Record<CategoryFilter, string> = useMemo(
+    () => ({
+      all: locale === "zh" ? "全部分类" : "All categories",
+      modern: locale === "zh" ? "现代" : "Modern",
+      retro: locale === "zh" ? "复古" : "Retro",
+      minimal: locale === "zh" ? "极简" : "Minimal",
+      expressive: locale === "zh" ? "表现力" : "Expressive",
+    }),
+    [locale]
   );
 
-  // Type filter 配置
-  const typeFilters: { key: TypeFilter; label: string; icon?: ReactNode }[] = useMemo(
-    () => [
-      { key: "all", label: t("styles.typeAll") },
-      { key: "visual", label: t("styles.typeVisual"), icon: <Paintbrush className="w-3.5 h-3.5" /> },
-      { key: "layout", label: t("styles.typeLayout"), icon: <Layers className="w-3.5 h-3.5" /> },
-    ],
-    [t]
-  );
-
-  // Tag filter 配置
   const availableTags = STYLE_TAGS;
-
   const tagLabels: Record<StyleTag, string> = useMemo(
     () => ({
       retro: t("styles.tagRetro"),
@@ -286,192 +195,39 @@ export function StylesContent({ allStyles }: StylesContentProps) {
     }),
     [t]
   );
-  const sortLabels: Record<SortOption, string> = useMemo(
-    () => ({
-      recommended: t("styles.sortRecommended"),
-      latest: t("styles.sortLatest"),
-      popular: t("styles.sortPopular"),
-      favorites: t("styles.sortMostFavorited"),
-      rating: t("styles.sortTopRated"),
-    }),
-    [t]
-  );
-  const activeFilterSummary = useMemo(() => {
-    const parts: string[] = [];
+  const advancedFilters = [
+    activeType !== DEFAULT_TYPE_FILTER && typeFilters.find((item) => item.key === activeType)?.label,
+    activeCategory !== "all" && categoryLabels[activeCategory],
+    ...activeTags.map((tag) => tagLabels[tag]),
+  ].filter(Boolean);
 
-    if (activeScenario !== "all") {
-      parts.push(`${locale === "zh" ? "场景" : "Scenario"}: ${getScenarioLabel(activeScenario, locale)}`);
-    }
+  function toggleTag(tag: StyleTag) {
+    const tags = activeTags.includes(tag)
+      ? activeTags.filter((value) => value !== tag)
+      : [...activeTags, tag];
+    update({ tags: tags.join(",") });
+  }
 
-    if (activeType !== DEFAULT_TYPE_FILTER) {
-      parts.push(`${t("styles.type")}: ${typeFilters.find((item) => item.key === activeType)?.label ?? activeType}`);
-    }
-
-    if (activeTags.length > 0) {
-      parts.push(
-        `${t("styles.tags")}: ${activeTags.map((tag) => tagLabels[tag]).join(", ")}`
-      );
-    }
-
-    if (showFavorites) {
-      parts.push(t("styles.favorites"));
-    }
-
-    if (sortBy !== "recommended") {
-      parts.push(`${t("styles.sort")}: ${sortLabels[sortBy]}`);
-    }
-
-    if (trimmedSearchQuery.length > 0) {
-      parts.push(`${t("nav.search")}: ${trimmedSearchQuery}`);
-    }
-
-    return parts.join(" · ");
-  }, [
-    activeScenario,
-    activeTags,
-    activeType,
-    locale,
-    showFavorites,
-    sortBy,
-    sortLabels,
-    t,
-    tagLabels,
-    trimmedSearchQuery,
-    typeFilters,
-  ]);
-
-  const handleTypeChange = (type: TypeFilter) => {
-    startTransition(() => {
-      setActiveType(type);
-      syncToUrl(type, activeTags, showFavorites, sortBy, searchQuery, activeScenario);
-    });
-  };
-
-  const handleToggleTag = (tag: StyleTag) => {
-    startTransition(() => {
-      const newTags = activeTags.includes(tag)
-        ? activeTags.filter((t) => t !== tag)
-        : [...activeTags, tag];
-      setActiveTags(newTags);
-      syncToUrl(activeType, newTags, showFavorites, sortBy, searchQuery, activeScenario);
-    });
-  };
-
-  const handleClearTags = () => {
-    startTransition(() => {
-      setActiveTags([]);
-      syncToUrl(activeType, [], showFavorites, sortBy, searchQuery, activeScenario);
-    });
-  };
-
-  const handleToggleFavorites = () => {
-    startTransition(() => {
-      const newFav = !showFavorites;
-      setShowFavorites(newFav);
-      syncToUrl(activeType, activeTags, newFav, sortBy, searchQuery, activeScenario);
-    });
-  };
-
-  const handleSortChange = (sort: SortOption) => {
-    startTransition(() => {
-      setSortBy(sort);
-      syncToUrl(activeType, activeTags, showFavorites, sort, searchQuery, activeScenario);
-    });
-  };
-
-  const handleScenarioChange = (scenario: StyleScenario | "all") => {
-    startTransition(() => {
-      setActiveScenario(scenario);
-      syncToUrl(activeType, activeTags, showFavorites, sortBy, searchQuery, scenario);
-    });
-  };
-
-  const handleResetFilters = () => {
-    startTransition(() => {
-      setActiveType(DEFAULT_TYPE_FILTER);
-      setActiveTags([]);
-      setShowFavorites(false);
-      setSortBy("recommended");
-      setSearchQuery("");
-      setActiveScenario("all");
-      syncToUrl(DEFAULT_TYPE_FILTER, [], false, "recommended", "", "all");
-    });
-  };
-
-  useEffect(() => {
-    if (!hasMountedQuerySyncRef.current) {
-      hasMountedQuerySyncRef.current = true;
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      syncToUrl(activeType, activeTags, showFavorites, sortBy, searchQuery, activeScenario);
-    }, 250);
-
-    return () => window.clearTimeout(timer);
-  }, [activeScenario, activeType, activeTags, searchQuery, showFavorites, sortBy, syncToUrl]);
-
-  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
-
-  const filteredStyles = useMemo(() => {
-    const base = catalogStyles
-      .filter((style: StyleMeta, index: number, collection: StyleMeta[]) => (
-        collection.findIndex((candidate: StyleMeta) => candidate.slug === style.slug) === index
-      ))
-      .filter((s: StyleMeta) => !deferredShowFavorites || favoriteSet.has(s.slug))
-      .filter((s: StyleMeta) => deferredActiveType === "all" || s.styleType === deferredActiveType)
-      .filter(
-        (s: StyleMeta) =>
-          deferredActiveTags.length === 0 ||
-          deferredActiveTags.some((tag) => s.tags?.includes(tag))
-      )
-      .filter((style: StyleMeta) => (
-        deferredActiveScenario === "all" ||
-        (styleScenarios.get(style.slug) ?? []).includes(deferredActiveScenario)
-      ))
-      .filter((style: StyleMeta) => {
-        if (!trimmedDeferredSearchQuery) return true;
-
-        const searchableText = [
-          style.slug,
-          style.name,
-          style.nameEn,
-          style.description,
-          style.styleType,
-          style.category,
-          ...style.tags,
-          ...style.keywords,
-        ]
-          .join(" ")
-          .toLowerCase();
-
-        // Direct or bilingual-synonym match (so "professional" finds "专业",
-        // "dark" finds all dark styles, etc.).
-        if (expandedSearchTerms.some((term) => term.length > 1 && hasTerm(searchableText, term))) {
-          return true;
-        }
-
-        // Palette colour intent ("blue" / "蓝" matches styles with a blue in
-        // their palette even when the word never appears in their text).
-        const palette = [
-          style.colors?.primary,
-          style.colors?.secondary,
-          ...(style.colors?.accent ?? []),
-        ].filter((c): c is string => typeof c === "string");
-        return colorIntentMatches(trimmedDeferredSearchQuery, palette);
-      });
-
-    return sortCatalogStyles(base, deferredSortBy, styleStats);
-  }, [
+  const filteredStyles = useMemo(() => selectCatalogStyles({
+    styles: catalogStyles,
+    query: trimmedDeferredSearchQuery,
+    type: deferredActiveType,
+    category: deferredActiveCategory,
+    tags: deferredActiveTags,
+    showFavorites: deferredShowFavorites,
+    favorites,
+    scenario: deferredActiveScenario,
+    sort: deferredSortBy,
+    stats: styleStats,
+  }), [
     catalogStyles,
+    deferredActiveCategory,
     deferredActiveTags,
     deferredActiveScenario,
     deferredActiveType,
     deferredShowFavorites,
     deferredSortBy,
-    expandedSearchTerms,
-    favoriteSet,
-    styleScenarios,
+    favorites,
     styleStats,
     trimmedDeferredSearchQuery,
   ]);
@@ -510,25 +266,16 @@ export function StylesContent({ allStyles }: StylesContentProps) {
 
   const hasActiveFilters =
     activeScenario !== "all" ||
+    activeCategory !== "all" ||
     activeType !== DEFAULT_TYPE_FILTER ||
     activeTags.length > 0 ||
     showFavorites ||
     sortBy !== "recommended" ||
     trimmedSearchQuery.length > 0;
-  const visualStyleCount = catalogStyles.filter((style) => style.styleType === "visual").length;
-  const layoutStyleCount = catalogStyles.filter((style) => style.styleType === "layout").length;
-  const activeFilterCount = [
-    activeScenario !== "all",
-    activeType !== DEFAULT_TYPE_FILTER,
-    activeTags.length > 0,
-    showFavorites,
-    sortBy !== "recommended",
-    trimmedSearchQuery.length > 0,
-  ].filter(Boolean).length;
   const isFiltering =
-    isPending ||
     (needsStyleStats && isLoadingStyleStats) ||
     activeScenario !== deferredActiveScenario ||
+    activeCategory !== deferredActiveCategory ||
     searchQuery !== deferredSearchQuery ||
     activeType !== deferredActiveType ||
     showFavorites !== deferredShowFavorites ||
@@ -537,12 +284,14 @@ export function StylesContent({ allStyles }: StylesContentProps) {
 
   const deferredFilterCount = [
     deferredActiveScenario !== "all",
+    deferredActiveCategory !== "all",
     deferredActiveType !== DEFAULT_TYPE_FILTER,
     deferredActiveTags.length > 0,
     deferredShowFavorites,
   ].filter(Boolean).length;
   const catalogImpressionContextKey = [
     deferredActiveScenario,
+    deferredActiveCategory,
     deferredActiveType,
     deferredActiveTags.join(","),
     deferredShowFavorites ? "favorites" : "all",
@@ -586,316 +335,123 @@ export function StylesContent({ allStyles }: StylesContentProps) {
 
   return (
     <>
-      {/* Page Header */}
-      <section className="border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-5 md:py-7">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[11px] tracking-[0.18em] uppercase text-muted mb-2">
-                {t("styles.subtitle")}
-              </p>
-              <h1 className="text-2xl md:text-4xl leading-tight mb-2">
-                {t("styles.title")}
-              </h1>
-              <p className="text-sm md:text-base text-muted leading-relaxed">
-                {t("styles.description")}
-              </p>
-            </div>
-            <dl className="hidden grid-cols-3 border border-border bg-background md:grid md:min-w-[22rem]">
-              {[
-                {
-                  label: locale === "zh" ? "全部" : "Total",
-                  value: catalogStyles.length,
-                },
-                {
-                  label: t("styles.typeVisual"),
-                  value: visualStyleCount,
-                },
-                {
-                  label: t("styles.typeLayout"),
-                  value: layoutStyleCount,
-                },
-              ].map((item) => (
-                <div key={item.label} className="border-r border-border px-3 py-2.5 text-center last:border-r-0 md:px-4">
-                  <dt className="text-[10px] uppercase tracking-[0.16em] text-muted truncate">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1 text-lg leading-none tabular-nums md:text-xl">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* Style Grid */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-6 md:py-8">
-          <div className="mb-5 md:mb-7 space-y-3">
-            <label htmlFor="styles-search" className="sr-only">
-              {t("nav.search")}
-            </label>
-            <div className="relative w-full md:max-w-md">
-              <Search className="pointer-events-none absolute left-3 top-1/2 w-4 h-4 -translate-y-1/2 text-muted" />
-              <input
-                ref={searchInputRef}
-                id="styles-search"
-                type="text"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    setSearchQuery("");
-                  }
-                }}
-                aria-keyshortcuts="/"
-                placeholder={
-                  locale === "zh"
-                    ? "按名称、关键词或场景搜索风格"
-                    : "Search styles by name, keyword, or use case"
-                }
-                className="w-full h-10 pl-10 pr-3 text-sm border border-border bg-background focus:outline-none focus:border-foreground transition-colors"
+        <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 md:px-12">
+          <LibraryHeading title={t("styles.title")} description={t("styles.description")} />
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <LibrarySearch
+              id="styles-search"
+              value={searchQuery}
+              onChange={(q) => update({ q })}
+              placeholder={zh ? "搜索风格、配色或场景" : "Search styles, colors or use cases"}
+            />
+            <Button
+              type="button"
+              variant={filtersOpen ? "secondary" : "outline"}
+              onClick={() => setFiltersOpen(!filtersOpen)}
+              aria-expanded={filtersOpen}
+              aria-controls="style-filters"
+              className="h-11 gap-2 rounded-md px-3"
+            >
+              <SlidersHorizontal size={16} aria-hidden />
+              {zh ? "筛选" : "Filters"}
+              {advancedFilters.length > 0 && <span>{advancedFilters.length}</span>}
+            </Button>
+            <Button
+              type="button"
+              variant={showFavorites ? "secondary" : "outline"}
+              aria-pressed={showFavorites}
+              aria-label={t("styles.favorites")}
+              onClick={() => update({ fav: showFavorites ? null : "1" })}
+              className="ml-auto h-11 gap-2 rounded-md px-3"
+            >
+              <Heart size={16} aria-hidden className={showFavorites ? "fill-current" : undefined} />
+              <span className="hidden sm:inline">{t("styles.favorites")} ({favorites.length})</span>
+            </Button>
+          </div>
+
+          <div className="mt-3">
+            <FilterRow
+              label={zh ? "按场景筛选" : "Filter by use case"}
+              options={[
+                { key: "all" as const, label: zh ? "全部" : "All" },
+                ...STYLE_SCENARIOS.map((key) => ({ key, label: getScenarioLabel(key, locale) })),
+              ]}
+              selected={activeScenario}
+              onSelect={(scenario) => update({ scenario: scenario === "all" || scenario === activeScenario ? null : scenario })}
+            />
+          </div>
+
+          <div id="style-filters" hidden={!filtersOpen} className="mt-3 space-y-3 rounded-lg border border-border bg-background p-4">
+            <div className="grid gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center">
+              <span className="text-sm text-muted">{t("styles.type")}</span>
+              <FilterRow
+                label={t("styles.type")}
+                options={typeFilters}
+                selected={activeType}
+                onSelect={(type) => update({ type: type === DEFAULT_TYPE_FILTER ? null : type })}
               />
             </div>
-            <p className="hidden sm:block text-xs text-muted">
-              {locale === "zh"
-                ? "提示：按 / 可快速聚焦搜索，按 Esc 可清空。"
-                : "Tip: press / to focus search, and Esc to clear."}
-            </p>
-            <div className="md:hidden flex items-center justify-between gap-3 border border-border bg-background px-3 py-2">
-              <button
-                type="button"
-                onClick={() => setIsMobileFiltersOpen((open) => !open)}
-                aria-expanded={isMobileFiltersOpen}
-                aria-controls="styles-scenario-filter styles-type-filter styles-tag-filter"
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm"
-              >
-                <SlidersHorizontal className="h-4 w-4" />
-                {locale === "zh" ? "筛选" : "Filters"}
-                {activeFilterCount > 0 && (
-                  <span className="inline-flex h-5 min-w-5 items-center justify-center bg-foreground px-1.5 text-[11px] text-background">
-                    {activeFilterCount}
-                  </span>
-                )}
-              </button>
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="text-xs text-muted hover:text-foreground transition-colors"
-                >
-                  {t("styles.resetFilters")}
-                </button>
-              )}
+            <div className="grid gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center">
+              <span className="text-sm text-muted">{zh ? "分类" : "Category"}</span>
+              <FilterRow
+                label={zh ? "分类" : "Category"}
+                options={["all" as const, ...STYLE_CATEGORIES].map((key) => ({ key, label: categoryLabels[key] }))}
+                selected={activeCategory}
+                onSelect={(category) => update({ category: category === "all" ? null : category })}
+              />
             </div>
-            {hasActiveFilters && activeFilterSummary.length > 0 && (
-              <p className="md:hidden text-xs text-muted line-clamp-2">
-                {activeFilterSummary}
-              </p>
-            )}
-            <div
-              id="styles-scenario-filter"
-              className={`${isMobileFiltersOpen ? "flex" : "hidden"} md:flex flex-nowrap overflow-x-auto scrollbar-hide gap-2 md:flex-wrap md:overflow-visible items-center`}
-            >
-              <span className="text-[11px] tracking-[0.16em] uppercase text-muted shrink-0">
-                {locale === "zh" ? "按场景进入" : "Explore by goal"}
-              </span>
-              <button
-                type="button"
-                onClick={() => handleScenarioChange("all")}
-                className={`shrink-0 px-3 py-1.5 md:px-4 md:py-2.5 min-h-[44px] sm:min-h-0 text-xs tracking-wide border transition-colors ${
-                  activeScenario === "all"
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted hover:text-foreground hover:border-foreground"
-                }`}
-              >
-                {locale === "zh" ? "全部" : "All"}
-              </button>
-              {STYLE_SCENARIOS.map((scenario) => {
-                const isActive = activeScenario === scenario;
-
-                return (
-                  <button
-                    key={scenario}
-                    type="button"
-                    onClick={() => handleScenarioChange(isActive ? "all" : scenario)}
-                    className={`shrink-0 px-3 py-1.5 md:px-4 md:py-2.5 min-h-[44px] sm:min-h-0 text-xs tracking-wide border transition-colors ${
-                      isActive
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border text-muted hover:text-foreground hover:border-foreground"
-                    }`}
-                  >
-                    {getScenarioLabel(scenario, locale)}
-                  </button>
-                );
-              })}
-            </div>
-            {(trimmedSearchQuery.length > 0 || activeScenario !== "all") && (
-              <button
-                type="button"
-                onClick={() => startTransition(() => {
-                  setSearchQuery("");
-                  setActiveScenario("all");
-                  syncToUrl(activeType, activeTags, showFavorites, sortBy, "", "all");
-                })}
-                className={`${isMobileFiltersOpen ? "inline-flex" : "hidden"} md:inline-flex text-xs text-muted hover:text-foreground transition-colors`}
-              >
-                {locale === "zh" ? "清空搜索" : "Clear Search"}
-              </button>
-            )}
-            {hasActiveFilters && activeFilterSummary.length > 0 && (
-              <p className="hidden md:block text-xs text-muted">
-                {locale === "zh" ? "当前筛选" : "Active filters"}: {activeFilterSummary}
-              </p>
-            )}
-          </div>
-
-          {/* Type Filter */}
-          <div id="styles-type-filter" className={`${isMobileFiltersOpen ? "flex" : "hidden"} md:flex flex-nowrap overflow-x-auto scrollbar-hide md:flex-wrap md:overflow-visible items-center gap-3 mb-4 text-sm`}>
-            <span className="text-muted shrink-0">{t("styles.type")}:</span>
-            {typeFilters.map((type) => (
-              <button
-                key={type.key}
-                onClick={() => handleTypeChange(type.key)}
-                aria-pressed={activeType === type.key}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 transition-colors ${
-                  activeType === type.key
-                    ? "bg-foreground text-background"
-                    : "border border-border hover:border-foreground"
-                }`}
-              >
-                {type.icon}
-                {type.label}
-              </button>
-            ))}
-
-            {/* Favorites toggle */}
-            <button
-              onClick={handleToggleFavorites}
-              aria-label={t("styles.favorites")}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 transition-colors ml-auto ${
-                showFavorites
-                  ? "bg-foreground text-background"
-                  : "border border-border hover:border-foreground"
-              }`}
-            >
-              <Heart className={`w-3.5 h-3.5 ${showFavorites ? "fill-current" : ""}`} />
-              <span>{t("styles.favorites")}</span>
-              <span>({favorites.length})</span>
-            </button>
-          </div>
-
-          {/* Tag Filter - Dropdown */}
-          <div id="styles-tag-filter" className={`${isMobileFiltersOpen ? "flex" : "hidden"} md:flex flex-wrap items-center gap-2 mb-8 md:mb-12 text-sm`}>
-            <span className="text-muted">{t("styles.tags")}:</span>
-            <div ref={tagDropdownRef} className="relative">
-              <button
-                id={tagTriggerId}
-                type="button"
-                onClick={() => setTagDropdownOpen((prev) => !prev)}
-                aria-expanded={tagDropdownOpen}
-                aria-haspopup="listbox"
-                aria-controls={tagDropdownOpen ? tagListboxId : undefined}
-                className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 px-3 py-1.5 border border-border hover:border-foreground transition-colors"
-              >
-                {activeTags.length === 0 ? (
-                  <span className="text-muted">{t("styles.selectTags")}</span>
-                ) : (
-                  <span>{activeTags.length} {t("styles.tagsSelected")}</span>
-                )}
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${tagDropdownOpen ? "rotate-180" : ""}`} />
-              </button>
-              {tagDropdownOpen && (
-                <div
-                  id={tagListboxId}
-                  role="listbox"
-                  aria-labelledby={tagTriggerId}
-                  aria-multiselectable="true"
-                  className="absolute top-full left-0 mt-1 w-48 bg-background border border-border shadow-lg z-50"
-                >
-                  {availableTags.map((tag) => (
-                    <button
-                      key={tag}
-                      type="button"
-                      role="option"
-                      aria-selected={activeTags.includes(tag)}
-                      onClick={() => handleToggleTag(tag)}
-                      className={`w-full px-3 py-2 text-left text-sm flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors ${
-                        activeTags.includes(tag) ? "bg-zinc-50 dark:bg-zinc-900" : ""
-                      }`}
-                    >
-                      <span>{tagLabels[tag]}</span>
-                      {activeTags.includes(tag) && (
-                        <span className="w-2 h-2 bg-foreground rounded-full" />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            {/* Selected tags display */}
-            {activeTags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1">
-                {activeTags.map((tag) => (
-                  <span
+            <div className="grid gap-2 sm:grid-cols-[5rem_minmax(0,1fr)]">
+              <span className="pt-1.5 text-sm text-muted">{t("styles.tags")}</span>
+              <div role="group" aria-label={t("styles.tags")} className="flex flex-wrap gap-1.5">
+                {availableTags.map((tag) => (
+                  <Button
                     key={tag}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 bg-foreground text-background text-xs"
+                    type="button"
+                    variant={activeTags.includes(tag) ? "secondary" : "outline"}
+                    onClick={() => toggleTag(tag)}
+                    aria-pressed={activeTags.includes(tag)}
+                    className="h-9 rounded-md px-3"
                   >
                     {tagLabels[tag]}
-                    <button
-                      type="button"
-                      aria-label={`${t("styles.clearTags")} ${tagLabels[tag]}`}
-                      onClick={() => handleToggleTag(tag)}
-                      className="hover:opacity-70"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
+                  </Button>
                 ))}
-                <button
-                  onClick={handleClearTags}
-                  className="px-2 py-0.5 text-xs text-muted hover:text-foreground transition-colors"
-                >
-                  {t("styles.clearTags")}
-                </button>
+                {activeTags.length > 0 && (
+                  <Button type="button" variant="ghost" onClick={() => update({ tags: null })}>
+                    {t("styles.clearTags")}
+                  </Button>
+                )}
               </div>
-            )}
+            </div>
           </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-border">
-            <div className="flex items-center gap-3">
-              <p className="text-sm text-muted" aria-live="polite" aria-atomic="true">
+          {!filtersOpen && advancedFilters.length > 0 && (
+            <p className="mt-3 text-sm text-foreground/70">{advancedFilters.join(zh ? "、" : ", ")}</p>
+          )}
+          <div className="mb-5 mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="text-sm tabular-nums text-foreground/70" aria-live="polite" aria-atomic="true">
                 {visibleStyles.length < filteredStyles.length
-                  ? locale === "zh"
+                  ? zh
                     ? `已显示 ${visibleStyles.length} / ${filteredStyles.length} 个结果`
                     : `Showing ${visibleStyles.length} of ${filteredStyles.length} results`
                   : `${filteredStyles.length} ${t("styles.results")}`}
               </p>
-              {isFiltering && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                </span>
-              )}
-              {isSortSignalDegraded && (
-                <span className="text-xs text-muted">
-                  {t("styles.sortSignalUnavailable")}
-                </span>
+              {isFiltering && <Loader2 className="size-4 motion-safe:animate-spin" aria-hidden />}
+              {isSortSignalDegraded && <span className="text-xs text-muted">{t("styles.sortSignalUnavailable")}</span>}
+              {hasActiveFilters && (
+                <button type="button" className="min-h-10 text-sm underline underline-offset-4" onClick={resetFilters}>
+                  {t("styles.resetFilters")}
+                </button>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <label htmlFor="styles-sort" className="text-sm text-muted">
-                {t("styles.sort")}:
-              </label>
-              <Select value={sortBy} onValueChange={(value) => handleSortChange(value as SortOption)}>
-                <SelectTrigger
-                  id="styles-sort"
-                  className="h-9 md:h-11 w-auto min-w-[9rem] gap-2 px-3 transition-colors"
-                >
+            <div className="flex items-center gap-2">
+              <label htmlFor="styles-sort" className="sr-only text-sm text-muted sm:not-sr-only">{t("styles.sort")}</label>
+              <Select value={sortBy} onValueChange={(value) => update({ sort: value === "recommended" ? null : value })}>
+                <SelectTrigger id="styles-sort" className="w-auto min-w-24 gap-2 px-3 sm:min-w-36">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent align="start">
+                <SelectContent align="end">
                   <SelectItem value="recommended">{t("styles.sortRecommended")}</SelectItem>
                   <SelectItem value="latest">{t("styles.sortLatest")}</SelectItem>
                   <SelectItem value="popular">{t("styles.sortPopular")}</SelectItem>
@@ -909,7 +465,7 @@ export function StylesContent({ allStyles }: StylesContentProps) {
             <div
               id="styles-catalog-grid"
               ref={catalogGridRef}
-              className={`grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-8 transition-opacity ${
+              className={`grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6 transition-opacity ${
                 isFiltering ? "opacity-70" : ""
               }`}
             >

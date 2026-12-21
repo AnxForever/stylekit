@@ -125,5 +125,25 @@ export const shoujoMangaTokens = createStyleTokens({
       "focus:border-[#ffb7c5]",
       "focus:shadow-[0_0_12px_#ffb7c540]",
     ],
+    sakuraBadge: [
+      "font-medium",
+      "font-sans",
+    ],
+  sparklePanel: [
+      "border-2",
+      "border-[#ffb7c5]/25",
+    ],
+  ribbonBanner: [
+      "font-sans",
+      "font-semibold",
+    ],
+  heartProgress: [
+      "border-[#ffb7c5]/20",
+      "rounded-full",
+    ],
+  flowFrame: [
+      "border-2",
+      "border-[#ffb7c5]/25",
+    ],
   },
 });

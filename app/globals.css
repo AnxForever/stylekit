@@ -74,6 +74,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
+  /* shadcn-style secondary text. Components written with that habit use
+     `text-muted-foreground`; without this alias the class generated nothing
+     and the copy fell back to full-strength foreground. */
+  --color-muted-foreground: var(--muted);
   --color-border: var(--border);
   --color-graph-accent: var(--graph-accent);
   --color-graph-accent-2: var(--graph-accent-2);
@@ -223,6 +227,15 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: inherit;
 }
 
+/* Covers are authored on the light theme's ink and keep their own fixed
+   surfaces in both site themes. Without this pin, dark mode flips the
+   inherited text to near-white and copy that relies on inheritance vanishes
+   on the white cards (the Neo-Brutalist "BRUTAL" title, for one). */
+.style-cover-preview {
+  color: #0a0a0a;
+  color-scheme: light;
+}
+
 .style-cover-preview :where(.font-serif) {
   font-family: var(--font-display-active);
 }
@@ -235,15 +248,92 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-mono-active);
 }
 
-/* English homepage: the same refined serif voice used by Editorial previews.
-   Functional copy remains on the body face to preserve scanning clarity. */
+/* Size the unbroken English title against its column, including narrow tablets. */
 .home-hero-title-en {
   font-family: var(--font-public-display), "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: min(11.2cqi, 3rem);
   font-weight: 500;
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
   letter-spacing: -0.012em;
   line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .home-hero-title-en {
+    font-size: min(11.2cqi, 4.2rem);
+  }
+}
+
+/* The editor's red pen under the headline's payoff word. The SVG stretches
+   to the word (preserveAspectRatio="none"); a 6-unit stroke on a box 24
+   units and 0.34em tall keeps the line weight proportional to the type. It
+   draws once on load and sits behind the glyphs like ink under print. */
+.home-hero-mark {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.home-hero-mark-stroke {
+  position: absolute;
+  left: -0.06em;
+  bottom: -0.2em;
+  z-index: -1;
+  width: calc(100% + 0.14em);
+  height: 0.34em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: home-hero-mark-draw 1100ms var(--ease-sk-out) 450ms both;
+}
+
+@keyframes home-hero-mark-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-mark-stroke {
+    animation: none;
+  }
+}
+
+/* Featured carousel: the next style wipes across the stage over the
+   previous one, led by an accent hairline. Line and clip share duration and
+   curve, so the line rides the clip edge; it fades as the wipe lands. */
+@keyframes home-style-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes home-style-wipe-edge {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.home-style-wipe-edge {
+  animation:
+    home-style-wipe-edge 760ms var(--ease-sk-in-out) both,
+    fade-out 160ms ease-out 640ms both;
+}
+
+.home-style-wipe-edge::before {
+  position: absolute;
+  inset-block: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-style-wipe-edge {
+    display: none;
+  }
 }
 
 .home-hero-editorial-line-en {
@@ -611,6 +701,18 @@ html.theme-transition::view-transition-new(root) {
   100% { transform: translateX(0); opacity: 1; }
 }
 
+/* Motion tokens for site chrome. --ease-sk-out is the house ease-out used by
+   every entrance, swap and moving hover; --ease-sk-in-out carries things
+   across the screen; --ease-sk-drawer is the iOS sheet curve. They generate
+   ease-sk-out, ease-sk-in-out and ease-sk-drawer utilities. Showcase pages
+   keep Tailwind's stock curves so each style demo matches what its own code
+   produces in a plain Tailwind project. */
+@theme {
+  --ease-sk-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sk-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sk-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 /* Home page reveal animations */
 @keyframes home-reveal-up {
   from { opacity: 0; transform: translateY(14px); }
@@ -632,48 +734,27 @@ html.theme-transition::view-transition-new(root) {
   to { opacity: 1; }
 }
 
-@keyframes home-feature-swap {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+/* The featured style's name settles in through a short blur, which hides the
+   swap of two different words in the same spot. */
+@keyframes home-label-in {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
-@keyframes home-feature-swap-soft {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes dropdown-enter {
-  from { opacity: 0; transform: scale(0.97) translateY(-4px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@keyframes home-segment-pulse {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
-}
-
-@keyframes home-quick-jump-pop {
-  0% { transform: translateY(-4px) scale(0.995); opacity: 0.78; }
-  70% { transform: translateY(0) scale(1.002); opacity: 1; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-@keyframes home-support-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+/* Autoplay clock of the featured carousel; its end advances the slide. */
+@keyframes home-countdown {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @theme inline {
-  --animate-home-reveal-up-strong: home-reveal-up-strong 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-home-reveal-up: home-reveal-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-home-reveal-up-subtle: home-reveal-up-subtle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-home-reveal-up-strong: home-reveal-up-strong 620ms var(--ease-sk-out) both;
+  --animate-home-reveal-up: home-reveal-up 520ms var(--ease-sk-out) both;
+  --animate-home-reveal-up-subtle: home-reveal-up-subtle 420ms var(--ease-sk-out) both;
   --animate-home-reveal-soft: home-reveal-soft 360ms ease-out both;
-  --animate-home-feature-swap: home-feature-swap 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-home-feature-swap-soft: home-feature-swap-soft 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-dropdown-enter: dropdown-enter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-home-segment-pulse: home-segment-pulse 1.8s ease-in-out infinite;
-  --animate-home-quick-jump-pop: home-quick-jump-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-home-support-float: home-support-float 5.2s ease-in-out infinite;
+  --animate-home-style-wipe: home-style-wipe 760ms var(--ease-sk-in-out) both;
+  --animate-home-label-in: home-label-in 460ms var(--ease-sk-out) both;
+  --animate-home-countdown: home-countdown 5600ms linear both;
 }
 
 @media (max-width: 767px) {
@@ -834,6 +915,89 @@ input[type="range"] { cursor: pointer; }
 .specimen-action:focus-visible {
   outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
   outline-offset: 2px;
+}
+
+/* Composed style + layout preview. Motion packs change the entrance and
+   emphasis inside the canvas; the global reduced-motion rule below disables
+   all of it in one place. */
+.stack-preview [data-reveal] {
+  animation-fill-mode: both;
+}
+
+.stack-preview[data-motion="restrained"] [data-reveal] {
+  animation-name: stack-preview-rise;
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-preview[data-motion="editorial"] [data-reveal] {
+  animation-name: stack-preview-editorial;
+  animation-duration: 680ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stack-preview[data-motion="expressive"] [data-reveal] {
+  animation-name: stack-preview-pop;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stack-preview[data-motion="expressive"] [data-layout="parallax"] [data-reveal],
+.stack-preview[data-motion="editorial"] [data-layout="parallax"] [data-reveal] {
+  animation-name: stack-preview-editorial, stack-preview-float;
+  animation-duration: 680ms, 7s;
+  animation-delay: 0ms, 700ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-in-out;
+  animation-iteration-count: 1, infinite;
+}
+
+@keyframes stack-preview-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stack-preview-editorial {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes stack-preview-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.006) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes stack-preview-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 /* Respect reduced motion preferences */

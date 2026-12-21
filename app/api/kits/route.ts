@@ -3,16 +3,15 @@ import { z } from "zod";
 import { getServerUser } from "@/lib/auth/supabase-server";
 import { isSupabaseConfigured } from "@/lib/submit/reviewer-supabase";
 import { verifyTrustedOrigin } from "@/lib/security/request-origin";
-import { normalizeKits, resolveActiveKitId } from "@/lib/kit/storage";
-import { mergeKitCollections } from "@/lib/kit/merge";
-import type { Kit } from "@/lib/kit/types";
-
-const KIT_TABLE = "user_kits";
+import { isKitId, normalizeKits, resolveActiveKitId } from "@/lib/kit/storage";
+import { isKitStorageUnavailable, readStoredKits, saveStoredKits } from "@/lib/kit/server";
+import { KIT_DELETE_BATCH_SIZE, KIT_SYNC_USER_HEADER, type Kit } from "@/lib/kit/types";
 
 // Loose shape check; normalizeKits does the real validation server-side.
 const kitPayloadSchema = z.object({
   kits: z.array(z.unknown()).max(50),
   activeKitId: z.string().max(64).optional(),
+  deletedKitIds: z.array(z.string().refine(isKitId)).max(KIT_DELETE_BATCH_SIZE).default([]),
 });
 
 function adminClient() {
@@ -24,8 +23,9 @@ function adminClient() {
 }
 
 async function getRequestUser(request: Request) {
+  const expectedUserId = request.headers.get(KIT_SYNC_USER_HEADER);
   const cookieUser = await getServerUser();
-  if (cookieUser) return cookieUser;
+  if (cookieUser) return !expectedUserId || cookieUser.id === expectedUserId ? cookieUser : null;
 
   const auth = request.headers.get("authorization");
   const token = auth?.toLowerCase().startsWith("bearer ") ? auth.slice(7).trim() : null;
@@ -42,7 +42,7 @@ async function getRequestUser(request: Request) {
   const {
     data: { user },
   } = await sb.auth.getUser(token);
-  return user ?? null;
+  return user && (!expectedUserId || user.id === expectedUserId) ? user : null;
 }
 
 /** Loads the caller's stored kits. */
@@ -56,13 +56,9 @@ export async function GET(request: Request) {
   }
 
   const sb = await adminClient();
-  const { data, error } = await sb
-    .from(KIT_TABLE)
-    .select("kits, active_kit_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const { data, error } = await readStoredKits(sb, user.id);
 
-  if (error && !isMissingTable(error)) {
+  if (error && !isKitStorageUnavailable(error)) {
     return NextResponse.json({ success: false, error: "Failed to load kits" }, { status: 500 });
   }
 
@@ -74,10 +70,6 @@ export async function GET(request: Request) {
   });
 }
 
-/**
- * Merges the client's kits with what's stored and persists the union.
- * Returns the merged collection so the client can adopt it. Idempotent.
- */
 export async function PUT(request: Request) {
   const originCheck = verifyTrustedOrigin(request);
   if (!originCheck.ok) {
@@ -97,58 +89,36 @@ export async function PUT(request: Request) {
 
   let incoming: Kit[];
   let requestedActive: string | undefined;
+  let deletedKitIds: string[];
   try {
     const parsed = kitPayloadSchema.parse(await request.json());
     incoming = normalizeKits(parsed.kits);
     requestedActive = parsed.activeKitId;
+    deletedKitIds = parsed.deletedKitIds;
   } catch {
     return NextResponse.json({ success: false, error: "Invalid payload" }, { status: 400 });
   }
 
   const sb = await adminClient();
-  const existing = await sb
-    .from(KIT_TABLE)
-    .select("kits, active_kit_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (existing.error && !isMissingTable(existing.error)) {
-    return NextResponse.json({ success: false, error: "Failed to load kits" }, { status: 500 });
+  const result = await saveStoredKits(sb, user.id, {
+    kits: incoming,
+    activeKitId: requestedActive,
+    deletedKitIds,
+  });
+  if (result.kind === "saved") {
+    return NextResponse.json({ success: true, persisted: true, ...result.collection });
   }
-
-  const stored = normalizeKits(existing.data?.kits);
-  const merged = mergeKitCollections(incoming, stored);
-  const activeKitId = resolveActiveKitId(
-    merged,
-    requestedActive ?? existing.data?.active_kit_id
-  );
-
-  const upsert = await sb.from(KIT_TABLE).upsert(
-    {
-      user_id: user.id,
-      kits: merged,
-      active_kit_id: activeKitId,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "user_id" }
-  );
-
-  if (upsert.error) {
-    if (isMissingTable(upsert.error)) {
-      // Migration 025 not applied yet: don't hard-fail the client.
-      return NextResponse.json({ success: true, kits: merged, activeKitId, persisted: false });
-    }
-    return NextResponse.json({ success: false, error: "Failed to save kits" }, { status: 500 });
+  if (result.kind === "unavailable") {
+    return NextResponse.json({
+      success: true,
+      kits: incoming,
+      activeKitId: resolveActiveKitId(incoming, requestedActive),
+      persisted: false,
+    });
   }
-
-  return NextResponse.json({ success: true, kits: merged, activeKitId, persisted: true });
-}
-
-function isMissingTable(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
-  const code = "code" in error && typeof error.code === "string" ? error.code : "";
-  if (code === "42P01" || code === "PGRST205" || code === "PGRST116") return true;
-  const message =
-    "message" in error && typeof error.message === "string" ? error.message.toLowerCase() : "";
-  return message.includes("does not exist") || message.includes("not found");
+  if (result.kind === "conflict") {
+    return NextResponse.json({ success: false, error: "Kit collection changed during sync" }, { status: 409 });
+  }
+  const error = result.kind === "load-failed" ? "Failed to load kits" : "Failed to save kits";
+  return NextResponse.json({ success: false, error }, { status: 500 });
 }

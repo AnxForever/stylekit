@@ -3,6 +3,7 @@
 
 export const KIT_ITEM_TYPES = [
   "style",
+  "layout",
   "animation",
   "font-pairing",
   "gradient",
@@ -39,6 +40,15 @@ export interface KitCollectionSnapshot {
   kits: Kit[];
   activeKitId: string;
 }
+
+export interface KitCollection {
+  kits: Kit[];
+  activeKitId: string;
+  deletedKitIds: string[];
+}
+
+export const KIT_SYNC_USER_HEADER = "X-StyleKit-Expected-User";
+export const KIT_DELETE_BATCH_SIZE = 50;
 
 export function kitItemKey(item: Pick<KitItem, "type" | "slug">): string {
   return `${item.type}:${item.slug}`;

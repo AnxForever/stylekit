@@ -95,5 +95,25 @@ export const gothicTokens = createStyleTokens({
       "focus:border-[#c9a227]",
       "focus:outline-none",
     ],
+    stonePanel: [
+      "border-4",
+      "border-[#3a3a3a]",
+    ],
+  shieldBadge: [
+      "font-serif",
+      "tracking-wider",
+    ],
+  waxSeal: [
+      "shadow-[inset_0_2px_4px_rgba(255,255,255,0.2),inset_0_-2px_4px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.5)]",
+      "bg-[#8b1a1a]",
+    ],
+  illuminatedInitial: [
+      "font-bold",
+      "font-serif",
+    ],
+  parchmentCard: [
+      "shadow-lg",
+      "bg-gradient-to-br",
+    ],
   },
 });

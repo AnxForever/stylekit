@@ -123,5 +123,25 @@ export const visualNovelTokens = createStyleTokens({
       "focus:border-[#6366f1]/50",
       "focus:shadow-[0_0_12px_#6366f120]",
     ],
+    dialogueBox: [
+      "font-sans",
+      "backdrop-blur-md",
+    ],
+  choicePanel: [
+      "font-sans",
+      "backdrop-blur-sm",
+    ],
+  characterSlot: [
+      "border-2",
+      "rounded-lg",
+    ],
+  saveSlotCard: [
+      "font-sans",
+      "backdrop-blur-md",
+    ],
+  sceneFade: [
+      "duration-700",
+      "ease-in-out",
+    ],
   },
 });

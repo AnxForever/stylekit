@@ -128,5 +128,17 @@ export const steampunkTokens = createStyleTokens({
       "focus:border-[#b5a642]",
       "focus:shadow-[0_0_12px_rgba(181,166,66,0.25)]",
     ],
+    gearBadge: [
+      "font-serif",
+      "border-2",
+    ],
+  brassPanel: [
+      "font-serif",
+      "border-2",
+    ],
+  clockworkProgress: [
+      "border-[#b87333]/30",
+      "rounded-none",
+    ],
   },
 });

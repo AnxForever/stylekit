@@ -92,6 +92,8 @@ export interface StyleTokens {
     button: string[];     // Required classes for buttons
     card: string[];       // Required classes for cards
     input: string[];      // Required classes for inputs
+    /** Any other recipe id: nav, badge, heading, or a style-specific component. */
+    [component: string]: string[];
   };
 }
 

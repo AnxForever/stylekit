@@ -4,10 +4,10 @@ const SHARED_SOURCES = [
   "components/home/style-card.tsx",
   "components/style-preview-switcher.tsx",
   "components/style-preview/style-cover-preview.tsx",
-  "lib/style-components.tsx",
-  "lib/style-preview/delivery.ts",
-  "lib/style-preview/registry.ts",
-  "lib/style-preview/types.ts",
+  "components/style-preview/style-components.tsx",
+  "components/style-preview/delivery.ts",
+  "components/style-preview/registry.ts",
+  "components/style-preview/types.ts",
   "lib/styles/meta-registry.ts",
 ] as const;
 
@@ -24,7 +24,7 @@ export const LIQUID_GLASS_PREVIEW_DEPENDENCIES = [
 export function approvedPreviewSourcePaths(slugs: readonly string[]): string[] {
   return [...new Set([
     ...SHARED_SOURCES,
-    ...slugs.map((slug) => `lib/style-preview/styles/${slug}.tsx`),
+    ...slugs.map((slug) => `components/style-preview/styles/${slug}.tsx`),
     ...(slugs.includes("liquid-glass") ? LIQUID_GLASS_PREVIEW_DEPENDENCIES : []),
   ])].sort();
 }

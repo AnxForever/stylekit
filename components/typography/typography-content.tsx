@@ -423,7 +423,7 @@ function TypographyCard({ pairing, cssCopied, tailwindCopied, onCopy, locale, sc
 
           {/* Actions overlay the name row on hover/focus so the resting sheet
               stays quiet. Positioned over the same band, not adding height. */}
-          <div className="absolute inset-x-6 md:inset-x-8 bottom-6 md:bottom-7 flex items-center gap-2 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
+          <div className="absolute inset-x-6 md:inset-x-8 bottom-6 md:bottom-7 flex items-center gap-2 opacity-0 translate-y-1 transition-[opacity,translate] duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
             <button
               onClick={() => void onCopy(generateFontCSS(pairing), `${pairing.id}-css`)}
               className="specimen-action px-3 py-1.5 text-xs font-medium"

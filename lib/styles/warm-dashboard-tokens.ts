@@ -130,5 +130,21 @@ export const warmDashboardTokens = createStyleTokens({
       "transition-all",
       "duration-200",
     ],
+    sidebar: [
+      "backdrop-blur-xl",
+      "border-gray-200/50",
+    ],
+  statCard: [
+      "rounded-2xl",
+      "shadow-black/8",
+    ],
+  navItem: [
+      "rounded-xl",
+      "duration-200",
+    ],
+  channelCard: [
+      "rounded-2xl",
+      "shadow-black/5",
+    ],
   },
 });

@@ -70,6 +70,10 @@ export const asymmetricGridTokens = createStyleTokens({
     button: ["font-bold", "uppercase", "tracking-widest"],
     card: ["border-2", "border-[#0f0f0f]"],
     input: ["border-2", "border-[#0f0f0f]"],
+    nav: [
+      "border-[#0f0f0f]",
+      "border-b-2",
+    ],
   },
 
   forbidden: {

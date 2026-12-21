@@ -70,6 +70,14 @@ export const parallaxSectionsTokens = createStyleTokens({
     button: ["backdrop-blur-md", "rounded-full"],
     card: ["backdrop-blur-sm", "rounded-2xl"],
     input: ["backdrop-blur-md", "rounded-full"],
+    section: [
+      "bg-center",
+      "bg-cover",
+    ],
+  nav: [
+      "backdrop-blur-lg",
+      "border-b",
+    ],
   },
 
   forbidden: {

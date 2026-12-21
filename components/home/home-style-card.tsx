@@ -30,14 +30,14 @@ export function HomeStyleCard({ style, enableViewTransition = true, analyticsRan
   const primaryName = locale === "zh" ? style.name : style.nameEn || style.name;
   const secondaryName = locale === "zh" ? style.nameEn : style.name;
   const shouldShowSecondaryName = Boolean(secondaryName && secondaryName !== primaryName);
-  const cardClassName = "group relative border border-border bg-background motion-safe:transition-[border-color,transform,box-shadow] motion-safe:duration-200 hover:border-foreground focus-within:border-foreground motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md";
+  const cardClassName = "group relative border border-border bg-background motion-safe:transition-[border-color,translate,box-shadow] motion-safe:duration-200 motion-safe:ease-sk-out hover:border-foreground focus-within:border-foreground motion-safe:hover:-translate-y-0.5 hover:shadow-[6px_6px_0_color-mix(in_srgb,var(--foreground)_8%,transparent)] motion-safe:active:translate-y-0 active:shadow-[2px_2px_0_color-mix(in_srgb,var(--foreground)_8%,transparent)]";
 
   const cover = (
     <div className="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden border-b border-border/80 bg-zinc-100 dark:bg-zinc-900">
       <StyleCoverPreview
         styleSlug={style.slug}
         interactive={false}
-        className="motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.02]"
+        className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-sk-out motion-safe:group-hover:scale-[1.03]"
       />
     </div>
   );

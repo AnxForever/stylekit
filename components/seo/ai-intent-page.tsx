@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getAllStylesMeta } from "@/lib/styles/meta";
+import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { serializeJsonLd } from "@/lib/security/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/json-ld";
 import {
@@ -163,7 +164,7 @@ function getPracticalCopy(
           "用真实数据、移动端断点和键盘操作验收，针对问题逐项修复。",
         ],
         stylesTitle: "让 UI 生成从平均答案变成有判断的界面",
-        stylesBody: "StyleKit 提供 140+ 网页和 UI 风格，每个方向都有设计说明、组件规则和可导出的 AI 提示词，适合在 UI 生成前先锁定视觉语言。",
+        stylesBody: `StyleKit 提供 ${CURATED_STYLE_COUNT} 种网页和 UI 风格，每个方向都有设计说明、组件规则和可导出的 AI 提示词，适合在 UI 生成前先锁定视觉语言。`,
         relatedTitle: "继续生成更稳定的 UI",
         related: [
           { label: "AI 网页设计", href: "/ai-web-design", body: "从页面目标、视觉系统和实现约束开始。" },
@@ -316,7 +317,7 @@ function getPracticalCopy(
         "Review real data, mobile breakpoints, and keyboard behavior, then fix specific issues.",
       ],
       stylesTitle: "Move UI generation beyond the average answer",
-      stylesBody: "StyleKit offers 140+ web and UI directions with design guidance, component rules, and exportable AI prompts for locking visual language before generation.",
+      stylesBody: `StyleKit offers ${CURATED_STYLE_COUNT} web and UI directions with design guidance, component rules, and exportable AI prompts for locking visual language before generation.`,
       relatedTitle: "Generate more consistent UI",
       related: [
         { label: "AI web design", href: "/ai-web-design", body: "Start with page intent, visual systems, and implementation rules." },
@@ -816,7 +817,7 @@ export function AiIntentPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
       <Header />
-      <div className="container mx-auto px-4 pt-4">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 md:px-12">
         <Breadcrumb items={[{ label: breadcrumbHome, href: "/" }, { label: breadcrumbCurrent }]} />
       </div>
       <main className="flex-1">

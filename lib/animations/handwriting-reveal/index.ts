@@ -23,7 +23,13 @@ export const handwritingReveal: Animation = {
   keywords: ["手写动画", "handwriting", "signature", "stroke draw", "写字", "tegaki"],
   useCases: ["品牌签名 / Logo 落款入场", "贺卡、邀请函的标题书写", "教学演示中的手写板效果"],
   relatedAnimations: ["typewriter", "underline-draw", "text-reveal"],
-  recommendedStyles: ["hand-drawn", "ink-wash", "cottagecore"],
+  recommendedStyles: ["hand-drawn-doodle", "ink-wash", "cottagecore"],
+  attribution: {
+    source: "tegaki",
+    author: "Gürkan Kurt",
+    license: "MIT",
+    url: "https://github.com/gkurt/tegaki",
+  },
   performanceNotes:
     "stroke-dashoffset 动画只触发绘制，不触发布局；路径很多时可给每条路径设置 will-change: stroke-dashoffset 以外的属性并分批延迟。",
   accessibilityNotes:

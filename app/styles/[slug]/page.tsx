@@ -5,6 +5,9 @@ import { Footer } from "@/components/layout/footer";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DisableAutoScroll } from "@/components/style-preview/disable-auto-scroll";
 import { getStyleBySlug, styles } from "@/lib/styles";
+import { recommendLayouts } from "@/lib/styles/layout-recommendations";
+import { getScenarioLabel } from "@/lib/styles/scenarios";
+import { getStackPreviewTokens } from "@/lib/styles/stack-preview";
 import { getDesignSpec } from "@/lib/design-spec/registry";
 import { renderDesignMd } from "@/lib/design-spec";
 import { resolveStyleDelivery } from "@/lib/style-delivery";
@@ -127,13 +130,24 @@ export default async function StyleDetailPage({
           .map(({ slug, name, nameEn }) => ({ slug, name, nameEn }))
       : [];
 
-  // Pre-compute compatible layouts for visual styles
+  // Pre-compute compatible layouts for visual styles. Curated pairs win, then
+  // page-job scenarios, then shared families keep every style selectable.
   const compatibleLayouts =
     style.styleType === "visual"
-      ? styles.filter(
-          (s) => s.styleType === "layout" && s.compatibleWith?.includes(style.slug)
-        ).map(({ slug, name, nameEn }) => ({ slug, name, nameEn }))
+      ? recommendLayouts(
+          style,
+          styles.filter((candidate) => candidate.styleType === "layout"),
+        ).map(({ layout, reason, sharedScenarios }) => ({
+          slug: layout.slug,
+          name: layout.name,
+          nameEn: layout.nameEn,
+          description: localizedString(locale, layout.description, layout.descriptionEn),
+          reason,
+          sharedScenarios: sharedScenarios.map((scenario) => getScenarioLabel(scenario, locale)),
+        }))
       : [];
+  const stackPreview =
+    style.styleType === "visual" ? getStackPreviewTokens(style) : null;
 
   // Pre-compute related styles for the sideways-link block. Google knows
   // roughly half of the localized style pages but never crawls them, so each
@@ -194,7 +208,11 @@ export default async function StyleDetailPage({
   const localizedKeywords = localizedList(locale, style.keywords, style.keywordsEn);
   const canonicalUrl = `${BASE_URL}${getAlternateLocalePath(`/styles/${slug}`, locale)}`;
   const localizedHomeUrl = `${BASE_URL}${getAlternateLocalePath("/", locale)}`;
-  const localizedStylesUrl = `${BASE_URL}${getAlternateLocalePath("/styles", locale)}`;
+  const isLayout = style.styleType === "layout";
+  const catalogPath = getAlternateLocalePath(isLayout ? "/layouts" : "/styles", locale);
+  const catalogLabel = isLayout
+    ? locale === "zh" ? "布局" : "Layouts"
+    : locale === "zh" ? "风格" : "Styles";
 
   const jsonLd = generateStyleJsonLd({
     name: localizedName,
@@ -207,7 +225,7 @@ export default async function StyleDetailPage({
 
   const breadcrumbSchema = generateBreadcrumbJsonLd([
     { name: locale === "zh" ? "首页" : "Home", url: localizedHomeUrl },
-    { name: locale === "zh" ? "风格" : "Styles", url: localizedStylesUrl },
+    { name: catalogLabel, url: `${BASE_URL}${catalogPath}` },
     { name: localizedName, url: canonicalUrl },
   ]);
 
@@ -234,7 +252,7 @@ export default async function StyleDetailPage({
         <Breadcrumb
           items={[
             { label: locale === "zh" ? "首页" : "Home", href: getAlternateLocalePath("/", locale) },
-            { label: locale === "zh" ? "风格" : "Styles", href: getAlternateLocalePath("/styles", locale) },
+            { label: catalogLabel, href: catalogPath },
             { label: localizedName },
           ]}
         />
@@ -246,6 +264,7 @@ export default async function StyleDetailPage({
             style={style}
             compatibleStyles={compatibleStyles}
             compatibleLayouts={compatibleLayouts}
+            stackPreview={stackPreview}
             relatedStyles={relatedStyles}
             relatedPromptTopics={relatedPromptTopics}
             comparison={comparison}

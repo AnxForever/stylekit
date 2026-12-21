@@ -77,8 +77,6 @@ export const heroFullscreenTokens = createStyleTokens({
     ],
     reasons: {
       "shadow-lg": "Hero Fullscreen uses overlays and contrast instead of shadows",
-      "bg-white": "Hero Fullscreen uses dark backgrounds with image/video overlays",
-      "text-black": "Hero Fullscreen uses white text on dark overlaid backgrounds",
     },
   },
 

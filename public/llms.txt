@@ -1,6 +1,6 @@
 # StyleKit
 
-> StyleKit is an open-source visual style library for AI-generated web interfaces. Its catalog currently contains 154 curated visual and layout styles. Every catalog style includes machine-readable design tokens, component recipes, AI rules, and React + Tailwind examples.
+> StyleKit is an open-source visual style library for AI-generated web interfaces. It is also a design reference library for motion and page layouts. Its catalog currently contains 154 curated visual and layout styles, plus 92 motion examples. Every catalog style includes machine-readable design tokens, component recipes, AI rules, and React + Tailwind examples.
 
 StyleKit helps developers give ChatGPT, Claude, Claude Code, Codex, and other coding tools concrete visual constraints instead of relying on a vague style name. The public site supports English and Chinese style discovery; some editorial content is English-only and is identified as such by its canonical URL.
 
@@ -8,7 +8,7 @@ StyleKit helps developers give ChatGPT, Claude, Claude Code, Codex, and other co
 
 - [Connect StyleKit](https://www.stylekit.top/en/developers): one Streamable HTTP MCP server at https://www.stylekit.top/mcp. No API key or per-asset installation. Reuse the existing connection for all design requests.
 
-- [English style catalog](https://www.stylekit.top/en/styles): Browse all 154 UI and web design styles.
+- [English style catalog](https://www.stylekit.top/en/styles): Browse 136 visual UI and web design styles.\n- [Animation library](https://www.stylekit.top/en/animations): Try 92 motion patterns and copy CSS or React examples.\n- [Layout library](https://www.stylekit.top/en/layouts): Compare 18 page structures in wireframe or styled examples.
 - [Whole catalog as one Markdown table](https://www.stylekit.top/all-styles.md): Every style with its Chinese name, category, and one-line definition.
 - [Whole catalog as one JSON file](https://www.stylekit.top/api/styles/all.json): Names, descriptions, colors, design tokens, and AI rules for all 154 styles in a single request.
 - [中文前端风格库](https://www.stylekit.top/zh/styles): 浏览网页设计风格、UI 风格与实现约束。

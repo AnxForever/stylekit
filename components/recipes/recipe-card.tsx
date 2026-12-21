@@ -22,7 +22,7 @@ export function RecipeCard({ recipe, variant = "default" }: RecipeCardProps) {
     return (
       <LocalizedLink
         href={`/recipes/${recipe.id}`}
-        className="group relative block border border-border hover:border-foreground transition-all p-4 overflow-hidden"
+        className="group relative block border border-border hover:border-foreground transition-[border-color] p-4 overflow-hidden"
       >
         {/* Subtle gradient overlay on hover */}
         <div 
@@ -62,7 +62,7 @@ export function RecipeCard({ recipe, variant = "default" }: RecipeCardProps) {
     return (
       <LocalizedLink
         href={`/recipes/${recipe.id}`}
-        className="group relative block border border-border hover:border-foreground transition-all overflow-hidden rounded-xl"
+        className="group relative block border border-border hover:border-foreground transition-[border-color] overflow-hidden rounded-xl"
       >
         {/* Gradient preview with overlay */}
         <div className="relative h-36">
@@ -155,7 +155,7 @@ export function RecipeCard({ recipe, variant = "default" }: RecipeCardProps) {
   return (
     <LocalizedLink
       href={`/recipes/${recipe.id}`}
-      className="group relative block border border-border hover:border-foreground transition-all p-5 overflow-hidden"
+      className="group relative block border border-border hover:border-foreground transition-[border-color] p-5 overflow-hidden"
     >
       {/* Hover gradient effect */}
       <div 

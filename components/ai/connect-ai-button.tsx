@@ -28,7 +28,7 @@ export function ConnectAiButton({ location = "home_hero", className, styleContex
           type="button"
           onClick={() => trackEvent("cta_click", { label: "connect_ai", location })}
           className={cn(
-            "inline-flex min-h-11 items-center justify-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "inline-flex min-h-11 items-center justify-center gap-2 transition-[color,background-color,border-color,scale] duration-150 ease-sk-out motion-safe:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
             name ? "rounded-md bg-foreground px-3 text-xs text-background hover:bg-foreground/90" : "border border-foreground/30 px-4 text-sm hover:border-foreground",
             className,
           )}

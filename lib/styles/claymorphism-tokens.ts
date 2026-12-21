@@ -115,5 +115,17 @@ export const claymorphismTokens = createStyleTokens({
       "transition-all",
       "focus:shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),0_0_0_3px_rgba(196,181,253,0.4)]",
     ],
+    heading: [
+      "font-bold",
+      "leading-tight",
+    ],
+  badge: [
+      "font-semibold",
+      "rounded-xl",
+    ],
+  nav: [
+      "rounded-b-2xl",
+      "shadow-[0_8px_16px_rgba(0,0,0,0.1),inset_0_-4px_8px_rgba(0,0,0,0.05)]",
+    ],
   },
 });

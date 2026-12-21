@@ -14,8 +14,8 @@ export const STYLE_PUBLICATION_REGISTRIES = {
   meta: "lib/styles/meta-registry.ts",
   tokens: "lib/styles/tokens-registry-data.ts",
   recipes: "lib/recipes/registry.ts",
-  previewRegistry: "lib/style-preview/registry.ts",
-  previewDelivery: "lib/style-preview/delivery.ts",
+  previewRegistry: "components/style-preview/registry.ts",
+  previewDelivery: "components/style-preview/delivery.ts",
   scenarios: "lib/styles/scenarios.ts",
 } as const;
 

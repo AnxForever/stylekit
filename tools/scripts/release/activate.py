@@ -64,6 +64,33 @@ def check_preimages():
         else:
             assert target.is_file() and digest(target) == before, 'Source preimage mismatch: ' + item['path']
 
+PUBLIC_ENV_KEY = re.compile(r'^(?:NEXT_PUBLIC_[A-Z][A-Z0-9_]*|GOOGLE_SITE_VERIFICATION|BING_SITE_VERIFICATION|BAIDU_SITE_VERIFICATION)$')
+
+def configured_public_environment_keys():
+    keys = set()
+    for line in (APP / '.env.production').read_text().splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith('#') or '=' not in stripped:
+            continue
+        key = stripped.split('=', 1)[0].strip()
+        if PUBLIC_ENV_KEY.match(key):
+            keys.add(key)
+    return keys
+
+def check_public_environment_inlined():
+    keys = configured_public_environment_keys()
+    assert keys, 'Production public build environment is missing'
+    static = STAGE / '.next/static'
+    assert static.is_dir(), 'Candidate static assets are missing'
+    patterns = [(key, re.compile(r'(?<![A-Za-z0-9_])(?:env\.' + re.escape(key) + r'|env\[["\']' + re.escape(key) + r'["\']\])(?![A-Za-z0-9_])')) for key in keys]
+    references = set()
+    for asset in static.rglob('*.js'):
+        text = asset.read_text(encoding='utf-8', errors='replace')
+        for key, pattern in patterns:
+            if pattern.search(text):
+                references.add(key)
+    assert not references, 'Public environment was not inlined at build time: ' + ', '.join(sorted(references))
+
 def health():
     for attempt in range(30):
         try:
@@ -127,6 +154,7 @@ assert manifest['releaseId'] == ID
 assert (STAGE / '.next/BUILD_ID').read_text().strip() == manifest['buildId']
 for item in manifest['files']:
     assert digest(STAGE / 'sources' / item['path']) == item['afterSha256']
+check_public_environment_inlined()
 check_preimages()
 if len(sys.argv) > 3 and sys.argv[3] == 'stage-only':
     log({'staged': True, 'stage': str(STAGE), 'commit': manifest['commit'], 'buildId': manifest['buildId']})

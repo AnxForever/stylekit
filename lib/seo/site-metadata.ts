@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { RequestLocaleContext } from "@/lib/i18n/request";
-import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
+import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { BRAND_ASSETS, BRAND_SOCIAL_CREATOR } from "@/lib/brand/assets";
 
 export const HOME_SOCIAL_IMAGE = {
@@ -11,12 +11,12 @@ export const HOME_SOCIAL_IMAGE = {
 } as const;
 
 export function buildSiteMetadata(context: RequestLocaleContext): Metadata {
-  const description = `StyleKit is an open-source visual style library for AI-generated web interfaces. Browse ${CURATED_STYLE_COUNT} curated styles, then export design tokens, component recipes, Tailwind-ready patterns, and AI prompts for consistent website UI.`;
-  const socialDescription = `An open-source visual style library for AI-generated web interfaces: ${CURATED_STYLE_COUNT} curated styles, design tokens, component recipes, and AI prompts.`;
+  const description = `StyleKit is an open-source reference library for AI-generated web interfaces. Browse ${VISUAL_STYLE_COUNT + LAYOUT_PATTERN_COUNT} curated styles and layouts, including ${VISUAL_STYLE_COUNT} visual styles and ${LAYOUT_PATTERN_COUNT} layouts, try animations, then export design tokens, component recipes, and AI prompts.`;
+  const socialDescription = `An open-source design reference library for AI-generated web interfaces with styles, motion, layouts, design tokens, and AI prompts.`;
   return {
     metadataBase: new URL(context.baseUrl),
     title: {
-      default: "StyleKit - UI Design Prompts, Visual Styles & AI-Friendly Design System",
+      default: "StyleKit - UI Design Prompts, Styles, Motion & Layouts",
       template: "%s | StyleKit",
     },
     description,

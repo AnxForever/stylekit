@@ -24,7 +24,14 @@ import type { StyleTokens } from "./tokens";
 
 export type StyleLintSeverity = "error" | "warning";
 export type StyleLintRuleSource = "curated" | "tokens";
-export type StyleLintComponent = "button" | "card" | "input";
+/**
+ * A component id that can carry a required-class contract.
+ *
+ * button/card/input are the long-standing three; every other recipe id
+ * (nav, badge, heading, style-specific components) is equally valid. The type
+ * stays a string alias so callers can pass recipe ids without a closed union.
+ */
+export type StyleLintComponent = string;
 
 export interface StyleLintViolation {
   /** Class exactly as written in the source, variants included (e.g. "dark:shadow-lg"). */
@@ -517,8 +524,8 @@ function mergeRulesFromParts(
         merged.unsupportedRules?.push(pattern);
       }
     }
-    for (const component of ["button", "card", "input"] as const) {
-      const classes = splitRequiredEntries(tokens.required[component]);
+    for (const [component, entries] of Object.entries(tokens.required)) {
+      const classes = splitRequiredEntries(entries);
       merged.required.set(component, { classes, source: "tokens" });
       for (const cls of classes) merged.exempt.add(stripVariants(cls));
     }
@@ -546,8 +553,7 @@ function mergeRulesFromParts(
         reasons: curated.forbidden.reasons,
       });
     }
-    for (const component of ["button", "card", "input"] as const) {
-      const entries = curated.required[component];
+    for (const [component, entries] of Object.entries(curated.required)) {
       if (!entries?.length) continue;
       // Unlike forbidden rules, required sets are NOT unioned: the two sources
       // express the same visual requirement in different notations

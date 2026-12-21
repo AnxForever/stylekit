@@ -124,5 +124,25 @@ export const magicCircleTokens = createStyleTokens({
       "focus:border-[#fbbf24]/50",
       "focus:shadow-[0_0_20px_rgba(251,191,36,0.25)]",
     ],
+    runeGlyph: [
+      "font-serif",
+      "border-2",
+    ],
+    summoningPanel: [
+      "border-[#fbbf24]/15",
+      "outline-1",
+    ],
+    spellbookTab: [
+      "font-serif",
+      "border-b-2",
+    ],
+    manaBar: [
+      "border-[#fbbf24]/20",
+      "outline-1",
+    ],
+    enchantmentAlert: [
+      "font-serif",
+      "border-l-2",
+    ],
   },
 });

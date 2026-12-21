@@ -137,5 +137,17 @@ export const watercolorArtTokens = createStyleTokens({
       "focus:border-[#d4a0a0]/35",
       "focus:shadow-[0_0_0_3px_rgba(212,160,160,0.10)]",
     ],
+    wetWashPanel: [
+      "backdrop-blur-sm",
+      "border-[#d4a0a0]/15",
+    ],
+  splatterBadge: [
+      "font-medium",
+      "font-serif",
+    ],
+  bleedDivider: [
+      "rounded-full",
+      "duration-500",
+    ],
   },
 });

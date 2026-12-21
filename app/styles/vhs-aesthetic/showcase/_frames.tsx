@@ -1,5 +1,5 @@
 import { memo, useId } from "react";
-import { Shoreline } from "@/lib/style-preview/styles/vhs-aesthetic";
+import { Shoreline } from "@/components/style-preview/styles/vhs-aesthetic";
 import { chapter, tapes } from "./_archive";
 
 const ink = "#100d26";

@@ -3,11 +3,13 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  assertPublicEnvironmentInlined,
   decodePublicBuildEnvironment,
   isPackagedNextFile,
   nextBuildFiles,
   parsePublicEnvironmentFile,
   publicBuildEnvironment,
+  publicEnvironmentReferences,
   validateBuildInputs,
 } from "../../../tools/scripts/release/ci-build-contract.mjs";
 
@@ -77,6 +79,28 @@ describe("manual Linux release artifact contract", () => {
     for (const name of [".next/cache/a", ".next/dev/a", ".next/trace", ".next/trace-build", ".next/.env.production", ".next/server/.env.local", ".next/../secret", "/.next/BUILD_ID", ".next\\BUILD_ID"]) {
       expect(isPackagedNextFile(name)).toBe(false);
     }
+  });
+
+  it("rejects client chunks that still read public build environment at runtime", () => {
+    const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "stylekit-ci-release-test-")));
+    directories.push(root);
+    const chunks = path.join(root, ".next/static/chunks");
+    fs.mkdirSync(chunks, { recursive: true });
+    const chunk = path.join(chunks, "page.js");
+    fs.writeFileSync(chunk, "const url = module.env.NEXT_PUBLIC_SUPABASE_URL;");
+    expect(publicEnvironmentReferences(root, ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_BASE_URL"])).toEqual([
+      "NEXT_PUBLIC_SUPABASE_URL",
+    ]);
+    expect(() => assertPublicEnvironmentInlined(root, ["NEXT_PUBLIC_SUPABASE_URL"])).toThrow(
+      "NEXT_PUBLIC_SUPABASE_URL",
+    );
+    fs.writeFileSync(chunk, "const url = 'https://example.supabase.co'; const other = env.NEXT_PUBLIC_SUPABASE_URL_EXTRA;");
+    expect(publicEnvironmentReferences(root, ["NEXT_PUBLIC_SUPABASE_URL"])).toEqual([]);
+    fs.writeFileSync(chunk, 'const base = module.env["NEXT_PUBLIC_BASE_URL"];');
+    expect(publicEnvironmentReferences(root, ["NEXT_PUBLIC_BASE_URL"])).toEqual(["NEXT_PUBLIC_BASE_URL"]);
+    fs.writeFileSync(chunk, "const url = 'https://example.supabase.co';");
+    expect(publicEnvironmentReferences(root, ["NEXT_PUBLIC_SUPABASE_URL"])).toEqual([]);
+    expect(() => assertPublicEnvironmentInlined(root, ["NEXT_PUBLIC_SUPABASE_URL"])).not.toThrow();
   });
 
   it("inventories only regular build bytes and rejects links before packaging", () => {

@@ -2,7 +2,7 @@ import { twMerge } from "tailwind-merge";
 import type { ComponentRecipe, RecipeParameter } from "../../lib/recipes/types";
 import { canonicalRequiredClass } from "../../lib/styles/style-linter";
 
-export type RequiredComponent = "button" | "card" | "input";
+export type RequiredComponent = string;
 
 export interface RecipeClassSurface {
   variant: string;

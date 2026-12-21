@@ -13,3 +13,15 @@ For a recommendation-only request, provide a real app manifest and a concrete co
 ## Failure modes this catches
 
 In one forward test, the whole-page strict check passed, while isolated filter and favorite buttons lacked required shadow, hover, transition, and cursor classes. Browser inspection also found an unlayered `a { color: inherit; }` rule overriding a Tailwind text utility on a CTA, plus small pink text with poor contrast. These are examples of why class checks, compiled CSS, and browser review provide different evidence; the Skill does not automatically prevent these failures.
+
+## Automated evaluator regression
+
+From the skill root, run:
+
+```bash
+python3 scripts/eval-regression.py
+```
+
+The suite is offline and deterministic (no model calls or network). It covers the evaluator output contract: strict required-class failures, forbidden classes, dynamic-class `inconclusive` results, missing rule sources, the documented full-page scope limitation (whole-page strict pass while an isolated control fails), and a local baseline-vs-template fixture smoke equivalent to `scripts/benchmark.py` fixture mode. CI runs it in the Agent Skill job.
+
+Passing this suite protects evaluator behavior and fixture templates; it does not replace the manual forward test above or prove compiled-CSS, contrast, browser, or native-UI quality. Those boundaries remain printed by the runner as manual checks.

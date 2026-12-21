@@ -119,5 +119,25 @@ export const ukiyoEDigitalTokens = createStyleTokens({
       "focus:border-[#d4553a]",
       "focus:outline-none",
     ],
+    woodblockPanel: [
+      "border-3",
+      "border-[#1a3055]",
+    ],
+  hankoSeal: [
+      "font-bold",
+      "border-2",
+    ],
+  inkProgress: [
+      "border-2",
+      "border-[#1a3055]",
+    ],
+  seasonalTab: [
+      "font-bold",
+      "tracking-wider",
+    ],
+  brushHeading: [
+      "font-bold",
+      "text-2xl",
+    ],
   },
 });

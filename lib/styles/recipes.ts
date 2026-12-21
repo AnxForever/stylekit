@@ -2,6 +2,7 @@
 // Curated combinations of visual style + layout + animations for specific use cases
 
 import { styles } from "./registry";
+import { getAnimationMetaBySlug } from "@/lib/animations/meta";
 import { styleRecipes } from "./recipe-registry";
 import type { RecipeTag, StyleRecipe, UseCase } from "./recipe-types";
 import type { DesignStyle } from "./types";
@@ -92,9 +93,9 @@ export function validateRecipe(recipe: StyleRecipe): {
 } {
   const visualExists = styles.some((s) => s.slug === recipe.visualStyle);
   const layoutExists = styles.some((s) => s.slug === recipe.layout);
-  const missingAnimations = (recipe.animations || []).filter(
-    (anim) => !styles.some((s) => s.slug === anim)
-  );
+    const missingAnimations = (recipe.animations || []).filter(
+      (anim) => !getAnimationMetaBySlug(anim)
+    );
 
   return {
     valid: visualExists && layoutExists && missingAnimations.length === 0,
@@ -110,7 +111,7 @@ export function validateRecipe(recipe: StyleRecipe): {
 export function getValidRecipes(): StyleRecipe[] {
   return styleRecipes.filter((recipe) => {
     const validation = validateRecipe(recipe);
-    return validation.valid || (!validation.missingVisual && !validation.missingLayout);
+    return validation.valid;
   });
 }
 

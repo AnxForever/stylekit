@@ -4,9 +4,9 @@ import { useId, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight, Compass, Mountain, Waves } from "lucide-react";
 import { LiquidGlass } from "./liquid-glass";
-import catalogPreview from "@/lib/style-preview/styles/liquid-glass";
-import { previewCopy } from "@/lib/style-preview/copy";
-import type { StylePreviewLocale } from "@/lib/style-preview/types";
+import catalogPreview from "@/components/style-preview/styles/liquid-glass";
+import { previewCopy } from "@/components/style-preview/copy";
+import type { StylePreviewLocale } from "@/components/style-preview/types";
 
 const material = {
   light: 72, refraction: 62, depth: 40, dispersion: 5, frost: 1.1, spread: 52,

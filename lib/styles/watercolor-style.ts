@@ -2,12 +2,12 @@ import type { DesignStyle } from "./types";
 
 export const watercolorStyle: DesignStyle = {
   slug: "watercolor-style",
-  name: "水彩画风",
-  nameEn: "Watercolor Style",
+  name: "水彩渐变风",
+  nameEn: "Watercolor Wash",
   description:
-    "灵感源自水彩画的设计风格，柔和的颜色渐变、模糊的边缘效果、纸张质感背景和流动的色彩扩散，传递艺术感与诗意。",
+    "以 CSS 轻量渐变模拟水彩洗色：柔和色带、纸张色背景与轻微模糊边缘，使用少量渐变即可形成通透的艺术界面。",
   descriptionEn:
-    "A design style inspired by watercolor painting, featuring soft color gradients, blurred edge effects, paper texture backgrounds, and flowing color diffusion, conveying artistry and poetry.",
+    "A lightweight CSS-gradient take on watercolor: soft color washes, warm paper backgrounds, and gently blurred edges create an artistic, airy interface without heavy paint simulations.",
   cover: "/styles/watercolor-style.svg",
   styleType: "visual",
   tags: [],
@@ -17,16 +17,17 @@ export const watercolorStyle: DesignStyle = {
     secondary: "#faf8f5",
     accent: ["#e8a87c", "#85cdca", "#c38d94", "#d4a373"],
   },
-  keywords: ["水彩", "渐变", "柔和", "纸张", "艺术", "流动", "诗意", "expressive", "bold", "vibrant"],
-  keywordsEn: ["watercolor", "soft gradients", "blurred edges", "watercolor background", "pastel wash", "flowing colors", "paper texture", "artistic UI", "poetic design", "watercolor website"],
+  keywords: ["水彩", "水彩渐变", "CSS 渐变", "轻量", "柔和", "纸张", "艺术", "流动", "诗意", "expressive", "bold", "vibrant"],
+  keywordsEn: ["watercolor wash", "CSS gradients", "lightweight gradients", "soft gradients", "blurred edges", "watercolor background", "pastel wash", "flowing colors", "paper texture", "artistic UI", "poetic design", "watercolor website"],
 
-  philosophy: `Watercolor Style 是一种模拟水彩画效果的设计风格，通过柔和的颜色渐变、模糊的边缘和流动的色彩扩散，为界面注入艺术气息和诗意感受。
+  philosophy: `Watercolor Wash 是一种以 CSS 轻量渐变模拟水彩洗色的设计风格，通过柔和的颜色渐变、模糊的边缘和流动的色彩扩散，为界面注入艺术气息和诗意感受。
 
 核心理念：
+- CSS 洗色：优先用 linear-gradient 与 radial-gradient 叠加少量色带，避免重型图像或复杂滤镜
 - 流动感：颜色像水彩一样自然渗透和扩散
 - 柔和边缘：没有硬朗的边界线，一切都柔和过渡
 - 纸张质感：底层保留水彩纸的温暖纹理
-- 透明叠加：水彩的半透明特性，颜色层层叠加
+- 透明叠加：透明只用于背景与装饰层，正文和控件文字使用实心、足够不透明的颜色
 
 设计原则：
 - 视觉一致性：所有组件必须遵循统一的视觉语言，从色彩到字体到间距保持谐调
@@ -35,17 +36,18 @@ export const watercolorStyle: DesignStyle = {
 - 响应式适配：设计必须在移动端、平板、桌面端上保持一致的体验
 - 无障碍性：确保色彩对比度符合 WCAG 2.1 AA 标准，所有交互元素可键盘访问`,
 
-  philosophyEn: `Watercolor Style is a design style simulating watercolor painting effects, injecting artistic atmosphere and poetic feeling into interfaces through soft color gradients, blurred edges, and flowing color diffusion.
+  philosophyEn: `Watercolor Wash uses lightweight CSS gradients to evoke watercolor painting, injecting artistic atmosphere and poetic feeling into interfaces through soft color washes, blurred edges, and flowing color diffusion.
 
 Core principles:
+- CSS washes: Layer a few linear-gradient and radial-gradient bands instead of heavy images or complex filters
 - Fluidity: Colors naturally permeate and diffuse like watercolors
 - Soft edges: No hard boundary lines, everything transitions softly
 - Paper texture: Underlying warm watercolor paper texture preserved
-- Transparent layering: Watercolor's semi-transparent nature, colors layered upon each other`,
+- Transparent layering: Reserve transparency for backgrounds and decoration; keep body and control text solid and sufficiently opaque`,
 
   doList: [
     "使用柔和的渐变 bg-gradient-to-* 模拟水彩渗透",
-    "使用半透明色彩 opacity 或 rgba 模拟水彩透明",
+    "半透明色彩 opacity 或 rgba 仅用于背景与装饰，正文和控件文字使用实心高对比色",
     "使用大圆角 rounded-3xl 或 rounded-full 柔化边缘",
     "使用温暖的纸张色背景 bg-[#faf8f5]",
     "使用柔和的阴影 shadow-lg 配合低透明度",
@@ -54,7 +56,7 @@ Core principles:
 
   doListEn: [
     "Use soft gradients bg-gradient-to-* to simulate watercolor permeation",
-    "Use semi-transparent colors opacity or rgba to simulate watercolor transparency",
+    "Use opacity or rgba transparency only for backgrounds and decoration; use solid, high-contrast colors for body and control text",
     "Use large border radii rounded-3xl or rounded-full to soften edges",
     "Use warm paper-colored background bg-[#faf8f5]",
     "Use soft shadows shadow-lg with low opacity",
@@ -80,17 +82,17 @@ Core principles:
   components: {
     button: {
       name: "按钮",
-      description: "水彩风格按钮，柔和渐变和模糊边缘",
-      code: `<button className="px-8 py-4 bg-gradient-to-r from-[#4a6fa5]/80 to-[#85cdca]/80 rounded-full text-white font-serif shadow-lg shadow-[#4a6fa5]/20 hover:shadow-[0_10px_40px_rgba(74,111,165,0.35)] hover:from-[#4a6fa5]/90 hover:to-[#85cdca]/90 active:scale-[0.98] active:shadow-[0_2px_10px_rgba(74,111,165,0.2)] transition-all duration-500 ease-in-out">
+      description: "水彩渐变按钮，柔和渐变和模糊边缘",
+      code: `<button className="px-8 py-4 bg-gradient-to-r from-[#4a6fa5]/25 to-[#85cdca]/45 rounded-full text-[#243b53] font-serif shadow-lg shadow-[#4a6fa5]/20 hover:shadow-[0_10px_40px_rgba(74,111,165,0.35)] hover:from-[#4a6fa5]/35 hover:to-[#85cdca]/55 active:scale-[0.98] active:shadow-[0_2px_10px_rgba(74,111,165,0.2)] transition-[background-image,box-shadow,transform] duration-200 ease-in-out">
   Explore
 </button>`,
     },
     card: {
       name: "卡片",
-      description: "水彩画风格卡片",
-      code: `<div className="group p-8 bg-gradient-to-br from-[#e8a87c]/20 via-white to-[#85cdca]/20 rounded-3xl shadow-lg shadow-[#4a6fa5]/10 border border-[#4a6fa5]/10 backdrop-blur-sm hover:from-[#e8a87c]/30 hover:to-[#85cdca]/30 hover:shadow-[0_12px_40px_rgba(74,111,165,0.18)] transition-all duration-500 ease-in-out relative overflow-hidden">
-  <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#85cdca]/30 rounded-full blur-2xl group-hover:scale-150 group-hover:bg-[#85cdca]/40 transition-all duration-700 ease-in-out" />
-  <h3 className="relative z-10 text-xl font-serif text-[#4a6fa5] mb-3 group-hover:text-[#3a5f95] transition-colors duration-500">
+      description: "水彩渐变风卡片",
+      code: `<div className="group p-8 bg-gradient-to-br from-[#e8a87c]/20 via-white to-[#85cdca]/20 rounded-3xl shadow-lg shadow-[#4a6fa5]/10 border border-[#4a6fa5]/10 backdrop-blur-sm hover:from-[#e8a87c]/30 hover:to-[#85cdca]/30 hover:shadow-[0_12px_40px_rgba(74,111,165,0.18)] transition-[background-image,box-shadow,transform] duration-200 ease-in-out relative overflow-hidden">
+  <div className="absolute -top-8 -right-8 w-24 h-24 bg-[#85cdca]/30 rounded-full blur-2xl group-hover:scale-150 group-hover:bg-[#85cdca]/40 transition-[background-color,transform] duration-200 ease-in-out" />
+  <h3 className="relative z-10 text-xl font-serif text-[#4a6fa5] mb-3 group-hover:text-[#3a5f95] transition-colors duration-200">
     Watercolor Card
   </h3>
   <p className="relative z-10 text-[#6b7280] leading-relaxed">
@@ -109,11 +111,11 @@ Core principles:
     bg-white/60
     border border-[#4a6fa5]/20
     rounded-2xl
-    text-[#4a6fa5] placeholder-[#4a6fa5]/40
+    text-[#4a6fa5] placeholder-[#4a6fa5]
     font-serif
     focus:outline-none focus:border-[#4a6fa5]/40 focus:bg-white/80
     focus:shadow-lg focus:shadow-[#4a6fa5]/10
-    transition-all duration-300
+    transition-[background-color,background-image,border-color,box-shadow,transform] duration-200
   "
 />`,
     },
@@ -130,10 +132,10 @@ Core principles:
       Aquarelle
     </a>
     <div className="flex gap-6">
-      <a href="#" className="text-[#4a6fa5]/70 hover:text-[#4a6fa5] font-serif transition-colors">
+      <a href="#" className="text-[#4a6fa5] hover:text-[#4a6fa5] font-serif transition-colors">
         Gallery
       </a>
-      <a href="#" className="text-[#4a6fa5]/70 hover:text-[#4a6fa5] font-serif transition-colors">
+      <a href="#" className="text-[#4a6fa5] hover:text-[#4a6fa5] font-serif transition-colors">
         About
       </a>
     </div>
@@ -160,7 +162,7 @@ Core principles:
     mb-4
     relative z-10
   ">
-    Watercolor Style
+    Watercolor Wash
   </h1>
   <p className="text-xl font-serif text-[#6b7280] mb-8 relative z-10">
     Where colors dance and flow freely
@@ -168,12 +170,13 @@ Core principles:
   <button className="
     relative z-10
     px-8 py-4
-    bg-gradient-to-r from-[#4a6fa5]/80 to-[#85cdca]/80
+    bg-gradient-to-r from-[#4a6fa5]/25 to-[#85cdca]/45
     rounded-full
-    text-white font-serif text-lg
+    text-[#243b53] font-serif text-lg
     shadow-lg shadow-[#4a6fa5]/20
+    hover:from-[#4a6fa5]/35 hover:to-[#85cdca]/55
     hover:shadow-xl hover:shadow-[#4a6fa5]/30
-    transition-all duration-300
+    transition-[background-color,background-image,border-color,box-shadow,transform] duration-200
   ">
     Begin Painting
   </button>
@@ -181,7 +184,7 @@ Core principles:
     },
   },
 
-  globalCss: `/* Watercolor Style 全局样式 */
+  globalCss: `/* Watercolor Wash 全局样式 */
 
 :root {
   --wc-blue: #4a6fa5;
@@ -258,7 +261,7 @@ Core principles:
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
   background: linear-gradient(135deg, rgba(74, 111, 165, 0.05), transparent);
   pointer-events: none;
 }
@@ -281,7 +284,7 @@ Core principles:
   animation: watercolor-style-fade-in 0.5s ease-out both;
 }`,
 
-  aiRules: `你是一位专精于 Watercolor Style（水彩画风）的前端开发专家。生成的所有代码都必须严格遵守以下约束：
+  aiRules: `你是一位专精于 Watercolor Wash（水彩渐变风）的前端开发专家。生成的所有代码都必须严格遵守以下约束：
 
 ## 绝对禁止
 
@@ -295,11 +298,11 @@ Core principles:
 ## 必须遵守
 
 - 纸张色背景 bg-[#faf8f5]
-- 使用半透明色彩的柔和渐变 bg-gradient-to-br
+- 使用 CSS linear-gradient / radial-gradient 的轻量柔和渐变
 - 大圆角 rounded-3xl 或 rounded-full
 - 柔和阴影 shadow-lg 配合低透明度色彩
 - 衬线斜体字体 font-serif italic
-- 半透明色彩叠加效果
+- 半透明仅用于背景与装饰，正文和控件文字保持实心高对比
 
 ## 配色方案
 
@@ -333,10 +336,10 @@ Core principles:
 
 - 颜料晕开（Pigment Bloom）：悬停时不要做生硬的上浮（translate-y），而是让同色系的彩色大阴影向外大幅扩散（如 \`hover:shadow-[0_10px_40px_rgba(74,111,165,0.35)]\`），模拟水彩颜料在湿纸上晕开的效果。
 - 湿纸效果（Damp Paper）：卡片悬停时背景微微提亮或加深（如 from-[#e8a87c]/20 加深至 /30），模拟纸张吸水后的质感变化。
-- 液态缓动（Liquid Slowness）：水彩的流动是缓慢的，强制使用 \`duration-500\` 配合 \`ease-in-out\`，禁止使用 \`duration-150\` 或 \`ease-linear\` 等快速缓动。
+- 液态反馈（Liquid Response）：保留水彩的柔和感，但对背景、阴影和变换使用明确的 \`transition-[background-image,box-shadow,transform] duration-200 ease-in-out\`，避免未声明属性的过渡和迟缓交互。
 - 柔和按压（Soft Press）：点击时使用 \`active:scale-[0.98]\` 配合内阴影加深，模拟湿润纸面上的轻柔按压感，避免剧烈的弹簧回弹。`,
 
-  aiRulesEn: `You are a Watercolor Style design frontend development expert. All generated code must strictly follow these constraints:
+  aiRulesEn: `You are a Watercolor Wash design frontend development expert. All generated code must strictly follow these constraints:
 
 ## Absolute Prohibitions
 
@@ -350,11 +353,11 @@ Core principles:
 ## Must Follow
 
 - Paper-colored background bg-[#faf8f5]
-- Soft gradients bg-gradient-to-br using semi-transparent colors
+- Lightweight CSS linear-gradient and radial-gradient washes
 - Large border radii rounded-3xl or rounded-full
 - Soft shadows shadow-lg with low-opacity color
 - Serif italic fonts font-serif italic
-- Semi-transparent color overlay effects
+- Transparency only for backgrounds and decoration; solid, high-contrast body and control text
 
 ## Color Palette
 
@@ -388,7 +391,7 @@ After generating code, verify:
 
 - Pigment Bloom: On hover, instead of rigid float (translate-y), let same-hue colored shadow spread outward significantly (e.g., \`hover:shadow-[0_10px_40px_rgba(74,111,165,0.35)]\`), simulating watercolor pigment blooming on wet paper.
 - Damp Paper: On card hover, background slightly brightens or deepens (e.g., from-[#e8a87c]/20 deepens to /30), simulating paper texture change after absorbing water.
-- Liquid Slowness: Watercolor flow is slow, mandatory \`duration-500\` with \`ease-in-out\`, prohibit \`duration-150\` or \`ease-linear\` fast easing.
+- Liquid Response: Keep the watercolor feel while using explicit \`transition-[background-image,box-shadow,transform] duration-200 ease-in-out\` for background, shadow, and transform changes; avoid blanket transitions and sluggish interactions.
 - Soft Press: On click \`active:scale-[0.98]\` with deepened inner shadow, simulating gentle press on damp paper surface, avoiding violent spring bounce-back.`,
 
   examplePrompts: [
@@ -397,7 +400,7 @@ After generating code, verify:
       titleEn: "Watercolor Gallery",
       description: "水彩风格的艺术画廊页面",
       descriptionEn: "Watercolor-style art gallery page",
-      prompt: `用 Watercolor Style 风格创建一个艺术画廊页面，要求：
+      prompt: `用 Watercolor Wash 风格创建一个艺术画廊页面，要求：
 1. 温暖的纸张色背景 #faf8f5
 2. 柔和的水彩渐变色块作为装饰
 3. 作品卡片使用半透明渐变背景
@@ -408,9 +411,9 @@ After generating code, verify:
     {
       title: "水彩个人主页",
       titleEn: "Watercolor Portfolio",
-      description: "水彩画风格的个人介绍页",
+      description: "水彩渐变风的个人介绍页",
       descriptionEn: "Watercolor-style personal page",
-      prompt: `用 Watercolor Style 风格设计一个个人介绍页，要求：
+      prompt: `用 Watercolor Wash 风格设计一个个人介绍页，要求：
 1. 全屏背景使用多个水彩晕染色块
 2. 文字浮在水彩色块之上
 3. 导航使用柔和的半透明效果
@@ -420,16 +423,16 @@ After generating code, verify:
   {
       title: "作品集展示",
       titleEn: "Portfolio Showcase",
-      description: "生成 水彩画风风格的作品集页面",
-      descriptionEn: "Generate a portfolio showcase in Watercolor Style style",
-      prompt: `Create a portfolio showcase page using Watercolor Style style with project grid, about section, contact form, and consistent visual language.`,
+      description: "生成水彩渐变风的作品集页面",
+      descriptionEn: "Generate a portfolio showcase in Watercolor Wash style",
+      prompt: `Create a portfolio showcase page using Watercolor Wash style with project grid, about section, contact form, and consistent visual language.`,
     }],
 
   variants: [
     {
       id: "watercolor-style-warm",
-      name: "水彩画风暖色版",
-      nameEn: "Watercolor Style Warm",
+      name: "水彩渐变风暖色版",
+      nameEn: "Watercolor Wash Warm",
       description: "Warm-toned variant with shifted hues toward amber/orange",
       colors: {
         primary: "#6b64ae",
@@ -439,8 +442,8 @@ After generating code, verify:
     },
     {
       id: "watercolor-style-cool",
-      name: "水彩画风冷色版",
-      nameEn: "Watercolor Style Cool",
+      name: "水彩渐变风冷色版",
+      nameEn: "Watercolor Wash Cool",
       description: "Cool-toned variant with shifted hues toward blue/teal",
       colors: {
         primary: "#31798d",

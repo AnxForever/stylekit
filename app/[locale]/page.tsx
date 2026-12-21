@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import HomePage, { metadata as baseMetadata } from "@/components/home/home-page";
 import { isLocale } from "@/lib/i18n/routing";
 import { localizeMetadata } from "@/lib/i18n/metadata";
-import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
+import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -19,10 +19,10 @@ export async function generateMetadata({
     ? {
         ...baseMetadata,
         title: {
-          absolute: "StyleKit — AI 前端设计风格与 UI 提示词工具",
+          absolute: "StyleKit — AI 前端设计风格、动效、布局与 UI 提示词",
         },
         description:
-          `StyleKit 是开源的前端设计风格库。预览 ${CURATED_STYLE_COUNT} 种网页与 UI 风格，复制配色、组件代码和 AI 提示词，或通过 MCP 在对话中组合布局、动画与交互。`,
+          `预览 ${VISUAL_STYLE_COUNT} 种网页与 UI 设计风格，试用动效，对比 ${LAYOUT_PATTERN_COUNT} 种页面布局。按场景搭配设计，复制组件代码和 AI 提示词，或通过 MCP 接入开发工具。`,
         keywords: [
           "StyleKit",
           "AI 前端设计",

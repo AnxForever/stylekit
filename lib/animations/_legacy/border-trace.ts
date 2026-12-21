@@ -23,7 +23,7 @@ export const borderTrace: Animation = {
     "Feature box reveal",
   ],
   relatedAnimations: ["hover-glow", "flip-card"],
-  recommendedStyles: ["minimalist-flat", "line-art", "neo-brutalist"],
+  recommendedStyles: ["minimalist-flat", "blueprint", "neo-brutalist"],
   codeSnippets: [
     {
       label: "CSS Keyframes",

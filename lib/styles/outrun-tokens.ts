@@ -122,5 +122,25 @@ export const outrunTokens = createStyleTokens({
       "focus:shadow-[0_0_20px_rgba(0,212,255,0.6)]",
       "focus:outline-none",
     ],
+    neonGlowPanel: [
+      "rounded-lg",
+      "bg-[#0a0a0a]/90",
+    ],
+  chromeText: [
+      "font-bold",
+      "tracking-widest",
+    ],
+  sunsetProgress: [
+      "border-[#a020f0]/30",
+      "rounded-full",
+    ],
+  neonToggle: [
+      "border-[#a020f0]/50",
+      "rounded-full",
+    ],
+  vhsBadge: [
+      "font-mono",
+      "uppercase",
+    ],
   },
 });

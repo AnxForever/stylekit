@@ -116,5 +116,17 @@ export const bauhausTokens = createStyleTokens({
       "focus:outline-none",
       "focus:border-[#0057b8]",
     ],
+    geometricDecorator: [
+      "border-2",
+      "border-black",
+    ],
+  gridModule: [
+      "font-sans",
+      "border-2",
+    ],
+  functionBadge: [
+      "font-bold",
+      "font-sans",
+    ],
   },
 });

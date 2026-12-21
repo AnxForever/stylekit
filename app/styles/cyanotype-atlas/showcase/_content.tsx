@@ -5,7 +5,7 @@ import { useId, useRef, useState } from "react";
 import { Shore } from "./shore";
 import styles from "./showcase.module.css";
 import { useI18n } from "@/lib/i18n/context";
-import { CoatedPaper, Impression, IrishMoss } from "@/lib/style-preview/styles/cyanotype-atlas";
+import { CoatedPaper, Impression, IrishMoss } from "@/components/style-preview/styles/cyanotype-atlas";
 
 function Bladderwrack() {
   const id = useId();

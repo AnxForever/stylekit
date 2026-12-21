@@ -1,3 +1,2 @@
-export * from "./types";
-export * from "./registry";
+export * from "@/lib/assets";
 export * from "./remote";

@@ -143,5 +143,17 @@ export const neonGradientTokens = createStyleTokens({
       "transition-all",
       "duration-300",
     ],
+    nav: [
+      "backdrop-blur-xl",
+      "border-b",
+    ],
+    badge: [
+      "font-medium",
+      "border-2",
+    ],
+    floatingCard: [
+      "border-4",
+      "rounded-2xl",
+    ],
   },
 });

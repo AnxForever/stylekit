@@ -32,6 +32,7 @@ export interface KitFile {
 
 export interface ResolvedKit {
   styles: DesignStyle[];
+  layouts: DesignStyle[];
   animations: Animation[];
   fontPairings: FontPairing[];
   gradients: Gradient[];
@@ -42,6 +43,7 @@ export interface ResolvedKit {
 
 export function resolveKitItems(items: KitItem[]): ResolvedKit {
   const styles: DesignStyle[] = [];
+  const layouts: DesignStyle[] = [];
   const animations: Animation[] = [];
   const fontPairings: FontPairing[] = [];
   const gradients: Gradient[] = [];
@@ -54,6 +56,10 @@ export function resolveKitItems(items: KitItem[]): ResolvedKit {
       const style = getStyleBySlug(item.slug);
       if (style) styles.push(style);
       else missing.push(`style:${item.slug}`);
+    } else if (item.type === "layout") {
+      const layout = getStyleBySlug(item.slug);
+      if (layout?.styleType === "layout") layouts.push(layout);
+      else missing.push(`layout:${item.slug}`);
     } else if (item.type === "animation") {
       const animation = getAnimationBySlug(item.slug);
       if (animation) animations.push(animation);
@@ -77,7 +83,7 @@ export function resolveKitItems(items: KitItem[]): ResolvedKit {
     }
   }
 
-  return { styles, animations, fontPairings, gradients, shadows, backgrounds, missing };
+  return { styles, layouts, animations, fontPairings, gradients, shadows, backgrounds, missing };
 }
 
 function noteFor(items: KitItem[], type: KitItem["type"], slug: string): string | undefined {
@@ -122,6 +128,17 @@ function synthesizePrompt(kit: ResolvedKit, items: KitItem[]): string {
       lines.push(
         `- Palette: primary ${style.colors.primary}, secondary ${style.colors.secondary}, accents ${style.colors.accent.join(", ")}`
       );
+      lines.push("");
+    }
+  }
+
+  if (kit.layouts.length > 0) {
+    lines.push("## Page structure");
+    lines.push("");
+    for (const layout of kit.layouts) {
+      lines.push(`Use the **${layout.nameEn}** page structure. ${layout.descriptionEn ?? layout.description}`);
+      lines.push("");
+      lines.push(layout.aiRulesEn ?? layout.aiRules);
       lines.push("");
     }
   }
@@ -246,6 +263,20 @@ function buildDesignSpec(kit: ResolvedKit, items: KitItem[]): string {
     }
   }
 
+  if (kit.layouts.length > 0) {
+    lines.push("## Layout structure");
+    lines.push("");
+    for (const layout of kit.layouts) {
+      lines.push(`### ${layout.nameEn} (${layout.name})`);
+      lines.push("");
+      lines.push(layout.descriptionEn ?? layout.description);
+      lines.push("");
+      lines.push("**Structure rules:**");
+      (layout.doListEn ?? layout.doList).forEach((entry) => lines.push(`- ${entry}`));
+      lines.push("");
+    }
+  }
+
   if (kit.fontPairings.length > 0) {
     lines.push("## Typography");
     lines.push("");
@@ -307,6 +338,7 @@ function buildDesignSpec(kit: ResolvedKit, items: KitItem[]): string {
 function buildReadme(kit: ResolvedKit, generatedAt: string): string {
   const counts = [
     kit.styles.length && `${kit.styles.length} style${kit.styles.length > 1 ? "s" : ""}`,
+    kit.layouts.length && `${kit.layouts.length} layout${kit.layouts.length > 1 ? "s" : ""}`,
     kit.animations.length &&
       `${kit.animations.length} animation${kit.animations.length > 1 ? "s" : ""}`,
     kit.fontPairings.length &&
@@ -330,7 +362,7 @@ function buildReadme(kit: ResolvedKit, generatedAt: string): string {
     "## Files",
     "",
     "- `AI_PROMPT.md` — a single merged prompt for AI coding tools. Start here.",
-    "- `DESIGN_SPEC.md` — human-readable design specification (palette, type, motion).",
+    "- `DESIGN_SPEC.md` — human-readable design specification (palette, layout, type, motion).",
     "- `tokens/` — per-style design tokens (Figma Tokens / Tokens Studio compatible) and Tailwind presets.",
     "- `animations/` — production-ready CSS / React code for each selected animation.",
     "- `fonts.md` — font loading snippets (Google Fonts links, CSS, Tailwind v4 theme).",

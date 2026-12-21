@@ -120,5 +120,25 @@ export const cyberChineseTokens = createStyleTokens({
       "focus:shadow-[0_0_16px_rgba(0,212,255,0.5)]",
       "focus:outline-none",
     ],
+    lanternBadge: [
+      "border-2",
+      "rounded-[15%_15%_40%_40%]",
+    ],
+  dragonScroll: [
+      "border-[#c9a227]/30",
+      "rounded-sm",
+    ],
+  sealStamp: [
+      "font-bold",
+      "border-2",
+    ],
+  pagodaPanel: [
+      "border-[#c9a227]/25",
+      "rounded-none",
+    ],
+  cloudMotif: [
+      "duration-300",
+      "ease-in-out",
+    ],
   },
 });

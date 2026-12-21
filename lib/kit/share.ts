@@ -9,6 +9,7 @@ import { normalizeKitItems } from "./storage";
 
 const PARAM_BY_TYPE: Record<KitItemType, string> = {
   style: "s",
+  layout: "l",
   animation: "a",
   "font-pairing": "f",
   gradient: "g",

@@ -9,13 +9,13 @@ async function read(relativePath: string) {
 }
 
 describe("public UX priority contract", () => {
-  it("localizes mobile navigation and makes the fourth action an explicit search", async () => {
+  it("keeps the three libraries and a dedicated search in the mobile navigation", async () => {
     const source = await read("components/layout/mobile-bottom-nav.tsx");
 
     expect(source).toContain('locale === "zh" ? "首页" : "Home"');
-    expect(source).toContain('locale === "zh" ? "风格" : "Styles"');
-    expect(source).toContain('locale === "zh" ? "模板" : "Templates"');
-    expect(source).toContain('locale === "zh" ? "搜索" : "Search"');
+    expect(source).toContain("libraries.map");
+    expect(source).toContain('t("nav.search")');
+    expect(source).toContain('openCommandPalette("mobile_tabs")');
     expect(source).not.toContain("<span>More</span>");
   });
 

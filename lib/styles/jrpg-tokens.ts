@@ -130,5 +130,17 @@ export const jrpgTokens = createStyleTokens({
       "focus:ring-blue-400/30",
       "shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]",
     ],
+    statusWindow: [
+      "border-2",
+      "border-blue-600",
+    ],
+  menuList: [
+      "border-2",
+      "border-blue-700",
+    ],
+  goldFrame: [
+      "border-2",
+      "ring-1",
+    ],
   },
 });

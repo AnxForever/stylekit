@@ -6,8 +6,8 @@ import { useI18n } from "@/lib/i18n/context";
 import {
   loadStylePreview,
   preloadStylePreviews,
-} from "@/lib/style-preview/delivery";
-import type { StylePreviewRenderer } from "@/lib/style-preview/types";
+} from "@/components/style-preview/delivery";
+import type { StylePreviewRenderer } from "@/components/style-preview/types";
 
 interface StyleCoverPreviewProps {
   styleSlug: string;

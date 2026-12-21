@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import {
+  assertPublicEnvironmentInlined,
   canonicalJson,
   isPublicBuildKey,
   nextBuildFiles,
@@ -62,6 +63,7 @@ const versions = { "@modelcontextprotocol/sdk": dependencyVersion("@modelcontext
 if (versions["@modelcontextprotocol/sdk"] !== RELEASE_RUNTIME.mcpSdk || versions.zod !== RELEASE_RUNTIME.mcpZod) {
   throw new Error("MCP external dependencies differ from the reviewed production runtime");
 }
+assertPublicEnvironmentInlined(root, publicEnv.keys);
 const nextFiles = nextBuildFiles(root);
 const fileList = path.join(runnerTemp, `stylekit-next-files-${process.env.GITHUB_RUN_ID}.txt`);
 fs.writeFileSync(fileList, nextFiles.map((file) => file.path).join("\0") + "\0", { flag: "wx" });

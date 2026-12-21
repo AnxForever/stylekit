@@ -20,7 +20,7 @@ import {
 } from "../../components/shaders/shader-catalog";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
-const OUTPUT_PATH = path.join(ROOT, "packages/core/src/assets/shader-catalog.generated.ts");
+const OUTPUT_PATH = path.join(ROOT, "lib/assets/shader-catalog.generated.ts");
 const SOURCE_PATH = "components/shaders/shader-catalog.ts";
 const PACKAGE_NAME = "@paper-design/shaders-react";
 

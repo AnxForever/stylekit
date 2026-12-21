@@ -29,6 +29,13 @@ export const interfacePatterns: MethodGuides = {
     zh: "点击卡片标题行展开详情，保持标题原位，按钮同步 aria-expanded。用 200ms 将内容行从 0fr 展开到 1fr；重复点击时反向。收起后隐藏内部焦点目标，减少动态效果时直接展开。",
     en: "Activate the card header to disclose detail in place. Keep the title anchored and reflect aria-expanded. Transition a grid row from 0fr to 1fr in 200ms, reversing on a second click. Hide collapsed focus targets; skip the transition with reduced motion.",
   },
+  "onboarding-card": {
+    standalone: true,
+    terms: ["迎新卡片", "欢迎卡片", "引导卡片", "onboarding card", "welcome card", "onboarding welcome card"],
+    zh: "居中展示暖白圆角迎新卡片，最大宽度 22.5rem，窄屏留出边距并允许换行。顶部用 Canvas 2D 代码绘制多根独立、斜向生长的渐细草叶、左下亮色草簇、下沿中央草尖和手写 Welcome；不铺草原位图，不扭曲整片贴图。草叶根部固定、草尖逐根轻摆；细指针划过时，划线两侧的草茎从各自根部弯开，露出暗色底层并无过冲地回稳。触屏保留纵向滚动，离屏和页面后台时暂停；减少动态效果时绘制静止帧。深色胶囊按钮提供可见焦点，可切换到完成态并返回。",
+    en: "Center a warm white rounded welcome card up to 22.5rem wide. Keep gutters and wrap text on narrow screens. Draw each tapered, right-leaning grass blade, the bright lower-left clump, centered lower tuft and handwritten Welcome with Canvas 2D code. Use no meadow bitmap and do not warp a whole texture. Anchor every blade at its own root; let tips sway independently. A fine pointer bends nearby stems away from both sides of its path, exposes the dark undergrowth, then settles without overshoot. Preserve touch scrolling; pause offscreen and in the background; render a generated still for reduced motion. Use a dark pill button with visible focus to switch to the ready state and back.",
+  },
+
   "expanding-toolbar": {
     terms: ["展开式工具栏", "展开工具条", "工具栏展开", "可展开工具栏", "expandable toolbar", "toolbar expansion"],
     zh: "从一个具名按钮展开同一任务的常用命令，180ms 内从按钮方向显现，保持触发器原位。点击或键盘可操作，Escape 收起并返回焦点。窄屏换行，不把命令挤到屏幕外。",

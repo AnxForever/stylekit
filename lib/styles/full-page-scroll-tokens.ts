@@ -76,7 +76,6 @@ export const fullPageScrollTokens = createStyleTokens({
     reasons: {
       "shadow-lg": "Full Page Scroll uses bold color backgrounds instead of shadows for depth",
       "border-gray-200": "Full Page Scroll uses white/transparent borders for dark backgrounds",
-      "text-black": "Full Page Scroll uses white text on dark/gradient backgrounds",
     },
   },
 

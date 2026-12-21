@@ -5,7 +5,7 @@ import { LocalizedLink } from "@/components/i18n/localized-link";
 import { playStudy, type Mix } from "./session-sound";
 import styles from "./showcase.module.css";
 import { useI18n } from "@/lib/i18n/context";
-import { Pressing } from "@/lib/style-preview/styles/record-sleeve";
+import { Pressing } from "@/components/style-preview/styles/record-sleeve";
 
 const sides = ["A", "B"] as const;
 type Side = (typeof sides)[number];

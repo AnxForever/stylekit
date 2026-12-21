@@ -116,5 +116,17 @@ export const ghibliStyleTokens = createStyleTokens({
       "focus:shadow-[0_0_12px_rgba(139,115,85,0.2)]",
       "focus:outline-none",
     ],
+    forestPanel: [
+      "border-2",
+      "border-[#8B7355]/15",
+    ],
+    sootSpriteBadge: [
+      "border-2",
+      "border-current/20",
+    ],
+    windAlert: [
+      "border-[#8B7355]/25",
+      "border-dashed",
+    ],
   },
 });

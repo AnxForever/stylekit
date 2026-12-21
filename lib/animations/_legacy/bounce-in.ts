@@ -23,7 +23,7 @@ export const bounceIn: Animation = {
     "Call-to-action button reveal",
   ],
   relatedAnimations: ["scale-in", "fade-in-up"],
-  recommendedStyles: ["soft-ui", "playful-pop", "glassmorphism"],
+  recommendedStyles: ["soft-ui", "neo-brutalist-playful", "glassmorphism"],
   codeSnippets: [
     {
       label: "CSS Keyframes",

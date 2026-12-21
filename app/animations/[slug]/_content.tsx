@@ -16,6 +16,7 @@ const categoryI18nMap: Record<string, string> = {
   entrance: "animations.categoryEntrance",
   exit: "animations.categoryExit",
   hover: "animations.categoryHover",
+  pointer: "animations.categoryPointer",
   scroll: "animations.categoryScroll",
   text: "animations.categoryText",
   loading: "animations.categoryLoading",
@@ -157,6 +158,25 @@ export function AnimationDetailContent({ animation }: AnimationDetailContentProp
               />
             </div>
           </div>
+
+          {animation.attribution && (
+            <section className="mb-12 border border-border p-4 md:p-5" aria-label={locale === "zh" ? "来源与许可" : "Source and license"}>
+              <h2 className="mb-3 text-xs uppercase tracking-widest text-muted">
+                {locale === "zh" ? "来源与许可" : "Source and license"}
+              </h2>
+              <p className="text-sm text-muted">
+                {animation.attribution.author} · {animation.attribution.license}
+              </p>
+              <a
+                href={animation.attribution.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+              >
+                {locale === "zh" ? `查看 ${animation.attribution.source} 上游源码` : `View ${animation.attribution.source} source`}
+              </a>
+            </section>
+          )}
 
           {/* Use Cases */}
           {animation.useCases.length > 0 && (

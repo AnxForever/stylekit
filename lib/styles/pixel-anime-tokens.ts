@@ -122,5 +122,25 @@ export const pixelAnimeTokens = createStyleTokens({
       "focus:border-[#ffd93d]",
       "focus:shadow-[2px_2px_0px_#4a90d9]",
     ],
+    spriteFrame: [
+      "border-2",
+      "border-[#4a90d9]",
+    ],
+  dialogueBox: [
+      "font-mono",
+      "border-2",
+    ],
+  pixelBadge: [
+      "font-bold",
+      "font-mono",
+    ],
+  hpBar: [
+      "border-2",
+      "border-[#4a90d9]",
+    ],
+  menuPanel: [
+      "font-mono",
+      "border-2",
+    ],
   },
 });

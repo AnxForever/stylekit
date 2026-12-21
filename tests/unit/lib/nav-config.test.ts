@@ -1,58 +1,36 @@
 import { describe, expect, it } from "vitest";
+import { catalogNav, getActiveCatalog, libraries, resourceGroups } from "@/lib/nav-config";
+import { getAllStylesMeta } from "@/lib/styles/meta";
 
-import { mainNav, secondaryNav } from "@/lib/nav-config";
-
-describe("primary navigation", () => {
-  it("keeps the top bar to the two catalogs and resources", () => {
-    expect(mainNav.map((item) => item.labelKey)).toEqual([
-      "nav.styles",
-      "nav.templates",
-      "nav.resources",
+describe("catalog navigation", () => {
+  it("exposes three libraries directly, followed by full templates", () => {
+    expect(libraries.map(({ href }) => href)).toEqual(["/styles", "/animations", "/layouts"]);
+    expect(catalogNav.map(({ labelKey }) => labelKey)).toEqual([
+      "nav.styles", "nav.animations", "nav.layouts", "nav.templates",
     ]);
-    expect(mainNav.some((item) => item.labelKey === "nav.community")).toBe(false);
   });
 
-  it("keeps resources to browsing, components and tools", () => {
-    const resources = mainNav.find((item) => item.labelKey === "nav.resources");
-    const resourceItems = resources?.dropdown?.groups?.flatMap(
-      (group) => group.items
-    );
+  it("keeps every secondary destination in a single group without duplicating a catalog", () => {
+    const links = resourceGroups.flatMap(({ items }) => items.map(({ href }) => href));
+    expect(links).toEqual([
+      "/animations/interactions", "/animations/vocabulary", "/mouse-interactions",
+      "/resources", "/component-patterns", "/mobile",
+      "/recipes", "/learn", "/guides", "/developers", "/changelog",
+    ]);
+    const all = [...catalogNav.map(({ href }) => href), ...links];
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.every((href) => href.startsWith("/"))).toBe(true);
+  });
 
-    expect(resources?.dropdown?.width).toBe("wide");
-    expect(resources?.dropdown?.groups?.map((group) => group.groupLabelKey)).toEqual([
-      "nav.resourcesBrowse",
-      "nav.resourcesComponents",
-      "nav.more",
-    ]);
-    expect(resourceItems?.map((item) => item.labelKey)).toEqual([
-      "nav.learn",
-      "nav.animations",
-      "nav.mouseInteractions",
-      "nav.recipes",
-      "nav.guides",
-      "nav.resourceLibrary",
-      "nav.componentPatterns",
-      "nav.mobileDesign",
-      "nav.developers",
-      "nav.changelog",
-    ]);
-    expect(
-      resources?.dropdown?.groups
-        ?.find((group) => group.groupLabelKey === "nav.resourcesBrowse")
-        ?.items.map((item) => item.href)
-    ).toEqual([
-      "/learn",
-      "/animations",
-      "/mouse-interactions",
-      "/recipes",
-      "/guides",
-    ]);
-    expect(
-      resources?.dropdown?.groups
-        ?.find((group) => group.groupLabelKey === "nav.resourcesComponents")
-        ?.items.map((item) => item.href)
-    ).toEqual(["/resources", "/component-patterns", "/mobile"]);
-    expect(JSON.stringify(mainNav)).not.toContain("anxforever.cn");
-    expect(secondaryNav).toEqual([]);
+  it("distinguishes all layout details from visual styles without changing URLs", () => {
+    for (const item of getAllStylesMeta()) {
+      const expected = item.styleType === "layout" ? "/layouts" : "/styles";
+      expect(getActiveCatalog(`/zh/styles/${item.slug}`), item.slug).toBe(expected);
+      expect(getActiveCatalog(`/en/styles/${item.slug}/showcase`), item.slug).toBe(expected);
+    }
+    expect(getActiveCatalog("/en/animations/interactions")).toBe("/animations");
+    expect(getActiveCatalog("/zh/layouts")).toBe("/layouts");
+    expect(getActiveCatalog("/templates/minimal")).toBe("/templates");
+    expect(getActiveCatalog("/styles-other")).toBeUndefined();
   });
 });

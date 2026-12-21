@@ -77,7 +77,7 @@ export function TemplateBackButton({
           onClick={() => trackEvent("template_download", { slug, surface: "template_page" })}
           title={t("templates.download")}
           aria-label={t("templates.download")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 transition-all duration-200 ${style}`}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 transition-[color,background-color,border-color,box-shadow,translate,scale] duration-200 ${style}`}
         >
           <Download className="w-4 h-4" />
           <span className="hidden md:inline">{t("templates.download")}</span>
@@ -93,7 +93,7 @@ export function TemplateBackButton({
             fallbackHref: "/templates",
           })
         }
-        className={`inline-flex items-center gap-2 px-4 py-2.5 transition-all duration-200 ${style}`}
+        className={`inline-flex items-center gap-2 px-4 py-2.5 transition-[color,background-color,border-color,box-shadow,translate,scale] duration-200 ${style}`}
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="hidden sm:inline">{t("templates.backToList")}</span>

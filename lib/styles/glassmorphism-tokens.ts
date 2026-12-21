@@ -153,5 +153,33 @@ export const glassmorphismTokens = createStyleTokens({
       "duration-300",
       "ease-out",
     ],
+    modal: [
+      "backdrop-blur-3xl",
+      "backdrop-saturate-150",
+    ],
+    pill: [
+      "backdrop-blur-xl",
+      "backdrop-saturate-150",
+    ],
+    toggle: [
+      "backdrop-blur-xl",
+      "backdrop-saturate-150",
+    ],
+    nav: [
+      "backdrop-blur-3xl",
+      "backdrop-saturate-150",
+    ],
+    slider: [
+      "backdrop-blur-xl",
+      "ring-1",
+    ],
+    controlGrid: [
+      "backdrop-blur-3xl",
+      "backdrop-saturate-150",
+    ],
+    controlTile: [
+      "backdrop-blur-xl",
+      "backdrop-saturate-150",
+    ],
   },
 });

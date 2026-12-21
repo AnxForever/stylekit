@@ -144,5 +144,25 @@ export const collageArtTokens = createStyleTokens({
       "focus:border-[#e74c3c]",
       "focus:shadow-[3px_3px_0px_#2d2d2d]",
     ],
+    tornPaperCard: [
+      "border-2",
+      "border-[#2d2d2d]",
+    ],
+  layeredStack: [
+      "border-2",
+      "border-[#2d2d2d]",
+    ],
+  cutoutBadge: [
+      "font-bold",
+      "tracking-wider",
+    ],
+  maskingTapeDivider: [
+      "duration-200",
+      "ease-in-out",
+    ],
+  scrapbookFrame: [
+      "border-2",
+      "border-[#2d2d2d]",
+    ],
   },
 });

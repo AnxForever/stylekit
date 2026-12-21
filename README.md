@@ -36,6 +36,7 @@
 
 <p align="center">
   <a href="https://www.stylekit.top/zh/styles"><strong>风格展示</strong></a> &middot;
+  <a href="https://www.stylekit.top/zh/layouts"><strong>布局模式</strong></a> &middot;
   <a href="https://www.stylekit.top/zh/templates"><strong>页面模板</strong></a> &middot;
   <a href="https://www.stylekit.top/zh/animations"><strong>动效</strong></a> &middot;
   <a href="#参与贡献"><strong>参与贡献</strong></a>
@@ -112,8 +113,9 @@ Claude Code、Cursor、Windsurf 等兼容 Agent Skills 的编码代理可按需�
 
 ## 仓库里还有什么
 
-- **[交互图鉴](https://www.stylekit.top/zh/animations/interactions)** —— 试用 24 种交互，复制给 Agent 的实现说明；[动画库](https://www.stylekit.top/zh/animations)另有 84 份动效代码，含来自 [UI Moments](https://github.com/guanmo-ai/ui-moments) 的 18 款可调加载动效（Guanmo，MIT）
+- **[交互图鉴](https://www.stylekit.top/zh/animations/interactions)** —— 试用 25 种交互，复制给 Agent 的实现说明；[动画库](https://www.stylekit.top/zh/animations)另有 92 份动效代码，含来自 [UI Moments](https://github.com/guanmo-ai/ui-moments) 的 18 款可调加载动效，以及 Animata、Motion Primitives、Magic UI 的 MIT 设计
 - **37 个页面模板** —— SaaS、仪表盘、电商、作品集、博客
+- **18 种布局模式** —— 把页面结构与视觉风格分开选择；每套视觉风格提供三种适配布局，可继续选择动效包并保存为完整 Design Kit
 - **随处导出** —— Tailwind preset、shadcn 主题、CSS 变量、Figma tokens
 - **IDE 规则** —— `.cursorrules`、`claude-rules`、`windsurf-rules`
 - **双语** —— 完整的中英文内容与本地化路由

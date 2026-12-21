@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "asymmetric-grid",
+    "recipe": "section",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "gap-4",
+      "grid",
+      "grid-cols-12",
+      "min-h-screen",
+      "p-8"
+    ]
+  },
+  {
+    "slug": "cottagecore",
+    "recipe": "crossStitchDivider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "h-6",
+      "items-center",
+      "justify-center",
+      "relative",
+      "w-full"
+    ]
+  },
+  {
+    "slug": "dark-academia",
+    "recipe": "candleGlow",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "flex-col",
+      "items-center",
+      "relative",
+      "w-6"
+    ]
+  },
+  {
+    "slug": "dark-academia",
+    "recipe": "fleuronDivider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "h-6",
+      "items-center",
+      "justify-center",
+      "relative",
+      "w-full"
+    ]
+  },
+  {
+    "slug": "glitch-art",
+    "recipe": "signalMeter",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "gap-1",
+      "h-6",
+      "inline-flex",
+      "items-end"
+    ]
+  },
+  {
+    "slug": "gothic",
+    "recipe": "traceryDivider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "h-8",
+      "items-center",
+      "justify-center",
+      "relative",
+      "w-full"
+    ]
+  },
+  {
+    "slug": "gothic-lolita",
+    "recipe": "rosaryProgress",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "gap-2",
+      "items-center"
+    ]
+  },
+  {
+    "slug": "liquid-glass",
+    "recipe": "glassStack",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "relative"
+    ]
+  },
+  {
+    "slug": "mecha",
+    "recipe": "checkboxArray",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "gap-2",
+      "grid",
+      "grid-cols-2"
+    ]
+  },
+  {
+    "slug": "neon-gradient",
+    "recipe": "decorator",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "absolute"
+    ]
+  },
+  {
+    "slug": "outrun",
+    "recipe": "gridDivider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "h-24",
+      "overflow-hidden",
+      "relative"
+    ]
+  },
+  {
+    "slug": "parallax-sections",
+    "recipe": "divider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "items-center",
+      "justify-center"
+    ]
+  },
+  {
+    "slug": "ukiyo-e-digital",
+    "recipe": "layeredMountain",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "h-32",
+      "overflow-hidden",
+      "relative",
+      "w-full"
+    ]
+  },
+  {
+    "slug": "ukiyo-e-digital",
+    "recipe": "waveDivider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "h-8",
+      "overflow-hidden",
+      "relative",
+      "w-full"
+    ]
+  },
+  {
+    "slug": "warm-organic",
+    "recipe": "divider",
+    "reason": "only layout/noise classes are universal",
+    "universalSample": [
+      "flex",
+      "gap-2",
+      "items-center",
+      "justify-center",
+      "w-full"
+    ]
+  }
+]

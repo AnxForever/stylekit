@@ -95,6 +95,8 @@ jobs:
           python3 agent-skills/stylekit/scripts/generate-release-manifest.py --check-version-against "$BASE_SHA"
       - name: Run Skill regression tests
         run: python3 -m unittest discover -s agent-skills/stylekit/tests -v
+      - name: Run Skill evaluation regression suite
+        run: python3 agent-skills/stylekit/scripts/eval-regression.py
 
   build:
     name: Build

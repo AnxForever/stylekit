@@ -21,6 +21,50 @@ If instructions conflict, follow this order:
 - Deploy from a clean, committed branch. Never rsync an uncommitted working
   tree, and never push dev work to main early.
 
+## Development Flow
+
+Concrete loop for work that ships from `dev`:
+
+1. `dev` tracks `origin/dev`. Production is `main`; nothing on `dev` is
+   deployed.
+2. Commit or stash before pulling. Rebase onto the remote tip:
+   `git fetch origin dev && git rebase origin/dev`. The rebase prints
+   `skipped previously applied` for local commits whose patch is already on
+   `origin/dev`; that is the expected outcome after pushing a cherry-picked
+   commit, not an error.
+3. Push from a clean tree: `git push origin dev`.
+4. When `origin/dev` moved and the dirty tree touches the same files, do not
+   rebase a dirty tree and do not `reset --hard`. Create a temporary worktree at
+   `origin/dev` (`git worktree add --detach ../stylekit-push origin/dev`),
+   cherry-pick the commit there, `git push origin HEAD:dev`, remove the
+   worktree, then rebase locally.
+5. Release: the owner merges `dev` into `main` (fast-forward or PR) and deploys
+   `main`. `main` takes no direct commits and is never force-pushed.
+6. PRs to `main` run the 7 required status checks; pushes to `dev` do not
+   deploy.
+7. `.impeccable/` is local tool state: ignored, never committed.
+8. `dev` is covered by the `protect-dev` ruleset: it takes updates through a
+   pull request with the required checks. Repository-owner pushes bypass the
+   ruleset; a `GITHUB_TOKEN` push does not. Automation that has to change `dev`
+   (Record Visual Baselines, for example) therefore downloads its artifact and
+   the owner commits it.
+9. `main` is covered by the `protect-main` ruleset. Release merges arrive as a
+   PR from `dev`; `main` is deployed from the merged commit.
+
+### Verification Before Pushing
+
+| Change touches | Required commands |
+| --- | --- |
+| Any code | `pnpm run typecheck` + `pnpm run test` |
+| Style tokens, recipes, lint rules | add `pnpm run check:recipe-lint` + `pnpm run check:style-catalog` |
+| Catalog, metadata, assets | add `pnpm run check:catalog` |
+| `packages/core`, `packages/cli`, `packages/mcp` | add `pnpm run test:developer-packages` |
+| Release to `main` | everything above + `pnpm run lint` + `pnpm run build` |
+
+New rules data lands with an executable gate: contracts and rule lists are
+checked by the commands above, so a rule change that ships without its check
+fails CI rather than drifting silently.
+
 ## Tech Stack
 
 - Next.js 16 (App Router, NOT Pages Router)
@@ -51,11 +95,13 @@ If instructions conflict, follow this order:
 - Never commit secrets, API keys, or real `.env` files.
 - Keep server keys server-side only (never expose via `NEXT_PUBLIC_`).
 
-## Verification Before Final Output
+## Verification
+
+Run the narrowest checks that cover the change. For full repository validation, run:
 
 ```bash
 pnpm run lint
-npx tsc --noEmit
+pnpm run typecheck
 pnpm run test
 pnpm run build
 ```

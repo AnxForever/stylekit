@@ -133,6 +133,47 @@ export const animationPatterns: MethodGuides = {
     en: "On first entry sweep the highlighter for 500ms, then draw the arrow over 450ms. At 900ms fade the -4° note up 6px and hold the result. Keep the arrow decorative and the note as real text.",
   },
 
+  "text-roll": {
+    terms: ["字符翻滚", "文字翻转", "悬停翻滚字", "text roll", "rolling characters", "3d hover text"],
+    zh: "悬停或键盘聚焦时让字符绕 X 轴从 0° 到 90° 翻滚，背面同步转正；单字过渡 180ms，总错峰不超过 50ms。视觉字符对读屏隐藏，完整文字只读一次，减少动态效果时仅交叉淡变。",
+    en: "On hover or keyboard focus rotate characters around the X axis from 0° to 90° while the back face settles upright. Use 180ms per character with at most 50ms total stagger. Hide visual glyphs from assistive technology, expose the full label once, and use only a crossfade under reduced motion.",
+  },
+  "text-loop": {
+    terms: ["循环文字", "文字轮播", "词语轮换", "text loop", "rotating words", "word rotator"],
+    zh: "每 2.8s 切换一个短词，进入时用 200ms 上移并淡入。提供暂停和手动下一条，后台或减少动态效果时停止自动轮播；只有用户主动切换才通过 aria-live 播报。",
+    en: "Rotate one short word every 2.8s with a 200ms upward fade. Provide pause and manual-next controls, stop autoplay in hidden tabs or reduced motion, and announce only user-initiated changes through aria-live.",
+  },
+  "scroll-progress": {
+    terms: ["局部滚动进度", "容器阅读进度", "面板滚动进度", "local scroll progress", "container reading progress", "scroll container indicator"],
+    zh: "把局部容器 scrollTop/(scrollHeight-clientHeight) 钳制到 0–1，用被动 scroll 监听直接更新顶部轨道 scaleX，不在滚动中触发 React 渲染。无滚动距离时显示 0，键盘可聚焦容器，减少动态效果时取消过渡。",
+    en: "Clamp scrollTop/(scrollHeight-clientHeight) to 0–1 for a local container and update a top track's scaleX directly from a passive scroll listener without React renders. Show zero when no distance exists, keep the region keyboard-focusable, and remove transitions under reduced motion.",
+  },
+  "transition-panel": {
+    terms: ["方向面板切换", "标签页方向过渡", "面板进出动画", "directional transition panel", "animated tab panels", "directional tabs"],
+    zh: "按新旧索引方向让当前面板移出、目标面板移入，进入 200ms、离开 180ms，使用 transform/opacity WAAPI。快速切换取消旧动画；实现完整 tablist 语义、方向键/Home/End，减少动态效果时仅 150ms 淡变。",
+    en: "Move the old panel out and the selected panel in along the index direction, using 200ms entry and 180ms exit transform/opacity WAAPI animations. Cancel stale work on rapid switches, implement full tablist semantics with arrows/Home/End, and use only a 150ms fade under reduced motion.",
+  },
+  "card-spread": {
+    terms: ["卡片展开", "牌堆扇形展开", "卡片扇形", "card spread", "card fan", "expandable card deck"],
+    zh: "用原生按钮在四张卡的牌堆与扇形布局间切换，aria-expanded 表示状态。每张卡只做过 200ms transform 与 opacity 过渡，窄屏限制扇形宽度，减少动态效果时立即呈现所选布局。",
+    en: "Toggle four cards between a deck and a fan with a native button exposing aria-expanded. Transition only transform and opacity over 200ms, constrain the fan on narrow screens, and show the chosen layout immediately under reduced motion.",
+  },
+  "animated-timeline": {
+    terms: ["级联时间线", "时间线节点展开", "步骤连接线级联", "animated timeline", "cascading timeline", "timeline progress cascade"],
+    zh: "悬停、聚焦或点击时间线条目时，节点与连接线按前进或后退方向以 80ms 错峰级联。使用有序列表和原生按钮，离开或失焦反向回收；减少动态效果时去除延迟和位移动画。",
+    en: "On hover, focus or activation, cascade timeline dots and connectors with 80ms stagger in the forward or reverse direction. Use an ordered list and native buttons, retract on exit or blur, and remove delays and travel under reduced motion.",
+  },
+  "animated-beam": {
+    terms: ["节点连接光束", "连线流光", "数据流光束", "animated beam", "connector beam", "animated connector"],
+    zh: "用 ResizeObserver 测量真实源节点、目标节点和容器，生成二次曲线路径，再以 WAAPI 驱动 dash offset 光束。尺寸变化直接更新 SVG 属性，后台暂停，减少动态效果时保留静态连接线与文本标签。",
+    en: "Measure real source, target and container nodes with ResizeObserver to build a quadratic path, then animate dash offset with WAAPI. Update SVG attributes directly on resize, pause in hidden tabs, and keep the static connector and text labels under reduced motion.",
+  },
+  "animated-list": {
+    terms: ["动态通知列表", "列表新增动画", "通知依次进入", "animated list", "notification list animation", "list item entrance"],
+    zh: "新通知以 scale(.96) 和透明度从顶部进入，稳定 key，最多保留四条。提供暂停与手动添加，后台停止计时且恢复后不补发；减少动态效果时关闭自动播放和位移动画，仅手动操作播报。",
+    en: "Insert notifications at the top from scale(.96) and reduced opacity with stable keys and a four-item window. Provide pause and manual-add controls, stop timers in hidden tabs without backlog, disable autoplay and travel under reduced motion, and announce manual additions only.",
+  },
+
   // Layout continuity, geometry and springs.
   "flip-reflow": {
     standalone: true,

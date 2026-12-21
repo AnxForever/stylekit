@@ -89,8 +89,6 @@ export const dopamineDesignTokens = createStyleTokens({
       "^font-(serif|mono|normal|light|thin)$",
     ],
     reasons: {
-      "text-gray-*": "Dopamine Design never uses gray text — use colored or #1a1a2e",
-      "bg-gray-*": "Replace gray surfaces with tinted pastels (pink-50, purple-50)",
       "shadow-sm": "Use colored shadows only (pink, purple, blue glows)",
       "rounded-sm": "Minimum radius is rounded-2xl; buttons must be rounded-full",
       "font-serif": "Sans-serif only (Inter preferred)",

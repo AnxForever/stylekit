@@ -4,39 +4,28 @@ import { useState, useCallback } from "react";
 import { Check, Copy } from "lucide-react";
 import type { AnimationCodeSnippet } from "@/lib/animations/types";
 import { useI18n } from "@/lib/i18n/context";
+import { useClipboard } from "@/lib/hooks/use-clipboard";
+import { ClipboardFeedback } from "@/components/ui/clipboard-feedback";
 
 interface AnimationCodeTabsProps {
   snippets: AnimationCodeSnippet[];
 }
 
 export function AnimationCodeTabs({ snippets }: AnimationCodeTabsProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const { copy, result, isCopied } = useClipboard();
 
   const handleCopy = useCallback(async () => {
     const code = snippets[activeIndex]?.code;
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback for older browsers
-      const textarea = document.createElement("textarea");
-      textarea.value = code;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  }, [snippets, activeIndex]);
+    await copy(code, String(activeIndex));
+  }, [snippets, activeIndex, copy]);
 
   if (snippets.length === 0) return null;
 
   const active = snippets[activeIndex];
+  const copied = active ? isCopied(String(activeIndex), active.code) : false;
 
   return (
     <div className="border border-border overflow-hidden">
@@ -85,6 +74,11 @@ export function AnimationCodeTabs({ snippets }: AnimationCodeTabsProps) {
           </code>
         </pre>
       </div>
+      {result?.state === "failed" && result.text === active?.code && (
+        <div className="border-t border-border p-4">
+          <ClipboardFeedback result={result} locale={locale} className="mb-0" />
+        </div>
+      )}
     </div>
   );
 }

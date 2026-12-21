@@ -121,5 +121,17 @@ export const risographTokens = createStyleTokens({
       "focus:border-[#2563eb]",
       "focus:shadow-[2px_2px_0px_#ff6b9d]",
     ],
+    overprintBadge: [
+      "font-bold",
+      "font-mono",
+    ],
+  missprintCard: [
+      "border-2",
+      "border-[#1a1a1a]",
+    ],
+  noiseOverlay: [
+      "border-[#1a1a1a]/20",
+      "rounded-sm",
+    ],
   },
 });

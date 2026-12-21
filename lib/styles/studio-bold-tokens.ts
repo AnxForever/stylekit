@@ -120,5 +120,9 @@ export const studioBoldTokens = createStyleTokens({
       "focus:border-[#FF6B6B]",
       "focus:ring-0",
     ],
+    nav: [
+      "backdrop-blur-sm",
+      "border-b",
+    ],
   },
 });

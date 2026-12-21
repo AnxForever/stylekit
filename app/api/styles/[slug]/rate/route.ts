@@ -9,12 +9,17 @@ import {
 } from "@/lib/security/rate-limit";
 import { verifyTrustedOrigin } from "@/lib/security/request-origin";
 import { parseJsonBodyWithLimit } from "@/lib/security/json-body";
+import {
+  buildLegacyUserSessionId,
+  isMissingUserIdColumnError,
+  readDbErrorMessage,
+  type DbErrorLike,
+} from "@/lib/community/db-compat";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RATING_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const RATING_RATE_LIMIT_MAX_REQUESTS = 80;
 const MAX_BODY_BYTES = 4 * 1024;
-const LEGACY_USER_SESSION_PREFIX = "user:";
 
 const rateSchema = z.object({
   rating: z.number().int().min(1).max(5),
@@ -22,12 +27,6 @@ const rateSchema = z.object({
 
 const slugSchema = z.string().regex(SLUG_RE);
 const DB_NOT_READY_CODES = new Set(["42P01", "42703", "42883", "PGRST204", "PGRST205"]);
-
-interface DbErrorLike {
-  code?: string | null;
-  message?: string | null;
-  details?: string | null;
-}
 
 interface UserRatingRow {
   rating?: number | null;
@@ -67,22 +66,6 @@ interface UserRatingClient {
   from: (tableName: string) => {
     select: (columns: string) => UserRatingQueryBuilder;
   };
-}
-
-function readDbErrorMessage(error: DbErrorLike | null | undefined): string {
-  return `${error?.message ?? ""} ${error?.details ?? ""}`.toLowerCase();
-}
-
-function buildLegacyUserSessionId(userId: string): string {
-  return `${LEGACY_USER_SESSION_PREFIX}${userId}`;
-}
-
-function isMissingUserIdColumnError(error: DbErrorLike | null | undefined): boolean {
-  const code = error?.code ?? null;
-  if (code !== "42703" && code !== "PGRST204") {
-    return false;
-  }
-  return readDbErrorMessage(error).includes("user_id");
 }
 
 function classifyDbError(error: DbErrorLike | null | undefined): {

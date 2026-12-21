@@ -129,5 +129,25 @@ export const handDrawnDoodleTokens = createStyleTokens({
       "focus:border-[#ff6b6b]",
       "focus:shadow-[2px_2px_0px_#ffd93d]",
     ],
+    stickyNote: [
+      "font-sans",
+      "rounded-sm",
+    ],
+  doodleBorder: [
+      "border-[#2c2c2c]",
+      "rounded-sm",
+    ],
+  pencilDivider: [
+      "duration-200",
+      "ease-in-out",
+    ],
+  sketchBadge: [
+      "font-bold",
+      "font-sans",
+    ],
+  notebookList: [
+      "font-sans",
+      "border-2",
+    ],
   },
 });

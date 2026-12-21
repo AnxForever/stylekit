@@ -141,7 +141,7 @@ function ShadowCard({ shadow, darkBg, cssCopied, tailwindCopied, onCopy, locale 
           </p>
         </div>
 
-        <div className="absolute inset-x-4 bottom-4 flex items-center gap-2 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
+        <div className="absolute inset-x-4 bottom-4 flex items-center gap-2 opacity-0 translate-y-1 transition-[opacity,translate] duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
           <button
             onClick={() => void onCopy(shadow.css, `${shadow.id}-css`)}
             aria-label={`Copy ${displayName} CSS`}

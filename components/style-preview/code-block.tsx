@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { trackEvent } from "@/lib/analytics/events";
+import { useClipboard } from "@/lib/hooks/use-clipboard";
+import { ClipboardFeedback } from "@/components/ui/clipboard-feedback";
 
 interface CodeBlockProps {
   code: string;
@@ -17,29 +18,15 @@ export function CodeBlock({
   slug,
   onCopySuccess,
 }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const { copy, result, isCopied } = useClipboard();
+  const copied = isCopied("code-block", code);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      trackEvent("code_copy", { slug: slug ?? null, language });
-      onCopySuccess?.();
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
-      const textArea = document.createElement("textarea");
-      textArea.value = code;
-      document.body.appendChild(textArea);
-      textArea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textArea);
-      setCopied(true);
-      trackEvent("code_copy", { slug: slug ?? null, language });
-      onCopySuccess?.();
-      setTimeout(() => setCopied(false), 2000);
-    }
+    const success = await copy(code, "code-block");
+    if (!success) return;
+    trackEvent("code_copy", { slug: slug ?? null, language });
+    onCopySuccess?.();
   };
 
   return (
@@ -56,6 +43,11 @@ export function CodeBlock({
       <pre className="!mt-0 !rounded-none !bg-transparent p-4 overflow-auto max-h-[400px]">
         <code className="text-sm text-foreground">{code.trim()}</code>
       </pre>
+      {result?.state === "failed" && result.text === code && (
+        <div className="px-4 pb-4">
+          <ClipboardFeedback result={result} locale={locale} className="mb-0" />
+        </div>
+      )}
     </div>
   );
 }

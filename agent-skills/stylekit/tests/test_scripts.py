@@ -418,6 +418,38 @@ class SpecInputTests(unittest.TestCase):
             self.assertEqual(missing.returncode, 2, missing.stdout + missing.stderr)
 
 
+class RegressionSuiteTests(unittest.TestCase):
+    def run_regression(self, fixture_path=None):
+        command = [sys.executable, str(ROOT / "scripts" / "eval-regression.py"), "--json"]
+        if fixture_path is not None:
+            command.extend(["--fixture", str(fixture_path)])
+        return subprocess.run(command, capture_output=True, text=True, check=False)
+
+    def test_offline_regression_suite_matches_expectations(self):
+        result = self.run_regression()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["summary"]["errors"], 0)
+        self.assertEqual(data["summary"]["mismatched"], 0)
+        ids = {item["id"] for item in data["results"]}
+        self.assertIn("full-page-strict-pass-with-incomplete-sibling", ids)
+        self.assertIn("isolated-incomplete-sibling-fails", ids)
+        self.assertIn("benchmark-template", {item["kind"] for item in data["results"]})
+        self.assertGreaterEqual(data["summary"]["total"], 15)
+        self.assertTrue(data["manualBoundaries"])
+
+    def test_offline_regression_suite_fails_when_expectation_drifts(self):
+        fixture = json.loads((ROOT / "scripts" / "fixtures" / "eval-regressions.json").read_text(encoding="utf-8"))
+        fixture["cases"][0]["expectedStatus"] = "fail"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "drifted.json"
+            path.write_text(json.dumps(fixture), encoding="utf-8")
+            result = self.run_regression(path)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["summary"]["mismatched"], 1)
+
+
 class BenchmarkTests(unittest.TestCase):
     def test_evaluator_errors_never_count_as_a_baseline_pass(self):
         task = {"id": "sample", "slug": "test", "component": "button", "prompt": "Create a button"}

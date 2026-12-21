@@ -94,6 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     ...createLocalizedEntries("/", undefined, "weekly", 1),
     ...createLocalizedEntries("/styles", undefined, "weekly", 0.9),
+    ...createLocalizedEntries("/layouts", undefined, "weekly", 0.7),
     ...createLocalizedEntries("/community", undefined, "daily", 0.8),
     ...createLocalizedEntries("/community/join", undefined, "monthly", 0.5),
     ...createLocalizedEntries("/colors", undefined, "weekly", 0.7),

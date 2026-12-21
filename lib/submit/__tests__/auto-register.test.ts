@@ -12,8 +12,8 @@ const REGISTRY_FILES = [
   "lib/styles/meta-registry.ts",
   "lib/styles/tokens-registry-data.ts",
   "lib/recipes/registry.ts",
-  "lib/style-preview/registry.ts",
-  "lib/style-preview/delivery.ts",
+  "components/style-preview/registry.ts",
+  "components/style-preview/delivery.ts",
   "lib/styles/scenarios.ts",
 ] as const;
 
@@ -88,8 +88,8 @@ describe("publishStyleToCodebase", () => {
       ["lib/styles/meta-registry.ts", 'slug: "architecture-test-style"'],
       ["lib/styles/tokens-registry-data.ts", '"architecture-test-style": architectureTestStyleTokens'],
       ["lib/recipes/registry.ts", '"architecture-test-style": architectureTestStyleRecipes'],
-      ["lib/style-preview/registry.ts", 'architectureTestStylePreview from "./styles/architecture-test-style"'],
-      ["lib/style-preview/delivery.ts", '"architecture-test-style": () => import("./styles/architecture-test-style")'],
+      ["components/style-preview/registry.ts", 'architectureTestStylePreview from "./styles/architecture-test-style"'],
+      ["components/style-preview/delivery.ts", '"architecture-test-style": () => import("./styles/architecture-test-style")'],
       ["lib/styles/scenarios.ts", '"architecture-test-style": ["portfolio","editorial"]'],
     ] as const;
 
@@ -100,7 +100,7 @@ describe("publishStyleToCodebase", () => {
     }
 
     const previewModule = await readFile(
-      path.join(rootDir, "lib/style-preview/styles/architecture-test-style.tsx"),
+      path.join(rootDir, "components/style-preview/styles/architecture-test-style.tsx"),
       "utf8",
     );
     expect(previewModule).toBe(APPROVED_PREVIEW_MODULE.trim());
@@ -141,7 +141,7 @@ describe("publishStyleToCodebase", () => {
       stat(path.join(rootDir, "lib/styles/architecture-test-style-tokens.ts")),
     ).rejects.toMatchObject({ code: "ENOENT" });
     await expect(
-      stat(path.join(rootDir, "lib/style-preview/styles/architecture-test-style.tsx")),
+      stat(path.join(rootDir, "components/style-preview/styles/architecture-test-style.tsx")),
     ).rejects.toMatchObject({ code: "ENOENT" });
     await expect(readFile(path.join(rootDir, "lib/styles/registry.ts"), "utf8")).resolves.toBe(
       stylesRegistryBefore,
@@ -260,11 +260,11 @@ describe("style scaffold registration guide", () => {
     expect(guide?.content).toContain("lib/styles/tokens-registry-data.ts");
     expect(guide?.content).toContain("lib/recipes/registry.ts");
     expect(guide?.content).toContain("lib/styles/scenarios.ts");
-    expect(guide?.content).toContain("lib/style-preview/styles/architecture-test-style.tsx");
+    expect(guide?.content).toContain("components/style-preview/styles/architecture-test-style.tsx");
     expect(guide?.content).toContain("Publication refuses");
     expect(guide?.content).not.toContain("coverPreview: () => (");
     expect(guide?.content).not.toContain("File: `lib/styles/index.ts`");
     expect(guide?.content).not.toContain("File: `lib/styles/meta.ts`");
-    expect(guide?.content).not.toContain("File: `lib/style-components.tsx`");
+    expect(guide?.content).not.toContain("File: `components/style-preview/style-components.tsx`");
   });
 });

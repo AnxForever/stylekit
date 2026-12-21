@@ -125,5 +125,17 @@ export const neoBrutalistTokens = createStyleTokens({
       "focus:outline-none",
       "bg-white",
     ],
+    heading: [
+      "font-black",
+      "leading-tight",
+    ],
+  badge: [
+      "font-black",
+      "tracking-wider",
+    ],
+  nav: [
+      "border-b-2",
+      "border-black",
+    ],
   },
 });

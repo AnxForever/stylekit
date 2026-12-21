@@ -23,7 +23,7 @@ export const elasticSnap: Animation = {
     "Game UI interactions",
   ],
   relatedAnimations: ["bounce-in", "shake"],
-  recommendedStyles: ["playful-pop", "soft-ui", "neo-brutalist"],
+  recommendedStyles: ["neo-brutalist-playful", "soft-ui", "neo-brutalist"],
   codeSnippets: [
     {
       label: "CSS Keyframes",

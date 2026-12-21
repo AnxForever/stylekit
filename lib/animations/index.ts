@@ -82,6 +82,14 @@ import { tilt3d } from "./tilt-3d";
 import { confettiBurst } from "./confetti-burst";
 import { scrollPageTurn } from "./scroll-page-turn";
 import { scrollPeelAway } from "./scroll-peel-away";
+import { animatedBeam } from "./animated-beam";
+import { animatedList } from "./animated-list";
+import { cardSpread } from "./card-spread";
+import { animatedTimeline } from "./animated-timeline";
+import { textRoll } from "./text-roll";
+import { textLoop } from "./text-loop";
+import { scrollProgress } from "./scroll-progress";
+import { transitionPanel } from "./transition-panel";
 
 export const animations: Animation[] = [
   fadeInUp,
@@ -150,6 +158,14 @@ export const animations: Animation[] = [
   expandingToolbar,
   imageCompare,
   stackedNotices,
+  cardSpread,
+  animatedTimeline,
+  textRoll,
+  textLoop,
+  scrollProgress,
+  transitionPanel,
+  animatedBeam,
+  animatedList,
   ...momentAnimations,
 ];
 

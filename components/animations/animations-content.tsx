@@ -1,23 +1,29 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState, useCallback } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, Search, SlidersHorizontal, X } from "lucide-react";
-import { useI18n } from "@/lib/i18n/context";
-import { LocalizedLink } from "@/components/i18n/localized-link";
-import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover/popover";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { AnimationCard, AnimationCardPreviewStyles } from "@/components/animations/animation-card";
-import type { AnimationMeta, AnimationCategory, AnimationTrigger } from "@/lib/animations/types";
+import { AnimationShowcase } from "@/components/animations/animation-showcase";
+import { FilterRow, LibraryHeading, LibrarySearch } from "@/components/catalog/library-controls";
+import { LocalizedLink } from "@/components/i18n/localized-link";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
+import type { AnimationCategory, AnimationMeta, AnimationTrigger } from "@/lib/animations/types";
+import { useLibraryQuery } from "@/lib/hooks/use-library-query";
+import { useI18n } from "@/lib/i18n/context";
+import { localizeHref } from "@/lib/i18n/routing";
+import type { TranslationKey } from "@/lib/i18n/translations";
 
 type CategoryFilter = AnimationCategory | "all";
 type TriggerFilter = AnimationTrigger | "all";
-type DifficultyFilter = "beginner" | "intermediate" | "advanced" | "all";
+type DifficultyFilter = AnimationMeta["difficulty"] | "all";
 
 interface AnimationsContentProps {
   allAnimations: AnimationMeta[];
+  interactionCount: number;
 }
 
-const categoryKeys: { key: CategoryFilter; i18nKey: string }[] = [
+const categoryKeys: { key: CategoryFilter; i18nKey: TranslationKey }[] = [
   { key: "all", i18nKey: "animations.filterAll" },
   { key: "entrance", i18nKey: "animations.categoryEntrance" },
   { key: "exit", i18nKey: "animations.categoryExit" },
@@ -31,7 +37,7 @@ const categoryKeys: { key: CategoryFilter; i18nKey: string }[] = [
   { key: "micro-interaction", i18nKey: "animations.categoryMicroInteraction" },
 ];
 
-const triggerKeys: { key: TriggerFilter; i18nKey: string }[] = [
+const triggerKeys: { key: TriggerFilter; i18nKey: TranslationKey }[] = [
   { key: "all", i18nKey: "animations.filterAll" },
   { key: "on-mount", i18nKey: "animations.triggerOnMount" },
   { key: "on-scroll", i18nKey: "animations.triggerOnScroll" },
@@ -41,352 +47,181 @@ const triggerKeys: { key: TriggerFilter; i18nKey: string }[] = [
   { key: "manual", i18nKey: "animations.triggerManual" },
 ];
 
-const difficultyKeys: { key: DifficultyFilter; i18nKey: string }[] = [
+const difficultyKeys: { key: DifficultyFilter; i18nKey: TranslationKey }[] = [
   { key: "all", i18nKey: "animations.filterAll" },
   { key: "beginner", i18nKey: "animations.difficultyBeginner" },
   { key: "intermediate", i18nKey: "animations.difficultyIntermediate" },
   { key: "advanced", i18nKey: "animations.difficultyAdvanced" },
 ];
 
-/** Read a filter value from search params, falling back to "all". */
-function readParam<T extends string>(
-  params: URLSearchParams,
-  key: string,
-  valid: readonly T[],
-): T | "all" {
-  const raw = params.get(key);
-  if (raw && (valid as readonly string[]).includes(raw)) return raw as T;
-  return "all";
-}
+const defaultFilters = { category: null, trigger: null, difficulty: null, source: null, q: null };
 
-const validCategories: AnimationCategory[] = [
-  "entrance", "exit", "hover", "scroll", "text",
-  "pointer", "loading", "background", "transition", "micro-interaction",
-];
-const validTriggers: AnimationTrigger[] = [
-  "on-mount", "on-scroll", "on-hover", "on-click", "continuous", "manual",
-];
-const validDifficulties = ["beginner", "intermediate", "advanced"] as const;
-
-export function AnimationsContent({ allAnimations }: AnimationsContentProps) {
+export function AnimationsContent({ allAnimations, interactionCount }: AnimationsContentProps) {
   const { t, locale } = useI18n();
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const zh = locale === "zh";
+  const [params, update] = useLibraryQuery();
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+  const guideButton = useRef<HTMLButtonElement>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const sources = useMemo(() => Array.from(new Set(
+    allAnimations.map((item) => item.attribution?.source ?? "StyleKit")
+  )).sort(), [allAnimations]);
 
-  // Initialize from URL
-  const [category, setCategory] = useState<CategoryFilter>(
-    () => readParam(searchParams, "category", validCategories)
-  );
-  const [trigger, setTrigger] = useState<TriggerFilter>(
-    () => readParam(searchParams, "trigger", validTriggers)
-  );
-  const [difficulty, setDifficulty] = useState<DifficultyFilter>(
-    () => readParam(searchParams, "difficulty", validDifficulties)
-  );
-  const [search, setSearch] = useState(() => searchParams.get("q") ?? "");
-  const deferredSearch = useDeferredValue(search);
+  const category = categoryKeys.find(({ key }) => key === params.get("category"))?.key ?? "all";
+  const trigger = triggerKeys.find(({ key }) => key === params.get("trigger"))?.key ?? "all";
+  const difficulty = difficultyKeys.find(({ key }) => key === params.get("difficulty"))?.key ?? "all";
+  const source = sources.find((name) => name === params.get("source")) ?? "all";
+  const search = params.get("q") ?? "";
+  const query = useDeferredValue(search.trim().toLowerCase());
+  const secondary = [
+    trigger !== "all" && triggerKeys.find(({ key }) => key === trigger)?.i18nKey,
+    difficulty !== "all" && difficultyKeys.find(({ key }) => key === difficulty)?.i18nKey,
+  ].flatMap((key) => key ? [t(key)] : []);
+  if (source !== "all") secondary.push(source);
 
-  // Sync state to URL
-  const syncURL = useCallback(
-    (cat: CategoryFilter, trig: TriggerFilter, diff: DifficultyFilter, q: string) => {
-      const params = new URLSearchParams();
-      if (cat !== "all") params.set("category", cat);
-      if (trig !== "all") params.set("trigger", trig);
-      if (diff !== "all") params.set("difficulty", diff);
-      if (q.trim()) params.set("q", q.trim());
-      const qs = params.toString();
-      router.replace(qs ? `?${qs}` : window.location.pathname, { scroll: false });
-    },
-    [router]
-  );
+  const filtered = useMemo(() => allAnimations.filter((item) => {
+    if (category !== "all" && item.category !== category) return false;
+    if (trigger !== "all" && item.trigger !== trigger) return false;
+    if (difficulty !== "all" && item.difficulty !== difficulty) return false;
+    if (source !== "all" && (item.attribution?.source ?? "StyleKit") !== source) return false;
+    if (!query) return true;
+    return [
+      item.name, item.nameEn, item.slug, item.description, item.category, ...item.keywords, ...item.tags,
+    ].join(" ").toLowerCase().includes(query);
+  }), [allAnimations, category, trigger, difficulty, source, query]);
 
-  const handleCategory = useCallback(
-    (key: CategoryFilter) => {
-      setCategory(key);
-      syncURL(key, trigger, difficulty, search);
-      // With the sticky bar you can switch category from deep in the page;
-      // jump back to the top of the results so the change is visible.
-      if (typeof window !== "undefined" && window.scrollY > 320) {
-        document
-          .getElementById("animations-results-top")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    },
-    [trigger, difficulty, search, syncURL]
-  );
-
-  const handleTrigger = useCallback(
-    (key: TriggerFilter) => {
-      setTrigger(key);
-      syncURL(category, key, difficulty, search);
-    },
-    [category, difficulty, search, syncURL]
-  );
-
-  const handleDifficulty = useCallback(
-    (key: DifficultyFilter) => {
-      setDifficulty(key);
-      syncURL(category, trigger, key, search);
-    },
-    [category, trigger, search, syncURL]
-  );
-
-  const handleSearch = useCallback(
-    (value: string) => {
-      setSearch(value);
-      syncURL(category, trigger, difficulty, value);
-    },
-    [category, trigger, difficulty, syncURL]
-  );
-
-  const filtered = useMemo(() => {
-    let result = allAnimations;
-    if (category !== "all") result = result.filter((a) => a.category === category);
-    if (trigger !== "all") result = result.filter((a) => a.trigger === trigger);
-    if (difficulty !== "all") result = result.filter((a) => a.difficulty === difficulty);
-    if (deferredSearch.trim()) {
-      const q = deferredSearch.trim().toLowerCase();
-      result = result.filter(
-        (a) =>
-          a.name.toLowerCase().includes(q) ||
-          a.nameEn.toLowerCase().includes(q) ||
-          a.description.toLowerCase().includes(q) ||
-          a.keywords.some((k) => k.toLowerCase().includes(q)) ||
-          a.tags.some((tag) => tag.toLowerCase().includes(q))
-      );
-    }
-    return result;
-  }, [allAnimations, category, trigger, difficulty, deferredSearch]);
-
-  const isSearching = search !== deferredSearch;
-  const hasSecondaryFilters = trigger !== "all" || difficulty !== "all";
-  // With no active filter or search, group by category so animations scan
-  // as titled sections instead of one undifferentiated wall.
-  const isGrouped =
-    category === "all" &&
-    trigger === "all" &&
-    difficulty === "all" &&
-    !deferredSearch.trim();
-
-  const groupedSections = useMemo(() => {
-    if (!isGrouped) return [];
-    return validCategories
-      .map((key) => ({
-        key,
-        items: filtered.filter((a) => a.category === key),
+  const grouped = category === "all" && !secondary.length && !query;
+  const sections = grouped
+    ? categoryKeys.filter(({ key }) => key !== "all").map(({ key, i18nKey }) => ({
+        key, label: t(i18nKey), items: filtered.filter((item) => item.category === key),
       }))
-      .filter((section) => section.items.length > 0);
-  }, [isGrouped, filtered]);
+    : [{ key: "results", label: "", items: filtered }];
 
-  const gridClassName =
-    "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5";
-
-  const renderCard = (anim: AnimationMeta) => (
-    <div
-      key={anim.slug}
-      className="[content-visibility:auto] [contain-intrinsic-size:1px_340px]"
-    >
-      <AnimationCard animation={anim} />
-    </div>
-  );
+  function selectCategory(key: CategoryFilter, fromGuide = false) {
+    update({ ...(fromGuide ? defaultFilters : {}), category: key === "all" ? null : key });
+    setShowGuide(false);
+    if (fromGuide) guideButton.current?.focus({ preventScroll: true });
+    if (fromGuide || (results.current?.getBoundingClientRect().top ?? 0) < 0) {
+      requestAnimationFrame(() => results.current?.scrollIntoView({ block: "start" }));
+    }
+  }
 
   return (
     <>
       <AnimationCardPreviewStyles />
-      {/* Page Header */}
-      <section className="border-b border-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-12">
-          <p className="text-xs tracking-widest uppercase text-muted mb-3">
-            {t("animations.subtitle")}
-          </p>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl mb-3">
-            {t("animations.title")}
-          </h1>
-          <p className="text-base text-muted max-w-2xl">
-            {t("animations.description")}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm">
-            <LocalizedLink href="/animations/interactions" className="inline-flex min-h-11 items-center bg-foreground px-4 text-background hover:bg-accent">
-              {locale === "zh" ? "体验 24 种交互" : "Try 24 interactions"}
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 md:px-12">
+        <Breadcrumb items={[
+          { label: zh ? "首页" : "Home", href: localizeHref("/", locale) },
+          { label: t("nav.animations") },
+        ]} />
+        <LibraryHeading title={t("animations.title")} description={t("animations.description")}>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              type="button"
+              ref={guideButton}
+              variant={showGuide ? "secondary" : "outline"}
+              className="rounded-md"
+              aria-expanded={showGuide}
+              onClick={() => setShowGuide(!showGuide)}
+            >
+              {zh ? "按用途选动效" : "Browse by use case"}
+            </Button>
+            <LocalizedLink href="/animations/interactions" className="inline-flex min-h-10 items-center gap-1 text-sm hover:underline">
+              {zh ? `体验 ${interactionCount} 种交互` : `Try ${interactionCount} interactions`}
+              <ArrowUpRight size={15} aria-hidden />
             </LocalizedLink>
-            <button type="button" className="min-h-11 border border-border px-4 hover:border-foreground" onClick={() => {
-              setCategory("all"); setTrigger("all"); setDifficulty("all"); setSearch("UI Moments");
-              syncURL("all", "all", "all", "UI Moments");
-            }}>
-              UI Moments · {locale === "zh" ? "加载动效" : "Loaders"}
-            </button>
           </div>
+        </LibraryHeading>
+      </div>
+      {showGuide && (
+        <AnimationShowcase
+          allAnimations={allAnimations}
+          onSelectCategory={(key) => selectCategory(key, true)}
+          onBrowseAll={() => selectCategory("all", true)}
+        />
+      )}
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:px-12">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LibrarySearch id="animations-search" value={search} onChange={(q) => update({ q })} placeholder={t("animations.searchPlaceholder")} />
+          <Button
+            type="button"
+            variant={filtersOpen ? "secondary" : "outline"}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+            aria-expanded={filtersOpen}
+            aria-controls="motion-filters"
+            className="h-11 gap-2 rounded-md px-3"
+          >
+            <SlidersHorizontal size={16} aria-hidden />
+            {zh ? "筛选" : "Filters"}
+            {secondary.length > 0 && <span>{secondary.length}</span>}
+          </Button>
+          {sources.includes("UI Moments") && (
+            <button
+              type="button"
+              className="ml-auto hidden min-h-11 items-center gap-1.5 text-sm underline-offset-4 hover:underline sm:inline-flex"
+              onClick={() => update({ ...defaultFilters, source: "UI Moments" })}
+            >
+              {zh ? "UI Moments 加载动效" : "UI Moments loaders"}
+            </button>
+          )}
         </div>
-      </section>
-
-      {/* Filters + Grid */}
-      <section>
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
-          {/* Single-row filter bar — sticky so any category is one click away
-              no matter how deep the user has scrolled. */}
-          <div className="sticky top-0 z-30 -mt-2 mb-8 flex flex-wrap items-center gap-3 border-b border-border bg-background py-3">
-            {/* Category pills -- scrollable */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {categoryKeys.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => handleCategory(item.key)}
-                  className={`inline-flex items-center whitespace-nowrap px-3 py-1.5 transition-colors text-sm shrink-0 ${
-                    category === item.key
-                      ? "bg-foreground text-background"
-                      : "border border-border hover:border-foreground"
-                  }`}
-                >
-                  {t(item.i18nKey as Parameters<typeof t>[0])}
-                </button>
-              ))}
-            </div>
-
-            {/* More Filters popover */}
-            <Popover>
-              <PopoverTrigger asChild>
-                <button
-                  type="button"
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm border transition-colors shrink-0 ${
-                    hasSecondaryFilters
-                      ? "border-foreground text-foreground"
-                      : "border-border text-muted hover:border-foreground"
-                  }`}
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                  {t("animations.moreFilters")}
-                  {hasSecondaryFilters && (
-                    <span className="ml-1 w-1.5 h-1.5 rounded-full bg-foreground" />
-                  )}
-                </button>
-              </PopoverTrigger>
-              <PopoverContent align="start" className="w-64 p-4 space-y-4">
-                {/* Trigger */}
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-muted mb-2">
-                    {t("animations.trigger")}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {triggerKeys.map((item) => (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() => handleTrigger(item.key)}
-                        className={`px-2.5 py-1 text-[11px] transition-colors ${
-                          trigger === item.key
-                            ? "bg-foreground text-background"
-                            : "border border-border text-muted hover:border-foreground"
-                        }`}
-                      >
-                        {t(item.i18nKey as Parameters<typeof t>[0])}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                {/* Difficulty */}
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-muted mb-2">
-                    {t("animations.difficulty")}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {difficultyKeys.map((item) => (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() => handleDifficulty(item.key)}
-                        className={`px-2.5 py-1 text-[11px] transition-colors ${
-                          difficulty === item.key
-                            ? "bg-foreground text-background"
-                            : "border border-border text-muted hover:border-foreground"
-                        }`}
-                      >
-                        {t(item.i18nKey as Parameters<typeof t>[0])}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                {/* Clear secondary filters */}
-                {hasSecondaryFilters && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleTrigger("all");
-                      handleDifficulty("all");
-                    }}
-                    className="flex items-center gap-1 text-xs text-muted hover:text-foreground transition-colors"
-                  >
-                    <X className="w-3 h-3" />
-                    Clear filters
-                  </button>
-                )}
-              </PopoverContent>
-            </Popover>
-
-            {/* Search */}
-            <div className="relative max-w-xs w-full ml-auto">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => handleSearch(e.target.value)}
-                placeholder={t("animations.searchPlaceholder")}
-                className="w-full pl-10 pr-4 py-2 text-sm border border-border bg-background text-foreground placeholder:text-muted focus:outline-none focus:border-foreground transition-colors"
+        <div className="sticky top-0 z-30 mt-3 bg-background">
+          <FilterRow
+            label={t("animations.category")}
+            options={categoryKeys.map(({ key, i18nKey }) => ({ key, label: t(i18nKey) }))}
+            selected={category}
+            onSelect={(key) => selectCategory(key)}
+          />
+        </div>
+        <div id="motion-filters" hidden={!filtersOpen} className="mt-3 space-y-3 rounded-lg border border-border bg-background p-4">
+          {[
+            { name: "trigger", title: t("animations.trigger"), selected: trigger, options: triggerKeys.map(({ key, i18nKey }) => ({ key, label: t(i18nKey) })) },
+            { name: "difficulty", title: t("animations.difficulty"), selected: difficulty, options: difficultyKeys.map(({ key, i18nKey }) => ({ key, label: t(i18nKey) })) },
+            { name: "source", title: zh ? "来源" : "Source", selected: source, options: ["all", ...sources].map((key) => ({ key, label: key === "all" ? t("animations.filterAll") : key })) },
+          ].map((filter) => (
+            <div key={filter.name} className="grid gap-2 sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-center">
+              <span className="text-sm text-muted">{filter.title}</span>
+              <FilterRow
+                label={filter.title}
+                options={filter.options}
+                selected={filter.selected}
+                onSelect={(value) => update({ [filter.name]: value === "all" ? null : value })}
               />
             </div>
-
-            {/* Results count */}
-            <div className="flex items-center gap-3 shrink-0">
-              <p className="text-sm text-muted">
-                {filtered.length} {t("animations.results")}
-              </p>
-              {isSearching && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                </span>
+          ))}
+        </div>
+        <div ref={results} id="animations-results-top" className="mb-5 mt-2 flex min-h-14 scroll-mt-14 flex-wrap items-center gap-4 border-b border-border pb-3 text-sm">
+          <span aria-live="polite" aria-atomic="true" className="tabular-nums text-foreground/70">
+            {filtered.length} {t("animations.results")}
+          </span>
+          {!filtersOpen && secondary.length > 0 && <span className="text-foreground/70">{secondary.join(zh ? "、" : ", ")}</span>}
+          {!grouped && (
+            <button type="button" className="min-h-10 underline underline-offset-4" onClick={() => update(defaultFilters)}>
+              {t("styles.resetFilters")}
+            </button>
+          )}
+        </div>
+        {filtered.length === 0 && <p className="py-16 text-center text-muted">{t("animations.noResults")}</p>}
+        <div className="space-y-10">
+          {sections.map(({ key, label, items }) => items.length > 0 && (
+            <section key={key} id={grouped ? `category-${key}` : undefined} className="scroll-mt-16">
+              {label && (
+                <div className="mb-4 flex items-baseline gap-2">
+                  <h2 className="text-xl">{label}</h2>
+                  <span className="text-sm tabular-nums text-muted">{items.length}</span>
+                </div>
               )}
-            </div>
-          </div>
-
-          {/* Grid */}
-          <div id="animations-results-top" className="scroll-mt-24">
-          {filtered.length > 0 ? (
-            isGrouped ? (
-              <div className="space-y-12 md:space-y-14">
-                {groupedSections.map((section) => (
-                  <section
-                    key={section.key}
-                    id={`category-${section.key}`}
-                    className="scroll-mt-24"
-                  >
-                    <div className="mb-5 flex items-baseline gap-3 border-b border-border pb-2">
-                      <h2 className="text-xs uppercase tracking-[0.2em]">
-                        {t(
-                          (categoryKeys.find((c) => c.key === section.key)
-                            ?.i18nKey ?? "animations.filterAll") as Parameters<typeof t>[0]
-                        )}
-                      </h2>
-                      <span className="font-mono text-xs tabular-nums text-muted">
-                        {String(section.items.length).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <div className={gridClassName}>
-                      {section.items.map(renderCard)}
-                    </div>
-                  </section>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                {items.map((animation) => (
+                  <div key={animation.slug} className="[content-visibility:auto] [contain-intrinsic-size:1px_340px]">
+                    <AnimationCard animation={animation} />
+                  </div>
                 ))}
               </div>
-            ) : (
-              <div className={gridClassName}>{filtered.map(renderCard)}</div>
-            )
-          ) : (
-            <div className="text-center py-16">
-              <p className="text-muted">
-                {t("animations.noResults")}
-              </p>
-            </div>
-          )}
-          </div>
+            </section>
+          ))}
         </div>
       </section>
     </>

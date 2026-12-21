@@ -122,5 +122,17 @@ export const surrealismTokens = createStyleTokens({
       "focus:border-[#c38d94]",
       "focus:outline-none",
     ],
+    meltingFrame: [
+      "border-[#d4a574]/30",
+      "rounded-[1rem_1rem_2rem_0.5rem]",
+    ],
+  dreamPanel: [
+      "backdrop-blur-sm",
+      "border-[#d4a574]/20",
+    ],
+  eyeBadge: [
+      "font-serif",
+      "border-[#d4a574]/40",
+    ],
   },
 });

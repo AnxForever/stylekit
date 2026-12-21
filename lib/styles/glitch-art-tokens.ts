@@ -126,5 +126,21 @@ export const glitchArtTokens = createStyleTokens({
       "focus:border-[#00ffff]",
       "focus:shadow-[0_0_10px_#00ffff30,3px_0_#ff00ff20,-3px_0_#ffff0020]",
     ],
+    corruptedImage: [
+      "border-[#00ffff]/20",
+      "rounded-none",
+    ],
+  staticNoise: [
+      "rounded-none",
+      "bg-[#0a0a0a]",
+    ],
+  glitchText: [
+      "font-bold",
+      "font-mono",
+    ],
+  brokenGrid: [
+      "border-[#ffffff]/10",
+      "rounded-none",
+    ],
   },
 });

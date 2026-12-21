@@ -4,11 +4,15 @@ import { z } from "zod";
 import { getServerUser } from "@/lib/auth/supabase-server";
 import { isSupabaseConfigured } from "@/lib/submit/reviewer-supabase";
 import { verifyTrustedOrigin } from "@/lib/security/request-origin";
+import {
+  buildLegacyUserSessionId,
+  isMissingUserIdColumnError,
+  readErrorMessage,
+} from "@/lib/community/db-compat";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const slugSchema = z.string().regex(SLUG_RE);
 const FAVORITES_TABLE_CANDIDATES = ["user_favorites", "style_favorites"] as const;
-const LEGACY_USER_SESSION_PREFIX = "user:";
 
 export async function GET(request: Request) {
   return handleGetWithRequest(request);
@@ -232,10 +236,6 @@ function getBearerToken(request: Request): string | null {
   return trimmed ? trimmed : null;
 }
 
-function buildLegacyUserSessionId(userId: string): string {
-  return `${LEGACY_USER_SESSION_PREFIX}${userId}`;
-}
-
 async function readFavoriteSlugsForUser(
   sb: SupabaseClient,
   tableName: string,
@@ -360,20 +360,6 @@ async function deleteFavoriteForUser(
   throw directDelete.error;
 }
 
-function isMissingUserIdColumnError(error: unknown): boolean {
-  if (!error || typeof error !== "object") {
-    return false;
-  }
-
-  const code = "code" in error && typeof error.code === "string" ? error.code : null;
-  if (code !== "42703" && code !== "PGRST204") {
-    return false;
-  }
-
-  const message = readErrorMessage(error).toLowerCase();
-  return message.includes("user_id");
-}
-
 function isSkippableFavoritesSchemaError(error: unknown): boolean {
   if (!error || typeof error !== "object") {
     return false;
@@ -397,19 +383,4 @@ function isSkippableFavoritesSchemaError(error: unknown): boolean {
     (message.includes("column") && message.includes("does not exist")) ||
     (message.includes("null value") && message.includes("session_id"))
   );
-}
-
-function readErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message) {
-    return error.message;
-  }
-  if (error && typeof error === "object") {
-    if ("message" in error && typeof error.message === "string") {
-      return error.message;
-    }
-  }
-  if (typeof error === "string") {
-    return error;
-  }
-  return "Unknown error";
 }

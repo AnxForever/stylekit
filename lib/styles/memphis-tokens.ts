@@ -117,5 +117,17 @@ export const memphisTokens = createStyleTokens({
       "focus:shadow-[4px_4px_0px_#ff6b6b]",
       "focus:outline-none",
     ],
+    squiggleDivider: [
+      "bg-center",
+      "bg-repeat-x",
+    ],
+  shapeCard: [
+      "border-4",
+      "border-black",
+    ],
+  patternBadge: [
+      "font-black",
+      "uppercase",
+    ],
   },
 });

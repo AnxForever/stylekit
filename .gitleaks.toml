@@ -1,0 +1,16 @@
+# Gitleaks policy for StyleKit.
+#
+# The visual baseline stores sha256 digests of approved preview sources. The
+# generic-api-key entropy rule flags the 64-character hex string on the
+# launch-keynote entry (the path contains "key"); these are content hashes of
+# committed preview files, not credentials.
+#
+# Legacy [allowlist] syntax: gitleaks-action pins 8.24.3, which ignores the
+# plural [[allowlists]] table.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Approved preview source digests (sha256 of committed files)"
+paths = ['''tests/visual/approved-preview-source-baseline\.json''']

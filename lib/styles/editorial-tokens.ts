@@ -115,5 +115,17 @@ export const editorialTokens = createStyleTokens({
       "transition-colors",
       "border-b",
     ],
+    heading: [
+      "font-serif",
+      "leading-[0.9]",
+    ],
+    badge: [
+      "font-sans",
+      "tracking-[0.2em]",
+    ],
+    nav: [
+      "backdrop-blur-sm",
+      "border-[#1C1C1C]/10",
+    ],
   },
 });

@@ -3,10 +3,11 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { HomeContent } from "@/components/home/home-content";
 import { FriendPromoBanner } from "@/components/home/friend-promo-banner";
-import { getAllStylesMeta, type StyleMeta } from "@/lib/styles/meta";
+import { getAllStylesMeta } from "@/lib/styles/meta";
+import { buildHomeDiscovery } from "@/lib/home/discovery";
 import { getAllAnimationsMeta } from "@/lib/animations/meta";
 import { templateCatalog } from "@/lib/templates/catalog";
-import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
+import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { HOME_SOCIAL_IMAGE } from "@/lib/seo/site-metadata";
 import { getPublishedThankYouContent } from "@/lib/support/acknowledgments";
 
@@ -15,10 +16,10 @@ export const metadata: Metadata = {
   // "StyleKit" (the brand is already in the title). Kept under ~60 chars so it
   // renders in full in the SERP with the highest-value keywords front-loaded.
   title: {
-    absolute: `StyleKit — UI Design Prompts & ${CURATED_STYLE_COUNT} Visual Styles`,
+    absolute: "StyleKit — UI Design Prompts, Styles, Motion & Layouts",
   },
   description:
-    `Browse ${CURATED_STYLE_COUNT} web design styles with live examples, Tailwind tokens and UI prompts. Connect StyleKit via MCP to combine layouts, animations and interactions.`,
+    `Preview ${VISUAL_STYLE_COUNT} web design styles, try animations and compare ${LAYOUT_PATTERN_COUNT} layouts. Copy Tailwind code or UI prompts, or connect StyleKit to your AI assistant via MCP.`,
   keywords: [
     "UI design prompts",
     "web design prompts",
@@ -39,82 +40,20 @@ export const metadata: Metadata = {
   },
 };
 
-
-/**
- * Fields a home-page style card actually renders.
- *
- * The full StyleMeta carries `description`, `descriptionEn` and `keywords`,
- * which together are over half of the array's serialized weight. Only the eight
- * featured cards show a description; the trending grid and the carousel render
- * name, cover, palette and tags alone. Sending the prose for all 148 styles put
- * roughly 47 KB of never-rendered text into every home-page response.
- */
-const CARD_FIELDS = [
-  "slug",
-  "name",
-  "nameEn",
-  "cover",
-  "colors",
-  "styleType",
-  "tags",
-  "category",
-  "compatibleWith",
-] as const satisfies readonly (keyof StyleMeta)[];
-
-/**
- * Trim the catalog to what the page renders.
- *
- * The first eight (deduplicated, matching HomeContent's own featured slice)
- * keep every field because those cards show a description. The rest are
- * needed only so the trending grid can look a slug up by name and palette,
- * so they travel without prose.
- */
-function buildHomeStyles(all: StyleMeta[]): StyleMeta[] {
-  const featured = all
-    .filter((style, index, list) => {
-      if (!style.slug) return false;
-      return list.findIndex((candidate) => candidate.slug === style.slug) === index;
-    })
-    .slice(0, 8);
-  const featuredSlugs = new Set(featured.map((style) => style.slug));
-
-  const rest = all
-    .filter((style) => !featuredSlugs.has(style.slug))
-    .map((style) => {
-      const lean: Partial<StyleMeta> = {};
-      for (const field of CARD_FIELDS) {
-        if (style[field] !== undefined) {
-          (lean as Record<string, unknown>)[field] = style[field];
-        }
-      }
-      return lean as StyleMeta;
-    });
-
-  // Featured first so HomeContent's own `.slice(0, 8)` picks the same eight.
-  return [...featured, ...rest];
-}
-
 export default async function Home() {
-  const allStyles = getAllStylesMeta();
-  const styles = buildHomeStyles(allStyles);
+  const discovery = buildHomeDiscovery(getAllStylesMeta(), getAllAnimationsMeta());
   const thankYouContent = await getPublishedThankYouContent();
-  const stats = {
-    styles: allStyles.length,
-    animations: getAllAnimationsMeta().length,
-    templates: templateCatalog.length,
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <FriendPromoBanner placement="home" />
         <HomeContent
-          styles={styles}
-          stats={stats}
+          discovery={discovery}
+          templateCount={templateCatalog.length}
           thankYouEntries={thankYouContent.entries}
-          allowAutomaticThankYou={thankYouContent.source !== "fallback"}
         />
+        <FriendPromoBanner placement="home" />
       </main>
       <Footer />
     </div>

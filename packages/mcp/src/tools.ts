@@ -947,7 +947,7 @@ Reports forbidden classes with the reason they are banned and a concrete replace
 Args:
   - slug (string): style identifier, e.g. "glassmorphism".
   - code (string): the source to check. JSX/TSX, HTML, or a bare class string.
-  - checkRequired (array of 'button'|'card'|'input', optional): also report required classes the code is missing. Only pass components the code is supposed to contain.
+  - checkRequired (array of component ids, optional): also report required classes the code is missing. Ids are recipe names such as 'button', 'card', 'input', 'nav', 'badge', 'heading', or a style-specific component. Only pass components the code is supposed to contain.
 
 Returns JSON: { slug, ok, violations: [{ className, baseClassName, line, severity, source, rule, reason, fix }], missingRequired, checkedClasses, ruleSources, origin, contentSource, fallbackReason? }. Lint rules come from the same live implementation brief used for generation; its five-minute cache and any bundled fallback are reported separately from content provenance.
 
@@ -963,9 +963,9 @@ Examples:
           .max(100_000)
           .describe("Source code or class string to lint"),
         checkRequired: z
-          .array(z.enum(["button", "card", "input"]))
+          .array(z.string().min(1).max(64))
           .optional()
-          .describe("Components to also check for missing required classes"),
+          .describe("Component ids (recipe names: button, card, input, nav, badge, heading, or style-specific) to also check for missing required classes"),
         strict: z.boolean().default(false).describe("Fail missing required classes in a static snippet"),
       },
       outputSchema: {

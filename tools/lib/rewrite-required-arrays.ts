@@ -107,7 +107,9 @@ export function rewriteCuratedRequiredArrays(source: string, slug: string, value
   visit(sourceFile);
   if (matches.length > 1) throw new Error(`${fileName}: found multiple curated entries for ${slug}`);
   if (matches.length === 0) return source;
-  return rewriteComponentArrays(source, sourceFile, matches[0], values, `${fileName}:${slug}`);
+  // Curated rules are hand-written per style: add classes to the component
+  // entries they already declare, never invent entries for other recipes.
+  return rewriteComponentArrays(source, sourceFile, matches[0], values, `${fileName}:${slug}`, false);
 }
 
 function rewriteComponentArrays(
@@ -116,13 +118,15 @@ function rewriteComponentArrays(
   requiredObject: ts.ObjectLiteralExpression,
   values: RequiredArrayValues,
   fileName: string,
+  insertMissing = true,
 ): string {
   const edits: Array<{ start: number; end: number; text: string }> = [];
   const missing: RequiredComponent[] = [];
-  for (const component of ["button", "card", "input"] as const) {
+  for (const component of Object.keys(values)) {
+    const nextValues = values[component] ?? [];
     const property = getUniqueProperty(requiredObject, component, fileName);
     if (!property) {
-      missing.push(component);
+      if (insertMissing) missing.push(component);
       continue;
     }
     if (!ts.isArrayLiteralExpression(property.initializer)) {
@@ -134,15 +138,15 @@ function rewriteComponentArrays(
       }
       return element.text;
     });
-    if (oldValues.length === values[component].length && oldValues.every((value, index) => value === values[component][index])) continue;
+    if (oldValues.length === nextValues.length && oldValues.every((value, index) => value === nextValues[index])) continue;
     ensureNoComments(source, property.initializer, fileName);
     edits.push({
       start: property.initializer.getStart(sourceFile),
       end: property.initializer.end,
-      text: formatArray(values[component], source, property.initializer.getStart(sourceFile)),
+      text: formatArray(nextValues, source, property.initializer.getStart(sourceFile)),
     });
   }
-  if (missing.length) edits.push(...planMissingProperties(source, requiredObject, missing, values, fileName));
+  if (missing.length) edits.push(...planMissingProperties(source, requiredObject, missing, values));
   return applyTextEdits(source, edits);
 }
 
@@ -151,33 +155,30 @@ function planMissingProperties(
   object: ts.ObjectLiteralExpression,
   missing: RequiredComponent[],
   values: RequiredArrayValues,
-  fileName: string,
 ): Array<{ start: number; end: number; text: string }> {
   const close = object.end - 1;
   const lineStart = Math.max(source.lastIndexOf("\n", close - 1), source.lastIndexOf("\r", close - 1)) + 1;
   const closeIndent = source.slice(lineStart, close).match(/^\s*/)?.[0] ?? "";
   const newline = source.includes("\r\n") ? "\r\n" : "\n";
   const last = object.properties[object.properties.length - 1];
-  const edits: Array<{ start: number; end: number; text: string }> = [];
-  let multilineGap = false;
-  let gap = "";
-  if (last) {
-    gap = source.slice(last.end, close);
-    if (!/^\s*,/.test(gap)) edits.push({ start: last.end, end: last.end, text: "," });
-    multilineGap = /[\r\n]/.test(gap);
-  } else {
-    gap = source.slice(object.getStart() + 1, close);
-    multilineGap = /[\r\n]/.test(gap);
-  }
+  const gap = last ? source.slice(last.end, close) : source.slice(object.getStart() + 1, close);
+  const multilineGap = /[\r\n]/.test(gap);
   const propertyIndent = `${closeIndent}  `;
-  const relativePropertyIndent = multilineGap ? "  " : "";
-  const entries = missing.map((component) => `${relativePropertyIndent}${component}: ${formatArray(values[component], source, close, propertyIndent)},`).join(newline);
-  const insertion = multilineGap
-    ? `${entries}${newline}${closeIndent}`
-    : `${newline}${propertyIndent}${entries}${newline}${closeIndent}`;
-  edits.push({ start: close, end: close, text: insertion });
-  void fileName;
-  return edits;
+  // No trailing comma on the entries: the gap after the last property already
+  // carries the separator that will end the final new line.
+  const entries = missing.map((component) => `${component}: ${formatArray(values[component], source, close, propertyIndent)}`);
+  const trailingComma = last && !/^\s*,/.test(gap) ? "," : "";
+  if (multilineGap) {
+    // Append after the last property so every new line carries its own indent.
+    // The old last property needs a comma of its own because the gap's separator
+    // now belongs to the new final line.
+    const anchor = last ? last.end : object.getStart() + 1;
+    const prefix = `${last ? `,${newline}` : ""}${propertyIndent}`;
+    const suffix = last ? trailingComma : `${trailingComma}${newline}${closeIndent}`;
+    return [{ start: anchor, end: anchor, text: `${prefix}${entries.join(`,${newline}${propertyIndent}`)}${suffix}` }];
+  }
+  const prefix = `${last && !/^\s*,/.test(gap) ? "," : ""}${last ? " " : ""}`;
+  return [{ start: close, end: close, text: `${prefix}${entries.join(", ")}${trailingComma}` }];
 }
 
 function getUniqueProperty(object: ts.ObjectLiteralExpression, name: string, fileName: string): ts.PropertyAssignment | undefined {

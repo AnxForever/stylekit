@@ -1,6 +1,33 @@
 ---
 name: stylekit
 description: Use StyleKit for visual styles, responsive layouts, animation timing, interaction feedback, and public assets when building, restyling, or reviewing UI. Preserve the target platform and existing product behavior.
+triggers:
+  - stylekit
+  - pick a visual style
+  - apply a visual style
+  - visual style library
+  - 视觉风格
+  - 选一个视觉风格
+  - 应用视觉风格
+od:
+  mode: utility
+  surface: web
+  scenario: design
+  category: style
+  preview:
+    type: markdown
+  design_system:
+    requires: false
+  craft:
+    requires:
+      - typography
+      - color
+      - anti-ai-slop
+  critique:
+    policy: opt-in
+  example_prompt: "Apply a StyleKit visual style to the current page and verify the result against the saved spec."
+  example_prompt_i18n:
+    zh-CN: "把 StyleKit 的视觉风格应用到当前页面，并对照保存的 spec 校验结果。"
 ---
 
 # StyleKit
@@ -17,7 +44,7 @@ For a pinned tag/commit installation, disable updates before the first check. Ot
 python3 "<skill-root>/scripts/update-skill.py" --auto
 ```
 
-On `UPDATED`, reread this file. Other statuses continue with the installed instructions; offline checks do not block work. Updates follow GitHub `main` at most once per 24 hours and skip the entire update when managed files have local changes or path collisions. See [updates](references/updates.md) for pinning, controls, migration, and recovery; do not remove local protections to make a check pass.
+On `UPDATED`, reread this file. Other statuses continue with the installed instructions; offline checks do not block work. Updates follow GitHub `main` at most once per 24 hours and skip the entire update when managed files have local changes or path collisions. Host-staged copies (for example an Open Design run staging under `.od-skills/`, or a process with `OD_PROJECT_ID` or `OD_DAEMON_URL` set) need no check: `--auto` reports `SKIPPED` and writes nothing. If Python 3.10+ is unavailable, use the MCP tools first, then the published CLI (`npx -y stylekit-cli@latest --help`), and state which steps could not be verified rather than inventing results. See [updates](references/updates.md) for pinning, controls, migration, and recovery; do not remove local protections to make a check pass.
 
 ## Route the actual task
 

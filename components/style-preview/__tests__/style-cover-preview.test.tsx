@@ -8,7 +8,7 @@ const { loadStylePreviewMock } = vi.hoisted(() => ({
   loadStylePreviewMock: vi.fn(),
 }));
 
-vi.mock("@/lib/style-preview/delivery", () => ({
+vi.mock("@/components/style-preview/delivery", () => ({
   loadStylePreview: loadStylePreviewMock,
 }));
 

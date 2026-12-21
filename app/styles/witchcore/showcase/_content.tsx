@@ -3,7 +3,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { LocalizedLink as Link } from "@/components/i18n/localized-link";
 import { useI18n } from "@/lib/i18n/context";
-import { AlmanacDial, moonPath } from "@/lib/style-preview/styles/witchcore";
+import { AlmanacDial, moonPath } from "@/components/style-preview/styles/witchcore";
 import { Arrow, Bookplate, Chart, Crest, Eye, Frontispiece, Moon } from "./_sky";
 import { days, digits, night, numerals, observations, phaseName, phaseOf, plates, stations } from "./_readings";
 import s from "./nightjar.module.css";

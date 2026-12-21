@@ -31,6 +31,8 @@ client_secret_*.json:*
 *.Zone.Identifier
 
 # debug
+/Hook.log
+/IDAHook.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -261,3 +263,6 @@ client_secret_*.json
 # Tooling scratch space: local installs and rendered output never ship
 /tools/**/node_modules/
 /tools/**/out/
+
+# local tool state
+.impeccable/

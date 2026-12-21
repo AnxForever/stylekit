@@ -40,6 +40,9 @@ import type { StyleQuality, CapabilityStatus } from "@/lib/styles/quality";
 import { getImplementationBrief, type ImplementationBrief } from "@/lib/implementation-brief";
 import { renderRecipe, type ComponentRecipe } from "@/lib/recipes";
 import { withRecipeImplementationNote } from "@/lib/recipes/implementation-note";
+import type { RemoteOptions } from "@/lib/remote-options";
+
+export type { RemoteOptions } from "@/lib/remote-options";
 
 export type DataOrigin = "live" | "bundled";
 
@@ -87,19 +90,6 @@ export interface Sourced<T> {
 
 export type SourceFailureKind = "not-found" | "unavailable" | "unsupported";
 export type SearchRanking = "exact" | "hybrid" | "keyword" | "local";
-
-export interface RemoteOptions {
-  /** Override for testing or self-hosting. */
-  readonly baseUrl?: string;
-  /**
-   * Per-request budget. Deliberately short: a tool call that hangs is worse
-   * than one that answers from a slightly older snapshot.
-   */
-  readonly timeoutMs?: number;
-  /** Set false to skip the network entirely. */
-  readonly live?: boolean;
-  readonly cacheTtlMs?: number;
-}
 
 const DEFAULT_TIMEOUT_MS = 4_000;
 const DEFAULT_TTL_MS = 5 * 60_000;

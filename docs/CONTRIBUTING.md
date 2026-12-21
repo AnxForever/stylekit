@@ -120,7 +120,7 @@ New files:
   app/styles/{slug}/showcase/page.tsx       # Showcase page wrapper
   app/styles/{slug}/showcase/_content.tsx   # Working example for a real task
   public/styles/{slug}.svg          # Cover image (1200x630)
-  lib/style-preview/styles/{slug}.tsx # Approved preview module
+  components/style-preview/styles/{slug}.tsx # Approved preview module
 
 Modified files:
   lib/styles/registry.ts            # Register full style definition
@@ -129,8 +129,8 @@ Modified files:
   lib/design-spec/registry.ts       # Register the complete design document
   lib/styles/tokens-registry-data.ts # Register style tokens
   lib/recipes/registry.ts           # Register recipes
-  lib/style-preview/registry.ts     # Eager preview compatibility registry
-  lib/style-preview/delivery.ts     # Lazy preview loader and slug registry
+  components/style-preview/registry.ts     # Eager preview compatibility registry
+  components/style-preview/delivery.ts     # Lazy preview loader and slug registry
 ```
 
 **Key rules:**

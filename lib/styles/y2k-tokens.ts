@@ -120,5 +120,17 @@ export const y2kTokens = createStyleTokens({
       "focus:shadow-[inset_0_2px_4px_rgba(0,0,0,0.05),0_0_0_3px_rgba(255,105,180,0.2)]",
       "focus:outline-none",
     ],
+    chromeButton: [
+      "font-bold",
+      "border-white/50",
+    ],
+    bubbleFrame: [
+      "backdrop-blur-md",
+      "border-white/60",
+    ],
+    holographicBadge: [
+      "font-bold",
+      "border-white/50",
+    ],
   },
 });

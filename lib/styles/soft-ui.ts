@@ -5,9 +5,9 @@ export const softUI: DesignStyle = {
   name: "柔和界面风",
   nameEn: "Soft UI",
   description:
-    "温和友好的界面风格，柔和的阴影、圆润的边角、低饱和度的配色。适合消费类应用、社交产品、生活服务类 App。",
+    "柔和界面风是通用友好界面风格：圆润边角、柔和阴影与低饱和度配色，适合消费类应用、社交产品和生活服务 App；不要求同色背景或内外双阴影。",
   descriptionEn:
-    "Gentle and friendly interface style with soft shadows, rounded corners, and low-saturation colors. Ideal for consumer apps, social products, and lifestyle service apps.",
+    "Soft UI is a versatile, friendly interface style with rounded corners, soft shadows, and low-saturation colors for consumer apps, social products, and lifestyle services. It does not require same-tone backgrounds or inset/outset dual shadows.",
   cover: "/styles/soft-ui.svg",
   styleType: "visual",
   tags: [],
@@ -17,14 +17,15 @@ export const softUI: DesignStyle = {
     secondary: "#f1f5f9",
     accent: ["#ec4899", "#10b981", "#f59e0b", "#d15d1a"],
   },
-  keywords: ["柔和", "圆润", "友好", "消费类", "App", "社交", "生活服务", "modern", "contemporary", "sleek"],
-  keywordsEn: ["soft ui", "soft design", "rounded corners", "friendly interface", "soft shadows", "pastel colors", "consumer app design", "approachable ui", "mobile app landing page", "gentle gradients", "rounded buttons"],
+  keywords: ["柔和", "圆润", "友好", "通用界面", "消费类", "App", "社交", "生活服务", "modern", "contemporary", "sleek"],
+  keywordsEn: ["soft ui", "general-purpose UI", "soft design", "rounded corners", "friendly interface", "soft shadows", "pastel colors", "consumer app design", "approachable ui", "mobile app landing page", "gentle gradients", "rounded buttons"],
 
   philosophy: `Soft UI 设计风格强调友好、亲和、舒适的视觉体验，让用户感到放松和愉悦。
 
 核心理念：
 - 温和友好：通过柔和的阴影和圆角传达亲和力
-- 低对比度：避免强烈对比，使用柔和的色彩过渡
+- 柔和对比：用低饱和度背景和柔和阴影营造亲和感，但正文、占位符和控件文字保持清晰并符合 WCAG AA
+- 通用边界：Soft UI 可适配多种背景，不依赖新拟态的同色背景与内外双阴影
 - 触感设计：让界面元素看起来可以触摸
 - 情感连接：通过设计传达温暖和关怀
 
@@ -39,7 +40,8 @@ export const softUI: DesignStyle = {
 
 Core principles:
 - Warm and friendly: Convey approachability through soft shadows and rounded corners
-- Low contrast: Avoid strong contrasts, use gentle color transitions
+- Gentle contrast: Use low-saturation surfaces and soft shadows for approachability while keeping body, placeholder, and control text readable to WCAG AA
+- Versatile boundary: Soft UI works across backgrounds and does not depend on Neumorphism's same-tone surfaces and inset/outset dual shadows
 - Tactile design: Make interface elements look touchable
 - Emotional connection: Convey warmth and care through design`,
 
@@ -86,29 +88,29 @@ Core principles:
       name: "按钮",
       description: "Soft UI 风格的按钮",
       code: `// Primary Button
-<button className="px-6 py-3 bg-indigo-500 text-white rounded-2xl shadow-[0_10px_24px_rgba(99,102,241,0.25)] hover:shadow-[0_18px_32px_rgba(99,102,241,0.35)] hover:-translate-y-1 active:translate-y-[2px] active:scale-[0.96] active:shadow-[inset_0_4px_10px_rgba(67,56,202,0.28)] transition-all duration-300 ease-in-out font-medium">
+<button className="px-6 py-3 bg-indigo-600 text-white rounded-2xl shadow-[0_10px_24px_rgba(99,102,241,0.25)] hover:shadow-[0_18px_32px_rgba(99,102,241,0.35)] hover:-translate-y-1 active:translate-y-[2px] active:scale-[0.96] active:shadow-[inset_0_4px_10px_rgba(67,56,202,0.28)] transition-[color,background-color,box-shadow,transform] duration-200 ease-in-out font-medium">
   Get Started
 </button>
 
 // Secondary Button
-<button className="px-6 py-3 bg-white text-gray-700 rounded-2xl shadow-[0_10px_24px_rgba(148,163,184,0.25)] hover:shadow-[0_16px_30px_rgba(148,163,184,0.35)] hover:-translate-y-1 active:translate-y-[2px] active:scale-[0.97] active:shadow-[inset_0_4px_10px_rgba(148,163,184,0.2)] transition-all duration-300 ease-in-out font-medium">
+<button className="px-6 py-3 bg-white text-gray-700 rounded-2xl shadow-[0_10px_24px_rgba(148,163,184,0.25)] hover:shadow-[0_16px_30px_rgba(148,163,184,0.35)] hover:-translate-y-1 active:translate-y-[2px] active:scale-[0.97] active:shadow-[inset_0_4px_10px_rgba(148,163,184,0.2)] transition-[color,background-color,box-shadow,transform] duration-200 ease-in-out font-medium">
   Learn More
 </button>
 
 // Soft Ghost
-<button className="px-6 py-3 text-indigo-500 bg-indigo-50 rounded-2xl hover:bg-indigo-100 active:shadow-[inset_0_3px_8px_rgba(99,102,241,0.15)] transition-all duration-300 ease-in-out font-medium">
+<button className="px-6 py-3 text-indigo-600 bg-indigo-50 rounded-2xl hover:bg-indigo-100 active:shadow-[inset_0_3px_8px_rgba(99,102,241,0.15)] transition-[color,background-color,box-shadow,transform] duration-200 ease-in-out font-medium">
   Cancel
 </button>`,
     },
     card: {
       name: "卡片",
       description: "Soft UI 风格的卡片",
-      code: `<div className="group bg-white rounded-3xl shadow-[0_12px_32px_rgba(148,163,184,0.25)] p-8 hover:shadow-[0_24px_48px_rgba(99,102,241,0.2)] hover:-translate-y-2 transition-all duration-500 ease-in-out">
-  <div className="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-indigo-50 transition-all duration-300 ease-in-out">
+      code: `<div className="group bg-white rounded-3xl shadow-[0_12px_32px_rgba(148,163,184,0.25)] p-8 hover:shadow-[0_24px_48px_rgba(99,102,241,0.2)] hover:-translate-y-2 transition-[color,background-color,box-shadow,transform] duration-200 ease-in-out">
+  <div className="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-indigo-50 transition-[color,background-color,box-shadow,transform] duration-200 ease-in-out">
     <Icon className="w-7 h-7 text-indigo-500" />
   </div>
-  <h3 className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-indigo-600 transition-colors duration-300">Feature Title</h3>
-  <p className="text-gray-500 leading-relaxed">
+  <h3 className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-indigo-600 transition-colors duration-200">Feature Title</h3>
+  <p className="text-gray-600 leading-relaxed">
     Soft, friendly description that puts users at ease.
   </p>
 </div>`,
@@ -120,7 +122,7 @@ Core principles:
   <label className="block text-sm font-medium text-gray-600">Email</label>
   <input
     type="email"
-    className="w-full px-5 py-3.5 bg-gray-50 border-0 rounded-2xl text-gray-800 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:ring-4 focus:ring-indigo-500/20 focus:shadow-[0_10px_26px_rgba(99,102,241,0.14)] transition-all duration-300 ease-in-out"
+    className="w-full px-5 py-3.5 bg-gray-50 border-0 rounded-2xl text-gray-800 placeholder:text-gray-600 focus:outline-none focus:bg-white focus:ring-4 focus:ring-indigo-500/20 focus:shadow-[0_10px_26px_rgba(99,102,241,0.14)] transition-[color,background-color,box-shadow,transform] duration-200 ease-in-out"
     placeholder="you@example.com"
   />
 </div>`,
@@ -161,7 +163,7 @@ Core principles:
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), transparent);
   pointer-events: none;
 }
@@ -215,9 +217,9 @@ MUST AVOID:
 - Tight spacing
 
 COLOR RULES:
-- Primary: Indigo/Purple tones (indigo-500)
+- Primary: Indigo/Purple tones (indigo-600)
 - Background: Slate/Gray soft (slate-50, gray-50)
-- Text: Gray-800 for headings, gray-500 for body
+- Text: Gray-800 for headings, gray-600 for body and placeholders
 - Shadows: Always with color tint and opacity
 
 SPACING:
@@ -229,7 +231,7 @@ SPACING:
 
 - Cloud Float: hover 以上浮加阴影扩散为主，阴影保持彩色且柔和，避免脏灰硬影。
 - Pillow Press: active 状态用轻微缩放和内阴影，呈现按入枕面的柔软反馈。
-- Friendly Viscosity: 交互节奏推荐 duration-300 和 ease-in-out，避免突兀速度变化。
+- Friendly Viscosity: 交互使用明确的属性和 duration-200 + ease-in-out，保留柔和感并避免突兀或迟缓的变化。
 - Halo Focus: 表单 focus 使用大半径低不透明度 ring 与柔光阴影，不依赖硬边框。
 
 ## Layout & Spacing
@@ -273,9 +275,9 @@ MUST AVOID:
 - Tight spacing
 
 COLOR RULES:
-- Primary: Indigo/Purple tones (indigo-500)
+- Primary: Indigo/Purple tones (indigo-600)
 - Background: Slate/Gray soft (slate-50, gray-50)
-- Text: Gray-800 for headings, gray-500 for body
+- Text: Gray-800 for headings, gray-600 for body and placeholders
 - Shadows: Always with color tint and opacity
 
 SPACING:
@@ -287,7 +289,7 @@ SPACING:
 
 - Cloud Float: Hover primarily uses lift with shadow spread, shadows stay colored and soft, avoid dirty gray hard shadows.
 - Pillow Press: Active state uses slight scale and inner shadow, presenting a soft pillow-press feedback.
-- Friendly Viscosity: Interaction rhythm recommends duration-300 and ease-in-out, avoiding abrupt speed changes.
+- Friendly Viscosity: Use explicit properties with duration-200 and ease-in-out for a gentle but responsive rhythm.
 - Halo Focus: Form focus uses large-radius low-opacity ring with soft glow shadow, not relying on hard borders.`,
 
   examplePrompts: [

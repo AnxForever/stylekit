@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import baseline from "@/tests/visual/approved-preview-baseline.json";
-import { styleComponents } from "@/lib/style-components";
+import { styleComponents } from "@/components/style-preview/style-components";
 import { stylesMeta } from "@/lib/styles/meta-registry";
 import { isPendingStyleSlug } from "@/lib/styles/review-status";
 
 describe("approved preview baseline", () => {
   it("keeps the frozen catalog slug inventory explicit", () => {
-    expect(baseline.baselineCommit).toBe("7647b35e");
+    expect(baseline.baselineCommit).toBe("2c3f3967");
     expect(baseline.slugs).toHaveLength(baseline.count);
     expect(new Set(baseline.slugs).size).toBe(baseline.count);
   });

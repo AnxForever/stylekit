@@ -238,6 +238,7 @@ export default async function CommunityStylePage({
             style={style}
             compatibleStyles={[]}
             compatibleLayouts={[]}
+            stackPreview={null}
             designMarkdown=""
             hasDesignSpec={false}
             ssrLocale={locale}

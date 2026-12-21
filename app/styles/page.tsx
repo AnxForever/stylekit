@@ -7,17 +7,17 @@ import { StylesContent } from "@/components/styles/styles-content";
 import { getAllStylesMeta } from "@/lib/styles/meta";
 import { serializeJsonLd } from "@/lib/security/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/json-ld";
-import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
+import { VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import { getAlternateLocalePath, isLocale } from "@/lib/i18n/routing";
 
 export const metadata: Metadata = {
-  title: `Browse ${CURATED_STYLE_COUNT} UI Design Styles & AI Prompts`,
+  title: `Browse ${VISUAL_STYLE_COUNT} UI Design Styles & AI Prompts`,
   description:
-    `Explore ${CURATED_STYLE_COUNT} curated visual styles with design tokens, component recipes, Tailwind-ready patterns, and AI UI prompt guidance for websites and dashboards.`,
+    `Explore ${VISUAL_STYLE_COUNT} curated visual styles with design tokens, component recipes, Tailwind-ready patterns, and AI UI prompt guidance for websites and dashboards.`,
   openGraph: {
-    title: `Browse ${CURATED_STYLE_COUNT} UI Design Styles & AI Prompts | StyleKit`,
-    description: `Explore ${CURATED_STYLE_COUNT} curated visual styles with design tokens, component recipes, and AI UI prompts.`,
+    title: `Browse ${VISUAL_STYLE_COUNT} UI Design Styles & AI Prompts | StyleKit`,
+    description: `Explore ${VISUAL_STYLE_COUNT} curated visual styles with design tokens, component recipes, and AI UI prompts.`,
     siteName: "StyleKit",
     images: [{ url: BRAND_ASSETS.socialPreview, width: 1200, height: 630 }],
     type: "website",

@@ -31,6 +31,17 @@ const nextVitalsWithReactHooksAdoption = nextVitals.map((entry) => {
 const eslintConfig = defineConfig([
   ...nextVitalsWithReactHooksAdoption,
   ...nextTs,
+  {
+    files: ["{app,components,lib}/**/*.{js,jsx,mjs,ts,tsx,mts}"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [{
+          regex: "^stylekit-core(?:/|$)|(?:^|/)packages/core(?:$|/(?!package\\.json$))",
+          message: "Use the shared domain entrypoint in lib. Core is a consumer of that source.",
+        }],
+      }],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

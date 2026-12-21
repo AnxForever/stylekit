@@ -141,5 +141,25 @@ export const impressionistOilTokens = createStyleTokens({
       "focus:border-[#e8a87c]",
       "focus:shadow-[0_0_0_3px_rgba(232,168,124,0.12)]",
     ],
+    canvasPanel: [
+      "font-serif",
+      "border-[#e8a87c]/20",
+    ],
+  brushstrokeBadge: [
+      "font-bold",
+      "font-serif",
+    ],
+  paletteNav: [
+      "font-serif",
+      "border-[#e8a87c]/20",
+    ],
+  galleryFrame: [
+      "rounded-lg",
+      "bg-[#f5f0e1]",
+    ],
+  impastoAlert: [
+      "font-serif",
+      "border-l-4",
+    ],
   },
 });

@@ -27,13 +27,13 @@ import { mobileGuidelines, mobilePatterns } from "@/lib/mobile/patterns";
 import { openSourceDesignSites } from "@/lib/resources/open-source-designs";
 import { ROOMS } from "@/lib/mouse-interactions/rooms";
 import { BRAND_ASSETS } from "@/lib/brand/assets";
-import { SHADER_ASSET_CATALOG } from "@/packages/core/src/assets/shader-catalog.generated";
+import { SHADER_ASSET_CATALOG } from "@/lib/assets/shader-catalog.generated";
 import {
   ASSET_KINDS,
   getPublicAsset,
   isAssetKind,
   listPublicAssets,
-} from "@/lib/assets";
+} from "@/packages/core/src/assets";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 

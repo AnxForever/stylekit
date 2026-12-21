@@ -53,6 +53,7 @@ describe("resolveKitItems", () => {
     const items: KitItem[] = [
       { type: "style", slug: "glassmorphism", addedAt: at },
       { type: "style", slug: "does-not-exist", addedAt: at },
+      { type: "layout", slug: "bento-grid", addedAt: at },
       { type: "animation", slug: "fade-in-up", addedAt: at },
       { type: "font-pairing", slug: "gallery-gloock", addedAt: at },
       { type: "gradient", slug: "sunrise-warmth", addedAt: at },
@@ -61,6 +62,7 @@ describe("resolveKitItems", () => {
     ];
     const kit = resolveKitItems(items);
     expect(kit.styles.map((s) => s.slug)).toEqual(["glassmorphism"]);
+    expect(kit.layouts.map((layout) => layout.slug)).toEqual(["bento-grid"]);
     expect(kit.animations.map((a) => a.slug)).toEqual(["fade-in-up"]);
     expect(kit.fontPairings.map((p) => p.id)).toEqual(["gallery-gloock"]);
     expect(kit.gradients.map((g) => g.id)).toEqual(["sunrise-warmth"]);
@@ -74,6 +76,7 @@ describe("buildKitFiles", () => {
   const items: KitItem[] = [
     { type: "style", slug: "glassmorphism", addedAt: at, note: "hero section" },
     { type: "style", slug: "neo-brutalist", addedAt: at },
+    { type: "layout", slug: "bento-grid", addedAt: at },
     { type: "animation", slug: "fade-in-up", addedAt: at },
     { type: "font-pairing", slug: "gallery-gloock", addedAt: at },
     { type: "gradient", slug: "sunrise-warmth", addedAt: at },
@@ -98,6 +101,12 @@ describe("buildKitFiles", () => {
     }
     const tokens = fileByPath("tokens/glassmorphism.tokens.json");
     expect(() => JSON.parse(tokens!.content)).not.toThrow();
+  });
+
+  it("includes the selected page structure in the prompt and specification", () => {
+    expect(fileByPath("AI_PROMPT.md")?.content).toContain("## Page structure");
+    expect(fileByPath("AI_PROMPT.md")?.content).toContain("Bento Grid");
+    expect(fileByPath("DESIGN_SPEC.md")?.content).toContain("## Layout structure");
   });
 
   it("emits animation code files", () => {

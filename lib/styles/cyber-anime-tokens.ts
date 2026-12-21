@@ -123,5 +123,25 @@ export const cyberAnimeTokens = createStyleTokens({
       "focus:border-[#06d6a0]",
       "focus:shadow-[0_0_15px_rgba(6,214,160,0.3),0_0_30px_rgba(6,214,160,0.1)]",
     ],
+    hudStatusBar: [
+      "font-mono",
+      "tracking-wider",
+    ],
+  hologramPanel: [
+      "backdrop-blur-md",
+      "border-[#7c3aed]/20",
+    ],
+  cockpitNav: [
+      "font-mono",
+      "tracking-widest",
+    ],
+  dataStream: [
+      "font-mono",
+      "leading-relaxed",
+    ],
+  missionBriefing: [
+      "font-mono",
+      "border-[#7c3aed]/30",
+    ],
   },
 });

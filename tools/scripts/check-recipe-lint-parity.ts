@@ -48,9 +48,14 @@ function normalizedEntries(entries: string[] | undefined): string[] {
 function checkRequiredSources(slug: string): void {
   const tokens = getStyleTokens(slug);
   const curated = getStyleLintRules(slug);
-  for (const component of components) {
+  for (const component of Object.keys(tokens?.required ?? {})) {
     const tokenClasses = normalizedEntries(tokens?.required[component]);
-    if (!tokenClasses.length) requiredViolations.add(`${slug}/${component}: empty token contract`);
+    if (!tokenClasses.length) {
+      // Every declared contract must say something; an empty array is a silent
+      // no-op that looks like coverage.
+      if (tokens?.required[component]) requiredViolations.add(`${slug}/${component}: empty token contract`);
+      continue;
+    }
     if (curated?.required[component] && JSON.stringify(tokenClasses) !== JSON.stringify(normalizedEntries(curated.required[component]))) {
       requiredViolations.add(`${slug}/${component}: AI tokens and curated required contracts disagree`);
     }
@@ -104,9 +109,10 @@ function lintRecipeRender(
     return [];
   }
 
-  const component = components.find((component) => component === recipe.id);
+  // The linter skips ids without a contract, so every recipe can be checked
+  // and only declared contracts are enforced.
   const report = lintStyleCode(slug, rendered.code, {
-    checkRequired: component ? [component] : [],
+    checkRequired: [recipe.id],
     strict: true,
   });
   for (const entry of report.missingRequired) {
@@ -137,9 +143,10 @@ function reportCanonicalRequiredGaps(): void {
   for (const slug of getStylesWithRecipes()) {
     const styleRecipes = getStyleRecipes(slug);
     if (!styleRecipes) continue;
-    for (const component of ["button", "card", "input"] as const) {
-      const recipe = styleRecipes.recipes[component];
-      if (!recipe) continue;
+    const tokens = getStyleTokens(slug);
+    for (const recipe of Object.values(styleRecipes.recipes)) {
+      if (!tokens?.required[recipe.id]?.length) continue;
+      const component = recipe.id;
       const variant = Object.values(recipe.variants)[0];
       if (!variant) continue;
       const params: Record<string, string | boolean | number> = {};
@@ -159,7 +166,7 @@ function reportCanonicalRequiredGaps(): void {
   }
 
   console.log(
-    `missing-required on canonical recipes: ${pairs - clean}/${pairs} button/card/input pairs`,
+    `missing-required on canonical recipes: ${pairs - clean}/${pairs} recipes with a contract`,
   );
   for (const line of lines) console.log(line);
 }

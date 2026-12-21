@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import type { InteractionId } from "@/lib/animations/interaction-atlas";
 import { AnimationPreview } from "./animation-preview";
 import { BoxDemo, InlineEditDemo, ReorderDemo, ResizerDemo, type DemoProps } from "./workspace-demos";
+import { GrasslandCover } from "./grassland-cover";
 
 const button = "inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-background px-3 text-sm hover:border-foreground disabled:opacity-35";
 const prints = [
@@ -48,6 +49,51 @@ function ExpandCard({ zh }: DemoProps) {
       <div id={id} aria-hidden={!open} className={`grid transition-[grid-template-rows] duration-200 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="overflow-hidden"><Print index={0} zh={zh} /></div>
       </div>
+    </div>
+  );
+}
+
+function OnboardingCard({ zh }: DemoProps) {
+  const [ready, setReady] = useState(false);
+
+  return (
+    <div className="relative grid min-h-[420px] w-full place-items-center overflow-hidden rounded-2xl bg-[#f3f4ef] px-4 py-8 sm:px-8">
+      <div aria-hidden="true" className="absolute inset-x-8 top-12 bottom-10 space-y-5 opacity-35 sm:inset-x-12">
+        <div className="h-3 w-2/5 rounded-full bg-stone-500" />
+        <div className="h-3 w-[86%] rounded-full bg-stone-400" />
+        <div className="h-3 w-[74%] rounded-full bg-stone-400" />
+        <div className="mt-8 h-3 w-[92%] rounded-full bg-stone-400" />
+        <div className="h-3 w-[68%] rounded-full bg-stone-400" />
+        <div className="h-3 w-[81%] rounded-full bg-stone-400" />
+      </div>
+
+      <article aria-label={zh ? "首次使用欢迎卡片" : "Onboarding welcome card"} className="relative z-10 w-full max-w-[22.5rem] overflow-hidden rounded-[2.25rem] bg-[#f7f7f5] text-zinc-950 shadow-[0_12px_40px_rgba(24,34,21,0.16)]">
+        <GrasslandCover zh={zh} />
+        <div className="px-6 pb-5 pt-2 text-center">
+          <span className="inline-flex bg-[#8be298] px-1 py-0.5 text-sm font-semibold">Welcome</span>
+          <div aria-live="polite" className="mt-1 min-h-28">
+            <h3 className="font-sans text-sm font-semibold leading-5">
+              {ready
+                ? (zh ? "一切就绪，开始探索吧" : "You're ready to explore")
+                : (zh ? "欢迎使用！划选英文单词，即可自动朗读" : "Welcome! Select a word to hear it aloud.")}
+            </h3>
+            <p className="mx-auto mt-3 max-w-64 text-xs leading-5 text-zinc-600">
+              {ready
+                ? (zh ? "现在打开任意网页，选择一个英文单词试试看。" : "Open a page and select any English word to try it.")
+                : (zh ? "选中英文单词即可查看释义并听到发音。" : "Highlight an English word to see its meaning and hear the pronunciation.")}
+            </p>
+            <p className="mt-1 text-xs leading-5 text-zinc-600">
+              {ready
+                ? (zh ? "你可以随时从扩展菜单返回调整偏好。" : "You can update your preferences from the extension menu.")
+                : (zh ? "语速与声音可随时调整。" : "Change the voice and speed anytime.")}
+            </p>
+          </div>
+          <button type="button" onClick={() => setReady((value) => !value)} className="mx-auto mt-3 flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-zinc-800 motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transition-none">
+            <span>{ready ? (zh ? "返回介绍" : "Back to welcome") : (zh ? "立即开始" : "Start now")}</span>
+            {ready ? <ArrowLeft size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
+          </button>
+        </div>
+      </article>
     </div>
   );
 }
@@ -197,6 +243,7 @@ export function InteractionDemo({ id, zh }: DemoProps & { id: InteractionId }) {
   switch (id) {
     case "floating-nav": return <FloatingNav zh={zh} />;
     case "expandable-card": return <ExpandCard zh={zh} />;
+    case "onboarding-card": return <OnboardingCard zh={zh} />;
     case "command-palette": return <Commands zh={zh} />;
     case "context-menu": return <ContextActions zh={zh} />;
     case "smart-popover": return <Markers zh={zh} />;
