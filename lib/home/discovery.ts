@@ -42,13 +42,22 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
     }];
   });
 
+  const featured = pick(visual, ["bauhaus", "natural-organic", "linear-style", "ink-wash"]);
+  const heroStyles = styles
+    .filter((style, index) => Boolean(style.slug) && styles.findIndex((candidate) => candidate.slug === style.slug) === index)
+    .slice(0, 8);
+
   return {
     counts: {
       "/styles": visual.length,
       "/animations": animations.length,
       "/layouts": layouts.length,
     },
-    styles: pick(visual, ["liquid-glass", "immersive-photo", "editorial", "launch-keynote"]),
+    // The hero carousel follows the registry order, deduplicated and capped at
+    // eight, which opens on Neo-Brutalist exactly as 3d0ec997 did. The
+    // 2026-12-21 release opened on a curated set (liquid-glass, immersive-photo,
+    // editorial, launch-keynote) and the owner rejected those covers on sight.
+    styles: heroStyles,
     animations: pick(animations, [
       "morphing-dialog", "image-compare", "segmented-control", "animated-timeline",
     ]).map(toPreview),
@@ -56,7 +65,7 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
       "bento-grid", "dashboard-layout", "masonry-flow", "split-screen",
     ]).map(toPreview),
     scenarios,
-    featured: pick(visual, ["bauhaus", "natural-organic", "linear-style", "ink-wash"]),
+    featured,
     trending: visual.map(toPreview),
   };
 }
