@@ -55,6 +55,8 @@ check(r.code === 0 && listRows.length === 3, "list --category --limit honors bot
 
 r = run(["search", "glass"]);
 check(r.code === 0 && /glassmorphism/.test(r.stdout), "search glass finds glassmorphism");
+r = run(["search", "frosted", "glass"]);
+check(`${r.stdout}${r.stderr}`.includes('"frosted glass"'), "search joins unquoted words into one query");
 
 r = run(["add", "synthwave"]);
 check(
@@ -274,6 +276,10 @@ try {
   check(r.code === 1 && r.stdout.includes("::error file=<stdin>,line=1::"), "lint emits GitHub error annotations");
   r = run(["lint", "neo-brutalist", "--files", path.join(fixtureRoot, "missing", "*.tsx"), "--json"]);
   check(r.code === 1 && JSON.parse(r.stderr).code === "UNEXPECTED_ERROR", "missing glob roots fail instead of passing zero files");
+  r = run(["lint", "neo-brutalist", "--stdin", "--format", "xml", "--json"], "");
+  check(r.code === 1 && JSON.parse(r.stderr).code === "INVALID_ARGUMENTS", "invalid lint flags report INVALID_ARGUMENTS");
+  r = run(["lint", "neo-brutalist", "--stdin", "--component", "nav", "--json"], '<nav className="p-4"/>');
+  check(!r.stderr && JSON.parse(r.stdout).slug === "neo-brutalist", "lint accepts recipe ids beyond button/card/input");
 } finally {
   rmSync(fixtureRoot, { recursive: true, force: true });
 }
