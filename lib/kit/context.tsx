@@ -1,45 +1,18 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
+import { useUser } from "@/lib/auth/use-user";
 import type { Kit, KitItem, KitItemType } from "./types";
 import {
   kitItemKey,
   makeKit,
   moveKitItemToFront,
   normalizeKitItems,
-  normalizeKits,
-  readKitCollection,
   resolveActiveKitId,
   sanitizeKitName,
-  writeKitCollection,
   MAX_KITS,
 } from "./storage";
-import { mergeKitCollections } from "./merge";
-import { useUser } from "@/lib/auth/use-user";
-import { loadAuthClient } from "@/lib/auth/browser-client-loader";
-
-async function fetchWithAuth(input: RequestInfo | URL, init: RequestInit = {}) {
-  const headers = new Headers(init.headers ?? {});
-  const client = await loadAuthClient();
-  if (client) {
-    const {
-      data: { session },
-    } = await client.auth.getSession();
-    if (session?.access_token) {
-      headers.set("Authorization", `Bearer ${session.access_token}`);
-    }
-  }
-  return fetch(input, { ...init, headers });
-}
+import { useKitCollection } from "./use-kit-collection";
 
 interface KitContextType {
   /** Items of the active kit. */
@@ -67,215 +40,104 @@ interface KitContextType {
 
 const KitContext = createContext<KitContextType | null>(null);
 
+function nextKitTimestamp(kit: Kit): string {
+  const previous = Date.parse(kit.updatedAt);
+  return new Date(Math.max(Date.now(), Number.isFinite(previous) ? previous + 1 : 0)).toISOString();
+}
+
 export function KitProvider({ children }: { children: ReactNode }) {
-  const { user } = useUser();
-  const [kits, setKits] = useState<Kit[]>([]);
-  const [activeKitId, setActiveKitId] = useState<string>("");
-  const [hydrated, setHydrated] = useState(false);
-  const [syncing, setSyncing] = useState(false);
-  // One cloud merge per signed-in user per page session.
-  const mergedUserIdRef = useRef<string | null>(null);
-  // Skip the very first local-write effect so hydration itself isn't a write.
-  const skipNextPushRef = useRef(true);
-
-  // Hydrate (and migrate v1 -> v2) after mount so SSR/CSR markup agree.
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      const { kits: loaded, activeKitId: active } = readKitCollection();
-      setKits(loaded);
-      setActiveKitId(active);
-      setHydrated(true);
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    writeKitCollection(kits, activeKitId);
-  }, [kits, activeKitId, hydrated]);
-
-  // Signed-in: merge local kits with the cloud once, then adopt the union.
-  // Key on the stable user id (not the user object) — supabase emits a fresh
-  // user object from getSession() then getUser() with the same id, and keying
-  // on the object would cancel the in-flight sync and strand the spinner.
+  const { user, loading } = useUser();
   const userId = user?.id ?? null;
-  useEffect(() => {
-    if (!hydrated) return;
-    if (!userId) {
-      mergedUserIdRef.current = null;
-      setSyncing(false);
-      return;
-    }
-    if (mergedUserIdRef.current === userId) return;
-    mergedUserIdRef.current = userId;
-
-    let cancelled = false;
-    setSyncing(true);
-    (async () => {
-      try {
-        const res = await fetchWithAuth("/api/kits", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kits, activeKitId }),
-        });
-        if (!res.ok || cancelled) return;
-        const data = await res.json();
-        if (cancelled || !data.success || !Array.isArray(data.kits)) return;
-        const remote = normalizeKits(data.kits);
-        const merged = mergeKitCollections(kits, remote);
-        if (merged.length === 0) return;
-        skipNextPushRef.current = true;
-        setKits(merged);
-        setActiveKitId(resolveActiveKitId(merged, data.activeKitId || activeKitId));
-      } catch {
-        // Offline or misconfigured: local storage keeps working.
-      } finally {
-        // Always clear — dedup on userId means no overlapping run for the
-        // same user, so an unconditional clear can't hide a live sync.
-        setSyncing(false);
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-    // Only re-run when the signed-in user id changes, not on every edit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, hydrated]);
-
-  // Push local changes to the cloud (debounced) for signed-in users.
-  useEffect(() => {
-    if (!hydrated || !userId) return;
-    if (skipNextPushRef.current) {
-      skipNextPushRef.current = false;
-      return;
-    }
-    const handle = window.setTimeout(() => {
-      void fetchWithAuth("/api/kits", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kits, activeKitId }),
-      }).catch(() => {});
-    }, 1200);
-    return () => window.clearTimeout(handle);
-  }, [kits, activeKitId, hydrated, userId]);
-
-  const activeKit = useMemo(
-    () => kits.find((kit) => kit.id === activeKitId) ?? kits[0] ?? null,
-    [kits, activeKitId]
-  );
+  const { collection, syncing, update } = useKitCollection(userId, loading);
+  const { kits, activeKitId } = collection;
+  const activeKit = kits.find((kit) => kit.id === activeKitId);
   const items = useMemo(() => activeKit?.items ?? [], [activeKit]);
 
-  /** Applies a transform to the active kit's items and bumps updatedAt. */
-  const updateActiveItems = useCallback(
-    (transform: (items: KitItem[]) => KitItem[]) => {
-      setKits((prev) =>
-        prev.map((kit) =>
-          kit.id === activeKitId
-            ? { ...kit, items: transform(kit.items), updatedAt: new Date().toISOString() }
-            : kit
-        )
-      );
-    },
-    [activeKitId]
-  );
+  const updateActiveItems = useCallback((transform: (items: KitItem[]) => KitItem[]) => {
+    update((current) => ({
+      ...current,
+      kits: current.kits.map((kit) => kit.id === current.activeKitId
+        ? { ...kit, items: transform(kit.items), updatedAt: nextKitTimestamp(kit) }
+        : kit),
+    }));
+  }, [update]);
 
-  const addItem = useCallback(
-    (type: KitItemType, slug: string) => {
-      updateActiveItems((prev) => {
-        const key = `${type}:${slug}`;
-        if (prev.some((item) => kitItemKey(item) === key)) return prev;
-        return normalizeKitItems([...prev, { type, slug, addedAt: new Date().toISOString() }]);
-      });
-    },
-    [updateActiveItems]
-  );
-
-  const removeItem = useCallback(
-    (type: KitItemType, slug: string) => {
-      updateActiveItems((prev) =>
-        prev.filter((item) => !(item.type === type && item.slug === slug))
-      );
-    },
-    [updateActiveItems]
-  );
-
-  const hasItem = useCallback(
-    (type: KitItemType, slug: string) =>
-      items.some((item) => item.type === type && item.slug === slug),
-    [items]
-  );
-
-  const toggleItem = useCallback(
-    (type: KitItemType, slug: string) => {
-      if (items.some((item) => item.type === type && item.slug === slug)) {
-        removeItem(type, slug);
-      } else {
-        addItem(type, slug);
-      }
-    },
-    [items, addItem, removeItem]
-  );
-
-  const updateNote = useCallback(
-    (type: KitItemType, slug: string, note: string) => {
-      updateActiveItems((prev) =>
-        prev.map((item) =>
-          item.type === type && item.slug === slug
-            ? { ...item, note: note.trim() ? note.slice(0, 500) : undefined }
-            : item
-        )
-      );
-    },
-    [updateActiveItems]
-  );
-
-  const makePrimary = useCallback(
-    (type: KitItemType, slug: string) => {
-      updateActiveItems((prev) => moveKitItemToFront(prev, type, slug));
-    },
-    [updateActiveItems]
-  );
-
-  const clearKit = useCallback(() => {
-    updateActiveItems(() => []);
+  const addItem = useCallback((type: KitItemType, slug: string) => {
+    updateActiveItems((previous) => normalizeKitItems([
+      ...previous,
+      { type, slug, addedAt: new Date().toISOString() },
+    ]));
   }, [updateActiveItems]);
 
+  const removeItem = useCallback((type: KitItemType, slug: string) => {
+    updateActiveItems((previous) => previous.filter(
+      (item) => item.type !== type || item.slug !== slug,
+    ));
+  }, [updateActiveItems]);
+
+  const hasItem = useCallback((type: KitItemType, slug: string) => (
+    items.some((item) => item.type === type && item.slug === slug)
+  ), [items]);
+
+  const toggleItem = useCallback((type: KitItemType, slug: string) => {
+    const key = kitItemKey({ type, slug });
+    updateActiveItems((previous) => previous.some((item) => kitItemKey(item) === key)
+      ? previous.filter((item) => kitItemKey(item) !== key)
+      : normalizeKitItems([...previous, { type, slug, addedAt: new Date().toISOString() }]));
+  }, [updateActiveItems]);
+
+  const updateNote = useCallback((type: KitItemType, slug: string, note: string) => {
+    updateActiveItems((previous) => previous.map((item) => (
+      item.type === type && item.slug === slug
+        ? { ...item, note: note.trim() ? note.slice(0, 500) : undefined }
+        : item
+    )));
+  }, [updateActiveItems]);
+
+  const makePrimary = useCallback((type: KitItemType, slug: string) => {
+    updateActiveItems((previous) => moveKitItemToFront(previous, type, slug));
+  }, [updateActiveItems]);
+
+  const clearKit = useCallback(() => updateActiveItems(() => []), [updateActiveItems]);
+
   const createKit = useCallback((name?: string) => {
-    setKits((prev) => {
-      if (prev.length >= MAX_KITS) return prev;
-      const kit = makeKit(name ?? `Kit ${prev.length + 1}`);
-      setActiveKitId(kit.id);
-      return [...prev, kit];
+    update((current) => {
+      if (current.kits.length >= MAX_KITS) return current;
+      const kit = makeKit(name ?? `Kit ${current.kits.length + 1}`);
+      return { ...current, kits: [...current.kits, kit], activeKitId: kit.id };
     });
-  }, []);
+  }, [update]);
 
   const renameKit = useCallback((id: string, name: string) => {
-    setKits((prev) =>
-      prev.map((kit) => (kit.id === id ? { ...kit, name: sanitizeKitName(name) } : kit))
-    );
-  }, []);
+    update((current) => ({
+      ...current,
+      kits: current.kits.map((kit) => kit.id === id
+        ? { ...kit, name: sanitizeKitName(name), updatedAt: nextKitTimestamp(kit) }
+        : kit),
+    }));
+  }, [update]);
 
   const deleteKit = useCallback((id: string) => {
-    setKits((prev) => {
-      if (prev.length <= 1) {
-        // Never leave the user with zero kits; clear the last one instead.
-        return prev.map((kit) =>
-          kit.id === id ? { ...kit, items: [], updatedAt: new Date().toISOString() } : kit
-        );
+    update((current) => {
+      const target = current.kits.find((kit) => kit.id === id);
+      if (!target) return current;
+      if (current.kits.length === 1) {
+        return { ...current, kits: [{ ...target, items: [], updatedAt: nextKitTimestamp(target) }] };
       }
-      const next = prev.filter((kit) => kit.id !== id);
-      setActiveKitId((current) => (current === id ? next[0].id : current));
-      return next;
+      const kits = current.kits.filter((kit) => kit.id !== id);
+      return {
+        kits,
+        activeKitId: resolveActiveKitId(kits, current.activeKitId),
+        deletedKitIds: userId ? [...current.deletedKitIds, id] : [],
+      };
     });
-  }, []);
+  }, [update, userId]);
 
-  const switchKit = useCallback(
-    (id: string) => {
-      if (kits.some((kit) => kit.id === id)) setActiveKitId(id);
-    },
-    [kits]
-  );
+  const switchKit = useCallback((id: string) => {
+    update((current) => current.activeKitId !== id && current.kits.some((kit) => kit.id === id)
+      ? { ...current, activeKitId: id }
+      : current);
+  }, [update]);
 
   const value = useMemo(
     () => ({

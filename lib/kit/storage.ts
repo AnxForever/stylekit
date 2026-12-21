@@ -1,4 +1,4 @@
-import type { Kit, KitCollectionSnapshot, KitItem, KitItemType, KitSnapshot } from "./types";
+import type { Kit, KitCollection, KitCollectionSnapshot, KitItem, KitItemType, KitSnapshot } from "./types";
 import { KIT_ITEM_TYPES, kitItemKey } from "./types";
 
 /** Legacy single-kit key (v1). Read for one-time migration, then left alone. */
@@ -9,6 +9,10 @@ export const KIT_COLLECTION_KEY = "stylekit-kits-v2";
 const SLUG_RE = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
 const KIT_ID_RE = /^[a-z0-9]+$/;
 const MAX_KITS = 20;
+
+export function isKitId(value: unknown): value is string {
+  return typeof value === "string" && KIT_ID_RE.test(value);
+}
 
 function isKitItemType(value: unknown): value is KitItemType {
   return typeof value === "string" && (KIT_ITEM_TYPES as readonly string[]).includes(value);
@@ -66,7 +70,7 @@ export function sanitizeKitName(name: string): string {
 function normalizeKit(value: unknown): Kit | null {
   if (typeof value !== "object" || value === null) return null;
   const candidate = value as Record<string, unknown>;
-  const id = typeof candidate.id === "string" && KIT_ID_RE.test(candidate.id) ? candidate.id : null;
+  const id = isKitId(candidate.id) ? candidate.id : null;
   if (!id) return null;
   return {
     id,
@@ -151,6 +155,32 @@ export function writeKitCollection(kits: Kit[], activeKitId: string) {
     localStorage.setItem(KIT_COLLECTION_KEY, JSON.stringify(snapshot));
   } catch {
     // Storage full or unavailable; in-memory state still works this session.
+  }
+}
+
+function accountKitStorageKey(userId: string): string {
+  return `${KIT_COLLECTION_KEY}:user:${encodeURIComponent(userId)}`;
+}
+
+export function readAccountKitCollection(userId: string): KitCollection {
+  try {
+    const saved = localStorage.getItem(accountKitStorageKey(userId));
+    const parsed = saved ? JSON.parse(saved) as Partial<KitCollection> : null;
+    const deletedKitIds = Array.isArray(parsed?.deletedKitIds)
+      ? [...new Set(parsed.deletedKitIds.filter(isKitId))]
+      : [];
+    const kits = normalizeKits(parsed?.kits).filter((kit) => !deletedKitIds.includes(kit.id));
+    return { kits, activeKitId: resolveActiveKitId(kits, parsed?.activeKitId), deletedKitIds };
+  } catch {
+    return { kits: [], activeKitId: "", deletedKitIds: [] };
+  }
+}
+
+export function writeAccountKitCollection(userId: string, collection: KitCollection): void {
+  try {
+    localStorage.setItem(accountKitStorageKey(userId), JSON.stringify(collection));
+  } catch {
+    return;
   }
 }
 

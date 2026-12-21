@@ -12,11 +12,19 @@ function updatedMs(kit: Kit): number {
   return Number.isNaN(t) ? 0 : t;
 }
 
-export function mergeKitCollections(local: Kit[], remote: Kit[]): Kit[] {
+export function mergeKitCollections(
+  local: Kit[],
+  remote: Kit[],
+  deletedKitIds: readonly string[] = []
+): Kit[] {
   const byId = new Map<string, Kit>();
+  const deleted = new Set(deletedKitIds);
 
-  for (const kit of remote) byId.set(kit.id, kit);
+  for (const kit of remote) {
+    if (!deleted.has(kit.id)) byId.set(kit.id, kit);
+  }
   for (const kit of local) {
+    if (deleted.has(kit.id)) continue;
     const existing = byId.get(kit.id);
     if (!existing || updatedMs(kit) >= updatedMs(existing)) {
       byId.set(kit.id, kit);

@@ -18,6 +18,7 @@ import { KitCombinationPreview } from "@/components/kit/kit-combination-preview"
 
 const TYPE_LABELS: Record<KitItem["type"], { zh: string; en: string }> = {
   style: { zh: "设计风格", en: "Styles" },
+  layout: { zh: "页面布局", en: "Layouts" },
   animation: { zh: "动效", en: "Animations" },
   "font-pairing": { zh: "字体配对", en: "Font Pairings" },
   gradient: { zh: "渐变", en: "Gradients" },
@@ -27,6 +28,7 @@ const TYPE_LABELS: Record<KitItem["type"], { zh: string; en: string }> = {
 
 const TYPE_HREF: Record<KitItem["type"], (slug: string) => string> = {
   style: (slug) => `/styles/${slug}`,
+  layout: (slug) => `/styles/${slug}`,
   animation: (slug) => `/animations/${slug}`,
   "font-pairing": () => "/resources?tab=typography",
   gradient: () => "/resources?tab=gradients",
@@ -37,6 +39,10 @@ const TYPE_HREF: Record<KitItem["type"], (slug: string) => string> = {
 function resolveName(item: KitItem, zh: boolean): string {
   switch (item.type) {
     case "style": {
+      const m = getStyleMetaBySlug(item.slug);
+      return (zh ? m?.name : m?.nameEn) ?? item.slug;
+    }
+    case "layout": {
       const m = getStyleMetaBySlug(item.slug);
       return (zh ? m?.name : m?.nameEn) ?? item.slug;
     }
@@ -125,8 +131,8 @@ export function SharedKitContent() {
         </h1>
         <p className="text-sm text-muted leading-relaxed max-w-2xl">
           {zh
-            ? "这是一套在 StyleKit 组合好的设计方向：风格、动效与字体。可以直接导出，也可以导入自己的工具箱继续调整。"
-            : "A design direction composed on StyleKit: styles, motion and type. Export it directly, or import it into your own kit and keep tuning."}
+            ? "这是一套在 StyleKit 组合好的设计方向：风格、布局、动效与字体。可以直接导出，也可以导入自己的工具箱继续调整。"
+            : "A design direction composed on StyleKit: styles, layouts, motion and type. Export it directly, or import it into your own kit and keep tuning."}
         </p>
       </header>
 
@@ -192,7 +198,7 @@ export function SharedKitContent() {
           </div>
 
           <div className="space-y-8">
-            {(["style", "animation", "font-pairing", "gradient", "shadow", "background"] as const).map((type) => {
+            {(["style", "layout", "animation", "font-pairing", "gradient", "shadow", "background"] as const).map((type) => {
               const group = items.filter((item) => item.type === type);
               if (group.length === 0) return null;
               return (

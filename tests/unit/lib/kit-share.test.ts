@@ -48,6 +48,18 @@ describe("kit share codec", () => {
     ]);
   });
 
+  it("round-trips a page layout without mixing it into visual styles", () => {
+    const search = encodeKitToSearch([
+      { type: "style", slug: "editorial", addedAt: at },
+      { type: "layout", slug: "magazine-grid", addedAt: at },
+    ]);
+    expect(search).toBe("s=editorial&l=magazine-grid");
+    expect(parseKitFromSearch(new URLSearchParams(search)).map((item) => `${item.type}:${item.slug}`)).toEqual([
+      "style:editorial",
+      "layout:magazine-grid",
+    ]);
+  });
+
   it("caps absurdly long lists", () => {
     const many = Array.from({ length: 200 }, (_, i) => `slug-${i}`).join(",");
     const parsed = parseKitFromSearch(new URLSearchParams(`s=${many}`));

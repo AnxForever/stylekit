@@ -26,6 +26,7 @@ interface ResolvedRow {
 
 const SECTION_ORDER: KitItemType[] = [
   "style",
+  "layout",
   "animation",
   "font-pairing",
   "gradient",
@@ -35,6 +36,7 @@ const SECTION_ORDER: KitItemType[] = [
 
 const SECTION_LABELS: Record<KitItemType, { zh: string; en: string }> = {
   style: { zh: "设计风格", en: "Styles" },
+  layout: { zh: "页面布局", en: "Layouts" },
   animation: { zh: "动效", en: "Animations" },
   "font-pairing": { zh: "字体配对", en: "Font Pairings" },
   gradient: { zh: "渐变", en: "Gradients" },
@@ -44,6 +46,7 @@ const SECTION_LABELS: Record<KitItemType, { zh: string; en: string }> = {
 
 const BROWSE_LINKS: { type: KitItemType; href: string; zh: string; en: string }[] = [
   { type: "style", href: "/styles", zh: "浏览风格库", en: "Browse styles" },
+  { type: "layout", href: "/layouts", zh: "浏览布局库", en: "Browse layouts" },
   { type: "animation", href: "/animations", zh: "浏览动效库", en: "Browse animations" },
   { type: "font-pairing", href: "/resources?tab=typography", zh: "浏览字体配对", en: "Browse font pairings" },
   { type: "gradient", href: "/resources?tab=gradients", zh: "浏览渐变库", en: "Browse gradients" },
@@ -53,6 +56,16 @@ const BROWSE_LINKS: { type: KitItemType; href: string; zh: string; en: string }[
 
 function resolveRow(item: KitItem, locale: string): ResolvedRow {
   if (item.type === "style") {
+    const meta = getStyleMetaBySlug(item.slug);
+    return {
+      item,
+      name: (locale === "zh" ? meta?.name : meta?.nameEn || meta?.name) ?? item.slug,
+      secondaryName: (locale === "zh" ? meta?.nameEn : meta?.name) ?? "",
+      href: `/styles/${item.slug}`,
+      detail: meta?.category ?? "",
+    };
+  }
+  if (item.type === "layout") {
     const meta = getStyleMetaBySlug(item.slug);
     return {
       item,
@@ -208,8 +221,8 @@ export function KitContent() {
         <h1 className="text-2xl md:text-3xl mb-2">{zh ? "我的工具箱" : "My Kit"}</h1>
         <p className="text-sm text-muted leading-relaxed max-w-2xl">
           {zh
-            ? "在全站收集风格、动效与字体配对，最后一键导出为一套连贯的设计包：合成 AI 提示词、设计规范、design tokens 与可用代码。"
-            : "Collect styles, animations and font pairings across the site, then export them as one coherent design kit: a merged AI prompt, design spec, tokens and ready-to-use code."}
+            ? "在全站收集风格、布局、动效与字体，最后一键导出为一套连贯的设计包：合成 AI 提示词、设计规范、design tokens 与可用代码。"
+            : "Collect styles, layouts, animations and type across the site, then export them as one coherent design kit: a merged AI prompt, design spec, tokens and ready-to-use code."}
         </p>
       </header>
 
@@ -338,7 +351,7 @@ export function KitContent() {
                 导出的 ZIP 包含：<span className="text-foreground">AI_PROMPT.md</span>
                 （多素材合成的单份提示词，直接投喂 Cursor / v0）、
                 <span className="text-foreground">DESIGN_SPEC.md</span>（统一设计规范）、design
-                tokens、Tailwind 预设、动效代码与字体引入片段。
+                tokens、Tailwind 预设、布局规则、动效代码与字体引入片段。
                 {sections.some((s) => s.type === "style" && s.rows.length > 1) &&
                   " 你选了多个风格：提示词会以第一个为主风格、其余作点缀合成。"}
               </>
