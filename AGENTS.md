@@ -43,6 +43,13 @@ Concrete loop for work that ships from `dev`:
 6. PRs to `main` run the 7 required status checks; pushes to `dev` do not
    deploy.
 7. `.impeccable/` is local tool state: ignored, never committed.
+8. `dev` is covered by the `protect-dev` ruleset: it takes updates through a
+   pull request with the required checks. Repository-owner pushes bypass the
+   ruleset; a `GITHUB_TOKEN` push does not. Automation that has to change `dev`
+   (Record Visual Baselines, for example) therefore downloads its artifact and
+   the owner commits it.
+9. `main` is covered by the `protect-main` ruleset. Release merges arrive as a
+   PR from `dev`; `main` is deployed from the merged commit.
 
 ### Verification Before Pushing
 
