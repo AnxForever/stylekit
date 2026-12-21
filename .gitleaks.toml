@@ -1,0 +1,12 @@
+# Gitleaks policy for StyleKit.
+#
+# The visual baseline stores sha256 digests of approved preview sources. The
+# generic-api-key entropy rule flags those 64-character hex strings as a
+# secret-shaped value; they are content hashes of committed preview files.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Approved preview source digests (sha256 of committed files)"
+paths = ['''tests/visual/approved-preview-source-baseline\.json''']
