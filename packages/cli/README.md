@@ -16,7 +16,7 @@ MCP endpoint instead if you do not want to install a package.
 | Command | What it does |
 |---------|--------------|
 | `list` | List all styles (`--category <c>`, `--limit <n>`) |
-| `search <query>` | Search styles by keyword |
+| `search <query>` | Search styles by keyword; unquoted words are joined into one query |
 | `prompt <task>` | Compose layout, animation and interaction instructions offline; `--focus layout\|animation\|interaction`, `--locale en\|zh` optional |
 | `show <slug>` | Show a style's full detail (philosophy, palette, do/don't, quality signals) |
 | `tokens <slug>` | Print a style's design tokens as JSON |
@@ -86,10 +86,16 @@ node packages/cli/dist/index.js assets --kind template --limit 10 --json
 ```
 
 Lint returns `pass`, `fail`, or `inconclusive`; exit codes are 0, 1, and 3.
-Usage/file errors use exit 1. Runtime expressions and unreadable sources cannot
-pass. Required checks cover the whole input file and are advisory unless
-`--strict` is used with `--component`. Use a single component snippet for strict
-checks. Paths, directories, repeated `--files`, and `*`/`**`/`?` globs are supported.
+Usage/file errors use exit 1; invalid lint flags report `INVALID_ARGUMENTS` in
+JSON mode. Runtime expressions and unreadable sources cannot pass.
+`--component` takes any recipe id (`button`, `card`, `input`, `nav`, `badge`,
+`heading` or a style-specific id, as in the MCP `checkRequired`). Required
+checks cover the whole input file and are advisory unless
+`--strict` is used with `--component`. A strict check of a component the style
+has no required classes for is `inconclusive` instead of `pass`; violations
+still `fail`. Use a single component snippet for
+strict checks. Paths, directories, repeated `--files`, and `*`/`**`/`?` globs are
+supported.
 Completed JSON lint reports go to stdout even when the check fails. An
 unavailable remote asset returns a nonzero exit code with explicit source
 metadata and no bundled placeholder presented as full source. External and
