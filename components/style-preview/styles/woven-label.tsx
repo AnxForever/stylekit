@@ -45,7 +45,7 @@ const preview = {
     );
   },
   input: (context) => (
-    <label className="grid gap-1 text-sm font-bold text-[#1d1b18]">
+    <label className="grid gap-1 bg-[#c9a772] p-4 text-sm font-bold text-[#1d1b18]">
       <LabelFonts />
       {context?.locale === "zh" ? "织什么名字" : "Name to weave"}
       <input type="text" placeholder="Osier" className={`min-h-11 w-full border-b-2 border-dashed border-[#1d1b18] bg-transparent ${dataFace} text-lg text-[#1d1b18] placeholder:text-[#332a1e] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1d1b18]`} />

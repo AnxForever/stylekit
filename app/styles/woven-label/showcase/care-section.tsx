@@ -20,8 +20,9 @@ export function CareSection({ zh, name, blend, setBlend, care, setCare }: {
 
   const enter = (id: Fibre, text: string) => {
     if (!/^\d{0,3}$/.test(text)) return;
-    setTyped({ ...typed, [id]: text });
-    setBlend({ ...blend, [id]: Math.min(100, Number(text)) });
+    const share = Math.min(100, Number(text));
+    setTyped({ ...typed, [id]: text && String(share) });
+    setBlend({ ...blend, [id]: share });
   };
 
   return (

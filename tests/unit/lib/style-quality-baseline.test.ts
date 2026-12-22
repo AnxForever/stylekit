@@ -60,6 +60,7 @@ describe("style library quality baseline", () => {
 
   it.each(["transit-wayfinding", "cyanotype-atlas", "record-sleeve", "crate-stencil", "woven-label"])("keeps every text pairing legible on %s", (slug) => {
     const pairs = scoreStyle(slug)!.contrast.pairs;
+    expect(pairs.map((pair) => pair.context)).toContain("Button primary");
     expect(pairs.filter((pair) => !pair.aa)).toEqual([]);
   });
 

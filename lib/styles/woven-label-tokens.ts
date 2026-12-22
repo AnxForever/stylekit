@@ -29,9 +29,9 @@ export const wovenLabelTokens = createStyleTokens({
     },
     text: { primary: "text-[#1d1b18]", secondary: "text-[#332a1e]", muted: "text-[#332a1e]" },
     button: {
-      primary: `${stitched} bg-[#1d1b18] text-[#f3ecdd] rounded-[1px] shadow-[0_3px_5px_rgba(40,24,6,0.5)] ${focus}`,
-      secondary: `${stitched} bg-[#f3ecdd] text-[#1d1b18] rounded-[1px] shadow-[0_3px_5px_rgba(40,24,6,0.5)] ${focus}`,
-      danger: `${stitched} bg-[#671f2c] text-[#f3ecdd] rounded-[1px] shadow-[0_3px_5px_rgba(40,24,6,0.5)] ${focus}`,
+      primary: `bg-[#1d1b18] ${stitched} text-[#f3ecdd] rounded-[1px] shadow-[0_3px_5px_rgba(40,24,6,0.5)] ${focus}`,
+      secondary: `bg-[#f3ecdd] ${stitched} text-[#1d1b18] rounded-[1px] shadow-[0_3px_5px_rgba(40,24,6,0.5)] ${focus}`,
+      danger: `bg-[#671f2c] ${stitched} text-[#f3ecdd] rounded-[1px] shadow-[0_3px_5px_rgba(40,24,6,0.5)] ${focus}`,
     },
   },
   forbidden: {

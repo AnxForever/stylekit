@@ -7,6 +7,7 @@ import { CareSection } from "./care-section";
 import { COLOURWAYS, type Design } from "./colourways";
 import { loadFaces } from "./label-card";
 import { LabelLoom } from "./label-loom";
+import { nameWidth } from "./mini-label";
 import { OrderSection } from "./order-section";
 import s from "./showcase.module.css";
 import { SIZES, SizeSection, type Size } from "./size-section";
@@ -166,7 +167,7 @@ export default function WovenLabelShowcase() {
         >
           <canvas ref={canvas} aria-hidden="true" hidden={plain} />
           {plain && (
-            <span className={s.plain} data-sewn={phase === "sewn" || undefined} style={{ "--ground": colourway.yarns[1], "--word": colourway.yarns[2], "--gold": colourway.yarns[3] } as CSSProperties} aria-hidden="true">
+            <span className={s.plain} data-sewn={phase === "sewn" || undefined} style={{ "--ground": colourway.yarns[1], "--word": colourway.yarns[2], "--gold": colourway.yarns[3], "--units": nameWidth(name) } as CSSProperties} aria-hidden="true">
               <b>{name}</b>{line && <small>{line}</small>}
             </span>
           )}

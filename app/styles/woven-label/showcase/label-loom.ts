@@ -42,6 +42,8 @@ export class LabelLoom {
   private frame = 0;
   private last = 0;
   private jobs = new Map<string, (now: number) => boolean>();
+  /** Ends the weave in progress, if there is one. */
+  private finishWeave: (() => void) | null = null;
   private disposed = false;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
@@ -107,6 +109,9 @@ export class LabelLoom {
       this.cut(this.design, 0);
       this.was = null;
       this.fell = this.rows;
+      this.finishWeave?.();
+      // A new size takes a different number of stitches. A label being sewn counts them as it goes.
+      if (this.seat === 1 && !this.jobs.has("sew")) this.sewn = this.stitches;
     }
     this.wake();
   }
@@ -129,22 +134,20 @@ export class LabelLoom {
     this.was = before;
     this.design = design;
     this.cut(design, 0);
-    const rows = this.rows;
-    const finish = () => { this.fell = rows; done(); };
+    const finish = this.finishWeave = () => { this.finishWeave = null; this.fell = this.rows; done(); };
     if (still) { this.jobs.delete("weave"); finish(); return this.wake(); }
     this.fell = 0;
-    this.run("weave", before ? 1100 : 1900, (t) => { this.fell = Math.floor(rows * t); }, finish);
+    this.run("weave", before ? 1100 : 1900, (t) => { this.fell = Math.floor(this.rows * t); }, finish);
   }
 
   /** Press the label flat, then sew it down a stitch at a time. */
   sew(around: boolean, still: boolean, done: () => void) {
     this.around = around;
-    const total = this.stitches;
-    const finish = () => { this.seat = 1; this.sewn = total; done(); };
+    const finish = () => { this.seat = 1; this.sewn = this.stitches; done(); };
     if (still) { this.jobs.delete("sew"); finish(); return this.wake(); }
-    this.run("sew", 320 + total * (around ? 26 : 60), (t, elapsed) => {
+    this.run("sew", 320 + this.stitches * (around ? 26 : 60), (t, elapsed) => {
       this.seat = ease(Math.min(1, elapsed / 320));
-      this.sewn = Math.floor(total * Math.max(0, (t - 0.12) / 0.88));
+      this.sewn = Math.floor(this.stitches * Math.max(0, (t - 0.12) / 0.88));
     }, finish);
   }
 

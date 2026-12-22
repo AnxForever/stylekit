@@ -88,7 +88,7 @@ Stitches mean something. A button is sewn down at both ends and a selected item 
       name: "打样单栏位", nameEn: "Ticket field",
       description: "写在一道缝线上，标签一直可见。",
       descriptionEn: "The entry sits on a running stitch and its label stays visible.",
-      code: `<label className="grid gap-1 text-sm font-bold text-[#1d1b18]">Name to weave
+      code: `<label className="grid gap-1 bg-[#c9a772] p-4 text-sm font-bold text-[#1d1b18]">Name to weave
   <input type="text" className="min-h-11 w-full border-b-2 border-dashed border-[#1d1b18] bg-transparent font-['IBM_Plex_Mono',ui-monospace,monospace] text-lg font-semibold text-[#1d1b18] placeholder:text-[#332a1e] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1d1b18]" />
 </label>`,
     },
