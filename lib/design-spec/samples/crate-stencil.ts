@@ -117,7 +117,7 @@ export const crateStencilSpec: DesignSpec = {
   promptGuide: {
     quickColors: { paint: "#171512", ply: "#dcc49c", pine: "#c99d62", manila: "#efe4c8", concrete: "#c4c1b8", caution: "#e0b11c", fragile: "#a5211a" },
     prompts: [
-      { zh: "用箱唛风格做一个出口包装工位页面。左侧是木箱侧板，右侧单据可填收货人、目的港、毛重、净重，勾选易碎、怕雨、向上。填写时箱面上的模板字同步变化，喷完后记入下方装箱单。净重大于毛重时提示核对磅单，超过 50 公斤标出双人搬运。", en: "Build an export packing bench in the Crate Stencil style. Put a crate side on the left and a docket on the right for consignee, port, gross and net weight, with fragile, keep dry and this way up. The stencil lettering follows the form, and a sprayed case is entered on the packing list below. Ask for a recheck when net exceeds gross and flag a two-person lift above 50 kg." },
+      { zh: "用箱唛风格做一个出口包装工位页面。左侧是木箱侧板，右侧单据可填收货人、目的港、毛重、净重，勾选易碎、怕雨、向上。填写时箱面上的模板字同步变化，喷完后记入下方装箱单。净重大于毛重时提示核对磅单，50 公斤及以上标出双人搬运。", en: "Build an export packing bench in the Crate Stencil style. Put a crate side on the left and a docket on the right for consignee, port, gross and net weight, with fragile, keep dry and this way up. The stencil lettering follows the form, and a sprayed case is entered on the packing list below. Ask for a recheck when net exceeds gross and flag a two-person lift at 50 kg or more." },
       { zh: "用箱唛风格设计一页咖啡生豆批次介绍。首屏是一整面箱板，喷上产地、处理站、批号和净重。下面用单据样式列出海拔、处理法、杯测记录和到港日期，正文用普通无衬线体。主按钮是申请寄样，做成刷黄漆的木块。", en: "Design a green coffee lot page in the Crate Stencil style. Open with a full case side sprayed with origin, station, lot number and net weight. List altitude, process, cupping notes and arrival date on a docket below, with body copy in a plain sans. The main button requests a sample and is a block painted yellow." },
     ],
   },

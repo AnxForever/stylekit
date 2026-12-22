@@ -169,8 +169,8 @@ Keep targets at 44px or more, with a black focus ring on light surfaces and a ye
       title: "装箱工位", titleEn: "Packing bench",
       description: "填唛头单，喷到箱面，记入装箱单。",
       descriptionEn: "Fill in a mark, spray it, enter it on the packing list.",
-      prompt: "用箱唛风格做一个出口包装工位页面。左侧是木箱侧板，右侧单据可填收货人、目的港、毛重、净重，勾选易碎、怕雨、向上。填写时箱面上的模板字同步变化，喷完后记入下方装箱单。净重大于毛重时提示核对磅单，超过 50 公斤标出双人搬运。",
-      promptEn: "Build an export packing bench in the Crate Stencil style. Put a crate side on the left and a docket on the right for consignee, port, gross and net weight, with fragile, keep dry and this way up. The stencil lettering follows the form, and a sprayed case is entered on the packing list below. Ask for a recheck when net exceeds gross and flag a two-person lift above 50 kg.",
+      prompt: "用箱唛风格做一个出口包装工位页面。左侧是木箱侧板，右侧单据可填收货人、目的港、毛重、净重，勾选易碎、怕雨、向上。填写时箱面上的模板字同步变化，喷完后记入下方装箱单。净重大于毛重时提示核对磅单，50 公斤及以上标出双人搬运。",
+      promptEn: "Build an export packing bench in the Crate Stencil style. Put a crate side on the left and a docket on the right for consignee, port, gross and net weight, with fragile, keep dry and this way up. The stencil lettering follows the form, and a sprayed case is entered on the packing list below. Ask for a recheck when net exceeds gross and flag a two-person lift at 50 kg or more.",
     },
     {
       title: "咖啡豆批次页", titleEn: "Coffee lot page",

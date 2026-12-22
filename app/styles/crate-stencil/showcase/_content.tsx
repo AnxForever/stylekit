@@ -137,8 +137,9 @@ export default function CrateStencilShowcase() {
   const plate = useRef<HTMLCanvasElement>(null);
   const painter = useRef<CratePainter | null>(null);
   const spraying = useRef(0);
-  const live = useRef({ form, number, phase, covered });
-  useEffect(() => { live.current = { form, number, phase, covered }; }, [form, number, phase, covered]);
+  const pointer = useRef<number | null>(null);
+  const live = useRef({ form, number, phase });
+  useEffect(() => { live.current = { form, number, phase }; }, [form, number, phase]);
 
   const problem = problemWith(form, zh);
   const ready = covered >= COVERED * 100;
@@ -159,7 +160,7 @@ export default function CrateStencilShowcase() {
       document.fonts.load('400 40px "Allerta Stencil"', "ROTTERDAM 0123"),
       document.fonts.load('900 40px "Noto Sans SC"', text),
     ]).catch(() => undefined).then(() => {
-      if (current && live.current.phase === "plate" && live.current.covered === 0) painter.current?.prepare(mark);
+      if (current && live.current.phase === "plate" && painter.current?.untouched) painter.current.prepare(mark);
     });
     return () => { current = false; };
   }, [form, number]);
@@ -180,7 +181,7 @@ export default function CrateStencilShowcase() {
       recut();
     });
     // The stylesheet can land after the first cut; an untouched plate is redrawn in the right face.
-    const fonts = () => { if (live.current.phase === "plate" && live.current.covered === 0) recut(); };
+    const fonts = () => { if (live.current.phase === "plate" && painter.current?.untouched) recut(); };
     resize.observe(stage);
     document.fonts.addEventListener("loadingdone", fonts);
     return () => {
@@ -229,12 +230,17 @@ export default function CrateStencilShowcase() {
   };
 
   const down = (event: PointerEvent<HTMLDivElement>) => {
-    if (phase !== "plate" || problem || event.button !== 0) return;
+    if (phase !== "plate" || problem || event.button !== 0 || pointer.current !== null) return;
     const stage = event.currentTarget;
-    stage.setPointerCapture(event.pointerId);
+    const id = event.pointerId;
+    pointer.current = id;
+    stage.setPointerCapture(id);
     const at = { x: event.clientX, y: event.clientY };
     let last = performance.now();
-    const move = (e: globalThis.PointerEvent) => { at.x = e.clientX; at.y = e.clientY; };
+    const move = (e: globalThis.PointerEvent) => {
+      if (e.pointerId !== id) return;
+      at.x = e.clientX; at.y = e.clientY;
+    };
     const loop = (now: number) => {
       const box = stage.getBoundingClientRect();
       painter.current?.spray(at.x - box.left, at.y - box.top, Math.min(0.05, Math.max(0, now - last) / 1000));
@@ -242,7 +248,9 @@ export default function CrateStencilShowcase() {
       report();
       spraying.current = requestAnimationFrame(loop);
     };
-    const up = () => {
+    const up = (e: globalThis.PointerEvent) => {
+      if (e.pointerId !== id) return;
+      pointer.current = null;
       cancelAnimationFrame(spraying.current);
       painter.current?.release();
       report();

@@ -64,6 +64,7 @@ export class CratePainter {
   private rows = 0;
   private cutCells = 0;
   private last: { x: number; y: number } | null = null;
+  private sprayed = false;
   private drips: Drip[] = [];
   private frame = 0;
   private spin = random(29);
@@ -89,6 +90,7 @@ export class CratePainter {
     this.coat = surface(w, h);
     this.drips = [];
     this.last = null;
+    this.sprayed = false;
     this.spin = random(29);
     this.setType();
     this.makeHaze();
@@ -96,6 +98,11 @@ export class CratePainter {
     this.makeNozzle();
     this.measure();
     this.draw();
+  }
+
+  /** No paint yet. Coverage can still read zero after a first light pass. */
+  get untouched() {
+    return !this.sprayed;
   }
 
   get coverage() {
@@ -142,7 +149,8 @@ export class CratePainter {
       this.wet.forEach((value, i) => { if (this.cut[i] && value < 0.85) this.wet[i] = 0.85; });
       const { ctx } = this.coat!;
       ctx.fillStyle = "#000";
-      ctx.fillRect(x + 8, y + 8, w - 16, h - 16);
+      const s = this.scale;
+      ctx.fillRect((x + 8) * s, (y + 8) * s, (w - 16) * s, (h - 16) * s);
       this.last = null;
       this.draw();
       done();
@@ -220,6 +228,7 @@ export class CratePainter {
   }
 
   private dab(x: number, y: number, radius: number, amount: number) {
+    this.sprayed = true;
     const { ctx } = this.coat!;
     const size = radius * 2.6;
     ctx.save();
