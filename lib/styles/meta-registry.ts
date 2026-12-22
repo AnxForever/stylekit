@@ -2554,4 +2554,18 @@ export const stylesMeta: StyleMeta[] = [
     keywords: ["箱唛", "唛头", "镂空模板", "喷漆", "木箱", "物流", "仓储", "搬运标志", "胶合板"],
     colors: { primary: "#171512", secondary: "#dcc49c", accent: ["#e0b11c", "#a5211a", "#c99d62"] },
   },
+  {
+    slug: "woven-label",
+    name: "织唛",
+    nameEn: "Woven Label",
+    description: "缝在衣服里的提花织标：名字由纱线织出来，底是牛仔布、棉布和缎带。整块版面换一种染色布，字用厚重衬线体，按钮和选中项用缝线标出来。",
+    descriptionEn: "The jacquard label sewn inside a garment. Names are drawn by yarns on denim, cotton and satin. Each section is a different dyed cloth, lettering is a heavy serif, and stitching marks buttons and selections.",
+    cover: "/styles/woven-label.svg",
+    category: "expressive",
+    styleType: "visual",
+    tags: ["texture-heavy", "high-contrast", "responsive"],
+    compatibleWith: ["split-screen"],
+    keywords: ["织唛", "织标", "提花", "牛仔布", "缝线", "洗标", "吊牌", "服装", "面料"],
+    colors: { primary: "#1d1b18", secondary: "#ece5d6", accent: ["#26365a", "#671f2c", "#e0b56c"] },
+  },
 ];
