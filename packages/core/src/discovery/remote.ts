@@ -179,7 +179,8 @@ function isStyleTokens(value: unknown): value is StyleTokens {
       !isRecord(buttonColors) || typeof buttonColors.primary !== "string" || typeof buttonColors.secondary !== "string" ||
       !(buttonColors.danger === undefined || typeof buttonColors.danger === "string")) return false;
   if (!isRecord(forbidden) || !isStringArray(forbidden.classes) || !isStringArray(forbidden.patterns) || !isStringRecord(forbidden.reasons)) return false;
-  return isRecord(required) && ["button", "card", "input"].every((key) => isStringArray(required[key]));
+  return isRecord(required) && ["button", "card", "input"].every((key) => key in required) &&
+    Object.values(required).every(isStringArray);
 }
 
 const RECIPE_ELEMENTS = new Set(["button", "div", "input", "a", "section", "nav", "form", "label"]);
