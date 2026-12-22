@@ -218,6 +218,23 @@ describe("remote discovery", () => {
     expect(incompatible.fallbackReason).toContain("stylekit-brief-v1 contract");
   });
 
+  it("accepts extra required recipe ids in live tokens and falls back when one is malformed", async () => {
+    const localTokens = getTokens("neo-brutalist")!;
+    const serve = (nav: unknown) => vi.stubGlobal("fetch", vi.fn((input: string | URL | Request) => {
+      const tokens = { ...localTokens, required: { ...localTokens.required, nav } };
+      return Promise.resolve(responseFor(String(input), { styleSlug: "neo-brutalist", tokens }));
+    }));
+
+    serve(["live-nav"]);
+    const valid = await getTokensLive("neo-brutalist", { baseUrl: "https://extra-required.test" });
+    expect(valid).toMatchObject({ origin: "live", data: { required: { nav: ["live-nav"] } } });
+
+    serve(3);
+    const malformed = await getTokensLive("neo-brutalist", { baseUrl: "https://malformed-required.test" });
+    expect(malformed).toMatchObject({ origin: "bundled", data: localTokens });
+    expect(malformed.fallbackReason).toContain("malformed payload");
+  });
+
   it("refreshes an online brief after its configured cache TTL expires", async () => {
     vi.useFakeTimers();
     const first = copyLocalBrief();
