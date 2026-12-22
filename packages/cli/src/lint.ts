@@ -92,13 +92,24 @@ export async function runLint(slug: string, patterns: string[], options: {
     return;
   }
 
-  const reports = files.map((filename) => ({
-    file: filename === "<stdin>" ? filename : path.relative(process.cwd(), filename),
-    report: lintCodeWithRules(rules, readFileSync(filename === "<stdin>" ? 0 : filename, "utf8"), {
+  // The linter skips components without a required rule, so a strict run must not pass on them.
+  const unverified = options.strict
+    ? [...new Set(options.components)].filter((component) => !rules.required.get(component)?.classes.length)
+    : [];
+  const reports = files.map((filename) => {
+    const report = lintCodeWithRules(rules, readFileSync(filename === "<stdin>" ? 0 : filename, "utf8"), {
       strict: options.strict, checkRequired: options.components as StyleLintComponent[] | undefined,
       slug,
-    }),
-  }));
+    });
+    if (unverified.length) {
+      report.warnings.push(`No required classes to check for: ${unverified.join(", ")}.`);
+      if (report.status === "pass") {
+        report.status = "inconclusive";
+        report.ok = false;
+      }
+    }
+    return { file: filename === "<stdin>" ? filename : path.relative(process.cwd(), filename), report };
+  });
   const status: StyleLintReport["status"] = reports.some(({ report }) => report.status === "fail") ? "fail"
     : reports.some(({ report }) => report.status === "inconclusive") ? "inconclusive" : "pass";
   const metadata = {

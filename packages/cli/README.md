@@ -91,8 +91,10 @@ JSON mode. Runtime expressions and unreadable sources cannot pass.
 `--component` takes any recipe id (`button`, `card`, `input`, `nav`, `badge`,
 `heading` or a style-specific id, as in the MCP `checkRequired`). Required
 checks cover the whole input file and are advisory unless
-`--strict` is used with `--component`. Use a single component snippet for strict
-checks. Paths, directories, repeated `--files`, and `*`/`**`/`?` globs are supported.
+`--strict` is used with `--component`. A strict check of a component the style
+has no required classes for is `inconclusive`. Use a single component snippet for
+strict checks. Paths, directories, repeated `--files`, and `*`/`**`/`?` globs are
+supported.
 Completed JSON lint reports go to stdout even when the check fails. An
 unavailable remote asset returns a nonzero exit code with explicit source
 metadata and no bundled placeholder presented as full source. External and

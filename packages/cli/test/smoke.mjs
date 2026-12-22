@@ -272,6 +272,11 @@ try {
   check(r.code === 3 && JSON.parse(r.stdout).status === "inconclusive", "lint stdin runtime classes cannot pass");
   r = run(["lint", "neo-brutalist", "--stdin", "--component", "button", "--strict", "--json"], '<button className="p-4"/>');
   check(r.code === 1 && JSON.parse(r.stdout).files[0].report.missingRequired.length > 0, "lint strict checks required classes");
+  r = run(["lint", "neo-brutalist", "--stdin", "--component", "buton", "--strict", "--json"], '<button className="p-4"/>');
+  const unverifiedLint = JSON.parse(r.stdout);
+  check(r.code === 3 && unverifiedLint.status === "inconclusive" && unverifiedLint.files[0].report.status === "inconclusive" && unverifiedLint.files[0].report.warnings.some((w) => w.includes("buton")), "lint strict cannot pass a component without a required rule");
+  r = run(["lint", "neo-brutalist", "--stdin", "--component", "button", "--component", "buton", "--strict", "--json"], '<button className="p-4"/>');
+  check(r.code === 1 && JSON.parse(r.stdout).status === "fail", "lint strict still fails when another component has no required rule");
   r = run(["lint", "neo-brutalist", "--stdin", "--format", "github"], '<div className="rounded-xl"/>');
   check(r.code === 1 && r.stdout.includes("::error file=<stdin>,line=1::"), "lint emits GitHub error annotations");
   r = run(["lint", "neo-brutalist", "--files", path.join(fixtureRoot, "missing", "*.tsx"), "--json"]);
