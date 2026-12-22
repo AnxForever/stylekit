@@ -92,7 +92,8 @@ JSON mode. Runtime expressions and unreadable sources cannot pass.
 `heading` or a style-specific id, as in the MCP `checkRequired`). Required
 checks cover the whole input file and are advisory unless
 `--strict` is used with `--component`. A strict check of a component the style
-has no required classes for is `inconclusive`. Use a single component snippet for
+has no required classes for is `inconclusive` instead of `pass`; violations
+still `fail`. Use a single component snippet for
 strict checks. Paths, directories, repeated `--files`, and `*`/`**`/`?` globs are
 supported.
 Completed JSON lint reports go to stdout even when the check fails. An
