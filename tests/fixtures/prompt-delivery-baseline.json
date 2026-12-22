@@ -1858,5 +1858,17 @@
     "enHeadings": 39,
     "zhBullets": 82,
     "enBullets": 68
+  },
+  "marbled-paper": {
+    "zh": 10598,
+    "en": 14156,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 78,
+    "enBullets": 64
   }
 }

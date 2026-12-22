@@ -2554,4 +2554,18 @@ export const stylesMeta: StyleMeta[] = [
     keywords: ["箱唛", "唛头", "镂空模板", "喷漆", "木箱", "物流", "仓储", "搬运标志", "胶合板"],
     colors: { primary: "#171512", secondary: "#dcc49c", accent: ["#e0b11c", "#a5211a", "#c99d62"] },
   },
+  {
+    slug: "marbled-paper",
+    name: "大理石纹纸",
+    nameEn: "Marbled Paper",
+    description: "漂在水面上的颜料印成的纹纸：滴色、耙、细梳，一张纸揭起来就是书的环衬。花纹集中在纸面上，四周是素纸、皮革和木架，按钮做成书脊上的烫金皮签。",
+    descriptionEn: "Paint floated on a bath, combed, and lifted onto paper, as in the endpapers of old books. Pattern stays on the sheets while plain paper, leather and shelf board surround it, and buttons are gilt-ruled leather title labels.",
+    cover: "/styles/marbled-paper.svg",
+    category: "expressive",
+    styleType: "visual",
+    tags: ["texture-heavy", "colorful", "responsive"],
+    compatibleWith: ["split-screen"],
+    keywords: ["大理石纹纸", "湿拓画", "水拓", "墨流", "环衬", "书籍装帧", "纹样", "皮革", "烫金"],
+    colors: { primary: "#2a2522", secondary: "#f2ecde", accent: ["#8e2a2e", "#2d4a3a", "#dcb765"] },
+  },
 ];

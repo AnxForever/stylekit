@@ -40,6 +40,7 @@ describe("approved preview baseline", () => {
       "cyanotype-atlas",
       "diffraction-foil",
       "e-ink",
+      "marbled-paper",
       "mobile-editorial",
       "pastel-ui",
       "quantized-line-field",
