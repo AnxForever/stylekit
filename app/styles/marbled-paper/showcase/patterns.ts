@@ -134,6 +134,8 @@ export const PATTERNS: Pattern[] = [
     }],
   },
 ];
+/** What a sheet was made from. */
+export type Paint = { pattern: Pattern; palette: Palette };
 export const patternOf = (id: string) => PATTERNS.find((pattern) => pattern.id === id)!;
 export const paletteOf = (id: string) => PALETTES.find((palette) => palette.id === id)!;
 
@@ -186,14 +188,15 @@ export function finish(...args: Parameters<typeof begin>): Tank {
 /** A pattern that can be wound back and forth. `at` counts steps: 2.5 is halfway through the third. */
 export class Study {
   readonly tank: Tank;
-  private readonly drops: (Drop[] | null)[];
+  /** Each with its load of paint, so a drop looks the same every time it falls. */
+  private readonly drops: ([...Drop, number][] | null)[];
   /** The bath at the start of each step, and every few drops within one. */
   private readonly held = new Map<string, Blob[]>();
 
   constructor(w: number, h: number, step: number, private readonly pattern: Pattern, palette: Palette, seed: string) {
     const { tank, pick } = fill(w, h, step, pattern, seed);
     this.tank = tank;
-    this.drops = pattern.steps.map((each) => ("drops" in each ? each.drops(tank, pick, inks(palette)) : null));
+    this.drops = pattern.steps.map((each) => ("drops" in each ? each.drops(tank, pick, inks(palette)).map((drop): [...Drop, number] => [...drop, pick()]) : null));
     this.held.set("0 0", []);
   }
 

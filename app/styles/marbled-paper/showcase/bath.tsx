@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { rgb } from "./marbling";
-import { PALETTES, PATTERNS, PIGMENTS, type Palette, type Pattern } from "./patterns";
+import { PALETTES, PATTERNS, PIGMENTS, type Paint, type Palette, type Pattern } from "./patterns";
 import s from "./showcase.module.css";
 import { Swatch } from "./swatch";
 import { TankScene, type Layout, type Phase, type Spot, type Tool } from "./tank-scene";
@@ -11,9 +11,9 @@ export const still = () => window.matchMedia("(prefers-reduced-motion: reduce)")
 const box = (spot: Spot): CSSProperties => ({ left: spot.left, top: spot.top, width: spot.width, height: spot.height, rotate: spot.turn ? `${spot.turn}deg` : undefined });
 const TOOLS: Tool[] = ["stylus", 0, 1, 2, 3, 4, "comb"];
 
-type Props = { zh: boolean; pattern: Pattern; palette: Palette; setPattern(pattern: Pattern): void; setPalette(palette: Palette): void; printed(sheet: HTMLCanvasElement): void };
+type Props = { zh: boolean; asked: number; pattern: Pattern; palette: Palette; setPattern(pattern: Pattern): void; setPalette(palette: Palette): void; printed(sheet: HTMLCanvasElement, from: Paint): void };
 
-export function Bath({ zh, pattern, palette, setPattern, setPalette, printed }: Props) {
+export function Bath({ zh, asked, pattern, palette, setPattern, setPalette, printed }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLCanvasElement>(null);
   const props = useRef<HTMLCanvasElement>(null);
@@ -28,7 +28,7 @@ export function Bath({ zh, pattern, palette, setPattern, setPalette, printed }: 
   useEffect(() => { onPrinted.current = printed; }, [printed]);
 
   useEffect(() => {
-    const made = new TankScene(view.current!, props.current!, hand.current!, { layout: setLayout, phase: setPhase, printed: (sheet) => onPrinted.current(sheet) });
+    const made = new TankScene(view.current!, props.current!, hand.current!, { layout: setLayout, phase: setPhase, printed: (sheet, from) => onPrinted.current(sheet, from) });
     scene.current = made;
     const size = new ResizeObserver(() => made.resize(stage.current!.clientWidth, stage.current!.clientHeight));
     size.observe(stage.current!);
@@ -36,7 +36,7 @@ export function Bath({ zh, pattern, palette, setPattern, setPalette, printed }: 
     return () => { size.disconnect(); made.dispose(); scene.current = null; };
   }, []);
 
-  useEffect(() => { scene.current?.make(pattern, palette, still()); }, [pattern, palette]);
+  useEffect(() => { scene.current?.make(pattern, palette, still()); }, [pattern, palette, asked]);
 
   const take = (next: Tool) => { setTool(next); scene.current?.pick(next); };
   const name = (which: Tool) => which === "stylus" ? (zh ? "锥子" : "Stylus") : which === "comb" ? (zh ? "梳子" : "Comb")

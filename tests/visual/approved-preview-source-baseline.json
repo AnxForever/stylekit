@@ -8,8 +8,8 @@
     "components/liquid-glass/liquid-glass.module.css": "94a3c878bbc16e8f7429446104609db7df095987191137127a50390d9d5cc065",
     "components/liquid-glass/liquid-glass.tsx": "dd79ff19d9953596ad0021ac3a21c934c9258f60b122a6fb156e73bd5b1a4f82",
     "components/style-preview-switcher.tsx": "b688f44ab7ebc5db16fc0c0dd70f4d61fcf7feebf700dc1ff7d95de4dbc9ab3e",
-    "components/style-preview/delivery.ts": "0566ff07b855e54849e3397c50d0391f4b4fc3eab2dca1b3fa87594158205d78",
-    "components/style-preview/registry.ts": "e3446ceba5eecf2cba16cc1e1109e7ab9a3bdc75304a3a9f39ef16a693cf5c7c",
+    "components/style-preview/delivery.ts": "d83a12fda088bf9f0609734c740653d506965cabfb066932232219ac6eb6116c",
+    "components/style-preview/registry.ts": "4a41d9acabfafc02e589d5ea26415539224a7a632bfb5cb3478fe0baef06cb2b",
     "components/style-preview/style-components.tsx": "2200ddca9c57359c1daa9c42ea14907c3a22a4c44bb0f7f4b85999cc62c9a98b",
     "components/style-preview/style-cover-preview.tsx": "3c29b9a2cb9eaf0b566f876851ea8fdac9dd2bdd0e896dfea2a97325f9e3cda9",
     "components/style-preview/styles/acid-graphics.tsx": "b0c672fd7c5ddd5a51425086eb032b48c94bc3e369c0ff6e631c3dc8dbcbeb93",
@@ -160,7 +160,7 @@
     "components/style-preview/types.ts": "38a0dd83e6f52a5e903d1c2f5735bf2bdbb843b65d6ba8ee42aafd1509b41348",
     "lib/liquid-glass/index.ts": "e4520792bc831fe121b4386a728ba910fe92e1119ce2accd1de95f0349cab9aa",
     "lib/liquid-glass/optics.ts": "fef453f0bd71dd45826e586b764551060f3be7581657fa784856742ddce8a200",
-    "lib/styles/meta-registry.ts": "8b81f526f3a857867d233ac3d37c0d8bc26a901d2dca9fc7e0688c504c00de8f",
+    "lib/styles/meta-registry.ts": "e2007c1c3cbee1fa7cc86df380da77010b6e5dad8262fda10eb3c4f856b86324",
     "public/styles/liquid-glass/glacier.webp": "e7d34c4c4e35fc9a2d7bc6e818f4c7d05c605dac262364a4635c48028b5d646f"
   }
 }

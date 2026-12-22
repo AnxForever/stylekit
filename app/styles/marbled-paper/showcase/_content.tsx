@@ -9,7 +9,7 @@ import { CounterSection } from "./counter-section";
 import { GoodsSection } from "./goods-section";
 import { LineSection } from "./line-section";
 import { BOOK, NAMES, type Book, type Good, type Order } from "./order";
-import { paletteOf, patternOf, type Pattern } from "./patterns";
+import { paletteOf, patternOf, type Paint, type Pattern } from "./patterns";
 import { PatternsSection } from "./patterns-section";
 import { hang, STOCK, type Sheet } from "./sheets";
 import s from "./showcase.module.css";
@@ -20,6 +20,8 @@ export default function MarbledPaperShowcase() {
   const { locale } = useI18n();
   const zh = locale === "zh";
   const [pattern, setPattern] = useState(patternOf("bouquet"));
+  // Counts requests from the pattern book, so asking for the pattern already in the bath makes it afresh.
+  const [asked, setAsked] = useState(0);
   const [palette, setPalette] = useState(paletteOf("library"));
   const [line, setLine] = useState(STOCK);
   const [sheet, setSheet] = useState(STOCK[0]);
@@ -42,8 +44,7 @@ export default function MarbledPaperShowcase() {
     return () => { for (const url of urls.values()) URL.revokeObjectURL(url); };
   }, []);
 
-  const printed = (canvas: HTMLCanvasElement) => {
-    const from = { pattern, palette };
+  const printed = (canvas: HTMLCanvasElement, from: Paint) => {
     canvas.toBlob((blob) => {
       if (!blob) return;
       const next: Sheet = { ...from, id: `print ${performance.now()}`, url: URL.createObjectURL(blob) };
@@ -54,6 +55,7 @@ export default function MarbledPaperShowcase() {
   };
   const make = (next: Pattern) => {
     setPattern(next);
+    setAsked((now) => now + 1);
     window.scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
   };
   const setGood = (id: Good, count: number) => setRest((now) => ({ ...now, goods: { ...now.goods, [id]: count } }));
@@ -75,7 +77,7 @@ export default function MarbledPaperShowcase() {
           <a href="#counter">{zh ? "订单" : "Order"}</a>
         </nav>
       </header>
-      <Bath zh={zh} pattern={pattern} palette={palette} setPattern={setPattern} setPalette={setPalette} printed={printed} />
+      <Bath zh={zh} asked={asked} pattern={pattern} palette={palette} setPattern={setPattern} setPalette={setPalette} printed={printed} />
       <PatternsSection zh={zh} palette={palette} use={make} />
       <BookSection zh={zh} book={book} setBook={(change) => setEdits((now) => ({ ...now, ...change }))} added={bound} add={() => setBound(true)} />
       <GoodsSection zh={zh} goods={rest.goods} set={setGood} />

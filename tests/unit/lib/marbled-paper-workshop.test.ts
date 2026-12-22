@@ -11,7 +11,7 @@ const area = ({ p, n }: Blob) => {
   return Math.abs(sum) / 2;
 };
 const bath = () => new Tank(300, 200, 0.5, random("bath"), 200);
-const outline = (tank: Tank) => tank.blobs.map(({ p }) => Array.from(p));
+const outline = (tank: Tank) => tank.blobs.map(({ p, fill, rim }) => [fill, rim, ...p]);
 
 describe("Marbled Paper workshop", () => {
   it("keeps the area of paint that is pushed or raked", () => {

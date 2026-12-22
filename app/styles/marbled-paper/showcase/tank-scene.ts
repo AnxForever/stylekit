@@ -1,7 +1,7 @@
 import * as bench from "./bench-tools";
 import { rgb, SIZE, type Blob, type Tank } from "./marbling";
 import { grainTile, overlay, print } from "./paper";
-import { begin, finish, PALETTES, PIGMENTS, type Making, type Palette, type Pattern } from "./patterns";
+import { begin, finish, PALETTES, PATTERNS, PIGMENTS, type Making, type Paint, type Palette, type Pattern } from "./patterns";
 import { STOCK } from "./sheets";
 import { TANK_SHADER } from "./tank-shader";
 
@@ -11,7 +11,7 @@ export type Tool = "stylus" | "comb" | 0 | 1 | 2 | 3 | 4;
 export type Spot = { left: number; top: number; width: number; height: number; turn?: number };
 export type Layout = { tank: Spot; tools: Record<Tool, Spot>; card: Spot | null; advice: Spot };
 export type Phase = "making" | "ready" | "printing" | "bare";
-type Listener = { layout(layout: Layout): void; phase(phase: Phase): void; printed(sheet: HTMLCanvasElement): void };
+type Listener = { layout(layout: Layout): void; phase(phase: Phase): void; printed(sheet: HTMLCanvasElement, from: Paint): void };
 
 /** Millimetres. The water lies 50 mm below the rim, seen from 2.4 m up, so it looks slightly smaller than the bench. */
 const TANK = { w: 500, h: 350, rim: 15, depth: 50, camera: 2400 };
@@ -50,6 +50,7 @@ export class TankScene {
   private buffer: WebGLFramebuffer | null = null;
   /** Stands in where there is no WebGL: a flat bench and tray. */
   private flat: CanvasRenderingContext2D | null = null;
+  private spare: HTMLCanvasElement | null = null;
   private readonly props: CanvasRenderingContext2D;
   private readonly hand: CanvasRenderingContext2D;
   private readonly paint = canvasOf(1, 1);
@@ -60,7 +61,7 @@ export class TankScene {
   private origin: Point = [0, 0];
   private tank: Tank | null = null;
   private making: Making | null = null;
-  private palette = PALETTES[0];
+  private made: Paint = { pattern: PATTERNS[0], palette: PALETTES[0] };
   private tool: Tool = "stylus";
   private pointer: Point | null = null;
   private stroke: Stroke | null = null;
@@ -76,14 +77,23 @@ export class TankScene {
   private seen = true;
   private readonly watch: IntersectionObserver;
 
-  constructor(private readonly view: HTMLCanvasElement, props: HTMLCanvasElement, hand: HTMLCanvasElement, private readonly tell: Listener) {
+  constructor(private view: HTMLCanvasElement, props: HTMLCanvasElement, hand: HTMLCanvasElement, private readonly tell: Listener) {
     this.props = props.getContext("2d")!;
     this.hand = hand.getContext("2d")!;
     this.gl = view.getContext("webgl2", { antialias: false, alpha: false });
     if (this.gl && !this.build(this.gl)) this.gl = null;
-    if (!this.gl) this.flat = view.getContext("2d");
+    if (!this.gl) {
+      this.flat = view.getContext("2d");
+      if (!this.flat) {
+        // The shader failed after the canvas had become a WebGL one for good. Lay a plain canvas over it.
+        this.spare = canvasOf(1, 1);
+        view.after(this.spare);
+        this.view = this.spare;
+        this.flat = this.spare.getContext("2d");
+      }
+    }
     this.watch = new IntersectionObserver((entries) => { this.seen = entries[entries.length - 1].isIntersecting; });
-    this.watch.observe(view);
+    this.watch.observe(this.view);
     this.fillPile();
     this.frame = requestAnimationFrame(this.tick);
   }
@@ -91,6 +101,7 @@ export class TankScene {
   dispose() {
     cancelAnimationFrame(this.frame);
     this.watch.disconnect();
+    this.spare?.remove();
     for (const texture of [this.benchTexture, this.paintTexture]) this.gl?.deleteTexture(texture);
   }
 
@@ -176,9 +187,11 @@ export class TankScene {
 
   /** Empty the bath and make a pattern in it, movement by movement. */
   make(pattern: Pattern, palette: Palette, still: boolean) {
+    // A sheet already on the paint is still a print: put it on the pile first.
+    if (this.printing && this.printing.step <= AWAY) this.stackSheet(this.printing.sheet, false);
     this.printing = null;
     this.stroke = null;
-    this.palette = palette;
+    this.made = { pattern, palette };
     const args = [TANK.w, TANK.h, 2 / (this.scale * this.ratio), pattern, palette, `${pattern.id} ${palette.id}`] as const;
     if (still) {
       this.tank = finish(...args);
@@ -234,7 +247,7 @@ export class TankScene {
   private stackSheet(sheet: HTMLCanvasElement, done: boolean) {
     this.pile = [sheet, ...this.pile].slice(0, 3);
     this.stale.props = true;
-    this.tell.printed(sheet);
+    this.tell.printed(sheet, this.made);
     if (done) this.clear();
   }
   private clear() {
@@ -275,7 +288,7 @@ export class TankScene {
   }
 
   private letFall(at: Point) {
-    const colour = PIGMENTS[this.palette.jars[this.tool as number]].rgb;
+    const colour = PIGMENTS[this.made.palette.jars[this.tool as number]].rgb;
     this.stroke = { at, age: 0, drop: this.tank!.drop(at[0], at[1], 2.6, colour) };
     this.ripples = [...this.ripples.slice(-11), { at, age: 0, height: 0.045 }];
     this.touched();
@@ -497,7 +510,7 @@ export class TankScene {
       const [x, y, turn] = scene.pile[i];
       bench.place(g, pile[i], x, y, rad(turn), 0);
     }
-    scene.jars.forEach(([x, y], i) => bench.jar(g, x, y, centre, PIGMENTS[this.palette.jars[i]].rgb, this.tool === i && this.pointer ? null : scene.brush, `jar ${i}`));
+    scene.jars.forEach(([x, y], i) => bench.jar(g, x, y, centre, PIGMENTS[this.made.palette.jars[i]].rgb, this.tool === i && this.pointer ? null : scene.brush, `jar ${i}`));
     if (this.tool !== "comb" || !this.pointer) bench.comb(g, ...scene.comb, 0, true, 1);
     if (this.stylusRests) bench.stylus(g, ...this.resting(), LEAN, 7);
   }
@@ -515,7 +528,7 @@ export class TankScene {
       const along = this.stroke?.along, turn = along ? Math.atan2(along[1], along[0]) + Math.PI / 2 : 0;
       const [cx, cy] = along && this.stroke ? this.stroke.at : [x, y];
       bench.comb(g, cx - (Math.cos(turn) * bench.COMB.length) / 2, cy - (Math.sin(turn) * bench.COMB.length) / 2, turn, false, down ? 0 : 7);
-    } else bench.brush(g, x, y, HAND, PIGMENTS[this.palette.jars[this.tool]].rgb, 118, down ? 2 : 14);
+    } else bench.brush(g, x, y, HAND, PIGMENTS[this.made.palette.jars[this.tool]].rgb, 118, down ? 2 : 14);
   }
 
   // ---------- Laying and lifting a sheet ----------

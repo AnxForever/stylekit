@@ -179,10 +179,10 @@ export class Tank {
     return { p, n, box: [cx - r, cy - r, cx + r, cy + r] as Box };
   }
 
-  /** Let one drop fall. No two drops carry quite the same load of paint. */
-  drop(cx: number, cy: number, r: number, colour: Rgb): Blob {
+  /** Let one drop fall. No two carry quite the same `load` of paint, from 0 to 1. */
+  drop(cx: number, cy: number, r: number, colour: Rgb, load = this.pick()): Blob {
     this.pushFrom(cx, cy, r * r);
-    const tone = shade(colour, 0.95 + this.pick() * 0.09 - Math.min(0.05, r * 0.0006));
+    const tone = shade(colour, 0.95 + load * 0.09 - Math.min(0.05, r * 0.0006));
     const blob = { ...this.circle(cx, cy, r), cx, cy, r, colour, fill: rgb(tone), rim: rgb(shade(tone, 0.8), 0.45) };
     this.blobs.push(blob);
     this.dirty = "all";

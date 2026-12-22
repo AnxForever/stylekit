@@ -75,7 +75,7 @@ One page shares one sheet. Change the sheet and the book, the envelopes and the 
       name: "贴签封面", nameEn: "Labelled board",
       description: "纹纸做底，中间贴一张双线框的素纸签，字都写在签上。",
       descriptionEn: "Marbled boards with a plain paper label pasted on. All the words are on the label.",
-      code: `<article className="w-72 rounded-[2px] bg-[#8e2a2e] bg-[url('/styles/marbled-paper/sheet-bouquet-library.webp')] bg-cover p-6 shadow-[0_12px_20px_-10px_rgba(42,30,16,0.7)]">
+      code: `<article className="w-72 rounded-[2px] bg-[#8e2a2e] bg-[image:var(--sheet,url('/styles/marbled-paper/sheet-bouquet-library.webp'))] bg-cover p-6 shadow-[0_12px_20px_-10px_rgba(42,30,16,0.7)]">
   <div className="border-4 border-double border-[#2a2522] bg-[#f2ecde] p-5 text-center text-[#2a2522]">
     <h3 className="font-['IM_Fell_Double_Pica','Noto_Serif_SC',serif] text-3xl">Commonplace</h3>
     <p className="mt-2 text-sm">Half leather, 192 pages</p>
@@ -105,7 +105,7 @@ One page shares one sheet. Change the sheet and the book, the envelopes and the 
       description: "左边一大张纹纸，右边素纸单上放标题和主操作。",
       descriptionEn: "One large sheet at the left, with the title and main action on a plain slip beside it.",
       code: `<header className="grid gap-8 bg-[#767d82] p-6 md:grid-cols-[3fr_2fr] md:items-center md:p-12">
-  <div className="min-h-80 border-[14px] border-[#4a3021] bg-[url('/styles/marbled-paper/sheet-bouquet-library.webp')] bg-cover md:min-h-[30rem]" />
+  <div className="min-h-80 border-[14px] border-[#4a3021] bg-[image:var(--sheet,url('/styles/marbled-paper/sheet-bouquet-library.webp'))] bg-cover md:min-h-[30rem]" />
   <div className="bg-[#f2ecde] p-8 text-[#2a2522] shadow-[0_14px_22px_-8px_rgba(20,16,10,0.6)]">
     <h1 className="font-['IM_Fell_Double_Pica','Noto_Serif_SC',serif] text-5xl leading-none">Marble a sheet</h1>
     <p className="mt-4">Float the paint, comb it, and lift the pattern onto paper.</p>
@@ -118,7 +118,7 @@ One page shares one sheet. Change the sheet and the book, the envelopes and the 
       description: "上沿一条窄纹纸，下面是松绿皮面。",
       descriptionEn: "A narrow band of the sheet along the top, with green morocco below.",
       code: `<footer className="bg-[#22372c] text-[#f6efdf]">
-  <div className="h-8 bg-[url('/styles/marbled-paper/sheet-bouquet-library.webp')] bg-[length:60rem]" />
+  <div className="h-8 bg-[image:var(--sheet,url('/styles/marbled-paper/sheet-bouquet-library.webp'))] bg-[length:60rem]" />
   <div className="flex flex-wrap items-center gap-x-6 px-6 py-4">
     <p className="mr-auto">Oxgall, marblers and binders</p>
     <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#bath">Marble another</a>

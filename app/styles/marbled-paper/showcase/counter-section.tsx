@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { still } from "./bath";
 import { Stepper } from "./goods-section";
 import { bill, FREE_FROM, WRAP, type Good, type Order } from "./order";
 import s from "./showcase.module.css";
@@ -8,7 +9,10 @@ import s from "./showcase.module.css";
 type Props = { zh: boolean; order: Order; set(change: Partial<Order>): void; setGood(id: Good, count: number): void };
 type Stage = "open" | "sending" | "taken";
 
-export function CounterSection({ zh, order, set, setGood }: Props) {
+export function CounterSection({ zh, order: open, set, setGood }: Props) {
+  // An order that has gone in is settled. Whatever is picked up afterwards belongs to the next one.
+  const [sent, setSent] = useState<Order | null>(null);
+  const order = sent ?? open;
   const [name, setName] = useState("");
   const [tried, setTried] = useState(false);
   const [stage, setStage] = useState<Stage>("open");
@@ -17,7 +21,7 @@ export function CounterSection({ zh, order, set, setGood }: Props) {
 
   useEffect(() => {
     if (stage !== "sending") return;
-    const done = setTimeout(() => setStage("taken"), 1800);
+    const done = setTimeout(() => setStage("taken"), still() ? 0 : 1800);
     return () => clearTimeout(done);
   }, [stage]);
 
@@ -29,7 +33,10 @@ export function CounterSection({ zh, order, set, setGood }: Props) {
         <form className={s.invoice} noValidate onSubmit={(event) => {
           event.preventDefault();
           setTried(true);
-          if (!empty && name.trim() && stage === "open") setStage("sending");
+          if (empty || !name.trim() || stage !== "open") return;
+          setSent(order);
+          setStage("sending");
+          set({ book: null, goods: {} });
         }}>
           <h2 id="counter-title">{zh ? "订单" : "Your order"}</h2>
           <fieldset disabled={stage !== "open"}>
@@ -76,7 +83,7 @@ export function CounterSection({ zh, order, set, setGood }: Props) {
           <div className={s.act}>
             <output aria-live="polite">£{total}</output>
             {stage === "taken"
-              ? <button type="button" className={s.primary} onClick={() => { setStage("open"); setTried(false); set({ book: null, goods: {} }); }}>{zh ? "再开一单" : "Start another"}</button>
+              ? <button type="button" className={s.primary} onClick={() => { setStage("open"); setTried(false); setSent(null); }}>{zh ? "再开一单" : "Start another"}</button>
               : <button type="submit" className={s.primary} aria-disabled={stage === "sending"}>{zh ? "下单" : "Place the order"}</button>}
           </div>
         </form>
