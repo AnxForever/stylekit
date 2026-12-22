@@ -180,6 +180,7 @@ import { eInk } from "./e-ink";
 import { cyanotypeAtlas } from "./cyanotype-atlas";
 import { transitWayfinding } from "./transit-wayfinding";
 import { recordSleeve } from "./record-sleeve";
+import { crateStencil } from "./crate-stencil";
 
 
 
@@ -370,6 +371,7 @@ export const rawStyles: DesignStyle[] = [
   cyanotypeAtlas,
   transitWayfinding,
   recordSleeve,
+  crateStencil,
 ];
 
 export const styles: DesignStyle[] = rawStyles.map((style) => normalizeStyleRules(style));

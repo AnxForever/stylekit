@@ -119,6 +119,7 @@ const PROFILE_SLUGS: Record<ProfileId, readonly string[]> = {
     "bauhaus",
     "brutalist-web",
     "constructivism",
+    "crate-stencil",
     "dopamine-design",
     "geometric-bold",
     "graffiti-street",

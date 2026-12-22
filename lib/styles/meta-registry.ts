@@ -2540,4 +2540,18 @@ export const stylesMeta: StyleMeta[] = [
     keywords: ["黑胶唱片", "唱片封套", "爵士乐", "双色套印", "剪纸", "超大字体", "曲目手记"],
     colors: { primary: "#161510", secondary: "#f6edcf", accent: ["#ff5026"] },
   },
+  {
+    slug: "crate-stencil",
+    name: "箱唛",
+    nameEn: "Crate Stencil",
+    description: "出口木箱上的喷漆唛头：镂空模板字、胶合板与松木边框、单色漆、搬运标志。信息按收货人、目的港、箱号、重量排开，飞漆和漆泪只出现在大字边缘。",
+    descriptionEn: "Shipping marks sprayed on an export crate: bridged stencil letters, plywood in a pine frame, one colour of paint and handling marks. Consignee, port, case number and weights keep a fixed order, with overspray and drips only on the large lettering.",
+    cover: "/styles/crate-stencil.svg",
+    category: "expressive",
+    styleType: "visual",
+    tags: ["high-contrast", "texture-heavy", "responsive"],
+    compatibleWith: ["split-screen"],
+    keywords: ["箱唛", "唛头", "镂空模板", "喷漆", "木箱", "物流", "仓储", "搬运标志", "胶合板"],
+    colors: { primary: "#171512", secondary: "#dcc49c", accent: ["#e0b11c", "#a5211a", "#c99d62"] },
+  },
 ];

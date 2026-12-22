@@ -132,6 +132,7 @@ const SCENARIO_ASSIGNMENTS: Record<string, StyleScenario[]> = {
   "cyanotype-atlas": ["editorial", "portfolio", "creative"],
   "transit-wayfinding": ["dashboard", "docs"],
   "record-sleeve": ["creative", "ecommerce", "portfolio"],
+  "crate-stencil": ["ecommerce", "marketing", "admin"],
   "glitch-art": ["creative", "portfolio"],
   "neo-brutalist-playful": ["creative", "marketing", "portfolio"],
 
