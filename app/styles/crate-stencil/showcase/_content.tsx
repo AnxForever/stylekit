@@ -132,12 +132,14 @@ export default function CrateStencilShowcase() {
   const [phase, setPhase] = useState<Phase>("plate");
   const [covered, setCovered] = useState(0);
   const [load, setLoad] = useState<Load>(MORNING_LOAD);
+  const [consignment, setConsignment] = useState(1);
 
   const wood = useRef<HTMLCanvasElement>(null);
   const plate = useRef<HTMLCanvasElement>(null);
   const painter = useRef<CratePainter | null>(null);
   const spraying = useRef(0);
-  const pointer = useRef<number | null>(null);
+  // Ends the spray in progress. Null when the can is not in use.
+  const endSpray = useRef<(() => void) | null>(null);
   const live = useRef({ form, number, phase });
   useEffect(() => { live.current = { form, number, phase }; }, [form, number, phase]);
 
@@ -171,9 +173,9 @@ export default function CrateStencilShowcase() {
     let width = stage.clientWidth;
     const recut = () => {
       const { form: latest, number: at, phase: now } = live.current;
-      painter.current?.prepare(shippingMark(latest, at));
+      painter.current?.resize(shippingMark(latest, at));
       if (now === "lifted") painter.current?.sweep(true, () => undefined, () => painter.current?.run(true));
-      else { setCovered(0); setPhase("plate"); }
+      else { report(); setPhase("plate"); }
     };
     const resize = new ResizeObserver(() => {
       if (stage.clientWidth === width) return;
@@ -187,17 +189,19 @@ export default function CrateStencilShowcase() {
     return () => {
       resize.disconnect();
       document.fonts.removeEventListener("loadingdone", fonts);
-      cancelAnimationFrame(spraying.current);
+      endSpray.current?.();
       painter.current?.stop();
     };
-  }, []);
+  }, [report]);
 
   const edit = (change: Partial<Form>) => {
+    endSpray.current?.();
     setForm((previous) => ({ ...previous, ...change }));
     setCovered(0);
   };
 
   const recut = () => {
+    endSpray.current?.();
     painter.current?.prepare(shippingMark(form, number));
     setCovered(0);
   };
@@ -212,6 +216,7 @@ export default function CrateStencilShowcase() {
   const startOver = () => {
     setPainted({});
     setLoad(EMPTY);
+    setConsignment((previous) => previous + 1);
   };
 
   // A name set in brass goes on the plate at hand, or on the next case when this one is already painted.
@@ -229,11 +234,12 @@ export default function CrateStencilShowcase() {
     setPhase("lifted");
     setPainted((previous) => ({
       ...previous,
-      [number]: { ink: form.ink, port: form.port, gross: Number(form.gross), net: Number(form.net), handling: form.handling },
+      [number]: { ink: form.ink, consignee: form.consignee, port: form.port, gross: Number(form.gross), net: Number(form.net), handling: form.handling },
     }));
   };
 
   const act = () => {
+    endSpray.current?.();
     if (phase === "lifted") {
       if (waiting.length) return bringUp(waiting[0].number);
       startOver();
@@ -245,10 +251,9 @@ export default function CrateStencilShowcase() {
   };
 
   const down = (event: PointerEvent<HTMLDivElement>) => {
-    if (phase !== "plate" || problem || event.button !== 0 || pointer.current !== null) return;
+    if (phase !== "plate" || problem || event.button !== 0 || endSpray.current) return;
     const stage = event.currentTarget;
     const id = event.pointerId;
-    pointer.current = id;
     stage.setPointerCapture(id);
     const at = { x: event.clientX, y: event.clientY };
     let last = performance.now();
@@ -263,15 +268,16 @@ export default function CrateStencilShowcase() {
       report();
       spraying.current = requestAnimationFrame(loop);
     };
-    const up = (e: globalThis.PointerEvent) => {
-      if (e.pointerId !== id) return;
-      pointer.current = null;
+    const up = (e: globalThis.PointerEvent) => { if (e.pointerId === id) end(); };
+    const end = () => {
+      endSpray.current = null;
       cancelAnimationFrame(spraying.current);
       painter.current?.release();
       report();
       stage.removeEventListener("pointermove", move);
       for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const) stage.removeEventListener(type, up);
     };
+    endSpray.current = end;
     stage.addEventListener("pointermove", move);
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const) stage.addEventListener(type, up);
     spraying.current = requestAnimationFrame(loop);
@@ -381,7 +387,7 @@ export default function CrateStencilShowcase() {
 
       <MarkedCase zh={zh} consignee={form.consignee} number={number} total={CASES.length} />
       <Drums zh={zh} />
-      <Container zh={zh} consignee={form.consignee} painted={painted} load={load} setLoad={setLoad} />
+      <Container key={consignment} zh={zh} painted={painted} load={load} setLoad={setLoad} />
 
       <footer className={s.footer}>
         <p>{zh ? "示例货单，收货人和货物均为虚构。" : "Sample consignment. The consignee and goods are fictional."}</p>

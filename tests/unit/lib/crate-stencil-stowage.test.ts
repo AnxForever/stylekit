@@ -39,6 +39,11 @@ describe("Crate Stencil container loading", () => {
     expect(Math.abs(front - doors)).toBeLessThanOrEqual(1);
   });
 
+  it("puts floor-only cases underneath others of the same weight", () => {
+    const even = CASES.map(({ number }) => ({ number, gross: 50, handling: number > 2 ? ["sling" as const] : [] }));
+    expect(plan(even).filter((number) => number !== null)).toHaveLength(6);
+  });
+
   it("leaves out what the rules cannot place", () => {
     const allFragile = CASES.map((item) => ({ ...item, handling: ["fragile" as const] }));
     expect(plan(allFragile).filter((number) => number !== null)).toHaveLength(4);

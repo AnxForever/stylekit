@@ -192,8 +192,6 @@
 .loadHead ul { margin: 0; padding: 0 0 0 1.1rem; font-size: 1.0625rem; list-style: square; }
 .container { --green: #2d6553; margin-top: 1.75rem; border: solid #1d4639; border-width: 0 clamp(.6rem, 1.8vw, 1.6rem); background: #1d4639; box-shadow: 0 26px 30px -22px rgb(23 21 18 / .85); }
 .roof { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .4rem .6rem; color: #f1eee2; font: 400 clamp(1rem, 2vw, 1.6rem)/1 var(--data); letter-spacing: .08em; text-transform: uppercase; filter: url(#crate-spray); }
-.roof span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.roof span { white-space: nowrap; }
 .hold { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(.25rem, 1vw, .9rem); padding: clamp(1rem, 3vw, 2.5rem) clamp(.25rem, 1.2vw, 1rem) 0; background: linear-gradient(rgb(6 20 15 / .62), transparent 30%), linear-gradient(90deg, rgb(6 20 15 / .5), transparent 9%, transparent 91%, rgb(6 20 15 / .5)), repeating-linear-gradient(90deg, #2d6553 0 20px, #24544a 20px 25px, #1f4a3e 25px 44px, #3b7965 44px 49px); }
 .hold button { position: relative; aspect-ratio: 3 / 2; min-width: 0; padding: 0; border: 0; container-type: inline-size; }
 .place::before { content: ""; position: absolute; inset: 5px; border: 2px dashed rgb(241 238 226 / .38); }

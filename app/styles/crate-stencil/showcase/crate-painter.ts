@@ -100,6 +100,21 @@ export class CratePainter {
     this.draw();
   }
 
+  /** Cut the same plate at a new size and keep the paint, unless the layout turned between wide and tall. */
+  resize(mark: ShippingMark) {
+    const { coat, wet, columns, rows, sprayed } = this;
+    const tall = this.height > this.width;
+    this.prepare(mark);
+    if (!coat || !sprayed || tall !== this.height > this.width) return;
+    this.coat!.ctx.drawImage(coat.canvas, 0, 0, this.coat!.canvas.width, this.coat!.canvas.height);
+    for (let r = 0; r < this.rows; r++) {
+      const from = Math.floor((r * rows) / this.rows) * columns;
+      for (let c = 0; c < this.columns; c++) this.wet[r * this.columns + c] = wet[from + Math.floor((c * columns) / this.columns)];
+    }
+    this.sprayed = true;
+    this.draw();
+  }
+
   /** No paint yet. Coverage can still read zero after a first light pass. */
   get untouched() {
     return !this.sprayed;
@@ -146,6 +161,7 @@ export class CratePainter {
       return { x: lane % 2 ? x + w - inset - along : x + inset + along, y: y + inset + (lane * (h - 2 * inset)) / (lanes - 1) };
     };
     const finish = () => {
+      this.sprayed = true;
       this.wet.forEach((value, i) => { if (this.cut[i] && value < 0.85) this.wet[i] = 0.85; });
       const { ctx } = this.coat!;
       ctx.fillStyle = "#000";

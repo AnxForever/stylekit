@@ -12,9 +12,8 @@ const REFUSALS: Record<Refusal, { zh: string; en: string }> = {
   "floor-only": { zh: "这箱要用吊链搬，只能放底层。", en: "This case is moved by chain, so it stays on the floor." },
 };
 
-export function Container({ zh, consignee, painted, load, setLoad }: {
+export function Container({ zh, painted, load, setLoad }: {
   zh: boolean;
-  consignee: string;
   painted: Record<number, Painted>;
   load: Load;
   setLoad: (load: Load) => void;
@@ -81,7 +80,7 @@ export function Container({ zh, consignee, painted, load, setLoad }: {
       </div>
 
       <div className={s.container}>
-        <div className={s.roof} aria-hidden="true"><span>{consignee}</span><span>20 FT</span></div>
+        <div className={s.roof} aria-hidden="true"><span>North Quay</span><span>20 FT</span></div>
         <div className={s.hold}>
           {places.map((place) => {
             const number = load[place];
@@ -100,7 +99,7 @@ export function Container({ zh, consignee, painted, load, setLoad }: {
               >
                 {item && (
                   <span key={item.number} aria-hidden="true">
-                    <small>{consignee}</small>
+                    <small>{painted[item.number].consignee}</small>
                     <b>{item.number}</b>
                     <i>{item.handling.map((key) => <Mark key={key} name={key} />)}</i>
                   </span>

@@ -35,9 +35,9 @@ export function balance(load: Load, freight: readonly Freight[]) {
 
 /** Load as many cases as the rules allow, then even out the two halves. */
 export function plan(freight: readonly Freight[]): Load {
-  // Heaviest first, so whatever ends up underneath is already in place.
-  const queue = [...freight].sort((a, b) => b.gross - a.gross
-    || Number(a.handling.includes("fragile")) - Number(b.handling.includes("fragile")));
+  // Whatever can end up underneath goes first: heaviest, then floor-only cases, with fragile ones last.
+  const rank = ({ handling }: Freight) => (handling.includes("fragile") ? 2 : handling.includes("sling") ? 0 : 1);
+  const queue = [...freight].sort((a, b) => b.gross - a.gross || rank(a) - rank(b));
   let best = { load: EMPTY, count: -1, gap: Infinity };
   const place = (index: number, load: Load, count: number) => {
     if (count + queue.length - index < best.count) return;

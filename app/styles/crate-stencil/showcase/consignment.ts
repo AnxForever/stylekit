@@ -9,7 +9,7 @@ export type Case = {
   handling: HandlingMark[];
 };
 
-export type Painted = { ink: InkId; port: string; gross: number; net: number; handling: HandlingMark[] };
+export type Painted = { ink: InkId; consignee: string; port: string; gross: number; net: number; handling: HandlingMark[] };
 
 export const INKS = [
   { id: "black", zh: "黑", en: "Black", value: "#171512" },
@@ -33,7 +33,7 @@ export const CASES: Case[] = [
   { number: 6, contents: { zh: "备件与工具", en: "Spares and tools" }, gross: 35, net: 28, handling: ["up"] },
 ];
 
-const asPlanned = ({ gross, net, handling }: Case): Painted => ({ ink: "black", port: PORT, gross, net, handling });
+const asPlanned = ({ gross, net, handling }: Case): Painted => ({ ink: "black", consignee: CONSIGNEE, port: PORT, gross, net, handling });
 
 /** The morning shift has already finished three. */
 export const MORNING: Record<number, Painted> = {
