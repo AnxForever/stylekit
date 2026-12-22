@@ -1,6 +1,6 @@
 import type { DesignStyle } from "./types";
 import { diffractionFoilPrompt } from "@/lib/prompts/diffraction-foil";
-import { DIFFRACTION_FOIL_SPECTRUM, foilPreviewStyle, foilTextPreviewStyle } from "./diffraction-foil-art";
+import { DIFFRACTION_FOIL_SPECTRUM, foilLightPreviewStyle, foilPanelPreview, foilTextPreviewStyle } from "./diffraction-foil-art";
 
 
 /**
@@ -110,7 +110,7 @@ Visual language:
   Open a pack
 </button>`,
       preview: `<div class="rounded-2xl bg-[#0c0b10] px-10 py-8">
-  <button type="button" class="relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-xl px-6 py-3 font-semibold tracking-wide text-[#16151c] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-14px_rgba(0,0,0,0.8)] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9c8d4]" style="${foilPreviewStyle("light", 0.3, 0.62)}">Open a pack</button>
+  <button type="button" class="relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-xl px-6 py-3 font-semibold tracking-wide text-[#16151c] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-14px_rgba(0,0,0,0.8)] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9c8d4]" style="${foilLightPreviewStyle}">Open a pack</button>
 </div>`,
     },
     card: {
@@ -121,17 +121,14 @@ Visual language:
       code: `<article className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#141319] p-5 text-[#ececf2] shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]">
   <div className="foil relative mb-4 aspect-[1.8] overflow-hidden rounded-xl">
     {/* Foil layer: the shared WebGL canvas, or the CSS fallback driven by the lamp script */}
-    <span className="foil-text absolute left-5 bottom-4 text-4xl font-extrabold tracking-tight">Lumen</span>
   </div>
-  <h3 className="font-semibold tracking-wide">Lumen · No. 042</h3>
+  <h3 className="font-semibold tracking-wide">Cracked ice · No. 042</h3>
   <p className="mt-1 text-sm text-[#a9a8b6]">Hot-stamped diffraction foil, 1500 nm grooves</p>
 </article>`,
       preview: `<div class="rounded-2xl bg-[#0c0b10] p-8">
   <article class="relative w-80 overflow-hidden rounded-2xl border border-white/10 bg-[#141319] p-5 text-[#ececf2] shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]">
-    <div class="relative mb-4 aspect-[1.8] overflow-hidden rounded-xl" style="${foilPreviewStyle("dark", 0.33, 0.7)}">
-      <span class="absolute left-5 bottom-4 font-sans text-4xl font-extrabold tracking-tight" style="${foilTextPreviewStyle(0.25, 0.55)}">Lumen</span>
-    </div>
-    <h3 class="font-sans font-semibold tracking-wide">Lumen · No. 042</h3>
+    <div class="relative mb-4 aspect-[1.8] overflow-hidden rounded-xl bg-[#0c0b10]">${foilPanelPreview}</div>
+    <h3 class="font-sans font-semibold tracking-wide">Cracked ice · No. 042</h3>
     <p class="mt-1 text-sm text-[#a9a8b6]">Hot-stamped diffraction foil, 1500 nm grooves</p>
   </article>
 </div>`,
@@ -168,14 +165,14 @@ Visual language:
       description: "印张上的一行细导航，字标是一小块镭射字。",
       descriptionEn: "A quiet row on the print sheet with a small foil wordmark.",
       code: `<nav className="flex items-center justify-between border-b border-white/10 bg-[#0c0b10] px-6 py-4 text-[#ececf2]">
-  <a href="/" className="foil-text text-xl font-extrabold tracking-tight">Lumen</a>
+  <a href="/" className="foil-text text-xl font-extrabold tracking-tight">Foil</a>
   <div className="flex gap-6 text-sm text-[#a9a8b6]">
     <a href="#cards" className="hover:text-[#ececf2] transition-colors">Cards</a>
     <a href="#foils" className="hover:text-[#ececf2] transition-colors">Foils</a>
   </div>
 </nav>`,
       preview: `<nav class="flex w-full items-center justify-between border-b border-white/10 bg-[#0c0b10] px-6 py-4 text-[#ececf2]">
-  <a href="#" class="font-sans text-xl font-extrabold tracking-tight" style="${foilTextPreviewStyle(0.08, 0.48, 36)}">Lumen</a>
+  <a href="#" class="font-sans text-xl font-extrabold tracking-tight" style="${foilTextPreviewStyle(0.08, 0.48, 36)}">Foil</a>
   <div class="flex gap-6 text-sm text-[#a9a8b6]">
     <a href="#" class="hover:text-[#ececf2] transition-colors">Cards</a>
     <a href="#" class="hover:text-[#ececf2] transition-colors">Foils</a>
@@ -198,7 +195,7 @@ Visual language:
   <div class="mx-auto max-w-3xl">
     <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#6c6b78]">Series 02 · Diffraction foil</p>
     <h1 class="mt-3 font-sans text-5xl font-extrabold tracking-tight">Light is the ink.</h1>
-    <div class="relative mt-10 aspect-[1.8] w-full overflow-hidden rounded-2xl" style="${foilPreviewStyle("dark", 0.3, 0.62)}"></div>
+    <div class="relative mt-10 aspect-[1.8] w-full overflow-hidden rounded-2xl">${foilPanelPreview}</div>
   </div>
 </section>`,
     },
@@ -233,10 +230,11 @@ Visual language:
   --k: 24deg;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(calc(var(--k) + 90deg), #4f4e59, #a3a2af 28%, #5e5d68 50%, #adacb9 76%, #575661);
+  background: linear-gradient(calc(var(--k) + 90deg), #33323b, #6f6e7a 28%, #3d3c46 50%, #787783 76%, #393842);
 }
 .foil.foil-light {
   --blend: overlay;
+  --band: 0.6;
   background: linear-gradient(calc(var(--k) + 90deg), #b4b3bf, #e9e8f0 30%, #bdbcc8 52%, #ecebf2 78%, #b6b5c1);
 }
 .foil::before {
@@ -250,7 +248,9 @@ Visual language:
   transform: translate(-50%, -50%) rotate(var(--k));
   background: var(--spectrum) var(--bp, 0) 0 / var(--bs, 100%) 100% repeat-x;
   mix-blend-mode: var(--blend, screen);
-  opacity: 0.92;
+  opacity: var(--band, 0.92);
+  /* 光栅只在朝着灯的一条带上出颜色，带子两边是银 */
+  mask-image: linear-gradient(transparent 14%, #000 44%, #000 56%, transparent 86%);
   pointer-events: none;
 }
 .foil::after {

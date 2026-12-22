@@ -8,12 +8,13 @@
   --k: 24deg;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(calc(var(--k) + 90deg), #4f4e59, #a3a2af 28%, #5e5d68 50%, #adacb9 76%, #575661);
+  background: linear-gradient(calc(var(--k) + 90deg), #33323b, #6f6e7a 28%, #3d3c46 50%, #787783 76%, #393842);
 }
 
 /* Light foil carries ink, so the spectrum is overlaid instead of screened. */
 .light {
   --blend: overlay;
+  --band: 0.6;
   background: linear-gradient(calc(var(--k) + 90deg), #b4b3bf, #e9e8f0 30%, #bdbcc8 52%, #ecebf2 78%, #b6b5c1);
 }
 
@@ -28,7 +29,9 @@
   transform: translate(-50%, -50%) rotate(var(--k));
   background: var(--spectrum) var(--bp, 0) 0 / var(--bs, 100%) 100% repeat-x;
   mix-blend-mode: var(--blend, screen);
-  opacity: 0.92;
+  opacity: var(--band, 0.92);
+  /* The grating only lights a band pointing at the lamp; past its edges the foil is bare silver. */
+  mask-image: linear-gradient(transparent 14%, #000 44%, #000 56%, transparent 86%);
   pointer-events: none;
 }
 

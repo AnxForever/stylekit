@@ -199,7 +199,7 @@ export const diffractionFoilSpec: DesignSpec = {
   surfaces: [
     { level: 0, name: "Print Sheet", value: "#0c0b10", purpose: "Near-black page ground supporting the foil." },
     { level: 1, name: "Raised Panel", value: "#141319", purpose: "Content cards use a 10% white hairline." },
-    { level: 2, name: "Dark Silver Foil", value: "linear-gradient(#4f4e59, #a3a2af 28%, #5e5d68 50%, #adacb9 76%, #575661)", purpose: "Grey metal under a spectrum blended with screen." },
+    { level: 2, name: "Dark Silver Foil", value: "linear-gradient(#33323b, #6f6e7a 28%, #3d3c46 50%, #787783 76%, #393842)", purpose: "Grey metal under a spectrum blended with screen." },
     { level: 2, name: "Light Silver Foil", value: "linear-gradient(#b4b3bf, #e9e8f0 30%, #bdbcc8 52%, #ecebf2 78%, #b6b5c1)", purpose: "Light metal uses overlay to preserve ink contrast." },
     { level: 3, name: "Diffracted Spectrum", value: "1500 nm grating; orders 1:0.5:0.3 over silver", purpose: "Computed from lamp angle, never a static RGB fill." },
   ],

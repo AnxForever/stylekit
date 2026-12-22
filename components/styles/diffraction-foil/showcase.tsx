@@ -9,6 +9,7 @@ import { ClipboardFeedback } from "@/components/ui/clipboard-feedback";
 import { diffractionFoilPrompt } from "@/lib/prompts/diffraction-foil";
 import { diffractionFoil } from "@/lib/styles/diffraction-foil";
 import { grating, rgbCss, useFoilLight, wavelengthColor } from "./foil";
+import { FoilIce } from "./ice";
 import styles from "./showcase.module.css";
 
 type PromptLocale = "zh" | "en";
@@ -241,14 +242,14 @@ export default function DiffractionFoilShowcase() {
 
         <Section id="lamp" title={zh ? "指针就是灯" : "The pointer is the lamp"} intro={zh ? "这一节是 CSS 平替，和上面的 WebGL 版跟着同一套规则：灯离屏幕 300px，静止 4 秒后自己绕圈。" : "This section is the CSS fallback, following the same rules as the WebGL version: the lamp sits 300 px above the screen and orbits after 4 idle seconds."}>
           <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
-            <div data-foil="foil" className={`${styles.foil} relative flex aspect-[1.8] items-end overflow-hidden rounded-2xl p-6 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]`}>
-              <span data-foil="text" className={`${styles.text} text-5xl font-extrabold tracking-tight md:text-7xl`}>Lumen</span>
+            <div data-foil="ice" className="relative aspect-[1.8] overflow-hidden rounded-2xl shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]" aria-hidden="true">
+              <FoilIce />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div data-foil="seal" className={`${styles.seal} relative aspect-square`} aria-hidden="true" />
               <div data-foil="glitter" className={`${styles.glitter} relative aspect-square rounded-2xl`} aria-hidden="true" />
               <p className="col-span-2 text-sm leading-relaxed text-[#a9a8b6]">
-                {zh ? "移动指针：大块箔面的彩虹以灯为圆心转动，星芒只亮两条相对的半径，碎钻一颗颗闪。" : "Move the pointer: the large panel's bands turn around the lamp, the star lights two opposite radii, and glitter flashes facet by facet."}
+                {zh ? "移动指针：箔面上每块碎片刻槽方向不同，转到对上灯的角度才亮出光谱；星芒只亮两条相对的半径，碎钻一颗颗闪。" : "Move the pointer: each facet has its own groove direction and lights up only when the lamp lines up with it. The star lights two opposite radii, and glitter flashes facet by facet."}
               </p>
             </div>
           </div>
@@ -297,8 +298,7 @@ export default function DiffractionFoilShowcase() {
             <div className={`${panel} grid content-start gap-5 p-6`}>
               <FoilSwitch on={foilOn} onChange={setFoilOn} label={zh ? "镭射膜" : "Foil layer"} />
               <div className="relative aspect-[1.8] overflow-hidden rounded-xl border border-white/10 bg-[#a3a2af]">
-                {foilOn && <div data-foil="foil" className={`${styles.foil} absolute inset-0`} aria-hidden="true" />}
-                <span className="absolute bottom-3 left-4 text-2xl font-extrabold tracking-tight text-[#16151c]/80">Lumen</span>
+                {foilOn && <div data-foil="ice" className="absolute inset-0 bg-[#0c0b10]" aria-hidden="true"><FoilIce /></div>}
               </div>
               <p className="text-sm text-[#a9a8b6]">{foilOn ? (zh ? "开：银底上叠衍射光谱" : "On: diffraction over silver") : (zh ? "关：只剩银底" : "Off: bare silver")}</p>
             </div>
