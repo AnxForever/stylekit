@@ -78,9 +78,14 @@ export default function WovenLabelShowcase() {
     const design: Design = { name: name.trim(), line: line.trim(), colourway: COLOURWAYS[colour], weave };
     let current = true;
     const wait = setTimeout(() => {
+      let started = false;
+      const faces = loadFaces(design).catch(() => undefined);
       const late = new Promise((resolve) => setTimeout(resolve, 2500));
-      Promise.race([loadFaces(design).catch(() => undefined), late]).then(() => {
+      // Fonts that miss the start are drawn in when they arrive, without weaving again.
+      faces.then(() => { if (current && started) loom.current?.redraw(); });
+      Promise.race([faces, late]).then(() => {
         if (!current || !loom.current) return;
+        started = true;
         setPhase("weaving");
         loom.current.weave(design, still(), () => { if (current) setPhase("loose"); });
       });

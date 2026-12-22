@@ -127,6 +127,13 @@ export class LabelLoom {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, card.width, card.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(card.data.buffer));
   }
 
+  /** Draw the current design again, for lettering whose font has just arrived. */
+  redraw() {
+    if (!this.design) return;
+    this.cut(this.design, 0);
+    this.wake();
+  }
+
   /** Weave a design from the top down, over the previous one or over bare warp. */
   weave(design: Design, still: boolean, done: () => void) {
     const before = this.design;
