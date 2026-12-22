@@ -207,6 +207,7 @@ export default function CrateStencilShowcase() {
   };
 
   const bringUp = (next: number) => {
+    endSpray.current?.();
     setNumber(next);
     setForm((previous) => formFor(next, previous));
     setCovered(0);
