@@ -3,10 +3,16 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/lib/i18n/context";
-import { CASES, CONSIGNEE, INKS, MORNING, PORT, TEAM_LIFT, type InkId, type Painted } from "./consignment";
+import { CASES, CONSIGNEE, INKS, MORNING, MORNING_LOAD, PORT, TEAM_LIFT, type InkId, type Painted } from "./consignment";
 import { COVERED, CratePainter, type ShippingMark } from "./crate-painter";
+import { Container } from "./container";
+import { Drums } from "./drums";
 import { HANDLING_KEYS, HANDLING_MARKS, type HandlingMark } from "./handling-marks";
+import { EMPTY, type Load } from "./stowage";
+import { Mark } from "./mark";
+import { MarkedCase } from "./marked-case";
 import s from "./showcase.module.css";
+import { TypeBench } from "./type-bench";
 
 const FONTS = "https://fonts.loli.net/css2?family=Allerta+Stencil&family=Noto+Sans+SC:wght@900&family=Stardos+Stencil:wght@700&display=swap";
 
@@ -45,14 +51,6 @@ function problemWith(form: Form, zh: boolean) {
   return null;
 }
 
-function Mark({ name, className }: { name: HandlingMark; className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor" className={className}>
-      <path fillRule="evenodd" d={HANDLING_MARKS[name].path} />
-    </svg>
-  );
-}
-
 function SprayFilter() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
@@ -80,6 +78,7 @@ function PackingList({ zh, current, painted, open }: {
     <section id="list" className={s.list} aria-labelledby="list-title">
       <div>
         <h2 id="list-title" className={s.floor}>{zh ? "装箱单" : "Packing list"}</h2>
+        <p className={s.tally} aria-hidden="true"><small>{zh ? "已喷" : "Marked"}</small>{Object.keys(painted).length}/{CASES.length}</p>
         <p className={s.note}>
           {zh ? `本票 ${CASES.length} 箱，已喷 ${Object.keys(painted).length} 箱，毛重合计 ${total} 公斤。` : `${CASES.length} cases in this consignment, ${Object.keys(painted).length} marked. ${total} kg gross in all.`}
         </p>
@@ -132,6 +131,7 @@ export default function CrateStencilShowcase() {
   const [painted, setPainted] = useState<Record<number, Painted>>(MORNING);
   const [phase, setPhase] = useState<Phase>("plate");
   const [covered, setCovered] = useState(0);
+  const [load, setLoad] = useState<Load>(MORNING_LOAD);
 
   const wood = useRef<HTMLCanvasElement>(null);
   const plate = useRef<HTMLCanvasElement>(null);
@@ -209,6 +209,21 @@ export default function CrateStencilShowcase() {
     setPhase("plate");
   };
 
+  const startOver = () => {
+    setPainted({});
+    setLoad(EMPTY);
+  };
+
+  // A name set in brass goes on the plate at hand, or on the next case when this one is already painted.
+  const setInBrass = (consignee: string) => {
+    if (phase === "lifted") {
+      if (!waiting.length) startOver();
+      bringUp(waiting[0]?.number ?? 1);
+    }
+    edit({ consignee });
+    document.getElementById("bench")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
+  };
+
   const lift = () => {
     painter.current?.run(reducedMotion());
     setPhase("lifted");
@@ -221,7 +236,7 @@ export default function CrateStencilShowcase() {
   const act = () => {
     if (phase === "lifted") {
       if (waiting.length) return bringUp(waiting[0].number);
-      setPainted({});
+      startOver();
       return bringUp(1);
     }
     if (ready) return lift();
@@ -287,8 +302,11 @@ export default function CrateStencilShowcase() {
         <span className={s.brand}>North Quay</span>
         <nav aria-label={zh ? "页内导航" : "On this page"}>
           <a href="#bench">{zh ? "喷唛头" : "Mark a case"}</a>
+          <a href="#type">{zh ? "字模" : "Brass type"}</a>
           <a href="#list">{zh ? "装箱单" : "Packing list"}</a>
           <a href="#handling">{zh ? "搬运标志" : "Handling marks"}</a>
+          <a href="#hazard">{zh ? "危险品" : "Dangerous goods"}</a>
+          <a href="#load">{zh ? "装柜" : "Loading"}</a>
         </nav>
       </header>
 
@@ -358,20 +376,12 @@ export default function CrateStencilShowcase() {
         </form>
       </section>
 
+      <TypeBench zh={zh} busy={phase === "sweeping"} send={setInBrass} />
       <PackingList zh={zh} current={number} painted={painted} open={phase === "sweeping" ? null : bringUp} />
 
-      <section id="handling" className={s.handling} aria-labelledby="handling-title">
-        <h2 id="handling-title" className={s.floor}>{zh ? "搬运标志" : "Handling marks"}</h2>
-        <ul>
-          {HANDLING_KEYS.map((key) => (
-            <li key={key} data-mark={key}>
-              <Mark name={key} />
-              <h3>{HANDLING_MARKS[key][zh ? "zh" : "en"]}</h3>
-              <p>{HANDLING_MARKS[key].rule[zh ? "zh" : "en"]}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <MarkedCase zh={zh} consignee={form.consignee} number={number} total={CASES.length} />
+      <Drums zh={zh} />
+      <Container zh={zh} consignee={form.consignee} painted={painted} load={load} setLoad={setLoad} />
 
       <footer className={s.footer}>
         <p>{zh ? "示例货单，收货人和货物均为虚构。" : "Sample consignment. The consignee and goods are fictional."}</p>

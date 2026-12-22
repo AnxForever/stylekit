@@ -1848,15 +1848,15 @@
     "enBullets": 64
   },
   "crate-stencil": {
-    "zh": 9690,
-    "en": 13108,
+    "zh": 9914,
+    "en": 13558,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
     "enFences": 42,
     "zhHeadings": 42,
     "enHeadings": 39,
-    "zhBullets": 81,
+    "zhBullets": 82,
     "enBullets": 68
   }
 }

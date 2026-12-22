@@ -1,4 +1,5 @@
 import type { HandlingMark } from "./handling-marks";
+import type { Load } from "./stowage";
 
 export type Case = {
   number: number;
@@ -40,3 +41,6 @@ export const MORNING: Record<number, Painted> = {
   2: asPlanned(CASES[1]),
   3: asPlanned(CASES[2]),
 };
+
+/** They also got the brackets onto the floor with a case of shades on top. */
+export const MORNING_LOAD: Load = [3, null, null, null, 1, null, null, null];

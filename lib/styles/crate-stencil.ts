@@ -31,19 +31,21 @@ This is the opposite of graffiti. A tag is improvised; case one hundred has to m
   doList: [
     "主唛用 Stardos Stencil 大写，数据行用 Allerta Stencil；中文用最粗的黑体，大字切出断口。",
     "信息顺序固定：收货人、目的港、箱号、毛重、净重，搬运标志集中在一侧。",
-    "一块箱面只用一种漆色，默认黑漆 #171512。",
+    "一块箱面只用一种主漆色，默认黑漆 #171512；易碎标志可以单独用红漆。",
     "胶合板 #dcc49c 放主唛，松木 #c99d62 做边框，单据用马尼拉纸 #efe4c8。",
     "按钮做成刷了漆的木块：四边露出松木，按下时下沉 3px。",
-    "警示黄 #e0b11c 只给主操作和当前箱，红漆 #a5211a 只给易碎和错误。",
+    "警示黄 #e0b11c 只给主操作、当前箱和危险品区，红漆 #a5211a 只给易碎、禁止和错误。",
+    "用实物换场景：黄铜字模、蓝色钢桶 #2b5675、绿色集装箱 #2d6553。大块颜色来自货物本身，不另加色块。",
     "正文、说明和表单标签用普通无衬线体，保证小字可读。",
   ],
   doListEn: [
     "Set main marks in Stardos Stencil capitals and data lines in Allerta Stencil. Use the heaviest Chinese sans and cut bridges into large characters.",
     "Keep the order fixed: consignee, port, case number, gross, net, with handling marks grouped on one side.",
-    "Use one paint colour per face, black #171512 by default.",
+    "Use one main paint colour per face, black #171512 by default. The fragile mark alone may be red.",
     "Put main marks on plywood #dcc49c, frame it in pine #c99d62 and set documents on manila #efe4c8.",
     "Build buttons as painted blocks: pine shows on all four edges and the block sinks 3px on press.",
-    "Reserve yellow #e0b11c for the main action and the current case, and red #a5211a for fragile marks and errors.",
+    "Reserve yellow #e0b11c for the main action, the current case and the dangerous goods area, and red #a5211a for fragile marks, prohibitions and errors.",
+    "Change the scene with real objects: brass type, blue drums #2b5675, a green container #2d6553. Large areas of colour come from the freight itself.",
     "Set body copy, notes and form labels in a plain sans so small text stays readable.",
   ],
   dontList: [
@@ -153,14 +155,16 @@ This is the opposite of graffiti. A tag is improvised; case one hundred has to m
   aiRules: `先列出这块箱面必须写的信息：收货人、目的港、箱号、毛重、净重、搬运标志。按这个顺序排，左对齐，搬运标志集中在右侧或底部。
 主唛用 Stardos Stencil 700 大写，数据行用 Allerta Stencil 400。中文用 Noto Sans SC 900，字号大到能看清断口时才切断口。正文、标签和说明用普通无衬线体。
 材料固定：胶合板 #dcc49c 配松木边框 #c99d62，单据用 #efe4c8，页面底色用水泥灰 #c4c1b8，页眉页脚用黑漆 #171512。
-一块箱面一种漆色。#e0b11c 只给主操作和当前项，#a5211a 只给易碎标志与错误信息，不在同一块板上混用。
+一块箱面一种主漆色，只有易碎标志可以另用红漆。#e0b11c 只给主操作、当前项和危险品区，#a5211a 只给易碎标志、禁止和错误信息，都不当装饰色。
+页面需要更多内容时换实物，不加装饰：字模用黄铜块，危险品用蓝色钢桶 #2b5675 配 运输危险品菱形标签，装车装柜用绿色瓦楞箱体 #2d6553 的剖面，木箱在里面一只只码放。警示斜纹只出现在危险品区上下沿和重物标签上。
 按钮是木块：border-4 松木边、rounded-[3px]、硬底影 0 3px 0 #80592a，按下时下沉并去掉影子。输入框 2px 黑边，标签始终可见。
 飞漆滤镜只用于大标题和图标，漆泪只挂在最大一行字的下沿。喷涂动画尊重减少动态效果的设置，并提供按钮完成同样的操作。
 触控目标至少 44px，焦点环用黑色，深底上用黄色。搬运标志用 ISO 780 图形并配文字。`,
   aiRulesEn: `List what this face has to say first: consignee, port, case number, gross, net and handling marks. Keep that order, align left, and group handling marks on the right or along the bottom.
 Set main marks in Stardos Stencil 700 capitals and data lines in Allerta Stencil 400. Use Noto Sans SC 900 for Chinese and cut bridges only where the type is large enough to show them. Use a plain sans for body copy, labels and notes.
 Keep the materials fixed: plywood #dcc49c in a pine frame #c99d62, documents on #efe4c8, a concrete page ground #c4c1b8, and black paint #171512 for header and footer.
-Use one paint colour per face. #e0b11c is for the main action and the current item; #a5211a is for the fragile mark and errors. Do not mix them on one board.
+Use one main paint colour per face; only the fragile mark may be red as well. #e0b11c is for the main action, the current item and the dangerous goods area; #a5211a is for the fragile mark, prohibitions and errors. Neither is decoration.
+When the page needs more, bring in another object instead of ornament: brass blocks for type, blue drums #2b5675 with transport hazard diamonds for dangerous goods, and a cutaway corrugated container #2d6553 where cases are stowed one by one. Hazard stripes belong on the edges of the dangerous goods area and on heavy-lift tags.
 Buttons are blocks of wood: border-4 in pine, rounded-[3px], a hard 0 3px 0 #80592a underside that disappears as the block sinks. Fields have a 2px black rule and a label that never disappears.
 Apply the overspray filter to large headings and icons only, and hang drips only from the largest line. Respect reduced motion and give any spray gesture a button that does the same job.
 Keep targets at 44px or more, with a black focus ring on light surfaces and a yellow one on black. Use ISO 780 handling marks with a written label.`,

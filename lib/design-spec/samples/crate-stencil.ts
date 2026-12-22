@@ -9,8 +9,8 @@ export const crateStencilSpec: DesignSpec = {
   theme: "light",
   northStar: { zh: "隔着一个泊位也能读出这箱货去哪。", en: "Readable from across the berth: whose case it is and where it goes." },
   summary: {
-    zh: "箱唛把出口木箱的侧板当作版面。胶合板围一圈松木边框，收货人用镂空大字占满箱面，目的港、箱号和重量压在底边，搬运标志集中在右侧。字的断口来自模板工艺，每块箱面只喷一种漆。飞漆和漆泪只出现在大字边缘，说明这是喷上去的。填写和查阅用的内容放在马尼拉纸单据上，换成普通无衬线体，小字不受质感影响。黄色只给主操作和当前箱，红色只给易碎和错误。",
-    en: "Crate Stencil treats the side of an export case as the page. Plywood sits in a pine frame, the consignee fills the panel in bridged capitals, port, case number and weights rest on the lower edge, and handling marks gather on the right. The gaps in the letters come from the plate, and each face takes one colour of paint. Overspray and runs stay at the edge of the largest lettering as evidence of spraying. Anything to fill in or read closely moves to a manila docket set in a plain sans, so texture never touches small type. Yellow is for the main action and the current case; red is for fragile marks and errors.",
+    zh: "箱唛把出口木箱的侧板当作版面。胶合板围一圈松木边框，收货人用镂空大字占满箱面，目的港、箱号和重量压在底边，搬运标志集中在右侧。字的断口来自模板工艺，每块箱面只喷一种主漆色，易碎标志可以另用红漆。飞漆和漆泪只出现在大字边缘，说明这是喷上去的。填写和查阅用的内容放在马尼拉纸单据上，换成普通无衬线体，小字不受质感影响。往下换成别的实物：黄铜字模、蓝色钢桶、绿色集装箱。黄色只给主操作、当前箱和危险品区，红色只给易碎、禁止和错误。",
+    en: "Crate Stencil treats the side of an export case as the page. Plywood sits in a pine frame, the consignee fills the panel in bridged capitals, port, case number and weights rest on the lower edge, and handling marks gather on the right. The gaps in the letters come from the plate, and each face takes one main colour of paint, with red allowed for the fragile mark. Overspray and runs stay at the edge of the largest lettering as evidence of spraying. Anything to fill in or read closely moves to a manila docket set in a plain sans, so texture never touches small type. Further down the objects change: brass type, blue drums, a green container. Yellow is for the main action, the current case and dangerous goods; red is for fragile marks, prohibitions and errors.",
   },
   colors: [
     { name: "黑漆", nameEn: "Black paint", value: "#171512", group: "brand", token: "--paint", role: { zh: "唛头、正文、黑线、页眉和页脚。", en: "Marks, text, rules, header and footer." } },
@@ -20,6 +20,8 @@ export const crateStencilSpec: DesignSpec = {
     { name: "水泥灰", nameEn: "Concrete", value: "#c4c1b8", group: "surface", token: "--concrete", role: { zh: "页面底色，让木料和纸从地面上分开。", en: "Page ground that separates timber and paper from the floor." } },
     { name: "警示黄", nameEn: "Caution yellow", value: "#e0b11c", group: "accent", token: "--caution", role: { zh: "主操作、当前箱和双人搬运斜纹。", en: "Main action, current case and two-person-lift stripes." } },
     { name: "红漆", nameEn: "Red paint", value: "#a5211a", group: "accent", token: "--fragile", role: { zh: "易碎标志和错误信息。", en: "Fragile mark and error messages." } },
+    { name: "钢桶蓝", nameEn: "Drum blue", value: "#2b5675", group: "accent", token: "--drum", role: { zh: "只用于危险品钢桶。", en: "Steel drums for dangerous goods only." } },
+    { name: "集装箱绿", nameEn: "Container green", value: "#2d6553", group: "accent", token: "--container", role: { zh: "只用于装柜剖面的箱体。", en: "Walls of the container cutaway only." } },
     { name: "赭褐", nameEn: "Umber", value: "#4b3a22", group: "neutral", token: "--umber", role: { zh: "木板和纸面上的次要文字。", en: "Secondary text on timber and paper." } },
   ],
   fonts: [
@@ -59,9 +61,9 @@ export const crateStencilSpec: DesignSpec = {
   ],
   surfaces: [
     { level: 0, name: "Concrete", value: "#c4c1b8", purpose: "Page ground. Section titles are painted straight onto it." },
-    { level: 1, name: "Timber", value: "#dcc49c", purpose: "Case sides and handling-mark cartons." },
+    { level: 1, name: "Timber", value: "#dcc49c", purpose: "Case sides, large and small." },
     { level: 2, name: "Manila", value: "#efe4c8", purpose: "Dockets, lists and stencil plates that lie on top." },
-    { level: 3, name: "Black paint", value: "#171512", purpose: "Header, footer and selected handling marks." },
+    { level: 3, name: "Black paint", value: "#171512", purpose: "Header, footer, the type bench and selected handling marks." },
   ],
   elevation: [
     { name: "Block", value: "0 3px 0 #80592a" },
@@ -91,19 +93,35 @@ export const crateStencilSpec: DesignSpec = {
     },
     {
       name: "Packing-list row", role: { zh: "逐箱核对", en: "Case by case check" },
-      construction: { zh: "大号箱号打头，接货名与重量、搬运标志、状态。黑线分行，当前箱整行变黄。毛重 50 公斤起加双人搬运标签，斜纹只用在这里。", en: "A large case number leads, followed by contents and weights, handling marks and status. Black rules divide rows and the current case turns yellow. From 50 kg gross the row carries a two-person-lift tag, the only place stripes appear." },
+      construction: { zh: "大号箱号打头，接货名与重量、搬运标志、状态。黑线分行，当前箱整行变黄。毛重 50 公斤起加双人搬运标签，四周用斜纹。", en: "A large case number leads, followed by contents and weights, handling marks and status. Black rules divide rows and the current case turns yellow. From 50 kg gross the row carries a two-person-lift tag edged in stripes." },
       sizes: "min-height: 76px; 2px rules", states: "waiting, on the bench, marked",
     },
+    {
+      name: "Brass type", role: { zh: "临时拼一个收货人", en: "Set a name without cutting a plate" },
+      construction: { zh: "黄铜块一字一块，字孔周围留着旧漆。排在黑底的木架上，点一块加一个字，拼好送到箱板。", en: "One brass block per character, with old paint around the opening. Blocks stand on a wooden rail against black. Each press adds a character, and the finished name goes to the crate." },
+      sizes: "13 per row on wide screens, 7 on narrow; min 44px", states: "rest, hover, pressed, rail full",
+    },
+    {
+      name: "Hazard drum", role: { zh: "展示危险品类别", en: "Show a dangerous goods class" },
+      construction: { zh: "蓝色钢桶带两道桶箍，正中一张运输菱形标签，下方喷白色 UN 编号。选中后桶下出现托盘，旁边的牌子说明能否同箱，冲突时变红。", en: "A blue drum with two hoops, a transport hazard diamond in the middle and a white UN number below. A chosen drum stands on a pallet, and the sign beside it says whether the goods may share a container, turning red when they may not." },
+      sizes: "aspect-ratio: 8 / 11", states: "on the floor, on the pallet",
+    },
+    {
+      name: "Container bay", role: { zh: "把喷好的箱子码进柜里", en: "Stow marked cases" },
+      construction: { zh: "拆掉侧壁的绿色瓦楞箱体，四列两层，底下是木地板，两端标出前后重量。空位用虚线框，拿着箱子时能放的位置变黄。放不下时说明原因。", en: "A green corrugated container with its side removed, four columns by two levels, a timber floor and the weight of each half below. Empty places are dashed, and those that fit the case in hand turn yellow. A refused place says why." },
+      sizes: "place: 3 / 2; case fills the place", states: "empty, open to the held case, stowed",
+    },
   ],
-  imagery: { zh: "用胶合板、松木、纸箱和水泥这几种实材的纹理，不用仓库照片。搬运标志按 ISO 780 画成单色实心图形，并配文字。", en: "Use the textures of plywood, pine, carton and concrete rather than warehouse photography. Draw handling marks as solid single-colour ISO 780 shapes with a written label." },
-  layout: { zh: "宽屏左侧放箱面，右侧放单据，滚动时箱面停在视野内。下方依次是装箱单和搬运标志纸箱。窄屏先箱面后单据，表格行折成两层，标志两列排。", en: "On wide screens the case side sits left and stays in view while the docket scrolls on the right. The packing list and carton marks follow. On narrow screens the case comes first, list rows fold to two levels and cartons sit two across." },
+  imagery: { zh: "用胶合板、松木、黄铜、钢桶和水泥这几种实材的纹理，不用仓库照片。搬运标志按 ISO 780 画成单色实心图形，并配文字。", en: "Use the textures of plywood, pine, brass, steel drums and concrete rather than warehouse photography. Draw handling marks as solid single-colour ISO 780 shapes with a written label." },
+  layout: { zh: "宽屏左侧放箱面，右侧放单据，滚动时箱面停在视野内。下方依次是通栏黑底的字模台、装箱单、标全标志的大木箱、上下压着斜纹的通栏黄色危险品区，最后是集装箱剖面。水泥底和通栏色块交替出现。窄屏先箱面后单据，表格行折成两层，字模每行七块，集装箱仍是四列，箱上只留箱号和标志。", en: "On wide screens the case side sits left and stays in view while the docket scrolls on the right. Below come a full-width black type bench, the packing list, one case carrying every mark, a full-width yellow dangerous goods area edged in stripes, and a container cutaway. Concrete and full-width colour alternate. On narrow screens the case comes first, list rows fold to two levels, type sits seven to a row, and the container keeps four columns with only numbers and marks on the cases." },
   dos: [
     { zh: "主唛用 Stardos Stencil 大写，数据行用 Allerta Stencil；中文用最粗的黑体，大字切出断口。", en: "Set main marks in Stardos Stencil capitals and data lines in Allerta Stencil. Use the heaviest Chinese sans and cut bridges into large characters." },
     { zh: "信息顺序固定：收货人、目的港、箱号、毛重、净重，搬运标志集中在一侧。", en: "Keep the order fixed: consignee, port, case number, gross, net, with handling marks grouped on one side." },
-    { zh: "一块箱面只用一种漆色，默认黑漆 #171512。", en: "Use one paint colour per face, black #171512 by default." },
+    { zh: "一块箱面只用一种主漆色，默认黑漆 #171512；易碎标志可以单独用红漆。", en: "Use one main paint colour per face, black #171512 by default. The fragile mark alone may be red." },
     { zh: "胶合板 #dcc49c 放主唛，松木 #c99d62 做边框，单据用马尼拉纸 #efe4c8。", en: "Put main marks on plywood #dcc49c, frame it in pine #c99d62 and set documents on manila #efe4c8." },
     { zh: "按钮做成刷了漆的木块：四边露出松木，按下时下沉 3px。", en: "Build buttons as painted blocks: pine shows on all four edges and the block sinks 3px on press." },
-    { zh: "警示黄 #e0b11c 只给主操作和当前箱，红漆 #a5211a 只给易碎和错误。", en: "Reserve yellow #e0b11c for the main action and the current case, and red #a5211a for fragile marks and errors." },
+    { zh: "警示黄 #e0b11c 只给主操作、当前箱和危险品区，红漆 #a5211a 只给易碎、禁止和错误。", en: "Reserve yellow #e0b11c for the main action, the current case and the dangerous goods area, and red #a5211a for fragile marks, prohibitions and errors." },
+    { zh: "用实物换场景：黄铜字模、蓝色钢桶 #2b5675、绿色集装箱 #2d6553。大块颜色来自货物本身，不另加色块。", en: "Change the scene with real objects: brass type, blue drums #2b5675, a green container #2d6553. Large areas of colour come from the freight itself." },
     { zh: "正文、说明和表单标签用普通无衬线体，保证小字可读。", en: "Set body copy, notes and form labels in a plain sans so small text stays readable." },
   ],
   donts: [
