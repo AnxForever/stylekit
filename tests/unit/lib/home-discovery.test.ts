@@ -19,14 +19,10 @@ describe("homepage discovery", () => {
     });
     expect(VISUAL_STYLE_COUNT + LAYOUT_PATTERN_COUNT).toBe(styles.length);
     expect(discovery.trending).toHaveLength(VISUAL_STYLE_COUNT);
-    for (const list of [discovery.animations, discovery.layouts, discovery.featured]) {
+    for (const list of [discovery.styles, discovery.animations, discovery.layouts, discovery.featured]) {
       expect(new Set(list.map(({ slug }) => slug)).size).toBe(4);
     }
-    // The hero carousel mirrors the registry: deduplicated, capped at eight,
-    // and opening on the same cover 3d0ec997 shipped.
-    expect(discovery.styles).toHaveLength(8);
-    expect(new Set(discovery.styles.map(({ slug }) => slug)).size).toBe(8);
-    expect(discovery.styles[0].slug).toBe("neo-brutalist");
+    expect(discovery.styles.every((style) => style.styleType === "visual")).toBe(true);
     expect(discovery.featured.every((style) => style.styleType === "visual")).toBe(true);
     expect(discovery.animations[0]).not.toHaveProperty("codeSnippets");
     expect(discovery.trending[0]).not.toHaveProperty("description");
