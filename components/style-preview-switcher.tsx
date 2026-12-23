@@ -147,7 +147,7 @@ export function StylePreviewSwitcher() {
                 <div key={comp}>
                   <p className="text-xs text-muted mb-3">{t(componentLabelKeys[comp])}</p>
                   <div className="p-4 bg-background rounded-lg border border-border flex items-center justify-center min-h-[120px]">
-                    {selectedPreview[comp]?.() ?? (
+                    {selectedPreview[comp]?.({ locale }) ?? (
                       <div className="text-muted text-sm">{t("previewSwitcher.componentUnavailable")}</div>
                     )}
                   </div>
