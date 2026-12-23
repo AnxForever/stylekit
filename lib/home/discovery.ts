@@ -60,8 +60,10 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
     layouts: pick(layouts, [
       "bento-grid", "dashboard-layout", "masonry-flow", "split-screen",
     ]).map(toPreview),
+    recommendations: pick(visual, [
+      "liquid-glass", "immersive-photo", "editorial", "launch-keynote",
+    ]).map(toTrendingStyle),
     scenarios,
-    featured: pick(visual, ["bauhaus", "natural-organic", "linear-style", "ink-wash"]),
     trending: visual.map(toTrendingStyle),
   };
 }

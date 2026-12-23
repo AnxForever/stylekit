@@ -19,11 +19,11 @@ describe("homepage discovery", () => {
     });
     expect(VISUAL_STYLE_COUNT + LAYOUT_PATTERN_COUNT).toBe(styles.length);
     expect(discovery.trending).toHaveLength(VISUAL_STYLE_COUNT);
-    for (const list of [discovery.styles, discovery.animations, discovery.layouts, discovery.featured]) {
+    for (const list of [discovery.styles, discovery.animations, discovery.layouts, discovery.recommendations]) {
       expect(new Set(list.map(({ slug }) => slug)).size).toBe(4);
     }
     expect(discovery.styles.every((style) => style.styleType === "visual")).toBe(true);
-    expect(discovery.featured.every((style) => style.styleType === "visual")).toBe(true);
+    expect(discovery.recommendations.map(({ slug }) => slug)).toEqual(discovery.styles.map(({ slug }) => slug));
     expect(discovery.animations[0]).not.toHaveProperty("codeSnippets");
     expect(discovery.trending[0]).not.toHaveProperty("description");
   });

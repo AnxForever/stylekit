@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { TrendingUp, ArrowRight } from "lucide-react";
+import { CatalogAnalytics } from "@/components/analytics/catalog-analytics";
 import { RevealOnScroll } from "@/components/home/reveal-on-scroll";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { useI18n } from "@/lib/i18n/context";
@@ -10,10 +11,11 @@ import type { TrendingStyleItem } from "@/lib/home/discovery";
 
 interface TrendingStylesProps {
   styles: TrendingStyleItem[];
+  recommendations: TrendingStyleItem[];
   sectionId?: string;
 }
 
-export function TrendingStyles({ styles, sectionId = "home-trending" }: TrendingStylesProps) {
+export function TrendingStyles({ styles, recommendations, sectionId = "home-trending" }: TrendingStylesProps) {
   const { t, locale } = useI18n();
   // Ranked cards lead with the name in the page language, mirroring the
   // style catalog cards; the other language stays as a secondary line.
@@ -22,8 +24,12 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
       ? { primary: meta.name, secondary: meta.nameEn }
       : { primary: meta.nameEn || meta.name, secondary: meta.name };
   const { data, isLoading } = useTrendingStyles(8);
-  const topStyles = data?.top ?? [];
-  const useFallback = !isLoading && (!data?.top || data.top.length === 0);
+  const styleMap = useMemo(() => new Map(styles.map((style) => [style.slug, style])), [styles]);
+  const topStyles = (data?.top ?? []).flatMap((top) => {
+    const style = styleMap.get(top.slug);
+    return style && top.total > 0 ? [{ ...top, style }] : [];
+  });
+  const useFallback = !isLoading && topStyles.length === 0;
   const sectionLinkClassName = "text-sm text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors flex items-center gap-1";
   const cardClassName = "group block border border-border motion-safe:transition-[border-color,transform,box-shadow] motion-safe:duration-200 hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5";
   const gridClassName = "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide md:mx-0 md:grid md:grid-cols-3 lg:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0 [content-visibility:auto] [contain-intrinsic-size:1px_560px]";
@@ -31,17 +37,7 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
   const sectionTitleClassName = "text-[1.6rem] sm:text-2xl md:text-3xl leading-tight tracking-tight";
 
   // Stable fallback selection: pick evenly spaced styles.
-  const fallbackStyles = useMemo(() => {
-    if (!useFallback || styles.length === 0) return [];
-    const count = Math.min(8, styles.length);
-    const step = Math.max(1, Math.floor(styles.length / count));
-    const result: TrendingStyleItem[] = [];
-    for (let i = 0; result.length < count && i < styles.length; i += step) {
-      result.push(styles[i]);
-    }
-    return result;
-  }, [useFallback, styles]);
-  const styleMap = useMemo(() => new Map(styles.map((style) => [style.slug, style])), [styles]);
+  const fallbackStyles = useFallback ? recommendations : [];
 
   if (isLoading) {
     return (
@@ -83,13 +79,7 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-10 sm:py-12 md:py-16">
           <div className="flex items-end justify-between mb-6 sm:mb-8">
             <RevealOnScroll variant="soft" className="space-y-2">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-muted" />
-                <p className={sectionLabelClassName}>
-                  {t("analytics.trending.label")}
-                </p>
-              </div>
-              <h2 className={sectionTitleClassName}>{t("analytics.trending.title")}</h2>
+              <h2 className={sectionTitleClassName}>{locale === "zh" ? "推荐风格" : "Recommended styles"}</h2>
             </RevealOnScroll>
             <LocalizedLink
               href="/styles"
@@ -100,15 +90,16 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
             </LocalizedLink>
           </div>
 
-          <div className={gridClassName}>
+          <CatalogAnalytics surface="home" contextKey="home-featured" className={gridClassName}>
             {fallbackStyles.map((meta, index) => (
               <RevealOnScroll key={meta.slug} variant="upSubtle" delayMs={70 + index * 35} disableDelayOnMobile>
                 <LocalizedLink
                   href={`/styles/${meta.slug}`}
+                  data-catalog-style-slug={meta.slug}
+                  data-catalog-style-rank={index + 1}
                   className={`${cardClassName} min-w-[14.5rem] p-3 sm:p-4 md:min-w-0`}
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs text-muted tabular-nums">#{index + 1}</span>
                     <h3 className="text-sm font-medium group-hover:text-accent group-focus-visible:text-accent transition-colors truncate">
                       {getDisplayNames(meta).primary}
                     </h3>
@@ -128,7 +119,7 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
                 </LocalizedLink>
               </RevealOnScroll>
             ))}
-          </div>
+          </CatalogAnalytics>
         </div>
       </section>
     );
@@ -162,17 +153,17 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
           </LocalizedLink>
         </div>
 
-        <div className={gridClassName}>
+        <CatalogAnalytics surface="home" contextKey="home-featured" className={gridClassName}>
           {topStyles.map((top, index) => {
-            const meta = styleMap.get(top.slug);
-            if (!meta) return null;
-
+            const meta = top.style;
             const barWidth = Math.max((top.total / maxCount) * 100, 8);
 
             return (
               <RevealOnScroll key={top.slug} variant="upSubtle" delayMs={80 + index * 35} disableDelayOnMobile>
                 <LocalizedLink
                   href={`/styles/${top.slug}`}
+                  data-catalog-style-slug={top.slug}
+                  data-catalog-style-rank={index + 1}
                   className={`${cardClassName} min-w-[14.5rem] p-3 sm:p-4 md:min-w-0`}
                 >
                   <div className="flex items-center gap-2 mb-2">
@@ -219,7 +210,7 @@ export function TrendingStyles({ styles, sectionId = "home-trending" }: Trending
               </RevealOnScroll>
             );
           })}
-        </div>
+        </CatalogAnalytics>
       </div>
     </section>
   );
