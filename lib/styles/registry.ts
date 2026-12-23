@@ -181,6 +181,7 @@ import { cyanotypeAtlas } from "./cyanotype-atlas";
 import { transitWayfinding } from "./transit-wayfinding";
 import { recordSleeve } from "./record-sleeve";
 import { crateStencil } from "./crate-stencil";
+import { marbledPaper } from "./marbled-paper";
 import { wovenLabel } from "./woven-label";
 
 
@@ -373,6 +374,7 @@ export const rawStyles: DesignStyle[] = [
   transitWayfinding,
   recordSleeve,
   crateStencil,
+  marbledPaper,
   wovenLabel,
 ];
 

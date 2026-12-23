@@ -15,6 +15,7 @@ export const PENDING_STYLE_SLUGS = [
   "record-sleeve",
   "soft-utility",
   "transit-wayfinding",
+  "marbled-paper",
   "woven-label",
 ] as const;
 

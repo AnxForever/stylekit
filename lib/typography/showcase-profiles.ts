@@ -68,6 +68,7 @@ const PROFILE_SLUGS: Record<ProfileId, readonly string[]> = {
     "oversized-typography",
     "parallax-editorial",
     "victorian-botanical",
+    "marbled-paper",
     "woven-label",
   ],
   literary: [

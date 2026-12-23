@@ -27,6 +27,7 @@ describe("approved preview source baseline", () => {
       "record-sleeve",
       "soft-utility",
       "transit-wayfinding",
+      "marbled-paper",
       "woven-label",
     ]);
   });

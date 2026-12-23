@@ -35,6 +35,7 @@ describe("showcase typography profiles", () => {
     ["transit-wayfinding", "poster"],
     ["record-sleeve", "poster"],
     ["crate-stencil", "poster"],
+    ["marbled-paper", "catalog"],
     ["woven-label", "catalog"],
   ])("resolves %s to its display family on direct and localized visits", (slug, expected) => {
     for (const prefix of ["", "/zh", "/en"]) {

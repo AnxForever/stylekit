@@ -166,6 +166,7 @@ import { cyanotypeAtlasRecipes } from "./cyanotype-atlas";
 import { transitWayfindingRecipes } from "./transit-wayfinding";
 import { recordSleeveRecipes } from "./record-sleeve";
 import { crateStencilRecipes } from "./crate-stencil";
+import { marbledPaperRecipes } from "./marbled-paper";
 import { wovenLabelRecipes } from "./woven-label";
 
 
@@ -339,6 +340,7 @@ const recipeRegistry: Record<string, StyleRecipes> = {
   "transit-wayfinding": transitWayfindingRecipes,
   "record-sleeve": recordSleeveRecipes,
   "crate-stencil": crateStencilRecipes,
+  "marbled-paper": marbledPaperRecipes,
   "woven-label": wovenLabelRecipes,
 };
 

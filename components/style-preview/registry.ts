@@ -155,6 +155,7 @@ import cyanotypeAtlasPreview from "./styles/cyanotype-atlas";
 import transitWayfindingPreview from "./styles/transit-wayfinding";
 import recordSleevePreview from "./styles/record-sleeve";
 import crateStencilPreview from "./styles/crate-stencil";
+import marbledPaperPreview from "./styles/marbled-paper";
 import wovenLabelPreview from "./styles/woven-label";
 
 
@@ -320,5 +321,6 @@ export const styleComponents: Record<string, StylePreviewComponents> = {
   "transit-wayfinding": transitWayfindingPreview,
   "record-sleeve": recordSleevePreview,
   "crate-stencil": crateStencilPreview,
+  "marbled-paper": marbledPaperPreview,
   "woven-label": wovenLabelPreview,
 };

@@ -1,4 +1,4 @@
-﻿import type { DesignSpec } from "./types";
+import type { DesignSpec } from "./types";
 import { appleStyleSpec } from "./samples/apple-style";
 import { acidGraphicsSpec } from "./samples/acid-graphics";
 import { africanTextileSpec } from "./samples/african-textile";
@@ -31,6 +31,7 @@ import { cyanotypeAtlasSpec } from "./samples/cyanotype-atlas";
 import { transitWayfindingSpec } from "./samples/transit-wayfinding";
 import { recordSleeveSpec } from "./samples/record-sleeve";
 import { crateStencilSpec } from "./samples/crate-stencil";
+import { marbledPaperSpec } from "./samples/marbled-paper";
 import { wovenLabelSpec } from "./samples/woven-label";
 import { dopamineDesignSpec } from "./samples/dopamine-design";
 import { darkModeSpec } from "./samples/dark-mode";
@@ -319,6 +320,7 @@ const SPECS: readonly DesignSpec[] = [
   transitWayfindingSpec,
   recordSleeveSpec,
   crateStencilSpec,
+  marbledPaperSpec,
   wovenLabelSpec,
 ];
 
