@@ -159,6 +159,7 @@ const stylePreviewLoaders: Record<string, StylePreviewLoader> = {
   "cyanotype-atlas": () => import("./styles/cyanotype-atlas").then((module) => module.default),
   "transit-wayfinding": () => import("./styles/transit-wayfinding").then((module) => module.default),
   "record-sleeve": () => import("./styles/record-sleeve").then((module) => module.default),
+  "crate-stencil": () => import("./styles/crate-stencil").then((module) => module.default),
 };
 
 const previewPromises = new Map<string, Promise<StylePreviewComponents>>();
@@ -321,6 +322,7 @@ export const stylePreviewSlugs = Object.freeze([
   "cyanotype-atlas",
   "transit-wayfinding",
   "record-sleeve",
+  "crate-stencil",
 ]);
 
 export function loadStylePreview(

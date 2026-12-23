@@ -5,6 +5,7 @@
  * their visual baselines.
  */
 export const PENDING_STYLE_SLUGS = [
+  "crate-stencil",
   "cyanotype-atlas",
   "diffraction-foil",
   "e-ink",

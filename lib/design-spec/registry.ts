@@ -30,6 +30,7 @@ import { eInkSpec } from "./samples/e-ink";
 import { cyanotypeAtlasSpec } from "./samples/cyanotype-atlas";
 import { transitWayfindingSpec } from "./samples/transit-wayfinding";
 import { recordSleeveSpec } from "./samples/record-sleeve";
+import { crateStencilSpec } from "./samples/crate-stencil";
 import { dopamineDesignSpec } from "./samples/dopamine-design";
 import { darkModeSpec } from "./samples/dark-mode";
 import { cyberAnimeSpec } from "./samples/cyber-anime";
@@ -316,6 +317,7 @@ const SPECS: readonly DesignSpec[] = [
   cyanotypeAtlasSpec,
   transitWayfindingSpec,
   recordSleeveSpec,
+  crateStencilSpec,
 ];
 
 const BY_SLUG = new Map(SPECS.map((spec) => [spec.slug, spec]));

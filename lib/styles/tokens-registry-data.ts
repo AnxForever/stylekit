@@ -170,6 +170,7 @@ import { eInkTokens } from "./e-ink-tokens";
 import { cyanotypeAtlasTokens } from "./cyanotype-atlas-tokens";
 import { transitWayfindingTokens } from "./transit-wayfinding-tokens";
 import { recordSleeveTokens } from "./record-sleeve-tokens";
+import { crateStencilTokens } from "./crate-stencil-tokens";
 
 
 
@@ -344,4 +345,5 @@ export const styleTokensRegistry: Record<string, StyleTokens> = {
   "cyanotype-atlas": cyanotypeAtlasTokens,
   "transit-wayfinding": transitWayfindingTokens,
   "record-sleeve": recordSleeveTokens,
+  "crate-stencil": crateStencilTokens,
 };
