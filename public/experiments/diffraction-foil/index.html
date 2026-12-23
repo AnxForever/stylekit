@@ -176,16 +176,17 @@
   .holo {
     --k: 24deg;
     position: relative; isolation: isolate; overflow: hidden;
-    background: linear-gradient(calc(var(--k) + 90deg), #4f4e59, #a3a2af 28%, #5e5d68 50%, #adacb9 76%, #575661);
+    background: linear-gradient(calc(var(--k) + 90deg), #33323b, #6f6e7a 28%, #3d3c46 50%, #787783 76%, #393842);
   }
   /* 浅色款：上面要印油墨字（按钮、徽章），银底亮一些，彩虹用 overlay 压上去，不会把底子冲白 */
-  .holo.light { --blend: overlay; background: linear-gradient(calc(var(--k) + 90deg), #b4b3bf, #e9e8f0 30%, #bdbcc8 52%, #ecebf2 78%, #b6b5c1); }
+  .holo.light { --blend: overlay; --band: .6; background: linear-gradient(calc(var(--k) + 90deg), #b4b3bf, #e9e8f0 30%, #bdbcc8 52%, #ecebf2 78%, #b6b5c1); }
   .holo::before {
     content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
     width: var(--dg, 300%); height: var(--dg, 300%);
     transform: translate(-50%, -50%) rotate(var(--k));
     background: var(--spectrum) var(--bp, 0) 0 / var(--bs, 100%) 100% repeat-x;
-    mix-blend-mode: var(--blend, screen); opacity: .92;
+    mix-blend-mode: var(--blend, screen); opacity: var(--band, .92);
+    mask-image: linear-gradient(transparent 14%, #000 44%, #000 56%, transparent 86%);   /* 光栅只在朝着灯的一条带上出颜色，带子两边是银 */
     pointer-events: none;
   }
   .holo::after {
@@ -553,7 +554,7 @@
       <header><h3>头像框</h3><span>Avatar</span><span class="acts"><button class="cp" type="button" data-copy="link" aria-label="复制这一格的链接" title="复制链接"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.4-2.4a2.6 2.6 0 0 0-3.7-3.7l-.9.9"/><path d="M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg></button><button class="cp" type="button" data-copy="code" aria-label="复制这一格的代码" title="复制代码"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4.1c0-.9-.7-1.6-1.6-1.6H4.1c-.9 0-1.6.7-1.6 1.6v4.8c0 .9.7 1.6 1.6 1.6h1.4"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg></button></span></header>
       <div class="demo">
         <span class="avatar"><span class="av-ring"><canvas class="fx" data-mat="glitter"></canvas></span><span class="av-in"><canvas class="fx" data-mat="emboss" data-art="initial"></canvas></span></span>
-        <span class="chip"><span class="avatar sm"><span class="av-ring"><canvas class="fx" data-mat="glitter"></canvas></span><span class="av-in"><canvas class="fx" data-mat="emboss" data-art="initial"></canvas></span></span><span><b class="bn">Lumen</b><small>收藏 42 张</small></span></span>
+        <span class="chip"><span class="avatar sm"><span class="av-ring"><canvas class="fx" data-mat="glitter"></canvas></span><span class="av-in"><canvas class="fx" data-mat="emboss" data-art="initial"></canvas></span></span><span><b class="bn">Laser</b><small>收藏 42 张</small></span></span>
       </div>
     </section>
 
@@ -566,7 +567,7 @@
             <span class="mini-dust glitter" data-foil="glitter"><canvas class="fx" data-mat="glitter" data-dark></canvas></span>
             <span class="mini-frame holo"><canvas class="fx" data-mat="film"></canvas></span>
             <span class="mini-top">镭射印社</span>
-            <span class="mini-name holo-text" data-foil="text">Lumen</span>
+            <span class="mini-name holo-text" data-foil="text">Laser</span>
             <canvas class="fx mini-name-fx" data-mat="straight" data-k="66" data-light></canvas>
             <span class="mini-meta"><span>第 03 季</span><span>No. 0042</span></span>
           </div>
@@ -1239,7 +1240,7 @@ void main() {
     gl.uniform1i(U.uArt, 1);
 
     /* 贴图的画法：在一块 w×h（设备像素）的画布上，按颜色通道分开画（lighter 叠加，通道互不干扰），返回贴图数据和花心的位置 */
-    const NAME = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Lumen';
+    const NAME = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Laser';
     const FONT = px => `800 ${px}px Syne, "Noto Sans SC", "Microsoft YaHei", sans-serif`;
     const MONO = px => `500 ${px}px "IBM Plex Mono", Consolas, "Microsoft YaHei", monospace`;
     // 按字形的实际外框，把一行字缩放到 maxW × maxH 里居中画
@@ -1760,7 +1761,7 @@ void main() {
   document.querySelectorAll('.mini').forEach(card => {
     const face = card.querySelector('.mini-face'), name = card.querySelector('.mini-name');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    name.textContent = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Lumen';
+    name.textContent = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Laser';
     // WebGL 版的名字：把字画成一张遮罩（和 CSS 里那行字同样的字体、大小、位置），盖在一块拉丝镭射膜上
     const mask = () => {
       const w = face.offsetWidth, h = face.offsetHeight, c = document.createElement('canvas'), g = c.getContext('2d'), cs = getComputedStyle(name);
@@ -1804,7 +1805,7 @@ void main() {
 <script>
   // 元素库的渲染方式：默认 WebGL；没有 WebGL2 时只能用 CSS 平替
   (() => {
-    const name = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Lumen';
+    const name = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Laser';
     document.querySelectorAll('.lib .bn').forEach(b => { b.textContent = name; });
     const seg = document.querySelector('.seg'), btns = [...seg.querySelectorAll('button')];
     const set = m => {
@@ -1825,8 +1826,8 @@ void main() {
   const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-  // 品牌名默认 Lumen，网址加 ?name=星河 这样的参数可以换
-  const brand = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Lumen';
+  // 品牌名默认 Laser，网址加 ?name=星河 这样的参数可以换
+  const brand = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 16) || 'Laser';
   const MONO = '"IBM Plex Mono", Consolas, "Microsoft YaHei", monospace';
   const BRAND = px => `800 ${px}px Syne, "Noto Sans SC", "Microsoft YaHei", sans-serif`;
   // 固定种子的随机数：条码、扭索纹每次长得一样

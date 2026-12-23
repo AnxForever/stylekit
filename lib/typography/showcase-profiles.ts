@@ -68,6 +68,8 @@ const PROFILE_SLUGS: Record<ProfileId, readonly string[]> = {
     "oversized-typography",
     "parallax-editorial",
     "victorian-botanical",
+    "marbled-paper",
+    "woven-label",
   ],
   literary: [
     "cottagecore",
@@ -119,6 +121,7 @@ const PROFILE_SLUGS: Record<ProfileId, readonly string[]> = {
     "bauhaus",
     "brutalist-web",
     "constructivism",
+    "crate-stencil",
     "dopamine-design",
     "geometric-bold",
     "graffiti-street",

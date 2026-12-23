@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import { getStyleBySlug } from "@/lib/styles";
 import {
   generateIdeConfig,
   generateCursorRules,
@@ -12,6 +13,37 @@ import {
 
 const VALID_SLUG = "neo-brutalist";
 const INVALID_SLUG = "nonexistent-style-zzzzz";
+const ZH_ONLY_SLUG = "neo-brutalist-zh-only";
+
+// Every catalog style ships English copy, so the Chinese fallback is exercised
+// through a copy of a real style with its English fields removed.
+vi.mock("@/lib/styles", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/styles")>();
+  return {
+    ...actual,
+    getStyleBySlug: (slug: string) => {
+      if (slug !== "neo-brutalist-zh-only") return actual.getStyleBySlug(slug);
+      const style = actual.getStyleBySlug("neo-brutalist");
+      if (!style) return undefined;
+      return {
+        ...style,
+        slug,
+        descriptionEn: undefined,
+        philosophyEn: undefined,
+        doListEn: undefined,
+        dontListEn: undefined,
+        aiRulesEn: undefined,
+      };
+    },
+  };
+});
+
+const ALL_FORMATS: IdeConfigFormat[] = [
+  "cursorrules",
+  "claude-rules",
+  "windsurf-rules",
+  "generic",
+];
 
 // ---------------------------------------------------------------------------
 // generateIdeConfig (unified entry point)
@@ -121,6 +153,45 @@ describe("generateGenericRules", () => {
 
   it("returns null for invalid slug", () => {
     expect(generateGenericRules(INVALID_SLUG)).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Body copy language follows the English headings
+// ---------------------------------------------------------------------------
+
+describe("IDE rule body copy", () => {
+  const style = getStyleBySlug(VALID_SLUG)!;
+
+  for (const format of ALL_FORMATS) {
+    it(`${format} uses the English fields when a style has them`, () => {
+      expect(style.philosophyEn).toBeTruthy();
+      expect(style.doListEn?.length).toBeGreaterThan(0);
+      expect(style.dontListEn?.length).toBeGreaterThan(0);
+      expect(style.aiRulesEn).toBeTruthy();
+
+      const result = generateIdeConfig(VALID_SLUG, format)!;
+      expect(result).toContain(style.philosophyEn!.split("\n\n")[0]);
+      expect(result).toContain(`- ${style.doListEn![0]}`);
+      expect(result).toContain(`- ${style.dontListEn![0]}`);
+      expect(result).toContain(style.aiRulesEn!);
+      expect(result).not.toContain(style.philosophy.split("\n\n")[0]);
+      expect(result).not.toContain(`- ${style.doList[0]}`);
+    });
+
+    it(`${format} falls back to Chinese when English fields are missing`, () => {
+      const result = generateIdeConfig(ZH_ONLY_SLUG, format)!;
+      expect(result).toContain(style.philosophy.split("\n\n")[0]);
+      expect(result).toContain(`- ${style.doList[0]}`);
+      expect(result).toContain(`- ${style.dontList[0]}`);
+      expect(result).toContain(style.aiRules);
+    });
+  }
+
+  it("uses the English description in Claude and generic rules", () => {
+    expect(style.descriptionEn).toBeTruthy();
+    expect(generateClaudeRules(VALID_SLUG)).toContain(`> ${style.descriptionEn}`);
+    expect(generateGenericRules(VALID_SLUG)).toContain(style.descriptionEn!);
   });
 });
 

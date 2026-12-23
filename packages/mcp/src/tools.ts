@@ -169,11 +169,13 @@ const STYLE_TOKENS_SHAPE = z.object({
     patterns: z.array(z.string()),
     reasons: z.record(z.string(), z.string()),
   }),
+  // StyleTokens.required also carries any other recipe id (nav, badge, heading,
+  // style-specific components), so the schema must not reject extra keys.
   required: z.object({
     button: z.array(z.string()),
     card: z.array(z.string()),
     input: z.array(z.string()),
-  }),
+  }).catchall(z.array(z.string())),
 });
 
 function unknownSlug(slug: string) {

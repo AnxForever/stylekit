@@ -1846,5 +1846,41 @@
     "enHeadings": 39,
     "zhBullets": 75,
     "enBullets": 64
+  },
+  "crate-stencil": {
+    "zh": 9914,
+    "en": 13558,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 82,
+    "enBullets": 68
+  },
+  "marbled-paper": {
+    "zh": 10598,
+    "en": 14156,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 78,
+    "enBullets": 64
+  },
+  "woven-label": {
+    "zh": 10642,
+    "en": 14234,
+    "zhTokens": true,
+    "enTokens": true,
+    "zhFences": 46,
+    "enFences": 42,
+    "zhHeadings": 42,
+    "enHeadings": 39,
+    "zhBullets": 78,
+    "enBullets": 64
   }
 }

@@ -17,6 +17,7 @@ const SNAPSHOT_DIRECTORY = path.join(
 describe("approved preview source baseline", () => {
   it("keeps the pending preview lane explicit", () => {
     expect(PENDING_STYLE_SLUGS).toEqual([
+      "crate-stencil",
       "cyanotype-atlas",
       "diffraction-foil",
       "e-ink",
@@ -26,6 +27,8 @@ describe("approved preview source baseline", () => {
       "record-sleeve",
       "soft-utility",
       "transit-wayfinding",
+      "marbled-paper",
+      "woven-label",
     ]);
   });
 

@@ -52,15 +52,21 @@ export function resolveLintFiles(patterns: string[]): string[] {
 const escapeData = (value: string) => value.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
 const escapeProperty = (value: string) => escapeData(value).replace(/:/g, "%3A").replace(/,/g, "%2C");
 
+/** Invalid lint flags or arguments; the CLI reports these as INVALID_ARGUMENTS. */
+export class LintArgumentError extends Error {}
+
+// Recipe ids are identifiers such as button, nav or controlGrid (max 64 like the MCP schema).
+const RECIPE_ID = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+
 export async function runLint(slug: string, patterns: string[], options: {
   stdin?: boolean; json?: boolean; format?: string; strict?: boolean; components?: string[];
   remoteOptions?: Parameters<typeof getImplementationBriefLive>[1];
 }): Promise<void> {
-  if (options.format && !["text", "json", "github"].includes(options.format)) throw new Error("--format must be text, json, or github.");
-  if (options.components?.some((component) => !["button", "card", "input"].includes(component))) throw new Error("--component must be button, card, or input.");
-  if (options.strict && !options.components?.length) throw new Error("--strict requires --component to identify the snippet's required classes.");
-  if (options.stdin && patterns.length) throw new Error("Use either --stdin or file paths, not both.");
-  if (!options.stdin && patterns.length === 0) throw new Error("Provide file paths, --files <glob>, or --stdin.");
+  if (options.format && !["text", "json", "github"].includes(options.format)) throw new LintArgumentError("--format must be text, json, or github.");
+  if (options.components?.some((component) => !RECIPE_ID.test(component))) throw new LintArgumentError("--component must be a recipe id such as button, card, input, nav, or badge.");
+  if (options.strict && !options.components?.length) throw new LintArgumentError("--strict requires --component to identify the snippet's required classes.");
+  if (options.stdin && patterns.length) throw new LintArgumentError("Use either --stdin or file paths, not both.");
+  if (!options.stdin && patterns.length === 0) throw new LintArgumentError("Provide file paths, --files <glob>, or --stdin.");
 
   const files = options.stdin ? ["<stdin>"] : resolveLintFiles(patterns);
   const briefSource = await getImplementationBriefLive(slug, options.remoteOptions);
@@ -86,13 +92,24 @@ export async function runLint(slug: string, patterns: string[], options: {
     return;
   }
 
-  const reports = files.map((filename) => ({
-    file: filename === "<stdin>" ? filename : path.relative(process.cwd(), filename),
-    report: lintCodeWithRules(rules, readFileSync(filename === "<stdin>" ? 0 : filename, "utf8"), {
+  // The linter skips components without a required rule, so a strict run must not pass on them.
+  const unverified = options.strict
+    ? [...new Set(options.components)].filter((component) => !rules.required.get(component)?.classes.length)
+    : [];
+  const reports = files.map((filename) => {
+    const report = lintCodeWithRules(rules, readFileSync(filename === "<stdin>" ? 0 : filename, "utf8"), {
       strict: options.strict, checkRequired: options.components as StyleLintComponent[] | undefined,
       slug,
-    }),
-  }));
+    });
+    if (unverified.length) {
+      report.warnings.push(`No required classes to check for: ${unverified.join(", ")}.`);
+      if (report.status === "pass") {
+        report.status = "inconclusive";
+        report.ok = false;
+      }
+    }
+    return { file: filename === "<stdin>" ? filename : path.relative(process.cwd(), filename), report };
+  });
   const status: StyleLintReport["status"] = reports.some(({ report }) => report.status === "fail") ? "fail"
     : reports.some(({ report }) => report.status === "inconclusive") ? "inconclusive" : "pass";
   const metadata = {

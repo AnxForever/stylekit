@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { FOIL_FACETS, facetBackground, grating, rgbCss } from "@/lib/styles/diffraction-foil-art";
 
 /**
  * Diffraction Foil, CSS fallback runtime. Ported from the reference at
@@ -9,49 +10,9 @@ import { useEffect, type RefObject } from "react";
  * select its window of a precomputed spectrum strip.
  */
 
-export type Rgb = [number, number, number];
+export { cie, grating, rgbCss, wavelengthColor, type Rgb } from "@/lib/styles/diffraction-foil-art";
 
-/** Wavelength in nm to linear sRGB: Wyman et al. piecewise-Gaussian fit of CIE 1931. */
-export function cie(l: number): Rgb {
-  if (l < 380 || l > 780) return [0, 0, 0];
-  const g = (x: number, m: number, a: number, b: number) => {
-    const t = (x - m) / (x < m ? a : b);
-    return Math.exp(-0.5 * t * t);
-  };
-  const X = 1.056 * g(l, 599.8, 37.9, 31) + 0.362 * g(l, 442, 16, 26.7) - 0.065 * g(l, 501.1, 20.4, 26.2);
-  const Y = 0.821 * g(l, 568.8, 46.9, 40.5) + 0.286 * g(l, 530.9, 16.3, 31.1);
-  const Z = 1.217 * g(l, 437, 11.8, 36) + 0.681 * g(l, 459, 26, 13.8);
-  const rgb = [
-    3.2406 * X - 1.5372 * Y - 0.4986 * Z,
-    -0.9689 * X + 1.8758 * Y + 0.0415 * Z,
-    0.0557 * X - 0.204 * Y + 1.057 * Z,
-  ];
-  // Pure spectral colors fall outside sRGB: pull toward the gray of equal luminance, then clamp.
-  return rgb.map((c) => Math.max(0, Y + (c - Y) * 0.66) * 0.8) as Rgb;
-}
-
-const aces = (x: number) => Math.min(1, Math.max(0, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)));
-const encode = (x: number) => Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055));
-
-/** Displayable color of one wavelength, tone-mapped like the foil. */
-export function wavelengthColor(l: number, gain = 1.6): Rgb {
-  return cie(l).map((v) => encode(aces(v * gain))) as Rgb;
-}
-
-/**
- * Grating color for s = |dot(h, k)|: groove period 1500 nm, orders 1-3 weighted 1, 0.5, 0.3.
- */
-export function grating(s: number, period = 1500): Rgb {
-  const u = s * period;
-  const a = cie(u);
-  const b = cie(u / 2);
-  const c = cie(u / 3);
-  return a.map((v, i) => encode(aces((v + 0.5 * b[i] + 0.3 * c[i]) * 1.6))) as Rgb;
-}
-
-export const rgbCss = (c: Rgb) => `rgb(${c[0]} ${c[1]} ${c[2]})`;
-
-type FoilKind = "foil" | "text" | "seal" | "glitter";
+type FoilKind = "foil" | "ice" | "text" | "seal" | "glitter";
 
 const T = 1.25;
 const SPREAD = 2.6;
@@ -164,6 +125,15 @@ export function useFoilLight(root: RefObject<HTMLElement | null>) {
         style.setProperty("--lx", `${(lamp.x - rect.left).toFixed(1)}px`);
         style.setProperty("--ly", `${(lamp.y - rect.top).toFixed(1)}px`);
         if (kind === "glitter") continue;
+        if (kind === "ice") {
+          // Cracked ice: every facet has fixed grooves, so each one is shaded on its own.
+          const at = { x: lamp.x - rect.left, y: lamp.y - rect.top };
+          for (const facet of element.querySelectorAll<HTMLElement>("[data-facet]")) {
+            const spec = FOIL_FACETS[Number(facet.dataset.facet)];
+            if (spec) facet.style.background = facetBackground(spec, at, rect.width, rect.height);
+          }
+          continue;
+        }
         if (kind === "seal") {
           // Concentric grooves: the radius pointing at the lamp lights up.
           const distance = Math.hypot(cx, cy);

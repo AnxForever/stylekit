@@ -26,7 +26,7 @@ import { ASSET_KINDS, isAssetKind } from "./core.js";
 import type { PublicAssetKind, StyleCategory } from "./core.js";
 import { getImplementationBriefLive } from "stylekit-core/discovery";
 import { buildDesignPrompt, DESIGN_FOCUS } from "stylekit-core/prompt";
-import { runLint } from "./lint.js";
+import { LintArgumentError, runLint } from "./lint.js";
 
 const VERSION = (
   createRequire(import.meta.url)("../package.json") as { version: string }
@@ -65,7 +65,7 @@ Flags:
   --style <slug>   Style for lint (alternative to positional slug)
   --files <glob>   File path or glob for lint; may be repeated
   --stdin          Read lint source from stdin
-  --component <c>  Check required classes for button|card|input; may be repeated
+  --component <id> Check required classes for a recipe id (button, card, nav...); may be repeated
   --strict         Fail missing required classes (requires --component)
   --format <f>     Lint output: text|json|github
 
@@ -266,9 +266,11 @@ async function main(): Promise<void> {
       case "list":
         result = await cmdList(category, limit);
         break;
-      case "search":
-        result = arg1 ? await cmdSearch(arg1, limit) : usageFail("stylekit search <query>");
+      case "search": {
+        const query = positionals.slice(1).join(" ").trim();
+        result = query ? await cmdSearch(query, limit) : usageFail("stylekit search <query>");
         break;
+      }
       case "show":
         result = arg1 ? await cmdShow(arg1) : usageFail("stylekit show <slug>");
         break;
@@ -316,6 +318,7 @@ async function main(): Promise<void> {
 
     emit(result, json);
   } catch (err) {
+    if (err instanceof LintArgumentError) return fail(err.message, json, "INVALID_ARGUMENTS");
     return fail(`Unexpected error: ${(err as Error).message}`, json, "UNEXPECTED_ERROR");
   }
 }

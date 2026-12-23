@@ -57,7 +57,7 @@ export const diffractionFoilRecipes = createStyleRecipes("diffraction-foil", "Di
       default: "md",
     }],
     variants: { default: variant("default", "Default", "默认", ["shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]"]) },
-    slots: cardSlots("Lumen · No. 042", "Hot-stamped diffraction foil"),
+    slots: cardSlots("Cracked ice · No. 042", "Hot-stamped diffraction foil"),
     states: { hover: ["hover:border-white/25"] },
   },
   input: {

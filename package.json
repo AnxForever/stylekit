@@ -26,6 +26,7 @@
     "typecheck": "next typegen && tsc --noEmit --tsBuildInfoFile .next/typecheck.tsbuildinfo",
     "security:secrets": "node tools/scripts/check-secrets.cjs",
     "check:runtime-config": "node tools/scripts/check-runtime-config.mjs",
+    "check:migrations": "node tools/scripts/audit-supabase-migrations.mjs",
     "check:catalog": "node --import tsx tools/scripts/check-catalog-integrity.ts",
     "check:knowledge": "npx --no-install tsx tools/scripts/check-knowledge.ts",
     "plan:knowledge-ingest": "npx --no-install tsx tools/scripts/plan-knowledge-ingest.ts",
