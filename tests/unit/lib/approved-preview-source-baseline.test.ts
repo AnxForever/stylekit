@@ -28,6 +28,7 @@ describe("approved preview source baseline", () => {
       "soft-utility",
       "transit-wayfinding",
       "marbled-paper",
+      "woven-label",
     ]);
   });
 

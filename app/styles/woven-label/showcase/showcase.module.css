@@ -1,0 +1,251 @@
+.room {
+  --ink: #1d1b18;
+  --ivory: #ece5d6;
+  --denim: #26365a;
+  --claret: #6a1f2b;
+  --mustard: #c4934a;
+  --kraft: #c9a772;
+  --name: Fraunces, "Noto Serif SC", Georgia, "Songti SC", serif;
+  --data: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", Consolas, monospace;
+  --text: Arial, Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ivory) url("/styles/woven-label/canvas.webp");
+  color: var(--ink);
+  font-family: var(--text);
+  line-height: 1.5;
+}
+.room :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The masthead is a length of black twill tape. */
+.header { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: 4rem; padding: 0 clamp(1rem, 3vw, 2.5rem); background: #1d1b18 url("/styles/woven-label/tape.webp") 50% 0 / auto 100%; color: var(--ivory); }
+.brand { grid-column: 2; font: 900 1.9rem/1 var(--name); font-variation-settings: "opsz" 36; }
+.header nav { display: flex; flex-wrap: wrap; justify-self: end; gap: 0 1.25rem; }
+.header a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #e9c07c; font-size: 1rem; }
+.header a:hover { color: var(--ivory); }
+.header :focus-visible, .footer :focus-visible { outline-color: var(--ivory); }
+
+.sample { position: relative; background: var(--denim) url("/styles/woven-label/denim.webp") 50% 0; }
+.stage { position: relative; height: clamp(40rem, calc(100vh - 4rem), 54rem); touch-action: pan-y; }
+/* An opaque canvas is black until its first frame, so the denim still shows until then. */
+.stage canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+.stage canvas[data-drawn] { opacity: 1; transition: opacity .3s; }
+
+/* ---------- Kraft ticket ---------- */
+.ticket { position: absolute; z-index: 1; right: clamp(1.5rem, 4vw, 4rem); top: 50%; width: 21.5rem; padding: 3.6rem 1.6rem 1.6rem; translate: 0 -50%; background: radial-gradient(circle at 50% 1.9rem, #22304f 0 .42rem, #8a6330 .47rem .56rem, #d9b06a .6rem .8rem, #a87d40 .86rem .92rem, transparent .97rem), var(--kraft) url("/styles/woven-label/kraft.webp") 0 0 / 100% 100%; clip-path: polygon(2.4rem 0, calc(100% - 2.4rem) 0, 100% 2.4rem, 100% 100%, 0 100%, 0 2.4rem); }
+.sample::after { content: ""; position: absolute; right: calc(clamp(1.5rem, 4vw, 4rem) - .3rem); top: 50%; width: 21.8rem; height: 32rem; translate: .2rem -47%; background: rgb(6 9 20 / .7); filter: blur(14px); pointer-events: none; }
+/* The twine runs through the eyelet and up under the header. */
+.twine { position: absolute; z-index: 2; right: calc(clamp(1.5rem, 4vw, 4rem) + 21.5rem / 2 - 1.875rem); top: calc(50% - 32.4rem); width: 3.75rem; height: 16.25rem; fill: none; stroke: #e9dcc0; stroke-width: 2.4; stroke-dasharray: 5 1; filter: drop-shadow(0 3px 2px rgb(6 9 20 / .7)); pointer-events: none; }
+.ticket h1 { margin: 0 0 1rem; font: 900 1.9rem/1.1 var(--name); font-variation-settings: "opsz" 36; text-align: center; }
+.ticket fieldset { display: grid; gap: 1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ticket fieldset:disabled { opacity: .7; }
+.ticket fieldset:disabled label { cursor: default; }
+.ticket label > span, .ticket [role="radiogroup"] > span { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .9375rem; font-weight: 700; }
+.ticket em { font-weight: 400; font-style: normal; }
+.ticket input:not([type="radio"]) { display: block; width: 100%; min-height: 2.75rem; padding: .3rem .1rem; border: 0; border-bottom: 2px dashed var(--ink); border-radius: 0; background: none; color: var(--ink); font: 600 1.125rem/1.3 var(--data); }
+.ticket input[aria-invalid="true"] { border-color: var(--claret); }
+.ticket input[type="radio"] { position: absolute; opacity: 0; }
+
+.yarns { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.yarns label { position: relative; cursor: pointer; }
+.yarns i { display: grid; place-items: center; height: 2.75rem; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, var(--ground); background-blend-mode: multiply; color: var(--word); font: 900 1.25rem/1 var(--name); box-shadow: 0 2px 3px rgb(40 24 6 / .5); }
+.yarns input:checked + span + i { outline: 2px dashed var(--ink); outline-offset: 3px; }
+.yarns input:focus-visible + span + i { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.stitching { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.stitching label { position: relative; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0 .7rem; border: 2px solid transparent; cursor: pointer; font-size: .9375rem; }
+.stitching label:has(input:checked) { border: 2px dashed var(--ink); }
+.stitching label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.stitching i { flex: none; width: 2rem; height: 1.15rem; border: 0 dashed #e0b56c; border-width: 0 2px; background: var(--ink); background-clip: padding-box; box-shadow: 0 0 0 3px var(--ink); scale: .85; }
+.stitching i[data-all] { border-width: 2px; }
+
+.ticket p { min-height: 3em; margin: 1rem 0 .8rem; font-size: .9375rem; }
+.ticket p[data-problem] { color: var(--claret); font-weight: 700; }
+
+/* A button is a small label, sewn at both ends. */
+.primary { position: relative; display: block; width: 100%; min-height: 3.4rem; padding: .5rem 1.8rem; border: 0; border-radius: 1px; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, #2a2622; background-blend-mode: multiply; color: #f3ecdd; font: 900 1.25rem/1.1 var(--name); font-variation-settings: "opsz" 24; box-shadow: 0 3px 5px rgb(30 18 4 / .6); cursor: pointer; }
+.primary::before, .primary::after { content: ""; position: absolute; top: .4rem; bottom: .4rem; width: 2px; background: repeating-linear-gradient(#e0b56c 0 8px, transparent 8px 11px); }
+.primary::before { left: .6rem; }
+.primary::after { right: .6rem; }
+.primary:hover { background-color: #453d35; }
+.primary:active { translate: 0 1px; box-shadow: 0 1px 2px rgb(30 18 4 / .7); }
+.primary[aria-disabled="true"] { color: #b9ae9b; cursor: default; }
+
+/* Without WebGL the label is plain type on flat cloth. */
+.plain { container-type: inline-size; align-content: center; gap: .6rem; position: absolute; left: calc(50% - 12rem); top: 50%; display: grid; place-items: center; width: min(34rem, 80%); aspect-ratio: 2.6; translate: -50% -50%; rotate: -2.5deg; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, var(--ground); background-blend-mode: multiply; color: var(--word); box-shadow: 0 12px 20px rgb(4 6 14 / .6); }
+.plain[data-sewn] { rotate: 0deg; border: dashed #e0b56c; border-width: 0 3px; }
+.plain b { font: 900 min(18cqw, calc(82cqw / var(--units)))/1 var(--name); white-space: nowrap; }
+.plain small { color: var(--gold); font: 600 1.1rem/1 var(--data); text-transform: uppercase; }
+
+/* ---------- Shared by the sections below ---------- */
+.inner { display: grid; gap: 2rem clamp(1.5rem, 4vw, 4rem); max-width: 90rem; margin: 0 auto; padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem); }
+.inner h2, .order > h2 { margin: 0; font: 900 clamp(2.2rem, 4vw, 3.4rem)/1.05 var(--name); font-variation-settings: "opsz" 36; }
+.inner h3 { margin: 0; font: 900 1.6rem/1.15 var(--name); font-variation-settings: "opsz" 24; }
+.inner p { margin: 0; }
+.inner fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.inner legend { padding: 0; font-weight: 700; }
+.inner input[type="radio"] { position: absolute; opacity: 0; }
+.inner label { position: relative; cursor: pointer; }
+.inner label:has(input[type="radio"]:focus-visible) { outline: 3px solid currentColor; outline-offset: 4px; }
+.inner i { font-style: normal; }
+
+/* ---------- Weaves ---------- */
+.weaves .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); align-items: center; }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem .9rem; margin-top: 1.6rem; }
+.swatches i { display: block; aspect-ratio: 1; background: url("/styles/woven-label/weaves.webp") 0 0 / 800% 100%; box-shadow: 0 3px 5px rgb(40 24 6 / .45); --z: 6px; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--z) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x; }
+.swatches span { display: block; margin-top: .4rem; font-size: .9375rem; text-align: center; }
+.swatches input:checked ~ span { background: var(--ink); color: var(--ivory); }
+.swatches label:hover i { filter: brightness(1.08); }
+/* A linen tester: a folding magnifier with a square window. */
+.loupe { justify-self: center; width: min(100%, 24rem); padding: 1.5rem; border-radius: 6px; background: linear-gradient(135deg, #3a3631, #131210 55%, #2b2824); box-shadow: inset 0 1px 0 #6d665c, inset 0 0 0 1px #000, 0 22px 28px -14px rgb(30 18 4 / .75); }
+.loupe div { position: relative; aspect-ratio: 1; background: 50% 50% / cover; box-shadow: 0 0 0 .55rem #0c0b0a; }
+.loupe div::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #f4e3b8 0 1px, transparent 1px 10%) 0 0 / 100% 7px no-repeat, repeating-linear-gradient(#f4e3b8 0 1px, transparent 1px 10%) 0 0 / 7px 100% no-repeat, radial-gradient(circle at 30% 18%, rgb(255 255 255 / .3), transparent 42%), radial-gradient(circle, transparent 58%, rgb(12 8 2 / .5)); }
+.reading { display: grid; gap: 1.1rem; }
+.reading svg { width: 9rem; border: 2px solid var(--ink); background: linear-gradient(90deg, #b9ad94 1px, transparent 1px) 0 0 / .75rem .75rem, linear-gradient(#b9ad94 1px, #fbf7ec 1px) 0 0 / .75rem .75rem; }
+.reading > div { min-height: 11.5rem; }
+.reading p { margin-top: .5rem; }
+
+/* ---------- Care label ---------- */
+.care { background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, #7a2634; background-blend-mode: multiply; color: #f7eedc; }
+.care .inner { grid-template-columns: minmax(0, 1fr) auto; }
+.care :focus-visible { outline-color: #f7eedc; }
+.fibres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem 1.2rem; }
+.careForm { display: grid; align-content: start; gap: 1.5rem; }
+.care legend { margin-bottom: .5rem; }
+.fibres label > span { display: flex; align-items: baseline; gap: .3rem; font-size: .9375rem; }
+.fibres input { width: 100%; min-width: 0; min-height: 2.75rem; border: 0; border-bottom: 2px dashed #f0cf95; background: none; color: inherit; font: 600 1.35rem/1 var(--data); }
+.fibres p { grid-column: 1 / -1; }
+.fibres p[data-problem] { width: fit-content; padding: .25rem .7rem; background: #f7eedc; color: #7a1f2b; font-weight: 700; }
+.symbols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1.1rem 1.5rem; }
+.symbols em { margin-left: .6rem; font-style: normal; font-weight: 400; }
+.symbols div { display: flex; gap: .4rem; }
+.symbols i { display: grid; place-items: center; width: 3.4rem; height: 3rem; border: 2px dashed transparent; }
+.symbols svg { width: 2.3rem; }
+.symbols label:hover i { background: rgb(255 240 214 / .14); }
+.symbols input:checked + i { border-color: transparent; background: #f7eedc; color: var(--ink); }
+.notes { min-height: 3rem; }
+.notes p { width: fit-content; margin-bottom: .4rem; padding: .3rem .8rem; background: #e0b56c; color: var(--ink); }
+.careLabel { align-self: start; width: 15.5rem; min-height: 27rem; margin: -3.5rem 2rem 0; padding: 3.75rem 1.4rem 1.6rem; background: linear-gradient(rgb(60 16 24 / .55), transparent 1.6rem), url("/styles/woven-label/satin.webp") 0 0 / 100% 100%; color: var(--ink); font: 500 .875rem/1.45 var(--data); box-shadow: 0 18px 22px -8px rgb(30 4 10 / .7), 0 2px 3px rgb(30 4 10 / .5); }
+.careLabel > b { display: block; overflow: hidden; font: 900 1.7rem/1.15 var(--name); text-align: center; overflow-wrap: anywhere; }
+.careLabel hr { margin: .9rem 0; border: 0; border-top: 1.5px solid; }
+.careLabel ul { margin: 0; padding: 0; list-style: none; }
+.careLabel li { display: flex; justify-content: space-between; gap: .5rem; }
+.careLabel div { display: flex; justify-content: space-between; margin-bottom: .6rem; }
+.careLabel svg { width: 2.1rem; }
+.careWords { font-size: .8125rem; }
+
+/* ---------- Stitches ---------- */
+.stitches .inner { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
+.stitchNote > div { margin-top: 1.6rem; }
+.stitchNote p { margin-top: .6rem; max-width: 24rem; }
+.stitchNote .code { font: 600 1rem/1.4 var(--data); }
+.runs { display: grid; justify-self: end; gap: .5rem; width: 100%; max-width: 53.5rem; }
+.runs label { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.runs label > span { padding: .3rem .6rem; }
+.runs input:checked + span { background: var(--ink); color: var(--ivory); }
+.runs label:hover > span { box-shadow: inset 0 -2px 0 var(--ink); }
+.runs > label > i { display: block; height: 3.75rem; overflow: hidden; background: #d8ccb2; box-shadow: 0 2px 4px rgb(40 24 6 / .4); }
+.runs i b { display: block; height: 100%; background: url("/styles/woven-label/stitches.webp") 50% 0 / 720px 624px no-repeat; }
+
+/* ---------- Sizes ---------- */
+.sizes { background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, #24493f; background-blend-mode: multiply; color: #f1ead8; }
+.sizes .inner { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto; align-items: center; }
+.sizes p { max-width: 26rem; min-height: 4.5rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0 1.2rem; }
+.tabs i, .tab { display: grid; place-items: center; width: 3.9rem; height: 3.4rem; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, #28241f; background-blend-mode: multiply; color: #a99d88; font: 900 1.45rem/1 var(--name); box-shadow: 0 3px 5px rgb(0 0 0 / .5); }
+.tabs label:hover i { color: #f1ead8; }
+.tabs input:checked + i { background-color: #f1e8d6; color: var(--ink); }
+/* Inside of a collar: the main label with the size tab caught under it. */
+.collar { position: relative; display: grid; justify-items: center; padding: 3.2rem 1rem 2.6rem; }
+.collar::before { content: ""; position: absolute; inset: 0 -1rem auto; height: 9rem; border-radius: 0 0 50% 50% / 0 0 100% 100%; border-bottom: 3px dashed #d9b06a; background: rgb(0 0 0 / .16); }
+.mini { position: relative; z-index: 1; display: grid; align-content: center; justify-items: center; gap: .35rem; width: min(100%, 21rem); aspect-ratio: 2.5; container-type: inline-size; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, var(--ground); background-blend-mode: multiply; color: var(--word); box-shadow: 0 5px 9px rgb(0 0 0 / .5); }
+.mini::before, .mini::after { content: ""; position: absolute; top: 6%; bottom: 6%; width: 3px; background: repeating-linear-gradient(#e0b56c 0 11px, transparent 11px 14px); }
+.mini::before { left: .5rem; }
+.mini::after { right: .5rem; }
+.mini b { font: 900 min(24cqw, calc(82cqw / var(--units)))/1.05 var(--name); font-variation-settings: "opsz" 24; white-space: nowrap; }
+.mini small { color: var(--gold); font: 600 5.2cqw/1.1 var(--data); letter-spacing: .14em; text-transform: uppercase; }
+.tab { margin-top: -.3rem; background-color: #28241f; color: #f1ead8; }
+.hang { align-self: start; width: 14rem; margin: -3.5rem 1rem 0; padding-top: 4.75rem; background: linear-gradient(#e9dcc0, #e9dcc0) 50% 0 / 2px 7.2rem no-repeat; }
+.tag { display: grid; justify-items: center; gap: .15rem; padding: 3.2rem 1rem 1rem; transform-origin: 50% -5.5rem; background: radial-gradient(circle at 50% 1.5rem, #24493f 0 .32rem, #8a6330 .36rem .42rem, #d9b06a .45rem .62rem, transparent .66rem), var(--kraft) url("/styles/woven-label/kraft.webp") 0 0 / 100% 100%; clip-path: polygon(1.8rem 0, calc(100% - 1.8rem) 0, 100% 1.8rem, 100% 100%, 0 100%, 0 1.8rem); color: var(--ink); font: 600 .9375rem/1.4 var(--data); }
+.tag b { max-width: 100%; overflow-wrap: anywhere; font: 900 1.5rem/1.1 var(--name); text-align: center; }
+.tag strong { font: 900 3.6rem/1.1 var(--name); }
+.tag svg { width: 100%; margin-top: .6rem; fill: var(--ink); font: 600 8.5px var(--data); }
+
+/* Yarn colours are set for the lit loom; flat copies need the same lift. */
+.mini, .run, .plain, .yarns i { filter: brightness(1.32); }
+
+/* ---------- Order ---------- */
+.order { position: relative; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, #dca950; background-blend-mode: multiply; }
+.order > h2 { position: relative; z-index: 2; max-width: 90rem; margin: 0 auto; padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem) 0; }
+/* The roll grows with the order, so its space is reserved at the largest size. */
+.ribbon { --px: calc(var(--r) * .58px); position: relative; height: 15.5rem; margin: -2.4rem 0 -1rem; }
+.roll { position: absolute; right: clamp(1rem, 6vw, 7rem); bottom: 1.6rem; width: calc(var(--px) * 2); aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, rgb(0 0 0 / .34) 0 1px, transparent 1px 3px), conic-gradient(from 30deg, rgb(255 255 255 / .22), transparent 20%, rgb(0 0 0 / .16) 45%, transparent 65%, rgb(255 255 255 / .16) 85%, rgb(255 255 255 / .22)), var(--ground); box-shadow: 0 16px 20px -8px rgb(60 34 0 / .7); transition: width .5s cubic-bezier(.3, .8, .3, 1); }
+.roll i { position: absolute; left: 50%; top: 50%; width: 25px; height: 25px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #6f5a37 0 45%, #cbb084 50%); }
+.run { position: absolute; left: 0; right: calc(clamp(1rem, 6vw, 7rem) + var(--px)); bottom: 1.6rem; display: flex; align-items: center; justify-content: flex-end; height: 4.2rem; padding-right: calc(var(--px) + 1rem); overflow: hidden; background: url("/styles/woven-label/cloth.webp") 0 0 / 280px, var(--ground); background-blend-mode: multiply; color: var(--word); box-shadow: 0 8px 10px -5px rgb(60 34 0 / .7); white-space: nowrap; transition: right .5s cubic-bezier(.3, .8, .3, 1), padding .5s cubic-bezier(.3, .8, .3, 1); }
+.run b { flex: none; font: 900 2rem/1 var(--name); font-variation-settings: "opsz" 24; }
+.run i { margin: 0 1.4rem; color: var(--gold); font-size: 1rem; font-style: normal; vertical-align: .35rem; }
+.order .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.orderForm { display: grid; align-content: start; gap: 1.5rem; }
+.order legend { margin-bottom: .5rem; }
+.quantities { display: flex; flex-wrap: wrap; gap: .5rem; }
+.quantities i { display: grid; place-items: center; min-width: 5rem; min-height: 2.9rem; padding: 0 .8rem; border: 2px dashed transparent; background: rgb(255 246 222 / .55); font: 600 1.125rem/1 var(--data); }
+.folds { display: flex; flex-wrap: wrap; gap: .5rem; }
+.folds i { display: grid; justify-items: center; gap: .2rem; min-width: 6.4rem; padding: .7rem .5rem .6rem; border: 2px dashed transparent; background: rgb(255 246 222 / .55); }
+.folds svg { width: 4.75rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.order label:hover i { background: rgb(255 246 222 / .85); }
+.order input:checked + i { background: var(--ink); color: var(--ivory); }
+.order fieldset p { margin-top: .6rem; }
+.sheet { position: relative; padding: 1.5rem 1.6rem 1.6rem; background: var(--ivory) url("/styles/woven-label/canvas.webp"); box-shadow: 0 14px 18px -10px rgb(60 34 0 / .7); }
+.sheet dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; margin: 1rem 0; }
+.sheet dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .42rem 0; border-bottom: 2px dashed rgb(29 27 24 / .4); }
+.sheet dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.sheet p { min-height: 3em; }
+.sheet p[data-problem] a { color: #7a1f2b; font-weight: 700; text-decoration: underline; }
+.patch { position: absolute; right: -1.2rem; top: -2.2rem; width: 7rem; aspect-ratio: 1; background: url("/styles/woven-label/patch.webp") 0 0 / 100%; filter: drop-shadow(0 5px 5px rgb(40 22 0 / .6)); rotate: 9deg; }
+
+.footer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; padding: 1.25rem clamp(1rem, 3vw, 2.5rem); background: #1d1b18 url("/styles/woven-label/tape.webp") 50% 0 / auto 100%; color: var(--ivory); }
+.footer p { margin: 0 auto 0 0; }
+.footer a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .runs input:checked ~ i b { animation: sew 1.3s linear; }
+  .tag { animation: swing 1.5s ease-out; }
+  .tab { animation: drop .3s ease-out; }
+  .patch { animation: press .28s cubic-bezier(.3, 1.5, .5, 1); }
+}
+@keyframes sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes swing { 0% { rotate: 0deg; } 18% { rotate: 6deg; } 42% { rotate: -4deg; } 66% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@keyframes drop { from { translate: 0 -.6rem; } }
+@keyframes press { from { scale: 1.35; opacity: 0; } }
+
+@media (max-width: 62rem) {
+  .stage { height: clamp(17rem, 62vw, 34rem); }
+  .ticket { position: relative; right: auto; top: auto; width: min(30rem, calc(100% - 2rem)); margin: 0 auto; translate: none; }
+  .sample { padding-bottom: 2rem; }
+  .sample::after, .twine { display: none; }
+  .plain { left: 50%; }
+  .weaves .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cards { grid-column: 1 / -1; }
+  .swatches { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .stitches .inner, .order .inner { grid-template-columns: minmax(0, 1fr); }
+  .sizes .inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .sizes .inner > div:first-child { grid-column: 1 / -1; }
+  .hang { margin-top: 0; padding-top: 2rem; }
+  .fibres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .header { grid-template-columns: 1fr auto; }
+  .header { height: auto; min-height: 4rem; padding-bottom: .25rem; }
+  .brand { justify-self: end; line-height: 4rem; }
+  .header nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; gap: 0 .5rem; }
+  .weaves .inner, .care .inner, .sizes .inner { grid-template-columns: minmax(0, 1fr); }
+  .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .loupe { width: min(100%, 19rem); }
+  .reading > div { min-height: 0; }
+  .careLabel { justify-self: center; margin: 0; min-height: 0; padding-top: 2rem; }
+  .runs label { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .5rem; }
+  .hang { justify-self: center; }
+  .sheet dl { grid-template-columns: minmax(0, 1fr); }
+  .patch { right: -.4rem; }
+  .ribbon { --px: calc(var(--r) * .42px); height: 12rem; margin-top: -1rem; }
+}

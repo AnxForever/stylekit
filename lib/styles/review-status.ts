@@ -16,6 +16,7 @@ export const PENDING_STYLE_SLUGS = [
   "soft-utility",
   "transit-wayfinding",
   "marbled-paper",
+  "woven-label",
 ] as const;
 
 export type PendingStyleSlug = (typeof PENDING_STYLE_SLUGS)[number];

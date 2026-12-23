@@ -10,6 +10,8 @@
     "components/style-preview-switcher.tsx": "b688f44ab7ebc5db16fc0c0dd70f4d61fcf7feebf700dc1ff7d95de4dbc9ab3e",
     "components/style-preview/delivery.ts": "d83a12fda088bf9f0609734c740653d506965cabfb066932232219ac6eb6116c",
     "components/style-preview/registry.ts": "4a41d9acabfafc02e589d5ea26415539224a7a632bfb5cb3478fe0baef06cb2b",
+    "components/style-preview/delivery.ts": "1da75dc0daa88ece85ed4befd44fd56de4d73207137394ab9620bc4eaa0a9637",
+    "components/style-preview/registry.ts": "675dca69492223692d4fca687f1ca4f59732412e922041f24ecfb9dd58a1fb90",
     "components/style-preview/style-components.tsx": "2200ddca9c57359c1daa9c42ea14907c3a22a4c44bb0f7f4b85999cc62c9a98b",
     "components/style-preview/style-cover-preview.tsx": "3c29b9a2cb9eaf0b566f876851ea8fdac9dd2bdd0e896dfea2a97325f9e3cda9",
     "components/style-preview/styles/acid-graphics.tsx": "b0c672fd7c5ddd5a51425086eb032b48c94bc3e369c0ff6e631c3dc8dbcbeb93",
@@ -161,6 +163,7 @@
     "lib/liquid-glass/index.ts": "e4520792bc831fe121b4386a728ba910fe92e1119ce2accd1de95f0349cab9aa",
     "lib/liquid-glass/optics.ts": "fef453f0bd71dd45826e586b764551060f3be7581657fa784856742ddce8a200",
     "lib/styles/meta-registry.ts": "e2007c1c3cbee1fa7cc86df380da77010b6e5dad8262fda10eb3c4f856b86324",
+    "lib/styles/meta-registry.ts": "5c419985b74e072f74f12aae16c341158975b69c5980de9c68146b5d4b65da2a",
     "public/styles/liquid-glass/glacier.webp": "e7d34c4c4e35fc9a2d7bc6e818f4c7d05c605dac262364a4635c48028b5d646f"
   }
 }

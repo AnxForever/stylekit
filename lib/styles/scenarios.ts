@@ -134,6 +134,7 @@ const SCENARIO_ASSIGNMENTS: Record<string, StyleScenario[]> = {
   "record-sleeve": ["creative", "ecommerce", "portfolio"],
   "crate-stencil": ["ecommerce", "marketing", "admin"],
   "marbled-paper": ["ecommerce", "marketing", "creative"],
+  "woven-label": ["ecommerce", "marketing", "creative"],
   "glitch-art": ["creative", "portfolio"],
   "neo-brutalist-playful": ["creative", "marketing", "portfolio"],
 

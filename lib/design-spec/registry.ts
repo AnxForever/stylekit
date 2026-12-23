@@ -1,4 +1,4 @@
-﻿import type { DesignSpec } from "./types";
+import type { DesignSpec } from "./types";
 import { appleStyleSpec } from "./samples/apple-style";
 import { acidGraphicsSpec } from "./samples/acid-graphics";
 import { africanTextileSpec } from "./samples/african-textile";
@@ -32,6 +32,7 @@ import { transitWayfindingSpec } from "./samples/transit-wayfinding";
 import { recordSleeveSpec } from "./samples/record-sleeve";
 import { crateStencilSpec } from "./samples/crate-stencil";
 import { marbledPaperSpec } from "./samples/marbled-paper";
+import { wovenLabelSpec } from "./samples/woven-label";
 import { dopamineDesignSpec } from "./samples/dopamine-design";
 import { darkModeSpec } from "./samples/dark-mode";
 import { cyberAnimeSpec } from "./samples/cyber-anime";
@@ -320,6 +321,7 @@ const SPECS: readonly DesignSpec[] = [
   recordSleeveSpec,
   crateStencilSpec,
   marbledPaperSpec,
+  wovenLabelSpec,
 ];
 
 const BY_SLUG = new Map(SPECS.map((spec) => [spec.slug, spec]));

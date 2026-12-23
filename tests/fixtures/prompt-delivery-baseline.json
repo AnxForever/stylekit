@@ -1862,6 +1862,9 @@
   "marbled-paper": {
     "zh": 10598,
     "en": 14156,
+  "woven-label": {
+    "zh": 10642,
+    "en": 14234,
     "zhTokens": true,
     "enTokens": true,
     "zhFences": 46,
@@ -1870,5 +1873,7 @@
     "enHeadings": 39,
     "zhBullets": 78,
     "enBullets": 64
+    "zhBullets": 81,
+    "enBullets": 67
   }
 }
