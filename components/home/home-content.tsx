@@ -227,7 +227,7 @@ export function HomeContent({ discovery, templateCount, thankYouEntries }: HomeC
       <DiscoveryHero discovery={discovery} />
       <ScenarioPicks scenarios={discovery.scenarios} />
       <div className="[content-visibility:auto] [contain-intrinsic-size:auto_720px]">
-        <TrendingStyles styles={discovery.trending} featured={discovery.featured} />
+        <TrendingStyles styles={discovery.trending} />
       </div>
       <section className="border-y border-border" aria-label={zh ? "更多资源" : "More resources"}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 py-4 sm:px-6 md:px-12 lg:gap-x-10">
