@@ -3,6 +3,7 @@ import type { StyleMeta } from "@/lib/styles/meta";
 import { getStyleScenarios, type StyleScenario } from "@/lib/styles/scenarios";
 
 export type PreviewItem = Pick<StyleMeta, "slug" | "name" | "nameEn">;
+export type TrendingStyleItem = PreviewItem & Pick<StyleMeta, "colors" | "category">;
 
 // Pick the examples deliberately. Registry order also serves tools and is not
 // an editorial order. Each row is a usable combination of three real assets.
@@ -14,6 +15,10 @@ const combinations = [
   ["ecommerce", "natural-organic", "card-spread", "masonry-flow"],
   ["marketing", "swiss-poster", "animated-timeline", "split-screen"],
 ] as const satisfies readonly [StyleScenario, string, string, string][];
+
+function toTrendingStyle({ slug, name, nameEn, colors, category }: StyleMeta): TrendingStyleItem {
+  return { slug, name, nameEn, colors, category };
+}
 
 function toPreview({ slug, name, nameEn }: PreviewItem): PreviewItem {
   return { slug, name, nameEn };
@@ -55,9 +60,11 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
     layouts: pick(layouts, [
       "bento-grid", "dashboard-layout", "masonry-flow", "split-screen",
     ]).map(toPreview),
+    recommendations: pick(visual, [
+      "liquid-glass", "immersive-photo", "editorial", "launch-keynote",
+    ]).map(toTrendingStyle),
     scenarios,
-    featured: pick(visual, ["bauhaus", "natural-organic", "linear-style", "ink-wash"]),
-    trending: visual.map(toPreview),
+    trending: visual.map(toTrendingStyle),
   };
 }
 
