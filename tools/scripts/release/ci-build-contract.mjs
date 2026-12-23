@@ -5,7 +5,10 @@ import path from "node:path";
 export const RELEASE_RUNTIME = {
   node: "23.11.1",
   mcpSdk: "1.30.0",
-  mcpZod: "3.25.76",
+  // The MCP package follows stylekit-core's Zod 4 runtime. The standalone
+  // host service may still run its older installation, but release artifacts
+  // must match the reviewed package and lockfile being published.
+  mcpZod: "4.3.6",
 };
 
 const verificationKeys = new Set([
