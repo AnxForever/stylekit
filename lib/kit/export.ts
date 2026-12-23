@@ -7,7 +7,7 @@
 
 import { getStyleBySlug, type DesignStyle } from "@/lib/styles";
 import { getAnimationBySlug } from "@/lib/animations";
-import type { Animation } from "@/lib/animations/types";
+import type { Animation, AnimationCodeSnippet } from "@/lib/animations/types";
 import {
   getFontPairingById,
   generateGoogleFontsLink,
@@ -410,6 +410,15 @@ function buildSurfacesFile(kit: ResolvedKit): string {
   return lines.join("\n");
 }
 
+/** An animation can have several snippets in one language, so the label is part of the name. */
+function animationFilePath(slug: string, snippet: AnimationCodeSnippet): string {
+  const label = snippet.label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `animations/${slug}.${label}.${snippet.language}`;
+}
+
 function buildFontsFile(pairings: FontPairing[]): string {
   const lines: string[] = ["# Fonts", ""];
   for (const pairing of pairings) {
@@ -467,9 +476,8 @@ export function buildKitFiles(items: KitItem[], options?: BuildKitOptions): KitF
 
   for (const animation of kit.animations) {
     for (const snippet of animation.codeSnippets) {
-      const ext = snippet.language === "tsx" ? "tsx" : "css";
       files.push({
-        path: `animations/${animation.slug}.${ext}`,
+        path: animationFilePath(animation.slug, snippet),
         content: snippet.code,
       });
     }
