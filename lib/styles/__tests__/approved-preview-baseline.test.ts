@@ -46,6 +46,7 @@ describe("approved preview baseline", () => {
       "record-sleeve",
       "soft-utility",
       "transit-wayfinding",
+      "woven-label",
     ]);
     for (const slug of pending) {
       expect(isPendingStyleSlug(slug)).toBe(true);
