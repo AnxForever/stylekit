@@ -2567,6 +2567,8 @@ export const stylesMeta: StyleMeta[] = [
     compatibleWith: ["split-screen"],
     keywords: ["大理石纹纸", "湿拓画", "水拓", "墨流", "环衬", "书籍装帧", "纹样", "皮革", "烫金"],
     colors: { primary: "#2a2522", secondary: "#f2ecde", accent: ["#8e2a2e", "#2d4a3a", "#dcb765"] },
+  },
+  {
     slug: "woven-label",
     name: "织唛",
     nameEn: "Woven Label",
