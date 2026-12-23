@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { normalizeKitItems } from "@/lib/kit/storage";
 import { buildKitFiles, resolveKitItems } from "@/lib/kit/export";
 import type { KitItem } from "@/lib/kit/types";
+import { animationsMeta } from "@/lib/animations/meta";
 import { backgrounds } from "@/lib/backgrounds";
 import { getBackgroundPatternPresentation } from "@/lib/backgrounds/presentation";
 
@@ -111,6 +112,22 @@ describe("buildKitFiles", () => {
 
   it("emits animation code files", () => {
     expect(paths.some((p) => p.startsWith("animations/fade-in-up."))).toBe(true);
+  });
+
+  it("writes every animation snippet to its own file", () => {
+    const allAnimations: KitItem[] = animationsMeta.map((animation) => ({
+      type: "animation",
+      slug: animation.slug,
+      addedAt: at,
+    }));
+    const snippetCount = resolveKitItems(allAnimations).animations.reduce(
+      (count, animation) => count + animation.codeSnippets.length,
+      0
+    );
+    const animationPaths = buildKitFiles(allAnimations, { generatedAt: "2026-08-01" })
+      .map((f) => f.path)
+      .filter((path) => path.startsWith("animations/"));
+    expect(new Set(animationPaths).size).toBe(snippetCount);
   });
 
   it("emits fonts.md only when a pairing is selected", () => {
