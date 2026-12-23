@@ -1,6 +1,6 @@
 # StyleKit
 
-> StyleKit is an open-source visual style library for AI-generated web interfaces. It is also a design reference library for motion and page layouts. Its catalog currently contains 156 curated visual and layout styles, plus 92 motion examples. Every catalog style includes machine-readable design tokens, component recipes, AI rules, and React + Tailwind examples.
+> StyleKit is an open-source visual style library for AI-generated web interfaces. It is also a design reference library for motion and page layouts. Its catalog currently contains 157 curated visual and layout styles, plus 92 motion examples. Every catalog style includes machine-readable design tokens, component recipes, AI rules, and React + Tailwind examples.
 
 StyleKit helps developers give ChatGPT, Claude, Claude Code, Codex, and other coding tools concrete visual constraints instead of relying on a vague style name. The public site supports English and Chinese style discovery; some editorial content is English-only and is identified as such by its canonical URL.
 
