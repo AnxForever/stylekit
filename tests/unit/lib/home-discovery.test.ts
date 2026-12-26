@@ -19,13 +19,20 @@ describe("homepage discovery", () => {
     });
     expect(VISUAL_STYLE_COUNT + LAYOUT_PATTERN_COUNT).toBe(styles.length);
     expect(discovery.trending).toHaveLength(VISUAL_STYLE_COUNT);
-    for (const list of [discovery.styles, discovery.animations, discovery.layouts, discovery.featured]) {
+    for (const list of [discovery.animations, discovery.layouts, discovery.featured]) {
       expect(new Set(list.map(({ slug }) => slug)).size).toBe(4);
     }
-    expect(discovery.styles.every((style) => style.styleType === "visual")).toBe(true);
     expect(discovery.featured.every((style) => style.styleType === "visual")).toBe(true);
     expect(discovery.animations[0]).not.toHaveProperty("codeSnippets");
     expect(discovery.trending[0]).not.toHaveProperty("description");
+  });
+
+  it("keeps the eight homepage covers in order when the catalog is reordered", () => {
+    const reordered = buildHomeDiscovery([...styles].reverse(), animations);
+    expect(reordered.styles.map(({ slug }) => slug)).toEqual([
+      "neo-brutalist", "editorial", "neumorphism", "bento-grid",
+      "corporate-clean", "minimalist-flat", "soft-ui", "natural-organic",
+    ]);
   });
 
   it("links each combination to live entries and counts only visual styles for its use case", () => {

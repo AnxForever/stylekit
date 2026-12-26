@@ -9,7 +9,8 @@ test("home switches among live samples, interactive motion and layout comparison
   const chooser = page.getByRole("group", { name: "切换预览类别" });
   const stage = page.locator("#library-preview");
   await expect(chooser.getByRole("button", { name: /风格/, pressed: true })).toBeVisible();
-  await expect(stage.locator('a[href="/zh/styles/liquid-glass"]').first()).toBeVisible();
+  await expect(stage.getByRole("group", { name: "精选风格分页" }).getByRole("button")).toHaveCount(8);
+  await expect(stage.locator('a[href="/zh/styles/neo-brutalist"] [data-preview-ready="true"]')).toBeVisible();
   await chooser.getByRole("button", { name: /动效/ }).click();
   await stage.getByRole("button", { name: /View schedule/ }).click();
   const schedule = page.getByRole("dialog", { name: /In Bloom/ });

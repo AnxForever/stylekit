@@ -48,7 +48,11 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
       "/animations": animations.length,
       "/layouts": layouts.length,
     },
-    styles: pick(visual, ["liquid-glass", "immersive-photo", "editorial", "launch-keynote"]),
+    // The homepage carousel includes Bento Grid, which belongs to the layout catalog.
+    styles: pick(styles, [
+      "neo-brutalist", "editorial", "neumorphism", "bento-grid",
+      "corporate-clean", "minimalist-flat", "soft-ui", "natural-organic",
+    ]),
     animations: pick(animations, [
       "morphing-dialog", "image-compare", "segmented-control", "animated-timeline",
     ]).map(toPreview),
