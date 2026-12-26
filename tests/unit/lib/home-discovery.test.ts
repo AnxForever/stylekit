@@ -19,26 +19,22 @@ describe("homepage discovery", () => {
     });
     expect(VISUAL_STYLE_COUNT + LAYOUT_PATTERN_COUNT).toBe(styles.length);
     expect(discovery.trending).toHaveLength(VISUAL_STYLE_COUNT);
-    for (const list of [discovery.animations, discovery.layouts, discovery.featured]) {
+    for (const list of [discovery.animations, discovery.layouts]) {
       expect(new Set(list.map(({ slug }) => slug)).size).toBe(4);
     }
-    expect(discovery.featured.every((style) => style.styleType === "visual")).toBe(true);
     expect(discovery.animations[0]).not.toHaveProperty("codeSnippets");
     expect(discovery.trending[0]).not.toHaveProperty("description");
+    expect(discovery.trending[0]).toMatchObject({
+      colors: expect.objectContaining({ primary: expect.any(String), secondary: expect.any(String) }),
+      category: expect.any(String),
+    });
   });
 
-  it("keeps the eight homepage covers in order when the catalog is reordered", () => {
+  it("keeps the published carousel and style catalog in the same order when the registry changes", () => {
     const reordered = buildHomeDiscovery([...styles].reverse(), animations);
     expect(reordered.styles.map(({ slug }) => slug)).toEqual([
       "neo-brutalist", "editorial", "neumorphism", "bento-grid",
       "corporate-clean", "minimalist-flat", "soft-ui", "natural-organic",
-    ]);
-  });
-
-  it("keeps the featured style cards in order when the catalog is reordered", () => {
-    const reordered = buildHomeDiscovery([...styles].reverse(), animations);
-    expect(reordered.featured.map(({ slug }) => slug)).toEqual([
-      "vhs-aesthetic", "victorian-botanical", "witchcore", "zen-garden",
     ]);
   });
 

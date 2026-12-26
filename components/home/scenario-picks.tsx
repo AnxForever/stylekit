@@ -82,7 +82,7 @@ export function ScenarioPicks({ scenarios }: Pick<HomeDiscovery, "scenarios">) {
   }
 
   return (
-    <section id="home-style-catalog" className="scroll-mt-28 border-t border-border" aria-labelledby="scenarios-title">
+    <section id="home-scenarios" className="scroll-mt-28" aria-labelledby="scenarios-title">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 md:px-12">
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
           <h2 id="scenarios-title" className="text-2xl leading-tight sm:text-3xl">

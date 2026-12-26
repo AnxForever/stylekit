@@ -612,6 +612,8 @@ export const en = {
     "home.title.line2": "for ",
     "home.title.line3": "AI builders",
     "home.description": "Preview styles, try animations and compare layouts. Copy the code or give your AI assistant a design spec.",
+    "home.styleCollection": "Style Collection",
+    "home.styleCatalog": "Style Catalog",
     "home.viewAll": "View All",
     "home.launch": "Product overview",
     "home.coreFeatures": "Core Features",

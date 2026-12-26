@@ -332,6 +332,8 @@ export const zh: { [K in keyof typeof en]: string } = {
   "home.title.line2": "你的",
   "home.title.line3": "设计",
   "home.description": "预览网页风格，试用动效，比较页面布局。选好后，复制代码或把设计规范交给 AI。",
+  "home.styleCollection": "风格集合",
+  "home.styleCatalog": "风格目录",
   "home.viewAll": "查看全部",
   "home.launch": "产品介绍",
   "home.coreFeatures": "核心能力",

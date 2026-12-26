@@ -4,9 +4,13 @@ import { Suspense, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight, ChevronRight, Heart, LayoutTemplate, Palette, PlayCircle } from "lucide-react";
 import { ConnectAiButton } from "@/components/ai/connect-ai-button";
+import { CatalogAnalytics } from "@/components/analytics/catalog-analytics";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { FeaturedCarousel } from "@/components/home/featured-carousel";
+import { HomeStyleCard } from "@/components/home/home-style-card";
+import { RevealOnScroll } from "@/components/home/reveal-on-scroll";
 import { ThankYouModal } from "@/components/home/thank-you-modal";
+import featuredStyles from "./featured-styles.module.css";
 import { LibraryPreview } from "./library-preview";
 import { navigateChoices } from "./navigate-choices";
 import { ScenarioPicks } from "./scenario-picks";
@@ -211,6 +215,42 @@ function DiscoveryHero({ discovery }: Pick<HomeContentProps, "discovery">) {
   );
 }
 
+function StyleCatalog({ styles }: Pick<HomeDiscovery, "styles">) {
+  const { t } = useI18n();
+  return (
+    <section
+      id="home-style-catalog"
+      aria-labelledby="home-style-catalog-title"
+      className="relative scroll-mt-24 bg-zinc-50/35 dark:bg-zinc-900/10 [content-visibility:auto] [contain-intrinsic-size:auto_720px]"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,0,0,0.05),transparent_55%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.06),transparent_55%)]" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-7 sm:py-12 md:py-16">
+        <RevealOnScroll variant="soft" className="flex items-end justify-between gap-3 mb-5 sm:mb-8">
+          <div>
+            <p className="text-[11px] tracking-[0.16em] uppercase text-muted mb-2">{t("home.styleCollection")}</p>
+            <h2 id="home-style-catalog-title" className="text-[1.6rem] sm:text-2xl md:text-3xl leading-tight tracking-tight">
+              {t("home.styleCatalog")}
+            </h2>
+          </div>
+          <LocalizedLink
+            href="/styles"
+            className="text-sm text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors flex items-center gap-1"
+          >
+            {t("home.viewAll")} <span aria-hidden="true">&rarr;</span>
+          </LocalizedLink>
+        </RevealOnScroll>
+        <CatalogAnalytics surface="home" contextKey="home-style-catalog" className={featuredStyles.grid}>
+          {styles.map((style, index) => (
+            <RevealOnScroll key={style.slug} variant="upSubtle" delayMs={60 + index * 30} disableDelayOnMobile>
+              <HomeStyleCard style={style} analyticsRank={index + 1} />
+            </RevealOnScroll>
+          ))}
+        </CatalogAnalytics>
+      </div>
+    </section>
+  );
+}
+
 export function HomeContent({ discovery, templateCount, thankYouEntries }: HomeContentProps) {
   const { locale, t } = useI18n();
   const zh = locale === "zh";
@@ -227,8 +267,9 @@ export function HomeContent({ discovery, templateCount, thankYouEntries }: HomeC
         <ThankYouModal showOnHomepageOnly entries={thankYouEntries} allowAutomaticOpen={false} />
       </Suspense>
       <DiscoveryHero discovery={discovery} />
+      <StyleCatalog styles={discovery.styles} />
       <div className="[content-visibility:auto] [contain-intrinsic-size:auto_720px]">
-        <TrendingStyles styles={discovery.trending} featured={discovery.featured} />
+        <TrendingStyles styles={discovery.trending} />
       </div>
       <ScenarioPicks scenarios={discovery.scenarios} />
       <section className="border-y border-border" aria-label={zh ? "更多资源" : "More resources"}>

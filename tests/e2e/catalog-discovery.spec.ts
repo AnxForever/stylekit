@@ -29,24 +29,31 @@ test("home switches among live samples, interactive motion and layout comparison
   await expectNoPageOverflow(page);
 });
 
-test("featured styles appear before the scenario picker with their catalog covers", async ({ page }) => {
+test("the homepage shows the live style catalog and rankings before the scenario picker", async ({ page, isMobile }) => {
+  await page.route("**/api/analytics?top=8", (route) => route.fulfill({
+    json: { top: [{ slug: "missing", total: 99 }, { slug: "corporate-clean", total: 42 }] },
+  }));
   await page.goto("/zh");
-  const headings = page.getByRole("heading", { level: 2, name: /^(精选风格|按场景搭配)$/ });
-  await expect(headings).toHaveText(["精选风格", "按场景搭配"]);
-  const featured = page.locator("section").filter({
-    has: page.getByRole("heading", { name: "精选风格", exact: true }),
-  });
-  const cards = featured.locator("[data-catalog-style-slug]");
-  await expect(cards).toHaveCount(4);
-  await cards.first().scrollIntoViewIfNeeded();
+  const catalog = page.locator("#home-style-catalog");
+  await catalog.scrollIntoViewIfNeeded();
+  const cards = catalog.locator("[data-catalog-style-slug]:visible");
+  await expect(cards).toHaveCount(isMobile ? 4 : 8);
   await expect(cards.first().locator('[data-preview-ready="true"]')).toBeVisible();
-  await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/zh/styles/vhs-aesthetic");
+  await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/zh/styles/neo-brutalist");
+  await expect(cards.last().getByRole("link")).toHaveAttribute("href", isMobile ? "/zh/styles/bento-grid" : "/zh/styles/natural-organic");
+  const ranking = page.locator("#home-trending");
+  await ranking.scrollIntoViewIfNeeded();
+  const headings = page.getByRole("heading", { level: 2, name: /^(风格目录|热门风格|按场景搭配)$/ });
+  await expect(headings).toHaveText(["风格目录", "热门风格", "按场景搭配"]);
+  const first = ranking.locator('[data-catalog-style-rank="1"]');
+  await expect(first).toHaveAttribute("href", "/zh/styles/corporate-clean");
+  await expect(first).toContainText("42");
   await expectNoPageOverflow(page);
 });
 
 test("a scenario opens a matching visual catalog and saves the three distinct kit types", async ({ page }) => {
   await page.goto("/zh");
-  const section = page.locator("#home-style-catalog");
+  const section = page.locator("#home-scenarios");
   const poster = section.getByRole("button", { name: /View schedule/ });
   await poster.click();
   const dialog = section.getByRole("dialog", { name: /In Bloom/ });
