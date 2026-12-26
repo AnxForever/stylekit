@@ -29,25 +29,18 @@ test("home switches among live samples, interactive motion and layout comparison
   await expectNoPageOverflow(page);
 });
 
-test("featured styles switch between page and component previews in place", async ({ page }) => {
+test("featured styles appear before the scenario picker with their catalog covers", async ({ page }) => {
   await page.goto("/zh");
-  const modes = page.getByRole("group", { name: "风格预览方式" });
-  const pages = modes.getByRole("button", { name: "页面" });
-  const components = modes.getByRole("button", { name: "组件" });
-  const card = page.locator('[data-catalog-style-slug="editorial"]').first();
-  await card.scrollIntoViewIfNeeded();
-  const preview = card.locator('[data-preview-ready="true"]');
-  await expect(preview).toBeVisible();
-  const pageOpacity = () => preview.evaluate((el) => getComputedStyle(el, "::after").opacity);
-  await expect(pages).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(pageOpacity).toBe("1");
-  await pages.press("ArrowRight");
-  await expect(components).toBeFocused();
-  await expect.poll(pageOpacity).toBe("0");
-  await expect(card).toBeInViewport({ ratio: 0.9 });
-  await pages.click();
-  await expect.poll(pageOpacity).toBe("1");
-  await expect(card.getByRole("link")).toHaveAttribute("href", "/zh/styles/editorial");
+  const headings = page.getByRole("heading", { level: 2, name: /^(精选风格|按场景搭配)$/ });
+  await expect(headings).toHaveText(["精选风格", "按场景搭配"]);
+  const featured = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "精选风格", exact: true }),
+  });
+  const cards = featured.locator("[data-catalog-style-slug]");
+  await expect(cards).toHaveCount(4);
+  await cards.first().scrollIntoViewIfNeeded();
+  await expect(cards.first().locator('[data-preview-ready="true"]')).toBeVisible();
+  await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/zh/styles/vhs-aesthetic");
   await expectNoPageOverflow(page);
 });
 

@@ -15,35 +15,6 @@ const combinations = [
   ["marketing", "swiss-poster", "animated-timeline", "split-screen"],
 ] as const satisfies readonly [StyleScenario, string, string, string][];
 
-// Pair each original system with a page built from it. Keep the short captions
-// local to the homepage so the catalog can use its full descriptions.
-const featuredSystems = [
-  {
-    slug: "neo-brutalist",
-    templateId: "brutal-landing",
-    description: "粗黑描边围住亮色按钮，硬阴影向右下方偏移。",
-    descriptionEn: "Bold outlines and hard shadows frame buttons and cards.",
-  },
-  {
-    slug: "editorial",
-    templateId: "editorial-blog",
-    description: "大号衬线标题领起正文，细线和留白隔开旁注。",
-    descriptionEn: "Serif headlines and fine rules guide the eye into the story.",
-  },
-  {
-    slug: "neumorphism",
-    templateId: "neumorphism-landing",
-    description: "按钮和输入框沿用底色，明暗两道阴影区分凹凸。",
-    descriptionEn: "Paired shadows lift buttons and recess inputs on one surface.",
-  },
-  {
-    slug: "glassmorphism",
-    templateId: "glass-landing",
-    description: "磨砂面板透出背景色彩，边缘的高光勾勒出轮廓。",
-    descriptionEn: "Fine highlights trace translucent panels over a blurred backdrop.",
-  },
-];
-
 function toPreview({ slug, name, nameEn }: PreviewItem): PreviewItem {
   return { slug, name, nameEn };
 }
@@ -89,10 +60,7 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
       "bento-grid", "dashboard-layout", "masonry-flow", "split-screen",
     ]).map(toPreview),
     scenarios,
-    featured: featuredSystems.flatMap((system) => {
-      const style = visual.find((item) => item.slug === system.slug);
-      return style ? [{ ...style, ...system }] : [];
-    }),
+    featured: pick(visual, ["vhs-aesthetic", "victorian-botanical", "witchcore", "zen-garden"]),
     trending: visual.map(toPreview),
   };
 }

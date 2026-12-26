@@ -5,8 +5,6 @@ import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-
 import { getCatalogSearchItems } from "@/lib/search/catalog-items";
 import { getAllStylesMeta } from "@/lib/styles/meta";
 import { getStyleScenarios } from "@/lib/styles/scenarios";
-import { templateCatalog } from "@/lib/templates/catalog";
-import { templateCoverSlugs } from "@/lib/templates/covers.generated";
 
 const styles = getAllStylesMeta();
 const animations = getAllAnimationsMeta();
@@ -37,15 +35,11 @@ describe("homepage discovery", () => {
     ]);
   });
 
-  it("pairs the original visual systems with their page covers regardless of catalog order", () => {
+  it("keeps the featured style cards in order when the catalog is reordered", () => {
     const reordered = buildHomeDiscovery([...styles].reverse(), animations);
     expect(reordered.featured.map(({ slug }) => slug)).toEqual([
-      "neo-brutalist", "editorial", "neumorphism", "glassmorphism",
+      "vhs-aesthetic", "victorian-botanical", "witchcore", "zen-garden",
     ]);
-    for (const { slug, templateId } of reordered.featured) {
-      expect(templateCatalog.find(({ id }) => id === templateId)?.styleSlug).toBe(slug);
-      expect(templateCoverSlugs.has(templateId)).toBe(true);
-    }
   });
 
   it("links each combination to live entries and counts only visual styles for its use case", () => {
