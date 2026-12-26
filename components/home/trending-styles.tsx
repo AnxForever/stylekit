@@ -8,6 +8,7 @@ import type { PreviewItem } from "@/lib/home/discovery";
 import { useI18n } from "@/lib/i18n/context";
 import type { StyleMeta } from "@/lib/styles/meta";
 import { useTrendingStyles } from "@/lib/swr";
+import featuredStyles from "./featured-styles.module.css";
 
 interface TrendingStylesProps {
   styles: PreviewItem[];
@@ -25,7 +26,7 @@ export function TrendingStyles({ styles, featured }: TrendingStylesProps) {
   const zh = locale === "zh";
 
   return (
-    <section id="home-trending" className="mx-auto max-w-7xl scroll-mt-16 px-4 py-8 sm:px-6 sm:py-12 md:px-12">
+    <section id="home-trending" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 sm:py-12 md:px-12">
       <div className="mb-5 flex items-center justify-between gap-4 sm:mb-7">
         <h2 className="text-2xl leading-tight sm:text-3xl">
           {zh ? "精选风格" : "Featured styles"}
@@ -34,7 +35,7 @@ export function TrendingStyles({ styles, featured }: TrendingStylesProps) {
           {t("home.viewAll")} <ArrowRight size={15} aria-hidden />
         </LocalizedLink>
       </div>
-      <CatalogAnalytics surface="home" contextKey="home-featured" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <CatalogAnalytics surface="home" contextKey="home-featured" className={featuredStyles.grid}>
         {featured.map((style, index) => (
           <HomeStyleCard key={style.slug} style={style} analyticsRank={index + 1} />
         ))}

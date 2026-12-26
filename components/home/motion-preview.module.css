@@ -1,0 +1,191 @@
+/* The homepage frames the same controls as the full animation demos. */
+.stage {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  color: #172333;
+  background: #edf0f6;
+}
+
+.stage > div {
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Several full-size demos offset the padding of their shared preview container. */
+.stage > div > div {
+  margin-inline: 0;
+}
+
+.stage :is(button, input) {
+  scroll-margin-block: 6rem;
+}
+
+.stage[data-motion="morphing-dialog"] {
+  background: #e8e3f8;
+}
+
+.stage :global(.sk-bloom-pass) {
+  width: min(80cqw, 125cqh, 336px);
+  box-shadow: 0 2px 3px #32194b14, 0 14px 22px -8px #43245e3d;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stage :global(.sk-bloom-pass) {
+    transition: translate 200ms var(--ease-sk-out);
+  }
+
+  .stage :global(.sk-bloom-pass):hover {
+    translate: 0 -3px;
+  }
+}
+
+.stage :global(.sk-editions) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stage :global(.sk-editions-window) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stage :global(.sk-editions-window):has(input:focus-visible) {
+  outline-offset: -4px;
+}
+
+.stage :global(.sk-editions-key) {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 12px 12px;
+  color: white;
+  background: linear-gradient(transparent, #101930ad);
+  pointer-events: none;
+}
+
+.stage[data-motion="segmented-control"] {
+  background: #dceaf6;
+}
+
+.stage :global(.trip-map) {
+  width: min(90cqw, calc((100cqh - 112px) * 2.3), 308px);
+}
+
+.stage :global(.trip-modes) label span {
+  pointer-events: none;
+}
+
+.stage[data-motion="text-roll"] {
+  background: #edfa92;
+}
+
+.stage :global(.mp-text-roll-demo) {
+  font: italic 500 10cqw/1.1 var(--font-display-active);
+  color: #1c2a1c;
+}
+
+.stage :global(.mp-text-roll) {
+  min-height: 44px;
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .stage :global(.mp-text-roll):active :global(.mp-text-roll-front) {
+    transform: rotateX(90deg);
+  }
+
+  .stage :global(.mp-text-roll):active :global(.mp-text-roll-back) {
+    transform: rotateX(0deg);
+  }
+}
+
+.stage[data-motion="card-spread"] {
+  background: #f1e4d7;
+}
+
+.stage :global(.sk-card-spread) {
+  gap: 8px;
+}
+
+.stage :global(.sk-card-spread-stage) {
+  height: 150px;
+}
+
+.stage :global(.sk-card-spread-card) {
+  height: 138px;
+  box-shadow: 0 6px 12px -4px #39220e28;
+}
+
+.stage :global(.sk-card-spread-card):nth-child(1) { background: #ffe39b; }
+.stage :global(.sk-card-spread-card):nth-child(2) { background: #c4e2ff; }
+.stage :global(.sk-card-spread-card):nth-child(3) { background: #ffced1; }
+.stage :global(.sk-card-spread-card):nth-child(4) { background: #e3f4de; }
+
+.stage[data-motion="animated-timeline"] {
+  background: #e7f2ef;
+}
+
+.stage :global(.sk-animated-timeline) {
+  width: min(90cqw, 340px);
+}
+
+.stage :global(.sk-animated-timeline-button) {
+  min-height: 48px;
+  padding: 8px;
+}
+
+.stage :global(.sk-animated-timeline-track) {
+  background: #afc9c3;
+}
+
+@container (max-aspect-ratio: 6/5) {
+  .stage :global(.sk-editions) {
+    width: 92cqw;
+    height: 70cqw;
+  }
+
+  .stage :global(.sk-editions-window) {
+    border-radius: 8px;
+  }
+}
+
+@container (max-width: 280px) {
+  .stage :global(.sk-animated-timeline-description) {
+    display: none;
+  }
+
+  .stage :global(.sk-card-spread-card) {
+    width: 96px;
+    padding: 8px;
+  }
+
+  .stage :global(.sk-card-spread-stage) {
+    transform: scale(0.73);
+  }
+
+  .stage :global(.sk-card-spread) {
+    gap: 0;
+  }
+
+  .stage :global(.sk-editions-key) {
+    font-size: 10px;
+    padding-inline: 6px;
+  }
+}
+
+@container (max-height: 225px) {
+  .stage :global(.trip-map) output {
+    padding-block: 4px;
+  }
+
+  .stage :global(.trip-map) {
+    width: min(90cqw, calc((100cqh - 98px) * 2.3));
+  }
+}

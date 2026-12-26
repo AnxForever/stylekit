@@ -60,7 +60,7 @@ export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMet
       "bento-grid", "dashboard-layout", "masonry-flow", "split-screen",
     ]).map(toPreview),
     scenarios,
-    featured: pick(visual, ["bauhaus", "natural-organic", "linear-style", "ink-wash"]),
+    featured: pick(visual, ["vhs-aesthetic", "victorian-botanical", "witchcore", "zen-garden"]),
     trending: visual.map(toPreview),
   };
 }

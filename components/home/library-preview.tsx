@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
@@ -11,18 +10,8 @@ import type { PreviewItem } from "@/lib/home/discovery";
 import { useI18n } from "@/lib/i18n/context";
 import type { LibraryPath } from "@/lib/nav-config";
 import { cn } from "@/lib/utils";
-
-const AnimationPreview = dynamic(
-  () => import("@/components/animations/animation-preview").then((m) => m.AnimationPreview),
-  { ssr: false }
-);
-
-const motionHints: Record<string, [string, string]> = {
-  "morphing-dialog": ["点海报打开日程", "Select the poster to open the schedule"],
-  "image-compare": ["拖动滑块对比画面", "Drag the slider to compare"],
-  "segmented-control": ["切换出行方式", "Switch the travel mode"],
-  "expanding-toolbar": ["点按工具按钮", "Try the toolbar buttons"],
-};
+import { getMotionHint, MotionPreview } from "./motion-preview";
+import { navigateChoices } from "./navigate-choices";
 
 interface LibraryPreviewProps {
   library: Exclude<LibraryPath, "/styles">;
@@ -32,7 +21,7 @@ interface LibraryPreviewProps {
 }
 
 const stepClass =
-  "grid size-10 place-items-center border border-border transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2";
+  "grid size-11 cursor-pointer place-items-center border border-border hover:border-foreground hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[border-color,background-color,scale] motion-safe:duration-150 motion-safe:active:scale-95";
 
 export function LibraryPreview({ library, items, index, onChange }: LibraryPreviewProps) {
   const { locale } = useI18n();
@@ -47,13 +36,12 @@ export function LibraryPreview({ library, items, index, onChange }: LibraryPrevi
   const title = layout
     ? zh ? "布局预览" : "Layout preview"
     : zh ? "动效体验" : "Interactive motion";
-  const hint = motionHints[item.slug]?.[zh ? 0 : 1];
 
   return (
     <div role="region" aria-label={title}>
       <div className="mb-3 flex min-h-7 items-start justify-between gap-3 border-b border-border pb-2 text-xs text-muted">
         <span>{title}</span>
-        <span>{layout ? (zh ? "线框与实例" : "Structure and example") : hint}</span>
+        <span>{layout ? (zh ? "线框与实例" : "Structure and example") : getMotionHint(item.slug, locale)}</span>
       </div>
       <div className="relative flex aspect-[16/11] min-h-52 w-full flex-col overflow-hidden border border-foreground/20 bg-background p-2 shadow-[10px_10px_0_color-mix(in_srgb,var(--foreground)_7%,transparent)] sm:aspect-[4/3] sm:p-3">
         {layout ? (
@@ -74,8 +62,8 @@ export function LibraryPreview({ library, items, index, onChange }: LibraryPrevi
             </div>
           </>
         ) : (
-          <div className="grid min-h-0 flex-1 place-items-center overflow-auto border border-border bg-zinc-50 dark:bg-zinc-900">
-            <AnimationPreview key={item.slug} slug={item.slug} />
+          <div className="min-h-0 flex-1 overflow-hidden border border-border">
+            <MotionPreview slug={item.slug} />
           </div>
         )}
       </div>
@@ -99,7 +87,7 @@ export function LibraryPreview({ library, items, index, onChange }: LibraryPrevi
       </div>
 
       <div className="mt-3 flex items-center gap-4">
-        <div className="flex flex-1 gap-1">
+        <div role="group" aria-label={title} onKeyDown={navigateChoices} className="flex flex-1 gap-1">
           {items.map((entry, i) => (
             <button
               key={entry.slug}
@@ -107,9 +95,9 @@ export function LibraryPreview({ library, items, index, onChange }: LibraryPrevi
               onClick={() => onChange(i)}
               aria-pressed={index === i}
               aria-label={zh ? entry.name : entry.nameEn}
-              className="flex-1 py-2 focus-visible:outline-2"
+              className="group flex-1 cursor-pointer py-3 focus-visible:outline-2"
             >
-              <span aria-hidden className={cn("block h-px", i === index ? "bg-accent" : "bg-border")} />
+              <span aria-hidden className={cn("block h-px transition-colors", i === index ? "bg-accent" : "bg-border group-hover:bg-foreground/50")} />
             </button>
           ))}
         </div>

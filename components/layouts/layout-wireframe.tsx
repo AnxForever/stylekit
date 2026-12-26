@@ -184,6 +184,7 @@ export function LayoutWireframe({ slug, className }: { slug: string; className?:
   const kind = getLayoutStructure(slug);
   return (
     <svg
+      data-layout={slug}
       viewBox="0 0 160 100"
       className={cn("h-full w-full text-foreground", className)}
       aria-hidden="true"

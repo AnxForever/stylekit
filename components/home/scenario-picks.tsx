@@ -1,57 +1,65 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Check } from "lucide-react";
 import { LocalizedLink } from "@/components/i18n/localized-link";
 import { LayoutWireframe } from "@/components/layouts/layout-wireframe";
-import { StyleCoverPreview } from "@/components/style-preview/style-cover-preview";
 import { trackEvent } from "@/lib/analytics/events";
 import type { HomeDiscovery, PreviewItem } from "@/lib/home/discovery";
 import { useI18n } from "@/lib/i18n/context";
 import { useKit } from "@/lib/kit/context";
 import { getScenarioLabel } from "@/lib/styles/scenarios";
 import { cn } from "@/lib/utils";
+import { getMotionHint, MotionPreview } from "./motion-preview";
+import { navigateChoices } from "./navigate-choices";
+import { ScenarioArtwork } from "./scenario-artwork";
+import styles from "./scenario-picks.module.css";
 
-const MotionSample = dynamic(() => import("@/components/animations/mini-preview").then(
-  ({ MiniPreview, MiniPreviewStyles }) => function MotionSample({ slug }: { slug: string }) {
-    return (
-      <>
-        <MiniPreviewStyles />
-        <div className="scale-110 sm:scale-150 lg:scale-[1.8]">
-          <MiniPreview slug={slug} />
-        </div>
-      </>
-    );
-  }
-));
-
-const sectionButton = "inline-flex min-h-11 items-center justify-center gap-2 px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2";
+const sectionButton = "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[scale,background-color] motion-safe:active:scale-[0.98]";
 
 function Example({
-  item, label, href, children,
+  item, label, href, children, interactive = false,
 }: {
   item: PreviewItem;
   label: string;
   href: string;
   children: ReactNode;
+  interactive?: boolean;
 }) {
   const { locale } = useI18n();
   const name = locale === "zh" ? item.name : item.nameEn;
   return (
-    <LocalizedLink
-      href={href}
-      className="group grid min-w-0 grid-cols-[32%_1fr_auto] items-center gap-x-4 gap-y-2 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 sm:grid-cols-[1fr_auto] sm:py-0"
-    >
-      <div aria-hidden className="relative row-span-2 aspect-[4/3] w-full overflow-hidden border border-border bg-foreground/[0.025] group-hover:border-foreground/45 sm:col-span-2 sm:row-span-1 sm:mb-2 sm:aspect-[16/10]">
-        {children}
+    <div className="group @container relative min-w-0">
+      <div className={styles.frame} aria-hidden={interactive ? undefined : true}>
+        {interactive ? children : (
+          <div className="h-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-sk-out motion-safe:group-hover:scale-[1.025]">
+            {children}
+          </div>
+        )}
       </div>
-      <span className="self-end text-xs text-muted">{label}</span>
-      <h3 className="col-start-2 min-w-0 self-start text-base leading-snug group-hover:underline group-hover:underline-offset-4 sm:col-start-1 sm:text-xl">
-        {name}
-      </h3>
-      <ArrowUpRight className="col-start-3 row-start-1 row-span-2 text-muted group-hover:text-foreground sm:col-start-2 sm:row-start-2" size={18} aria-hidden />
-    </LocalizedLink>
+      <div className="mt-3">
+        <div className="flex items-center gap-2 text-xs text-muted">
+          {label}
+          {interactive && (
+            <span className="hidden border-l border-border pl-2 @min-[260px]:inline">
+              {getMotionHint(item.slug, locale)}
+            </span>
+          )}
+        </div>
+        <h3 className="text-lg leading-tight lg:text-xl">
+          <LocalizedLink
+            href={href}
+            className={cn(
+              "group/link flex min-h-11 items-center justify-between gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
+              !interactive && "after:absolute after:inset-0"
+            )}
+          >
+            {name}
+            <ArrowUpRight className="shrink-0 text-muted group-hover/link:text-foreground motion-safe:transition-transform motion-safe:group-hover/link:translate-x-0.5 motion-safe:group-hover/link:-translate-y-0.5" size={18} aria-hidden />
+          </LocalizedLink>
+        </h3>
+      </div>
+    </div>
   );
 }
 
@@ -59,7 +67,6 @@ export function ScenarioPicks({ scenarios }: Pick<HomeDiscovery, "scenarios">) {
   const { t, locale } = useI18n();
   const { addItem, hasItem } = useKit();
   const [selected, setSelected] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const zh = locale === "zh";
   const choice = scenarios[selected];
   if (!choice) return null;
@@ -75,25 +82,23 @@ export function ScenarioPicks({ scenarios }: Pick<HomeDiscovery, "scenarios">) {
   }
 
   return (
-    <section id="home-style-catalog" className="scroll-mt-16 border-b border-border" aria-labelledby="scenarios-title">
+    <section id="home-style-catalog" className="scroll-mt-28 border-b border-border" aria-labelledby="scenarios-title">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 md:px-12">
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
           <h2 id="scenarios-title" className="text-2xl leading-tight sm:text-3xl">
             {zh ? "按场景搭配" : "Designs by use case"}
           </h2>
-          <div role="group" aria-labelledby="scenarios-title" className="grid w-full grid-cols-3 gap-1 rounded-lg bg-foreground/5 p-1 sm:flex sm:w-auto sm:flex-wrap">
+          <div role="group" aria-labelledby="scenarios-title" onKeyDown={navigateChoices} className="grid w-full grid-cols-3 gap-1 rounded-lg bg-foreground/5 p-1 sm:flex sm:w-auto sm:flex-wrap">
             {scenarios.map((entry, index) => (
               <button
                 key={entry.scenario}
                 type="button"
                 aria-pressed={selected === index}
-                onClick={() => {
-                  setSelected(index);
-                  setPlaying(false);
-                }}
+                aria-controls="scenario-samples"
+                onClick={() => setSelected(index)}
                 className={cn(
-                  "min-h-10 rounded-md px-1 text-sm transition-colors focus-visible:outline-2 sm:px-3",
-                  selected === index ? "bg-background font-medium shadow-sm" : "text-foreground/70 hover:text-foreground"
+                  "min-h-11 cursor-pointer rounded-md px-1 text-[13px] font-medium focus-visible:outline-2 motion-safe:transition-[color,background-color,scale] motion-safe:duration-150 motion-safe:active:scale-[0.97] sm:min-h-10 sm:px-3 sm:text-sm",
+                  selected === index ? "bg-foreground text-background" : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
                 )}
               >
                 {getScenarioLabel(entry.scenario, locale)}
@@ -101,30 +106,18 @@ export function ScenarioPicks({ scenarios }: Pick<HomeDiscovery, "scenarios">) {
             ))}
           </div>
         </div>
-        <div className="mt-3 divide-y divide-border sm:mt-7 sm:grid sm:grid-cols-3 sm:gap-5 sm:divide-y-0" aria-live="polite" aria-atomic="true">
+        <p className="sr-only" role="status">
+          {zh ? [style.name, motion.name, layout.name].join("、") : [style.nameEn, motion.nameEn, layout.nameEn].join(", ")}
+        </p>
+        <div id="scenario-samples" key={scenario} className="mt-5 grid grid-cols-1 gap-6 sm:mt-7 sm:grid-cols-3 sm:gap-4 lg:gap-5 motion-safe:animate-home-reveal-soft motion-safe:[animation-duration:200ms]">
           <Example label={t("nav.styles")} item={style} href={`/styles/${style.slug}`}>
-            <StyleCoverPreview key={style.slug} styleSlug={style.slug} interactive={false} />
+            <ScenarioArtwork slug={style.slug} />
           </Example>
-          <div className="relative">
-            <Example label={t("nav.animations")} item={motion} href={`/animations/${motion.slug}`}>
-              <div className={cn(
-                "sk-preview-canvas absolute inset-0 grid place-items-center",
-                !playing && "[&_.sk-mini-anim]:[animation-play-state:paused] [&_.sk-mini-anim]:[animation-delay:-1s]"
-              )}>
-                <MotionSample key={motion.slug} slug={motion.slug} />
-              </div>
-            </Example>
-            <button
-              type="button"
-              onClick={() => setPlaying(!playing)}
-              aria-label={playing ? (zh ? "暂停动效" : "Pause motion") : (zh ? "播放动效" : "Play motion")}
-              className="absolute right-6 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-background text-foreground hover:border-foreground focus-visible:outline-2 motion-reduce:hidden sm:right-3 sm:top-3 sm:translate-y-0"
-            >
-              {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
-            </button>
-          </div>
+          <Example label={t("nav.animations")} item={motion} href={`/animations/${motion.slug}`} interactive>
+            <MotionPreview slug={motion.slug} />
+          </Example>
           <Example label={t("nav.layouts")} item={layout} href={`/styles/${layout.slug}`}>
-            <LayoutWireframe slug={layout.slug} className="p-1.5 sm:p-4" />
+            <LayoutWireframe slug={layout.slug} className={styles.layout} />
           </Example>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:mt-8">
@@ -143,7 +136,7 @@ export function ScenarioPicks({ scenarios }: Pick<HomeDiscovery, "scenarios">) {
                 {zh ? "已加入，查看工具箱" : "Saved. Open kit"}
               </LocalizedLink>
             ) : (
-              <button type="button" onClick={save} className={cn(sectionButton, "border border-foreground/30 hover:border-foreground")}>
+              <button type="button" onClick={save} className={cn(sectionButton, "cursor-pointer bg-foreground text-background hover:bg-foreground/85")}>
                 <BriefcaseBusiness size={16} aria-hidden />
                 {zh ? "整套加入工具箱" : "Add set to kit"}
               </button>

@@ -32,10 +32,23 @@ test("home switches among live samples, interactive motion and layout comparison
 test("a scenario opens a matching visual catalog and saves the three distinct kit types", async ({ page }) => {
   await page.goto("/zh");
   const section = page.locator("#home-style-catalog");
-  await section.getByRole("button", { name: "数据看板" }).click();
+  const poster = section.getByRole("button", { name: /View schedule/ });
+  await poster.click();
+  const dialog = section.getByRole("dialog", { name: /In Bloom/ });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(poster).toBeFocused();
+
+  await section.getByRole("button", { name: "作品集", exact: true }).press("ArrowRight");
+  await expect(section.getByRole("button", { name: "数据看板", pressed: true })).toBeFocused();
   await expect(section.locator('a[href="/zh/styles/corporate-clean"]')).toHaveCount(1);
   await expect(section.locator('a[href="/zh/animations/image-compare"]')).toHaveCount(1);
   await expect(section.locator('a[href="/zh/styles/dashboard-layout"]')).toHaveCount(1);
+  const slider = section.getByRole("slider");
+  await expect(slider).toHaveValue("50");
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("51");
   await section.getByRole("button", { name: "整套加入工具箱" }).click();
   const kit = section.getByRole("link", { name: /查看工具箱/ });
   await expect(kit).toBeVisible();

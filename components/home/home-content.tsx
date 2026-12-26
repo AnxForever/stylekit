@@ -8,6 +8,7 @@ import { LocalizedLink } from "@/components/i18n/localized-link";
 import { FeaturedCarousel } from "@/components/home/featured-carousel";
 import { ThankYouModal } from "@/components/home/thank-you-modal";
 import { LibraryPreview } from "./library-preview";
+import { navigateChoices } from "./navigate-choices";
 import { ScenarioPicks } from "./scenario-picks";
 import { TrendingStylesSkeleton } from "./_skeletons";
 import { HomeSupportCard } from "./_support-card";
@@ -147,6 +148,7 @@ function DiscoveryHero({ discovery }: Pick<HomeContentProps, "discovery">) {
           <div
             role="group"
             aria-label={zh ? "切换预览类别" : "Choose a preview library"}
+            onKeyDown={navigateChoices}
             className="mt-5 grid grid-cols-3 rounded-lg bg-foreground/5 p-1 md:mt-7 md:block md:rounded-none md:border-y md:border-border md:bg-transparent md:p-0"
           >
             {libraries.map(({ href, labelKey }) => {
@@ -160,7 +162,7 @@ function DiscoveryHero({ discovery }: Pick<HomeContentProps, "discovery">) {
                   aria-pressed={selected}
                   aria-controls="library-preview"
                   className={cn(
-                    "group relative flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md px-1 text-sm transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-foreground md:min-h-16 md:justify-start md:gap-3 md:rounded-none md:border-b md:border-border md:px-3 md:last:border-0",
+                    "group relative flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-md px-1 text-sm transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-foreground md:min-h-16 md:justify-start md:gap-3 md:rounded-none md:border-b md:border-border md:px-3 md:last:border-0",
                     selected
                       ? "bg-background shadow-sm md:bg-foreground/[0.04] md:shadow-none md:before:absolute md:before:inset-y-3 md:before:left-0 md:before:w-[3px] md:before:bg-accent"
                       : "text-foreground/70 hover:bg-foreground/[0.025] hover:text-foreground"
