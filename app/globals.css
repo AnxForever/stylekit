@@ -302,40 +302,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Featured carousel: the next style wipes across the stage over the
-   previous one, led by an accent hairline. Line and clip share duration and
-   curve, so the line rides the clip edge; it fades as the wipe lands. */
-@keyframes home-style-wipe {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
-@keyframes home-style-wipe-edge {
-  from { transform: translateX(0); }
-  to { transform: translateX(100%); }
-}
-
-.home-style-wipe-edge {
-  animation:
-    home-style-wipe-edge 760ms var(--ease-sk-in-out) both,
-    fade-out 160ms ease-out 640ms both;
-}
-
-.home-style-wipe-edge::before {
-  position: absolute;
-  inset-block: 0;
-  left: -1px;
-  width: 2px;
-  background: var(--accent);
-  content: "";
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-style-wipe-edge {
-    display: none;
-  }
-}
-
 .home-hero-editorial-line-en {
   display: inline-block;
   white-space: nowrap;
@@ -734,27 +700,13 @@ html.theme-transition::view-transition-new(root) {
   to { opacity: 1; }
 }
 
-/* The featured style's name settles in through a short blur, which hides the
-   swap of two different words in the same spot. */
-@keyframes home-label-in {
-  from { opacity: 0; transform: translateY(0.35em); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-/* Autoplay clock of the featured carousel; its end advances the slide. */
-@keyframes home-countdown {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 @theme inline {
   --animate-home-reveal-up-strong: home-reveal-up-strong 620ms var(--ease-sk-out) both;
   --animate-home-reveal-up: home-reveal-up 520ms var(--ease-sk-out) both;
   --animate-home-reveal-up-subtle: home-reveal-up-subtle 420ms var(--ease-sk-out) both;
   --animate-home-reveal-soft: home-reveal-soft 360ms ease-out both;
-  --animate-home-style-wipe: home-style-wipe 760ms var(--ease-sk-in-out) both;
-  --animate-home-label-in: home-label-in 460ms var(--ease-sk-out) both;
-  --animate-home-countdown: home-countdown 5600ms linear both;
+  --animate-home-feature-swap: home-reveal-up-subtle 320ms var(--ease-sk-out) both;
+  --animate-home-feature-swap-soft: home-reveal-soft 240ms var(--ease-sk-out) both;
 }
 
 @media (max-width: 767px) {

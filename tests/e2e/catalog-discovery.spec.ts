@@ -29,6 +29,26 @@ test("home switches among live samples, interactive motion and layout comparison
   await expectNoPageOverflow(page);
 });
 
+test("the hero carousel uses the published lift-and-fade slide transition", async ({ page }) => {
+  await page.goto("/zh");
+  const carousel = page.locator('#home-hero [role="region"]');
+  const next = carousel.getByRole("button", { name: "下一个精选风格" });
+  await expect(carousel).toHaveAttribute("aria-label", "风格预览");
+  await carousel.hover();
+  const activeSlide = carousel.locator('button[aria-pressed="true"]');
+  const activeLabel = await activeSlide.getAttribute("aria-label");
+  await next.click();
+  await expect.poll(() => carousel.locator('button[aria-pressed="true"]').getAttribute("aria-label")).not.toBe(activeLabel);
+  await expect.poll(() => carousel.locator("a > div").first().evaluate((element) => ({
+    animationName: getComputedStyle(element).animationName,
+    transform: getComputedStyle(element).transform,
+  }))).toMatchObject({
+    animationName: "home-reveal-up-subtle",
+  });
+  await expect(carousel.locator(".home-style-wipe-edge")).toHaveCount(0);
+  await expectNoPageOverflow(page);
+});
+
 test("the homepage shows the live style catalog and rankings before the scenario picker", async ({ page, isMobile }) => {
   await page.route("**/api/analytics?top=8", (route) => route.fulfill({
     json: { top: [{ slug: "missing", total: 99 }, { slug: "corporate-clean", total: 42 }] },

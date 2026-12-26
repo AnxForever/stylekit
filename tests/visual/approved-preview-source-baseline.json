@@ -2,7 +2,7 @@
   "baselineCommit": "2c3f3967",
   "algorithm": "sha256",
   "files": {
-    "components/home/featured-carousel.tsx": "acffc1ce58395ff1d53fb76505ea71bd1210c9582b30e3673b68ed067cfab9c3",
+    "components/home/featured-carousel.tsx": "8d74ccd23b6af86b4c79c293bd382e166711a6a50fefc98a70b48b97bd084cfc",
     "components/home/home-style-card.tsx": "2582e908d9d3bf81d3652849fb58f162d9483c19dc8a461a8dd1fa629b7e59f8",
     "components/home/style-card.tsx": "d80acd902f066651aa661a8939485e320be686b355e67dc8525eb2c21cf7940c",
     "components/liquid-glass/liquid-glass.module.css": "94a3c878bbc16e8f7429446104609db7df095987191137127a50390d9d5cc065",
