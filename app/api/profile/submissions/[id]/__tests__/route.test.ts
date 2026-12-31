@@ -129,9 +129,9 @@ describe("profile submission mutate route", () => {
     });
   });
 
-  it("PATCH rejects non-owner", async () => {
+  it("PATCH rejects a non-owner even if their handle matches the author's display name", async () => {
     mockedVerifyTrustedOrigin.mockReturnValue({ ok: true });
-    mockedGetServerUser.mockResolvedValue({ id: "user-2" } as never);
+    mockedGetServerUser.mockResolvedValue({ id: "user-2", user_metadata: { user_name: "same-name" } } as never);
     mockedIsSupabaseConfigured.mockReturnValue(true);
     mockedParseJsonBodyWithLimit.mockResolvedValue({
       ok: true,
@@ -143,7 +143,7 @@ describe("profile submission mutate route", () => {
         id: SUBMISSION_ID,
         status: "pending",
         user_id: "user-1",
-        form_data: {},
+        form_data: { __author: { handle: "same-name" } },
       },
       error: null,
     });

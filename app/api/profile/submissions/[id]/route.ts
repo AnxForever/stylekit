@@ -154,8 +154,8 @@ function canMutateSubmission(
   }
 ): boolean {
   const ownerId = getSubmissionOwnerId(row);
-  if (ownerId && ownerId === user.id) {
-    return true;
+  if (ownerId) {
+    return ownerId === user.id;
   }
 
   const userHandles = getCurrentUserHandles({

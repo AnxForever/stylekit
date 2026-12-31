@@ -1,6 +1,7 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { getAdminUserIds } from "@/lib/auth/admin-policy";
 import { loadUserTitleRuleMap } from "@/lib/auth/user-title-policy";
+import { defaultAuthorName } from "./author-name";
 import {
   buildIdentityFromAuthData,
   isTableRow,
@@ -115,7 +116,9 @@ export async function publishComment(
   const comment = {
     style_slug: slug,
     content,
-    author_name: identity.displayName ?? "User",
+    // Profile names can be 60 characters. The stored comment snapshot is
+    // limited to 50 code points by migration 002.
+    author_name: Array.from(identity.displayName ?? defaultAuthorName(actor.id)).slice(0, 50).join(""),
     ip_address: ipAddress,
   };
   const authorFields = "id, content, author_name, avatar_url, user_id, session_id, created_at";
@@ -124,7 +127,7 @@ export async function publishComment(
     ...(replyToId ? { reply_to_id: replyToId } : {}),
     session_id: null,
     user_id: actor.id,
-    avatar_url: identity.avatarUrl,
+    avatar_url: identity.avatarUrl || null,
   }).select(replyToId ? `${authorFields}, reply_to_id, is_reply` : authorFields).single();
 
   let row: unknown = modernInsert.data;

@@ -1,8 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { getAuthServerClient } from "@/lib/auth/supabase-server";
+import { verifyTrustedOrigin } from "@/lib/security/request-origin";
 import {
-  deletePublicObjectPrefix,
+  deletePublicObjects,
+  extractPublicObjectKey,
   isR2StorageConfigured,
   uploadPublicObject,
 } from "@/lib/storage/public-storage";
@@ -61,11 +63,9 @@ async function ensureAvatarBucket(adminClient: NonNullable<ReturnType<typeof get
   return null;
 }
 
-async function removeUserAvatars(userId: string) {
-  await deletePublicObjectPrefix(AVATAR_BUCKET, `${userId}/`);
-}
-
 export async function POST(request: Request) {
+  const origin = verifyTrustedOrigin(request);
+  if (!origin.ok) return NextResponse.json({ error: origin.error }, { status: origin.status ?? 403 });
   const { user, response } = await getAuthenticatedUser();
   if (response) {
     return response;
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Avatar file is required" }, { status: 400 });
   }
 
-  const extension = MIME_TO_EXTENSION[file.type];
+  const extension = Object.hasOwn(MIME_TO_EXTENSION, file.type) && MIME_TO_EXTENSION[file.type];
   if (!extension) {
     return NextResponse.json({ error: "Only JPG, PNG, and WebP images are supported" }, { status: 415 });
   }
@@ -103,7 +103,6 @@ export async function POST(request: Request) {
   }
 
   const path = `${user!.id}/avatar.${extension}`;
-  await removeUserAvatars(user!.id);
 
   let avatarUrl: string;
   try {
@@ -121,7 +120,9 @@ export async function POST(request: Request) {
   return NextResponse.json({ avatarUrl: `${avatarUrl}?v=${Date.now()}` });
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const origin = verifyTrustedOrigin(request);
+  if (!origin.ok) return NextResponse.json({ error: origin.error }, { status: origin.status ?? 403 });
   const { user, response } = await getAuthenticatedUser();
   if (response) {
     return response;
@@ -139,6 +140,26 @@ export async function DELETE() {
     }
   }
 
-  await removeUserAvatars(user!.id);
+  const keys = Object.values(MIME_TO_EXTENSION).map((extension) => `${user!.id}/avatar.${extension}`);
+  if (new URL(request.url).searchParams.has("stale")) {
+    // Check the persisted profile, not a key supplied by the client. A failed
+    // profile update must never cause the previous avatar to disappear.
+    const currentUrl = user!.user_metadata?.avatar_url;
+    if (currentUrl !== "") {
+      let currentKey: string | null = null;
+      try {
+        if (typeof currentUrl === "string") currentKey = extractPublicObjectKey(AVATAR_BUCKET, currentUrl);
+      } catch {
+        // Invalid percent escapes in external profile metadata.
+      }
+      if (!currentKey || !keys.includes(currentKey)) {
+        return NextResponse.json({ error: "No saved avatar to keep" }, { status: 409 });
+      }
+      await deletePublicObjects(AVATAR_BUCKET, keys.filter((key) => key !== currentKey));
+      return NextResponse.json({ avatarUrl: currentUrl });
+    }
+  }
+
+  await deletePublicObjects(AVATAR_BUCKET, keys);
   return NextResponse.json({ avatarUrl: "" });
 }

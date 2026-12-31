@@ -221,6 +221,11 @@ export async function createSubmissionSupabase(
   );
 
   if (retryPayload) {
+    if (userId && !("user_id" in retryPayload)) {
+      // Legacy stores lack the owner column. Bind to the authenticated ID
+      // even when the public handle is a mutable, non-unique display name.
+      retryPayload.form_data = { ...enrichedFormData, __author: { ...authorMeta, userId } };
+    }
     insertResult = await sb
       .from("submissions")
       .insert(retryPayload)

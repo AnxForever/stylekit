@@ -18,6 +18,7 @@ import {
   runGates,
 } from "@/lib/submission";
 import { getServerUser } from "@/lib/auth/supabase-server";
+import { communityDisplayName, defaultAuthorName } from "@/lib/community/author-name";
 import {
   checkRateLimit,
   createRateLimitHeaders,
@@ -130,10 +131,7 @@ export async function POST(request: Request) {
 
   const form = parsed.data.formData;
   const metadata = user.user_metadata ?? {};
-  const authorName =
-    (metadata.user_name as string | undefined) ??
-    (metadata.full_name as string | undefined) ??
-    "contributor";
+  const authorName = communityDisplayName(metadata) ?? defaultAuthorName(user.id);
 
   try {
     const created = await createSubmissionSupabase(

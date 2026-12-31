@@ -36,7 +36,7 @@ function makeReadChain(result: unknown) {
   const order = vi.fn().mockReturnValue({ limit });
   const eq = vi.fn().mockReturnValue({ order });
   const inFn = vi.fn().mockReturnValue({ order });
-  const select = vi.fn().mockReturnValue({ eq, in: inFn });
+  const select = vi.fn().mockReturnValue({ eq, in: inFn, order });
   return { select, eq, in: inFn, order, limit };
 }
 
@@ -433,6 +433,22 @@ describe("profile routes", () => {
         },
       ],
     });
+  });
+
+  it("does not list another owner's submissions when a display name matches a handle", async () => {
+    mockedGetServerUser.mockResolvedValue({ id: "user-3", user_metadata: { user_name: "shared" } } as never);
+    mockedIsSupabaseConfigured.mockReturnValue(true);
+    const modern = makeReadChain({ data: [], error: null });
+    const fallback = makeReadChain({
+      data: [{ id: "other", user_id: "user-4", form_data: { __author: { handle: "shared" } } }],
+      error: null,
+    });
+    mockedCreateClient.mockReturnValue({
+      from: vi.fn().mockReturnValueOnce(modern).mockReturnValueOnce(fallback),
+    } as never);
+    const response = await getSubmissions();
+    expect(fallback.select).toHaveBeenCalledWith(expect.stringContaining("user_id"));
+    expect(await response.json()).toEqual({ success: true, submissions: [] });
   });
 
   it("submissions endpoint falls back to __author.userId when user_id column is missing", async () => {

@@ -113,15 +113,11 @@ function matchesSubmissionOwnerByIdentity(
   userHandles: Set<string>,
   userProvider: string | null
 ): boolean {
-  if (submission.user_id && submission.user_id === userId) {
-    return true;
-  }
-
   const formData = asRecord(submission.form_data);
   const author = asRecord(formData.__author);
-  const authorUserId = asString(author.userId);
-  if (authorUserId && authorUserId === userId) {
-    return true;
+  const ownerId = asString(submission.user_id) ?? asString(author.userId);
+  if (ownerId) {
+    return ownerId === userId;
   }
 
   if (userHandles.size === 0) {
@@ -189,9 +185,11 @@ export async function GET() {
     );
   }
 
-  const fallbackResult = await sb
-    .from("submissions")
-    .select("id, slug, status, submitted_at, form_data")
+  const submissionsTable = sb.from("submissions");
+  const fallbackQuery = modernResult.error
+    ? submissionsTable.select("id, slug, status, submitted_at, form_data")
+    : submissionsTable.select("id, slug, status, submitted_at, user_id, form_data");
+  const fallbackResult = await fallbackQuery
     .order("submitted_at", { ascending: false })
     .limit(300);
 

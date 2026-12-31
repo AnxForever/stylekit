@@ -30,6 +30,7 @@ import {
   useProfileTitle,
 } from "@/lib/swr";
 import { getAvatarImageSrc } from "@/lib/avatar";
+import { getCommunityStylePath } from "@/lib/community/style-path";
 import {
   EMPEROR_TITLE_TOKEN,
   EARLY_USER_TITLE_TOKEN,
@@ -486,7 +487,6 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
         }
         nextAvatarUrl = body.avatarUrl;
       } else if (profileAvatarRemoved) {
-        await fetch("/api/profile/avatar", { method: "DELETE" });
         nextAvatarUrl = "";
       }
 
@@ -494,6 +494,11 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
         displayName: profileNameDraft,
         avatarUrl: nextAvatarUrl,
       });
+      if (profileAvatarRemoved || (profileAvatarFile && avatarUrl)) {
+        // The profile is already saved. A storage cleanup failure must not
+        // turn a successful change into an apparent failed save.
+        void fetch("/api/profile/avatar?stale=1", { method: "DELETE" }).catch(() => {});
+      }
       setProfileAvatarDraft(nextAvatarUrl);
       setProfileAvatarFile(null);
       setProfileAvatarPreview(null);
@@ -1234,12 +1239,16 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
                       >
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <LocalizedLink
-                              href={`/styles/${sub.slug}`}
-                              className="text-sm hover:text-accent transition-colors truncate"
-                            >
-                              {sub.name_en || sub.name || sub.slug}
-                            </LocalizedLink>
+                            {sub.status === "approved" ? (
+                              <LocalizedLink
+                                href={getCommunityStylePath({ slug: sub.slug, curated: styleMetaBySlug.has(sub.slug) })}
+                                className="text-sm hover:text-accent transition-colors truncate"
+                              >
+                                {sub.name_en || sub.name || sub.slug}
+                              </LocalizedLink>
+                            ) : (
+                              <span className="text-sm truncate">{sub.name_en || sub.name || sub.slug}</span>
+                            )}
                             <span
                               className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
                                 statusColors[sub.status] ?? ""
