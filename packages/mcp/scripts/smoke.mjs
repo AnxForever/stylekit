@@ -4,7 +4,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 const transport = new StdioClientTransport({
   command: "node",
-  args: ["dist/index.js"],
+  args: ["--import", new URL("../../../tools/scripts/offline-package-smoke.mjs", import.meta.url).href, "dist/index.js"],
 });
 const client = new Client({ name: "stylekit-mcp-smoke", version: "1.0.0" });
 

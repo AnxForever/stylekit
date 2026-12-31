@@ -35,12 +35,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
 
-      # Build the release artifact once, before testing and packaging it.
-      - name: Build core (workspace dependency)
-        run: cd packages/core && ./node_modules/.bin/tsup
-
-      - name: Build cli package
-        run: cd packages/cli && ./node_modules/.bin/tsup
+      - name: Build and verify developer packages
+        run: pnpm run test:developer-packages
 
       - name: Pack and smoke test release artifact
         run: |
