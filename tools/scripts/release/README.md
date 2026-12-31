@@ -76,11 +76,11 @@ The host runs its own copy of these helpers under
 Compare before staging and refresh it when it differs:
 
 ```sh
-sha256sum tools/scripts/release/{activate.py,color_map.py} tools/scripts/generate-nginx-color-allow-map.mjs
-ssh stylekit-prod 'cd /www/stylekit && sha256sum tools/scripts/release/activate.py tools/scripts/release/color_map.py tools/scripts/generate-nginx-color-allow-map.mjs'
+sha256sum tools/scripts/release/{activate.py,canary.py,color_map.py,retired_files.py} tools/scripts/generate-nginx-color-allow-map.mjs
+ssh stylekit-prod 'cd /www/stylekit && sha256sum tools/scripts/release/activate.py tools/scripts/release/canary.py tools/scripts/release/color_map.py tools/scripts/release/retired_files.py tools/scripts/generate-nginx-color-allow-map.mjs'
 # on the host: cp -a activate.py activate.py.bak-$(date +%Y%m%d)
 #              then copy the repository version and run:
-python3 -m py_compile activate.py canary.py color_map.py
+python3 -m py_compile activate.py canary.py color_map.py retired_files.py
 ```
 
 Release `61400e9e` hit this: the host copy's `guarded_target()` accepted only
@@ -94,6 +94,12 @@ public file rolls back from that manual backup directory.
 
 Database migrations are a separate reviewed step. Save the previous function
 definitions before changing them; do not manufacture analytics events for testing.
+
+For an explicitly retired file, set its manifest status to `D`, record the
+verified old digest in `beforeSha256`, set `afterSha256` to null and omit
+the path from the archive. Canary and activation verify the old file before
+removing it. Activation saves the original in the usual source backup so
+rollback also restores retired files. Never infer deletion from an absent file.
 
 ## Color detail routes
 

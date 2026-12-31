@@ -12,6 +12,7 @@ import tarfile
 import time
 import urllib.request
 from color_map import restore_color_map, sync_color_map
+from retired_files import is_retired, retire_file
 
 APP = Path('/www/stylekit')
 ID = sys.argv[2]
@@ -155,8 +156,14 @@ if not STAGE.exists():
 manifest = json.loads((STAGE / 'manifest.json').read_text())
 assert manifest['releaseId'] == ID
 assert (STAGE / '.next/BUILD_ID').read_text().strip() == manifest['buildId']
+assert len(set(item['path'] for item in manifest['files'])) == len(manifest['files'])
 for item in manifest['files']:
-    assert digest(STAGE / 'sources' / item['path']) == item['afterSha256']
+    guarded_target(item['path'])
+    source = STAGE / 'sources' / item['path']
+    if is_retired(item):
+        assert not source.exists(), 'Retired path included in payload'
+    else:
+        assert digest(source) == item['afterSha256']
 check_public_environment_inlined()
 check_preimages()
 if len(sys.argv) > 3 and sys.argv[3] == 'stage-only':
@@ -192,6 +199,9 @@ try:
     changed = True
     (APP / '.next').rename(BACKUP / '.next')
     for item in manifest['files']:
+        if is_retired(item):
+            retire_file(APP, item)
+            continue
         target = guarded_target(item['path'])
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(STAGE / 'sources' / item['path'], target)
