@@ -1,4 +1,4 @@
-import type { DesignSpec } from "../types";
+import type { DesignSpec, FontToken } from "../types";
 
 /** One CSS custom property, ready to print or to group. */
 export interface Variable {
@@ -118,9 +118,15 @@ export function collectVariables(spec: DesignSpec): VariableGroup[] {
   return groups;
 }
 
-export function fontFamilyValue(font: { family: string }): string {
-  const fallback = "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif";
-  return `'${font.family}', ${fallback}`;
+export function fontFamilyValue({ family, substitute }: Pick<FontToken, "family" | "substitute">): string {
+  const normalized = family.toLowerCase().replaceAll(" ", "-");
+  const generic = normalized === "mono" ? "monospace" : normalized === "system-mono" ? "ui-monospace" : normalized;
+  if (/^(?:serif|sans-serif|monospace|system-ui|ui-(?:serif|sans-serif|monospace|rounded)|cursive|fantasy)$/.test(generic)) {
+    // Keep named alternatives ahead of the generic family that ends the stack.
+    if (substitute.split(",").some((name) => name.trim() === generic)) return substitute;
+    return `${generic}, ${substitute}`;
+  }
+  return `'${family.replace(/['\\]/g, "\\$&")}', ${substitute}`;
 }
 
 function weightName(weight: number): string {

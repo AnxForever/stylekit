@@ -217,6 +217,20 @@ describe("DESIGN.md renderer", () => {
 });
 
 describe("export renderers", () => {
+  it("uses each declared fallback stack in CSS, Tailwind and DESIGN.md", () => {
+    for (const spec of listDesignSpecs()) {
+      const css = renderCssVariables(spec);
+      for (const font of spec.fonts) {
+        const line = css.split("\n").find((entry) => entry.trimStart().startsWith(`${font.token}:`));
+        expect(line, `${spec.slug} ${font.token}`).toContain(font.substitute);
+      }
+    }
+    for (const render of [renderCssVariables, renderTailwindTheme, renderDesignMd]) {
+      expect(render(editorialSpec)).toContain("--font-serif: Georgia, 'Times New Roman', 'Songti SC', serif;");
+      expect(render(neoBrutalistSpec)).toContain("--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;");
+    }
+  });
+
   it("emits a Tailwind v4 theme without layout-only variables", () => {
     const theme = renderTailwindTheme(editorialSpec);
 
