@@ -16,8 +16,8 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   return localizeMetadata(
     locale === "zh"
-      ? { title: "AI 风格顾问 | StyleKit", description: "用自然语言匹配 StyleKit 的已验证设计风格。" }
-      : { title: "AI Style Advisor | StyleKit", description: "Match a verified StyleKit visual style from a natural-language brief." },
+      ? { title: "AI 风格顾问", description: "用自然语言匹配 StyleKit 的已验证设计风格。" }
+      : { title: "AI Style Advisor", description: "Match a verified StyleKit visual style from a natural-language brief." },
     locale,
     "/style-advisor",
   );

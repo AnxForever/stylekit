@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StyleAdvisorStandalone } from "@/components/bailian/style-advisor-standalone";
 
 export const metadata: Metadata = {
-  title: "AI Style Advisor | StyleKit",
+  title: "AI Style Advisor",
   description: "Match a verified StyleKit visual style from a natural-language brief.",
 };
 
