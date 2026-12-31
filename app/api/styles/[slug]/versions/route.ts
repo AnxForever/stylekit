@@ -31,22 +31,21 @@ export async function GET(
     const versionEntry = history.versions.find(
       (v) => v.version === requestedVersion
     );
-    if (!versionEntry) {
+    if (!versionEntry && requestedVersion !== history.current) {
       return NextResponse.json(
         { error: `Version ${requestedVersion} not found for style ${slug}` },
         { status: 404 }
       );
     }
 
-    // For now all versions point to the same current data,
-    // since we only have 1.0.0. Future versions will store snapshots.
+    // The current content is available even when no release was recorded.
     const { tokens, recipes } = delivery.capabilities;
 
     return NextResponse.json({
       slug,
-      version: versionEntry.version,
-      date: versionEntry.date,
-      changes: versionEntry.changes,
+      version: requestedVersion,
+      date: versionEntry?.date ?? null,
+      changes: versionEntry?.changes ?? [],
       tokens: tokens || null,
       recipes: recipes
         ? { styleSlug: recipes.styleSlug, recipes: recipes.recipes }
