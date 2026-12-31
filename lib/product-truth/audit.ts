@@ -398,7 +398,7 @@ const STYLE_COUNT_PATTERNS = [
  */
 async function auditStyleCountClaims(rootDir: string): Promise<ProductTruthIssue[]> {
   const { styles } = await import("@/lib/styles/registry");
-  const actual = styles.length;
+  const visualCount = styles.filter((style) => style.styleType === "visual").length;
   const issues: ProductTruthIssue[] = [];
 
   for (const source of STYLE_COUNT_CLAIM_FILES) {
@@ -409,6 +409,7 @@ async function auditStyleCountClaims(rootDir: string): Promise<ProductTruthIssue
       for (const match of content.matchAll(pattern)) {
         const claimed = Number(match[1]);
         const isMinimum = match[0].includes("+");
+        const actual = /\bvisual styles|视觉风格/i.test(match[0]) ? visualCount : styles.length;
         // "130+" claims a floor, so it stays true as the catalogue grows.
         const ok = isMinimum ? claimed <= actual : claimed === actual;
         if (ok) continue;
