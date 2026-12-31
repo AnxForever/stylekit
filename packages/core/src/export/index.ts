@@ -19,7 +19,7 @@ export type {
   StylePackFile,
   /** Options for {@link generateStylePack}, currently the version stamp. */
   StylePackOptions,
-} from "@/lib/export/style-pack";
+} from "@/lib/export/style-pack-files";
 
 export {
   /**
@@ -31,7 +31,7 @@ export {
    * @returns One {@link StylePackFile} per artifact.
    */
   generateStylePack,
-} from "@/lib/export/style-pack";
+} from "@/lib/export/style-pack-files";
 
 export type {
   /** Which assistant a rules file targets. */

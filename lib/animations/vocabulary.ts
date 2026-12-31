@@ -10,7 +10,9 @@
 // vocabulary but the order and grouping reflect what is actually
 // useful inside StyleKit's library of patterns.
 
-import type { TranslationKey } from "@/lib/i18n/translations";
+import type { vocabularyEn } from "@/lib/i18n/vocabulary-en";
+
+type VocabularyKey = keyof typeof vocabularyEn;
 
 /**
  * A single vocabulary term. `id` is stable (used for URL anchors and
@@ -19,8 +21,8 @@ import type { TranslationKey } from "@/lib/i18n/translations";
  */
 export interface VocabularyTerm {
   id: string;
-  nameKey: TranslationKey;
-  definitionKey: TranslationKey;
+  nameKey: VocabularyKey;
+  definitionKey: VocabularyKey;
   /**
    * StyleKit animation slugs that demonstrate this term. Order
    * matters: the first slug is the canonical example and is rendered
@@ -33,12 +35,12 @@ export interface VocabularyTerm {
 
 export interface VocabularyCategory {
   id: string;
-  nameKey: TranslationKey;
+  nameKey: VocabularyKey;
   /**
    * One-sentence category blurb shown under the heading. Sits next to
    * the term grid so a reader knows what unifies these terms.
    */
-  blurbKey: TranslationKey;
+  blurbKey: VocabularyKey;
   terms: VocabularyTerm[];
 }
 

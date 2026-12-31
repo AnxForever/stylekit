@@ -11,6 +11,7 @@ export default defineConfig({
   noExternal: [/^stylekit-core/],
   esbuildOptions(options) {
     options.charset = "utf8";
+    options.minify = true;
   },
   clean: true,
 });
