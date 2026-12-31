@@ -6,7 +6,8 @@ import {
 } from "@/lib/bailian";
 import { parseDemoGenerationStyleIntent } from "@/lib/bailian/style-intent";
 import { retrieveGeneratorKnowledge, retrieveKnowledgeForAdvisor, type KnowledgeAdvisorContext } from "@/lib/knowledge";
-import { getStylePack } from "@/lib/styles";
+import { getStyleBySlug, getStylePack } from "@/lib/styles";
+import { detectPreferredLocale } from "@/lib/i18n/routing";
 import { WORKSPACE_SUPPORTED_STYLES } from "@/lib/workspace";
 import { parseJsonBodyWithLimit } from "@/lib/security/json-body";
 import {
@@ -42,7 +43,7 @@ function providerConfig(provider: StyleIntentProvider) {
   } as const;
 }
 
-function summarizeStyle(slug: string) {
+function summarizeStyle(slug: string, locale: "en" | "zh") {
   const pack = getStylePack(slug);
   if (!pack) return null;
   const readiness = pack.readiness as { coverage?: unknown };
@@ -50,7 +51,7 @@ function summarizeStyle(slug: string) {
     slug: pack.slug,
     name: pack.name,
     nameEn: pack.nameEn,
-    description: pack.description,
+    description: locale === "zh" ? getStyleBySlug(slug)?.description ?? pack.description : pack.description,
     colors: pack.colors,
     componentIds: Object.keys(pack.components),
     recipes: pack.recipes,
@@ -116,15 +117,22 @@ export async function POST(request: Request) {
   }
 
   const { request: requestText, mode } = parsedBody.data;
+  const locale = detectPreferredLocale(request.headers.get("accept-language"));
 
   if (mode === "replay") {
     const intent = parseDemoGenerationStyleIntent(replayIntent);
+    if (locale === "zh") {
+      intent.rationale = [
+        "分层面板可以区分不同风险等级的账户，同时保留仪表盘的信息密度。",
+        "这种风格让 SaaS 工作区有质感，也能清楚地展示信息层级。",
+      ];
+    }
     return NextResponse.json({
       source: "replay",
       model: "fixture",
       provider: "fixture",
       intent,
-      style: summarizeStyle(intent.styleSlug),
+      style: summarizeStyle(intent.styleSlug, locale),
       knowledge: emptyKnowledgeContext(),
       generatorKnowledge: [],
     });
@@ -145,6 +153,7 @@ export async function POST(request: Request) {
     const generatorKnowledge = await retrieveGeneratorKnowledge(requestText);
     const intent = await requestStyleIntent({
       request: requestText,
+      rationaleLocale: locale,
       apiKey,
       provider: resolvedProvider,
       model: process.env[config.modelEnv],
@@ -156,7 +165,7 @@ export async function POST(request: Request) {
       provider: resolvedProvider,
       model: process.env[config.modelEnv] ?? config.defaultModel,
       intent,
-      style: summarizeStyle(intent.styleSlug),
+      style: summarizeStyle(intent.styleSlug, locale),
       knowledge,
       generatorKnowledge,
     });

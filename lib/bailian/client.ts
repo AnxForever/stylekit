@@ -111,6 +111,7 @@ export function extractText(value: unknown): string {
 
 export interface RequestStyleIntentOptions {
   request: string;
+  rationaleLocale?: "zh" | "en";
   apiKey: string;
   provider?: StyleIntentProvider;
   model?: string;
@@ -124,6 +125,7 @@ export interface RequestStyleIntentOptions {
 
 export async function requestStyleIntent({
   request,
+  rationaleLocale,
   apiKey,
   provider = "dashscope",
   model,
@@ -159,7 +161,12 @@ export async function requestStyleIntent({
         model: resolvedModel,
         temperature: 0.2,
         messages: [
-          { role: "system", content: STYLE_INTENT_SYSTEM_PROMPT },
+          {
+            role: "system",
+            content: rationaleLocale
+              ? `${STYLE_INTENT_SYSTEM_PROMPT}\nWrite the rationale in ${rationaleLocale === "zh" ? "Simplified Chinese" : "English"}.`
+              : STYLE_INTENT_SYSTEM_PROMPT,
+          },
           { role: "user", content: buildStyleIntentPrompt(request, candidates(scope), knowledge) },
         ],
       }),

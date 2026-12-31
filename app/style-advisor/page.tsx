@@ -3,9 +3,9 @@ import { StyleAdvisorStandalone } from "@/components/bailian/style-advisor-stand
 
 export const metadata: Metadata = {
   title: "AI Style Advisor | StyleKit",
-  description: "用自然语言匹配 StyleKit 的已验证设计风格。",
+  description: "Match a verified StyleKit visual style from a natural-language brief.",
 };
 
 export default function StyleAdvisorPage() {
-  return <StyleAdvisorStandalone />;
+  return <StyleAdvisorStandalone locale="en" />;
 }

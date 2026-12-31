@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n/translations";
 
 type AdvisorIntent = {
   styleSlug: string;
@@ -50,29 +51,39 @@ type KnowledgeReferenceContext = {
   retrieved: boolean;
 };
 
-const SAMPLE_REQUESTS = [
-  "B2B 风控数据后台，强调清晰层级，需要加载、空数据、错误和成功状态。",
-  "面向创意团队的项目管理工作区，要有高级感、柔和层次和轻量动效。",
-  "一个移动优先的个人作品集，留白充足，内容像一本现代杂志。",
-];
+const SAMPLE_REQUESTS = {
+  zh: [
+    "B2B 风控数据后台，强调清晰层级，需要加载、空数据、错误和成功状态。",
+    "面向创意团队的项目管理工作区，要有高级感、柔和层次和轻量动效。",
+    "一个移动优先的个人作品集，留白充足，内容像一本现代杂志。",
+  ],
+  en: [
+    "Build a clear B2B account-risk dashboard with loading, empty, error, and success states.",
+    "Design a project workspace for creative teams with soft layers and subtle motion.",
+    "Create a mobile-first portfolio with generous whitespace and a modern magazine layout.",
+  ],
+};
 
-function providerLabel(provider: AdvisorStatus["provider"] | "fixture") {
-  if (provider === "deepseek") return "DeepSeek";
-  if (provider === "dashscope") return "百炼 / Qwen";
-  return "离线回放";
+function providerLabel(provider: AdvisorStatus["provider"], locale: Locale) {
+  return provider === "deepseek" ? "DeepSeek" : locale === "zh" ? "百炼 / Qwen" : "Qwen";
 }
 
 export function StyleAdvisor({
-  initialRequest = "Build a clear B2B account-risk dashboard with loading, empty, error, and success states.",
+  locale = "zh",
+  initialRequest = SAMPLE_REQUESTS[locale][0],
   onApplyStyle,
   applyLabel,
   applyHelpText,
 }: {
+  locale?: Locale;
   initialRequest?: string;
   onApplyStyle: (styleSlug: string) => void;
   applyLabel?: string;
   applyHelpText?: string;
 }) {
+  const zh = locale === "zh";
+  const liveAction = zh ? "实时推荐" : "Get recommendation";
+  const replayAction = zh ? "离线回放" : "Offline replay";
   const [request, setRequest] = useState(initialRequest);
   const [resultRequest, setResultRequest] = useState<string | null>(null);
   const [resultMode, setResultMode] = useState<"live" | "replay" | null>(null);
@@ -100,7 +111,7 @@ export function StyleAdvisor({
     let active = true;
     fetch("/api/ai/style-advisor", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) throw new Error("状态读取失败");
+        if (!response.ok) throw new Error("Advisor status unavailable");
         return (await response.json()) as AdvisorStatus;
       })
       .then((payload) => {
@@ -118,12 +129,13 @@ export function StyleAdvisor({
   }, []);
 
   const liveLabel = useMemo(() => {
-    if (statusLoading) return "检查模型状态…";
-    if (!status) return "模型状态未知";
+    if (statusLoading) return zh ? "检查模型状态…" : "Checking model availability…";
+    if (!status) return zh ? "模型状态未知" : "Model status unknown";
+    const label = providerLabel(status.provider, locale);
     return status.liveAvailable
-      ? `${providerLabel(status.provider)} · 可实时推荐`
-      : `${providerLabel(status.provider)} · 未配置 Key`;
-  }, [status, statusLoading]);
+      ? `${label} · ${zh ? "可实时推荐" : "Live recommendations available"}`
+      : `${label} · ${zh ? "未配置 Key" : "API key missing"}`;
+  }, [status, statusLoading, zh, locale]);
 
   function handleRequestChange(nextRequest: string) {
     requestControllerRef.current?.abort();
@@ -166,14 +178,17 @@ export function StyleAdvisor({
     try {
       const response = await fetch("/api/ai/style-advisor", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept-Language": locale },
         body: JSON.stringify({ request: requestSnapshot, mode: nextMode }),
         signal: controller.signal,
       });
-      const payload = (await response.json()) as Partial<AdvisorResponse> & { error?: string };
+      const payload = (await response.json()) as Partial<AdvisorResponse>;
       if (requestGeneration !== requestGenerationRef.current) return;
       if (!response.ok || !payload.intent) {
-        throw new Error(payload.error ?? "风格分析失败，请稍后重试。");
+        setError(response.status === 429
+          ? (zh ? "请求过于频繁，请稍后重试。" : "Too many requests. Please try again later.")
+          : (zh ? "风格分析失败，请稍后重试。" : "Style analysis failed. Please try again later."));
+        return;
       }
       setIntent(payload.intent);
       setStyle(payload.style ?? null);
@@ -183,9 +198,9 @@ export function StyleAdvisor({
       setSource(payload.source ?? (nextMode === "replay" ? "replay" : "live"));
       setKnowledge(payload.knowledge ?? { references: [], retrieved: false });
       setGeneratorKnowledge(payload.generatorKnowledge ?? []);
-    } catch (advisorError) {
+    } catch {
       if (requestGeneration !== requestGenerationRef.current) return;
-      setError(advisorError instanceof Error ? advisorError.message : "风格分析失败，请稍后重试。");
+      setError(zh ? "无法连接风格顾问，请稍后重试。" : "Could not reach the advisor. Please try again later.");
     } finally {
       if (requestControllerRef.current === controller) requestControllerRef.current = null;
       if (requestGeneration === requestGenerationRef.current) setWorking(false);
@@ -194,6 +209,9 @@ export function StyleAdvisor({
 
   const confidence = intent ? Math.round(intent.confidence * 100) : 0;
   const readiness = style?.readinessCoverage?.overall;
+  const resultLabel = source === "replay" || source === "fixture"
+    ? (zh ? "离线推荐结果" : "Offline replay result")
+    : (zh ? "实时推荐结果" : "Live recommendation");
 
   return (
     <section
@@ -204,10 +222,10 @@ export function StyleAdvisor({
       <div className="relative">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">StyleKit / Intent Router</p>
-            <h2 id="style-advisor-title" className="mt-2 text-lg font-medium tracking-tight">AI Style Advisor</h2>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">StyleKit / {zh ? "意图识别" : "Intent Router"}</p>
+            <h2 id="style-advisor-title" className="mt-2 text-lg font-medium tracking-tight">{zh ? "AI 风格顾问" : "AI Style Advisor"}</h2>
             <p className="mt-2 max-w-[34rem] text-sm leading-6 text-muted">
-              先理解需求，再从已验证的 StyleKit 风格中做一个可解释的选择。
+              {zh ? "先理解需求，再从已验证的 StyleKit 风格中做一个可解释的选择。" : "Get a verified StyleKit style and a short explanation of how it fits your brief."}
             </p>
           </div>
           <span className="shrink-0 border border-border px-2 py-1 font-mono text-[10px] tracking-[0.14em] text-muted">V1</span>
@@ -218,12 +236,12 @@ export function StyleAdvisor({
             <span className={`h-1.5 w-1.5 rounded-full ${status?.liveAvailable ? "bg-emerald-600" : "bg-amber-500"}`} aria-hidden="true" />
             {liveLabel}
           </span>
-          <span>{status?.supportedStyles.length ?? 4} 个已验证风格</span>
+          <span>{status?.supportedStyles.length ?? 4} {zh ? "个已验证风格" : "verified styles"}</span>
         </div>
 
         <div className="mt-4">
           <label htmlFor="style-advisor-request" className="flex items-center justify-between gap-3 text-sm font-medium">
-            <span>项目需求</span>
+            <span>{zh ? "项目需求" : "Project brief"}</span>
             <span className="font-mono text-[10px] font-normal text-muted">{request.length}/2000</span>
           </label>
           <textarea
@@ -236,19 +254,22 @@ export function StyleAdvisor({
             aria-describedby="style-advisor-help"
           />
           <p id="style-advisor-help" className="mt-2 text-xs leading-5 text-muted">
-            描述用户、目标、页面类型、状态和你不想要的视觉效果。模型只返回风格意图，不直接写最终代码。
+            {zh
+              ? "描述用户、目标、页面类型、状态和你不想要的视觉效果。模型只返回风格意图，不直接写最终代码。"
+              : "Describe the audience, goals, page types, states and visual effects to avoid. The model suggests a design direction."}
           </p>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2" aria-label="需求示例">
-          {SAMPLE_REQUESTS.map((sample) => (
+        <div className="mt-3 flex flex-wrap gap-2" aria-label={zh ? "需求示例" : "Example briefs"}>
+          {SAMPLE_REQUESTS[locale].map((sample) => (
             <button
               key={sample}
+              aria-label={sample}
               type="button"
               onClick={() => handleRequestChange(sample)}
               className="border border-border px-2.5 py-1.5 text-left text-[11px] leading-4 text-muted transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
             >
-              {sample.slice(0, 18)}…
+              {zh ? sample.slice(0, 18) : sample.split(" ").slice(0, 6).join(" ")}…
             </button>
           ))}
         </div>
@@ -261,7 +282,7 @@ export function StyleAdvisor({
             aria-busy={working && mode === "live"}
             className="min-h-11 bg-foreground px-3 text-sm font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {working && mode === "live" ? "分析中…" : "实时推荐"}
+            {working && mode === "live" ? (zh ? "分析中…" : "Analyzing…") : liveAction}
           </button>
           <button
             type="button"
@@ -270,15 +291,15 @@ export function StyleAdvisor({
             aria-busy={working && mode === "replay"}
             className="min-h-11 border border-border px-3 text-sm font-medium transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {working && mode === "replay" ? "加载中…" : "离线回放"}
+            {working && mode === "replay" ? (zh ? "加载中…" : "Loading…") : replayAction}
           </button>
         </div>
 
         {error ? (
           <div className="mt-4 border border-red-300 bg-red-50 p-3 text-xs leading-5 text-red-800" role="alert">
-            <p className="font-medium">无法完成推荐</p>
+            <p className="font-medium">{zh ? "无法完成推荐" : "Recommendation unavailable"}</p>
             <p className="mt-1">{error}</p>
-            {!status?.liveAvailable ? <p className="mt-1">可以先使用“离线回放”验证整个工作流。</p> : null}
+            {!status?.liveAvailable ? <p className="mt-1">{zh ? "可以先使用“离线回放”验证整个工作流。" : "Try offline replay to explore the workflow."}</p> : null}
           </div>
         ) : null}
 
@@ -286,24 +307,26 @@ export function StyleAdvisor({
           <div className="mt-5 border-t border-border pt-5" aria-live="polite" aria-labelledby="style-advisor-result-title">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs text-muted">{source === "replay" || source === "fixture" ? "离线推荐结果" : `${providerLabel(source === "deepseek" || source === "dashscope" ? source : "fixture")} 推荐结果`}</p>
+                <p className="text-xs text-muted">{resultLabel}</p>
                 <h3 id="style-advisor-result-title" className="mt-1 font-mono text-base">{style?.nameEn ?? intent.styleSlug}</h3>
-                {style?.name ? <p className="mt-1 text-sm text-muted">{style.name}</p> : null}
+                {zh && style?.name ? <p className="mt-1 text-sm text-muted">{style.name}</p> : null}
               </div>
               <div className="text-right">
                 <p className="font-mono text-lg">{confidence}%</p>
-                <p className="text-[10px] uppercase tracking-[0.14em] text-muted">confidence</p>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-muted">{zh ? "置信度" : "Confidence"}</p>
               </div>
             </div>
 
             <details className="mt-3 border-t border-border pt-3 text-xs text-muted">
               <summary className="cursor-pointer">
-                本次推荐对应的需求（{resultMode === "live" ? "实时推荐" : "离线回放"}）
+                {zh
+                  ? `本次推荐对应的需求（${resultMode === "live" ? liveAction : replayAction}）`
+                  : `Submitted brief (${resultMode === "live" ? "live" : "offline replay"})`}
               </summary>
               <p className="mt-2 whitespace-pre-wrap leading-5">{resultRequest}</p>
             </details>
 
-            <div className="mt-3 h-1.5 overflow-hidden bg-border" role="progressbar" aria-label="推荐置信度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={confidence}>
+            <div className="mt-3 h-1.5 overflow-hidden bg-border" role="progressbar" aria-label={zh ? "推荐置信度" : "Recommendation confidence"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={confidence}>
               <div className="h-full bg-foreground transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${confidence}%` }} />
             </div>
 
@@ -314,9 +337,9 @@ export function StyleAdvisor({
 
             {style ? (
               <div className="mt-4 grid grid-cols-3 border-y border-border py-3 text-[10px] text-muted">
-                <div><p className="font-mono text-sm text-foreground">{style.componentIds.length}</p><p className="mt-1">组件配方</p></div>
-                <div><p className="font-mono text-sm text-foreground">{style.recipes.ids.length}</p><p className="mt-1">Recipes</p></div>
-                <div><p className="font-mono text-sm text-foreground">{readiness == null ? "—" : `${Math.round(readiness * 100)}%`}</p><p className="mt-1">就绪度</p></div>
+                <div><p className="font-mono text-sm text-foreground">{style.componentIds.length}</p><p className="mt-1">{zh ? "组件" : "Components"}</p></div>
+                <div><p className="font-mono text-sm text-foreground">{style.recipes.ids.length}</p><p className="mt-1">{zh ? "配方" : "Recipes"}</p></div>
+                <div><p className="font-mono text-sm text-foreground">{readiness == null ? "—" : `${Math.round(readiness * 100)}%`}</p><p className="mt-1">{zh ? "就绪度" : "Readiness"}</p></div>
               </div>
             ) : null}
 
@@ -341,20 +364,22 @@ export function StyleAdvisor({
               }}
               className="mt-4 min-h-11 w-full bg-foreground px-3 text-sm font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
             >
-              {applyLabel ?? `应用 ${style?.nameEn ?? intent.styleSlug} 到项目`}
+              {applyLabel ?? (zh ? `应用 ${style?.nameEn ?? intent.styleSlug} 到项目` : `Apply ${style?.nameEn ?? intent.styleSlug} to project`)}
             </button>
             <p className="mt-2 text-center text-[11px] text-muted">
-              {applyHelpText ?? "应用后仍需点击“保存新版本”，再开始生成工程。"}
+              {applyHelpText ?? (zh ? "应用后仍需点击“保存新版本”，再开始生成工程。" : "Save a new version before generating the project.")}
             </p>
-            <div className="mt-5 grid gap-3 border-t border-border pt-5 sm:grid-cols-2" aria-label="Knowledge sources">
+            <div className="mt-5 grid gap-3 border-t border-border pt-5 sm:grid-cols-2" aria-label={zh ? "知识来源" : "Knowledge sources"}>
               <KnowledgeSourceGroup
-                title="Advisor context"
-                description="Published references used to ground the recommendation."
+                locale={locale}
+                title={zh ? "推荐依据" : "Advisor context"}
+                description={zh ? "顾问推荐时参考的已发布资料。" : "Published references used to ground the recommendation."}
                 references={knowledge?.references ?? []}
               />
               <KnowledgeSourceGroup
-                title="Generator allowlist"
-                description="Only approved, published, hash-complete resources can appear here."
+                locale={locale}
+                title={zh ? "生成器可用资料" : "Generator allowlist"}
+                description={zh ? "只列出已审核、已发布且哈希值完整的资料。" : "Only approved, published, hash-complete resources can appear here."}
                 references={generatorKnowledge}
               />
             </div>
@@ -366,10 +391,12 @@ export function StyleAdvisor({
 }
 
 function KnowledgeSourceGroup({
+  locale,
   title,
   description,
   references,
 }: {
+  locale: Locale;
   title: string;
   description: string;
   references: KnowledgeReference[];
@@ -400,7 +427,7 @@ function KnowledgeSourceGroup({
         </div>
       ) : (
         <p className="mt-3 border-t border-dashed border-border pt-2 text-[11px] leading-4 text-muted">
-          No eligible resources yet. The catalog is fail-closed until review and publication are complete.
+          {locale === "zh" ? "暂无符合条件的资料。资料通过审核并发布后才能使用。" : "No eligible resources yet. Resources become available after review and publication."}
         </p>
       )}
     </section>

@@ -1,4 +1,5 @@
 import type { DesignSpec, LocalizedText, SpecLocale } from "../types";
+import { surfacePurpose } from "./surface-purpose";
 import { renderCssVariables } from "./css-vars";
 
 export interface DesignMdOptions {
@@ -191,7 +192,7 @@ export function renderDesignMd(spec: DesignSpec, options: DesignMdOptions = {}):
       blocks.push(
         table(
           ["Level", "Name", "Value", "Purpose"],
-          spec.surfaces.map((s) => [String(s.level), s.name, `\`${s.value}\``, s.purpose]),
+          spec.surfaces.map((s) => [String(s.level), s.name, `\`${s.value}\``, surfacePurpose(s.purpose, locale)]),
         ),
       );
     }

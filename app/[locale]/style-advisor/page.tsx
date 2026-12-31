@@ -30,5 +30,5 @@ export default async function LocalizedStyleAdvisorPage({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <StyleAdvisorStandalone />;
+  return <StyleAdvisorStandalone locale={locale} />;
 }
