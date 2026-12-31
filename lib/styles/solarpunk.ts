@@ -11,7 +11,7 @@ export const solarpunk: DesignStyle = {
   cover: "/styles/solarpunk.svg",
   styleType: "visual",
   tags: [],
-  category: "expressive",
+  category: "modern",
   colors: {
     primary: "#4ade80",
     secondary: "#fbbf24",

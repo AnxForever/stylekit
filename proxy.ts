@@ -131,6 +131,11 @@ function applyLocaleCookie(
 
 export async function proxy(request: NextRequest) {
   const incomingPath = request.nextUrl.pathname;
+  // A missing cover would otherwise fall through to the streaming style
+  // page and return a 200 HTML response to an image request.
+  if (/^\/styles\/(cyanotype-atlas|transit-wayfinding|record-sleeve|crate-stencil|marbled-paper|woven-label)\.svg$/.test(incomingPath)) {
+    return new NextResponse("Not Found", { status: 404 });
+  }
   const prefetchRequest = isPrefetchRequest(request);
   const localeInPath = getLocaleFromPathname(incomingPath);
   // Next can run the proxy again after a localized URL is rewritten to a
@@ -395,6 +400,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/styles/:slug(cyanotype-atlas|transit-wayfinding|record-sleeve|crate-stencil|marbled-paper|woven-label).svg",
     /*
      * Match all request paths except:
      * - _next/static (static files)

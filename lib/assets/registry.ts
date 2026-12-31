@@ -37,7 +37,8 @@ import { mobileGuidelines, mobilePatterns } from "@/lib/mobile/patterns";
 import { openSourceDesignSites } from "@/lib/resources/open-source-designs";
 import { STYLE_COLLECTIONS, getCollectionStyles } from "@/lib/styles/collections";
 import { vocabulary } from "@/lib/animations/vocabulary";
-import { translations } from "@/lib/i18n/translations";
+import { vocabularyEn } from "@/lib/i18n/vocabulary-en";
+import { vocabularyZh } from "@/lib/i18n/vocabulary-zh";
 import { DEFAULT_LIQUID_GLASS_SETTINGS } from "@/lib/liquid-glass";
 
 const SITE_ORIGIN = "https://www.stylekit.top";
@@ -704,10 +705,10 @@ const animationBySlug = new Map(animations.map((animation) => [animation.slug, a
 for (const category of vocabulary) {
   for (const term of category.terms) {
     const sourceRef = "lib/animations/vocabulary.ts";
-    const name = translations.en[term.nameKey];
-    const nameZh = translations.zh[term.nameKey];
-    const definition = translations.en[term.definitionKey];
-    const definitionZh = translations.zh[term.definitionKey];
+    const name = vocabularyEn[term.nameKey];
+    const nameZh = vocabularyZh[term.nameKey];
+    const definition = vocabularyEn[term.definitionKey];
+    const definitionZh = vocabularyZh[term.definitionKey];
     const examples = term.examplePatterns.map((slug) => ({
       slug,
       name: animationBySlug.get(slug)?.nameEn ?? slug,
@@ -731,8 +732,8 @@ for (const category of vocabulary) {
         definition: { en: definition, zh: definitionZh },
         category: {
           id: category.id,
-          name: { en: translations.en[category.nameKey], zh: translations.zh[category.nameKey] },
-          description: { en: translations.en[category.blurbKey], zh: translations.zh[category.blurbKey] },
+          name: { en: vocabularyEn[category.nameKey], zh: vocabularyZh[category.nameKey] },
+          description: { en: vocabularyEn[category.blurbKey], zh: vocabularyZh[category.blurbKey] },
         },
         relatedTerms: [...(term.relatedTerms ?? [])],
         examples,

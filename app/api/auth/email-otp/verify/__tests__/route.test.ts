@@ -60,12 +60,19 @@ describe("POST /api/auth/email-otp/verify", () => {
     vi.unstubAllEnvs();
   });
 
-  it("reuses a Google account for email login and preserves its provider", async () => {
+  it("reuses a Google account beyond the first 1000 users and preserves its provider", async () => {
     const createUser = vi.fn().mockResolvedValue({
       data: { user: null },
       error: new Error("User already registered"),
     });
-    const listUsers = vi.fn().mockResolvedValue({
+    const listUsers = vi.fn().mockResolvedValueOnce({
+      data: {
+        users: Array.from({ length: 1000 }, (_, i) => ({ id: String(i) })),
+        nextPage: 2,
+        total: 1001,
+      },
+      error: null,
+    }).mockResolvedValueOnce({
       data: {
         users: [
           {
@@ -104,7 +111,9 @@ describe("POST /api/auth/email-otp/verify", () => {
     );
 
     expect(response.status).toBe(200);
-    expect(listUsers).toHaveBeenCalledWith({ page: 1, perPage: 1000 });
+    expect(listUsers).toHaveBeenCalledTimes(2);
+    expect(listUsers).toHaveBeenNthCalledWith(1, { page: 1, perPage: 1000 });
+    expect(listUsers).toHaveBeenNthCalledWith(2, { page: 2, perPage: 1000 });
     expect(updateUserById).toHaveBeenCalledWith(
       "google-user-1",
       expect.objectContaining({

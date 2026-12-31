@@ -36,7 +36,7 @@ import { bounceIn } from "./bounce-in";
 import { slideInRight } from "./slide-in-right";
 import { rotateIn } from "./rotate-in";
 import { shake } from "./shake";
-import { flipCard } from "./flip-card";
+import { flipCard } from "./flip-card/definition";
 import { rippleClick } from "./ripple-click";
 import { cursorAura } from "./cursor-aura";
 import { cursorTrail } from "./cursor-trail";
@@ -80,16 +80,8 @@ import { stackedNotices } from "./stacked-notices";
 import { momentAnimations } from "./ui-moments";
 import { tilt3d } from "./tilt-3d";
 import { confettiBurst } from "./confetti-burst";
-import { scrollPageTurn } from "./scroll-page-turn";
-import { scrollPeelAway } from "./scroll-peel-away";
-import { animatedBeam } from "./animated-beam";
-import { animatedList } from "./animated-list";
-import { cardSpread } from "./card-spread";
-import { animatedTimeline } from "./animated-timeline";
-import { textRoll } from "./text-roll";
-import { textLoop } from "./text-loop";
-import { scrollProgress } from "./scroll-progress";
-import { transitionPanel } from "./transition-panel";
+import { scrollPageTurn } from "./scroll-page-turn/definition";
+import { scrollPeelAway } from "./scroll-peel-away/definition";
 
 export const animations: Animation[] = [
   fadeInUp,
@@ -158,14 +150,6 @@ export const animations: Animation[] = [
   expandingToolbar,
   imageCompare,
   stackedNotices,
-  cardSpread,
-  animatedTimeline,
-  textRoll,
-  textLoop,
-  scrollProgress,
-  transitionPanel,
-  animatedBeam,
-  animatedList,
   ...momentAnimations,
 ];
 

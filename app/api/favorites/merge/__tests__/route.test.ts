@@ -84,7 +84,7 @@ describe("POST /api/favorites/merge", () => {
     });
   });
 
-  it("returns merged count for valid payload", async () => {
+  it("only upserts and counts each submitted slug once", async () => {
     mockedVerifyTrustedOrigin.mockReturnValue({ ok: true });
     mockedGetServerUser.mockResolvedValue({ id: "user-2" } as never);
     mockedIsSupabaseConfigured.mockReturnValue(true);
@@ -96,7 +96,7 @@ describe("POST /api/favorites/merge", () => {
     const response = await POST(
       new Request("https://stylekit.top/api/favorites/merge", {
         method: "POST",
-        body: JSON.stringify({ slugs: ["neo-brutalist", "glassmorphism"] }),
+        body: JSON.stringify({ slugs: ["neo-brutalist", "glassmorphism", "neo-brutalist"] }),
       }),
     );
 
@@ -108,14 +108,15 @@ describe("POST /api/favorites/merge", () => {
       ],
       { onConflict: "user_id,style_slug", ignoreDuplicates: true },
     );
-    expect(upsert).toHaveBeenCalledTimes(2);
+    expect(from).toHaveBeenCalledExactlyOnceWith("user_favorites");
+    expect(upsert).toHaveBeenCalledTimes(1);
     await expect(response.json()).resolves.toEqual({
       success: true,
       merged: 2,
     });
   });
 
-  it("falls back to style_favorites when user_favorites schema is missing", async () => {
+  it("does not write to a second store when user_favorites is missing", async () => {
     mockedVerifyTrustedOrigin.mockReturnValue({ ok: true });
     mockedGetServerUser.mockResolvedValue({ id: "user-3" } as never);
     mockedIsSupabaseConfigured.mockReturnValue(true);
@@ -145,10 +146,11 @@ describe("POST /api/favorites/merge", () => {
       }),
     );
 
-    expect(response.status).toBe(200);
+    expect(response.status).toBe(500);
+    expect(from).toHaveBeenCalledExactlyOnceWith("user_favorites");
     await expect(response.json()).resolves.toEqual({
-      success: true,
-      merged: 1,
+      success: false,
+      error: "Failed to merge favorites",
     });
   });
 

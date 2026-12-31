@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { getImplementationBrief } from "@/lib/implementation-brief";
+import { generateExample } from "@/lib/recipes";
 import { rulesFromBrief } from "@/packages/core/src/discovery/live-lint";
 import { styles } from "@/lib/styles";
 import { lintCodeWithRules, lintStyleCode } from "@/lib/styles/style-linter";
@@ -22,6 +23,28 @@ const parityCases = [
 ];
 
 describe("portable implementation-brief lint rules", () => {
+  it("accepts only a matching recipe override of a required base color", () => {
+    const slug = "japanese-fresh";
+    const brief = JSON.parse(JSON.stringify(getImplementationBrief(slug))) as ImplementationBrief;
+    const rules = rulesFromBrief(brief)!;
+    const options = { slug, checkRequired: ["button"], strict: true };
+    const { code } = generateExample(brief.recipes.button, "primary");
+    expect(code).not.toContain("border-[#d4d4cf]/40");
+    expect(code).toContain("border-[#64b5f6]/30");
+    for (const [input, valid] of [
+      [code, true],
+      [code.replace("border-[#64b5f6]/30", "border-red-500"), false],
+      [code.replace("border-[#64b5f6]/30", "hover:border-[#64b5f6]/30"), false],
+      [code.replace("bg-[#64b5f6]/90", "bg-transparent"), false],
+      [code.replace("font-light", "font-bold"), false],
+      [code.replace("rounded-lg", "rounded-none"), false],
+    ] as const) {
+      const local = lintStyleCode(slug, input, options);
+      expect(local.ok, input).toBe(valid);
+      expect(lintCodeWithRules(rules, input, options)).toEqual(local);
+    }
+  });
+
   it("round-trips every bundled style through the JSON contract without changing lint reports", () => {
     expect(styles.length).toBeGreaterThanOrEqual(148);
 

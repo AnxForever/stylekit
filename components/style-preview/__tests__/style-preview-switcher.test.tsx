@@ -23,8 +23,8 @@ describe("style preview switcher", () => {
   afterEach(cleanup);
 
   it.each([
-    { locale: "zh", option: "箱唛" },
-    { locale: "en", option: "Crate Stencil" },
+    { locale: "zh", option: "编辑杂志风" },
+    { locale: "en", option: "Editorial" },
   ])("renders every sample in the page language ($locale)", async ({ locale, option }) => {
     useI18nMock.mockReturnValue({ t: (key: string) => key, locale, setLocale: vi.fn() });
     render(<StylePreviewSwitcher />);

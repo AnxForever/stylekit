@@ -78,7 +78,7 @@ describe("favorites route", () => {
           select: vi.fn(() => ({
             eq: vi.fn(() => ({
               order: vi.fn().mockResolvedValue({
-                data: [{ style_slug: "neo-brutalist" }, { style_slug: "glassmorphism" }],
+                data: [{ style_slug: "neo-brutalist" }, { style_slug: "glassmorphism" }, { style_slug: "neo-brutalist" }],
                 error: null,
               }),
             })),
@@ -86,16 +86,7 @@ describe("favorites route", () => {
         };
       }
       if (table === "style_favorites") {
-        return {
-          select: vi.fn(() => ({
-            eq: vi.fn(() => ({
-              order: vi.fn().mockResolvedValue({
-                data: [{ style_slug: "glassmorphism" }, { style_slug: "neo-brutalist" }],
-                error: null,
-              }),
-            })),
-          })),
-        };
+        throw new Error("Only the canonical table should be queried");
       }
       throw new Error(`Unexpected table: ${table}`);
     });
@@ -110,7 +101,7 @@ describe("favorites route", () => {
     });
   });
 
-  it("GET falls back to style_favorites when user_favorites is missing", async () => {
+  it("GET reports a missing canonical table instead of hiding the error", async () => {
     mockedGetServerUser.mockResolvedValue({ id: "user-1" } as never);
     mockedIsSupabaseConfigured.mockReturnValue(true);
 
@@ -145,10 +136,11 @@ describe("favorites route", () => {
 
     const response = await GET(new Request("https://stylekit.top/api/favorites"));
 
-    expect(response.status).toBe(200);
+    expect(response.status).toBe(500);
+    expect(from).toHaveBeenCalledExactlyOnceWith("user_favorites");
     await expect(response.json()).resolves.toEqual({
-      success: true,
-      favorites: ["neo-brutalist"],
+      success: false,
+      error: "Failed to load favorites",
     });
   });
 
@@ -313,7 +305,8 @@ describe("favorites route", () => {
       user_id: "user-2",
       style_slug: "neo-brutalist",
     });
-    expect(insert).toHaveBeenCalledTimes(2);
+    expect(from).toHaveBeenCalledExactlyOnceWith("user_favorites");
+    expect(insert).toHaveBeenCalledTimes(1);
     await expect(response.json()).resolves.toEqual({ success: true });
   });
 
@@ -428,7 +421,8 @@ describe("favorites route", () => {
     expect(response.status).toBe(200);
     expect(eqFirst).toHaveBeenCalledWith("user_id", "user-3");
     expect(eqSecond).toHaveBeenCalledWith("style_slug", "neo-brutalist");
-    expect(del).toHaveBeenCalledTimes(2);
+    expect(from).toHaveBeenCalledExactlyOnceWith("user_favorites");
+    expect(del).toHaveBeenCalledTimes(1);
     await expect(response.json()).resolves.toEqual({ success: true });
   });
 
@@ -495,7 +489,7 @@ describe("favorites route", () => {
     await expect(response.json()).resolves.toEqual({ success: true });
   });
 
-  it("DELETE reports failure when every compatible favorites store rejects the write", async () => {
+  it("DELETE reports failure when the favorites store rejects the write", async () => {
     mockedVerifyTrustedOrigin.mockReturnValue({ ok: true });
     mockedGetServerUser.mockResolvedValue({ id: "user-delete-error" } as never);
     mockedIsSupabaseConfigured.mockReturnValue(true);
@@ -524,7 +518,7 @@ describe("favorites route", () => {
     });
   });
 
-  it("DELETE does not report success while another readable store still rejects", async () => {
+  it("DELETE only writes the canonical store", async () => {
     mockedVerifyTrustedOrigin.mockReturnValue({ ok: true });
     mockedGetServerUser.mockResolvedValue({ id: "user-partial-delete" } as never);
     mockedIsSupabaseConfigured.mockReturnValue(true);
@@ -551,10 +545,8 @@ describe("favorites route", () => {
       }),
     );
 
-    expect(response.status).toBe(500);
-    await expect(response.json()).resolves.toEqual({
-      success: false,
-      error: "Failed to remove favorite",
-    });
+    expect(response.status).toBe(200);
+    expect(from).toHaveBeenCalledExactlyOnceWith("user_favorites");
+    await expect(response.json()).resolves.toEqual({ success: true });
   });
 });

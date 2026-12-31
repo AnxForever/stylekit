@@ -244,7 +244,7 @@ describe("styles [slug] core routes", () => {
     expect(skill.headers.get("content-disposition")).toContain("neo-brutalist-SKILL.md");
   });
 
-  it("versions route returns history and specific version data", async () => {
+  it("versions route returns the current data without inventing a release date or changelog", async () => {
     const historyResponse = await getVersions(
       {
         nextUrl: new URL("https://stylekit.top/api/styles/neo-brutalist/versions"),
@@ -257,9 +257,9 @@ describe("styles [slug] core routes", () => {
       versions: Array<{ version: string }>;
     };
     expect(history.current).toBeTruthy();
-    expect(history.versions.length).toBeGreaterThan(0);
+    expect(history.versions).toEqual([]);
 
-    const targetVersion = history.versions[0]?.version;
+    const targetVersion = history.current;
     const versionResponse = await getVersions(
       {
         nextUrl: new URL(
@@ -272,5 +272,12 @@ describe("styles [slug] core routes", () => {
     const payload = (await versionResponse.json()) as { version: string; tokens: unknown };
     expect(payload.version).toBe(targetVersion);
     expect(payload.tokens).toBeTruthy();
+    expect(payload).toMatchObject({ date: null, changes: [] });
+
+    const unknown = await getVersions(
+      { nextUrl: new URL("https://stylekit.top/api/styles/neo-brutalist/versions?version=99.0.0") } as never,
+      { params: params("neo-brutalist") },
+    );
+    expect(unknown.status).toBe(404);
   });
 });

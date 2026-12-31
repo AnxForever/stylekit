@@ -242,8 +242,14 @@ describe("POST /api/submit", () => {
     expect(mockedCreate).not.toHaveBeenCalled();
   });
 
-  it("stores an accepted submission with author attribution", async () => {
-    mockedGetServerUser.mockResolvedValue(signedIn as never);
+  it.each([
+    { displayName: " 小明 ", expected: "小明" },
+    { displayName: "  ", expected: "darling" },
+  ])("stores an accepted submission with author attribution ($expected)", async ({ displayName, expected }) => {
+    mockedGetServerUser.mockResolvedValue({
+      ...signedIn,
+      user_metadata: { ...signedIn.user_metadata, display_name: displayName },
+    } as never);
     mockedCreate.mockResolvedValue({ id: "sub-1", slug: "route-fixture-style" });
 
     const response = await submit(
@@ -261,7 +267,7 @@ describe("POST /api/submit", () => {
       mockedCreate.mock.calls[0];
     expect(slug).toBe("route-fixture-style");
     expect(userId).toBe("user-1");
-    expect(authorName).toBe("darling");
+    expect(authorName).toBe(expected);
     // Tokens and a renderable style are projected at intake so the community
     // layer never has to re-derive them from raw form fields.
     expect(tokens).toHaveProperty("colors.text.primary", "text-[#1b1b1f]");

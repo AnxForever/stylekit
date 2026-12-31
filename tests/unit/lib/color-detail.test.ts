@@ -131,6 +131,16 @@ describe("getColorDetail", () => {
 });
 
 describe("getAllDetailSwatches", () => {
+  it("retains published colors independently from retired styles", () => {
+    const swatches = getAllDetailSwatches();
+    expect(new Set(swatches).size).toBe(swatches.length);
+    for (const hex of ["007555", "ff5026", "ffda39"]) {
+      expect(swatches).toContain("#" + hex);
+      expect(getCuratedColorDetail(hex)?.hex).toBe("#" + hex);
+    }
+    expect(getCuratedColorDetail("123457")).toBeNull();
+  });
+
   it("exposes the full normalized swatch set", () => {
     const swatches = getAllDetailSwatches();
     expect(swatches.length).toBeGreaterThan(400);

@@ -48,6 +48,18 @@ describe("Bailian style intent client", () => {
     );
   });
 
+  it.each([["zh", "Simplified Chinese"], ["en", "English"]] as const)(
+    "requests rationale in the %s page language",
+    async (rationaleLocale, language) => {
+      const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
+        response({ choices: [{ message: { content: JSON.stringify(intent) } }] }),
+      );
+      await requestStyleIntent({ request: "Dashboard", apiKey: "test-key", rationaleLocale, fetchImpl });
+      const body = JSON.parse(fetchImpl.mock.calls[0][1]?.body as string);
+      expect(body.messages[0].content).toContain(`Write the rationale in ${language}.`);
+    },
+  );
+
   it("rejects invalid model output before it reaches the generator", async () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
       response({ choices: [{ message: { content: "{\"styleSlug\":\"unknown\"}" } }] }),

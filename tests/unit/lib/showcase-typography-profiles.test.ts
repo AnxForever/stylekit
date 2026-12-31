@@ -31,12 +31,9 @@ describe("showcase typography profiles", () => {
   });
 
   it.each([
-    ["cyanotype-atlas", "literary"],
-    ["transit-wayfinding", "poster"],
-    ["record-sleeve", "poster"],
-    ["crate-stencil", "poster"],
-    ["marbled-paper", "catalog"],
-    ["woven-label", "catalog"],
+    ["editorial", "catalog"],
+    ["wabi-sabi", "literary"],
+    ["swiss-style", "poster"],
   ])("resolves %s to its display family on direct and localized visits", (slug, expected) => {
     for (const prefix of ["", "/zh", "/en"]) {
       expect(getShowcaseTypographyProfile(`${prefix}/styles/${slug}/showcase`)?.id).toBe(expected);

@@ -76,6 +76,76 @@ afterEach(() => {
 });
 
 describe("Workspace request recovery", () => {
+  it.each([
+    ["429", () => jsonResponse({ success: false, error: "导出请求过于频繁。" }, 429)],
+    ["network failure", () => Promise.reject(new TypeError("Failed to fetch"))],
+    ["invalid history", () => jsonResponse({ success: true, exports: null })],
+    ["invalid row", () => jsonResponse({ success: true, exports: [null] })],
+  ] as const)("keeps the draft editable during an export history %s and retries only that panel", async (_, fail) => {
+    let historyReads = 0;
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/exports") && ++historyReads === 1) return fail();
+      return detailResponse(url);
+    });
+
+    render(<WorkspaceProjectEditor projectId={projectIdA} styles={[]} supportedStyles={[]} />);
+    const retry = await screen.findByRole("button", { name: "重试读取导出记录" });
+    expect(screen.getByRole("button", { name: "保存新版本" })).toBeEnabled();
+    fireEvent.change(screen.getByRole("textbox", { name: "项目名称" }), { target: { value: "My draft" } });
+    fireEvent.click(retry);
+
+    expect(await screen.findByText("生成版本后才能创建可追溯导出。")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "项目名称" })).toHaveValue("My draft");
+    expect(historyReads).toBe(2);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("opens the editor without waiting for export history and ignores a late response from another project", async () => {
+    let resolveHistory: (response: Response) => void;
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith(projectIdA + "/exports")) return new Promise<Response>((resolve) => { resolveHistory = resolve; });
+      return detailResponse(url, url.includes(projectIdA) ? "Project A" : "Project B");
+    });
+    const view = render(<WorkspaceProjectEditor projectId={projectIdA} styles={[]} supportedStyles={[]} />);
+    expect(await screen.findByRole("heading", { name: "Project A" })).toBeInTheDocument();
+    view.rerender(<WorkspaceProjectEditor projectId={projectIdB} styles={[]} supportedStyles={[]} />);
+    expect(await screen.findByRole("heading", { name: "Project B" })).toBeInTheDocument();
+
+    await act(async () => {
+      resolveHistory(jsonResponse({ success: true, exports: [{
+        id: "old-id", artifact_sha256: "old-artifact", revision_number: 1, file_count: 1, status: "generated",
+      }] }));
+    });
+    expect(screen.queryByText("old-artifact")).not.toBeInTheDocument();
+    expect(screen.getByText("生成版本后才能创建可追溯导出。")).toBeInTheDocument();
+  });
+
+  it("does not clear an uncertain export until history can be checked", async () => {
+    let historyReads = 0;
+    fetchMock.mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (init?.method === "POST") throw new TypeError("Failed to fetch");
+      if (url.endsWith("/revisions")) return jsonResponse({ success: true, revisions: [{
+        id: "generated", revision_number: 1, source: "generation", created_at: "2026-01-01T00:00:00.000Z",
+      }] });
+      if (url.endsWith("/exports") && ++historyReads === 2) return jsonResponse({ success: false }, 500);
+      return detailResponse(url);
+    });
+
+    render(<WorkspaceProjectEditor projectId={projectIdA} styles={[]} supportedStyles={[]} />);
+    const createZip = await screen.findByRole("button", { name: "创建并下载 ZIP" });
+    fireEvent.click(createZip);
+    const refresh = await screen.findByRole("button", { name: "刷新项目状态" });
+    fireEvent.click(refresh);
+    expect(await screen.findByText("暂时无法读取导出记录。")).toBeInTheDocument();
+    expect(createZip).toBeDisabled();
+    fireEvent.click(refresh);
+    await waitFor(() => expect(createZip).toBeEnabled());
+    expect(historyReads).toBe(3);
+  });
+
   it("unlocks create after a network rejection and permits retry after list reconciliation", async () => {
     fetchMock.mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
       const method = init?.method ?? "GET";

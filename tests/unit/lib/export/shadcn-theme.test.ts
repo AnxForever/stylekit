@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { getStyleBySlug, styles } from "@/lib/styles/registry";
 import { generateShadcnTheme } from "@/lib/export/shadcn-theme";
+import { hslToRgb } from "@/lib/color/convert";
+import { contrastRatio } from "@/lib/color/contrast";
 
 const REQUIRED = [
   "background",
@@ -61,14 +63,26 @@ describe("generateShadcnTheme fidelity", () => {
     expect(theme.cssVars.light.background).toBe("0 0% 100%"); // bg-white
   });
 
-  it("every style has a legible foreground/background contrast (light + dark)", () => {
+  it("keeps text readable on its actual surfaces in both modes", () => {
+    const rgb = (value: string) => {
+      const [h, s, l] = value.split(" ").map(parseFloat);
+      return hslToRgb({ h, s, l });
+    };
+    const pairs = [
+      ["background", "foreground"],
+      ["background", "muted-foreground"],
+      ...["card", "popover", "primary", "secondary", "muted", "accent", "destructive",
+        "sidebar", "sidebar-primary", "sidebar-accent"].map((name) => [name, `${name}-foreground`]),
+    ];
     const bad: string[] = [];
     for (const style of styles) {
       const t = generateShadcnTheme(style);
       for (const mode of ["light", "dark"] as const) {
-        const bgL = parseInt(t.cssVars[mode].background.split(" ")[2], 10);
-        const fgL = parseInt(t.cssVars[mode].foreground.split(" ")[2], 10);
-        if (Math.abs(bgL - fgL) < 25) bad.push(`${style.slug}.${mode}`);
+        const vars = t.cssVars[mode];
+        for (const [bg, fg] of pairs) {
+          const ratio = contrastRatio(rgb(vars[bg]), rgb(vars[fg]));
+          if (!(ratio >= 4.5)) bad.push(`${style.slug}.${mode} ${fg} on ${bg}: ${ratio}`);
+        }
       }
     }
     expect(bad).toEqual([]);

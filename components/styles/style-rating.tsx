@@ -26,6 +26,7 @@ export function StyleRating({ slug }: StyleRatingProps) {
   const average = data?.averageRating ?? 0;
   const total = data?.totalRatings ?? 0;
   const resolvedUserRating = data?.userRating ?? null;
+  const ratingFailed = locale === "zh" ? "评分提交失败，请重试。" : "Failed to submit rating. Please try again.";
 
   useEffect(() => {
     if (resolvedUserRating == null) {
@@ -58,19 +59,24 @@ export function StyleRating({ slug }: StyleRatingProps) {
         body: JSON.stringify({ rating }),
       });
       if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null;
-        // The route already answers with a user-safe message. Surfacing it
-        // keeps a rejected write diagnosable instead of looking identical to
-        // every other failure, which is how a schema mismatch stayed hidden.
+        const body = (await res.json().catch(() => null)) as { code?: string; error?: string } | null;
         setUserRating(0);
-        setError(body?.error ?? "Failed to submit rating. Please try again.");
+        if (body?.code === "RATE_LIMITED" || res.status === 429) {
+          setError(locale === "zh" ? "评分操作过于频繁，请稍后再试。" : "Too many ratings. Please try again later.");
+        } else if (res.status === 401) {
+          setError(t("rating.signInToRate"));
+        } else if (res.status === 503) {
+          setError(locale === "zh" ? "评分服务暂不可用，请稍后再试。" : "Ratings are temporarily unavailable.");
+        } else {
+          setError(locale === "en" && body?.error ? body.error : ratingFailed);
+        }
         await mutate();
         return;
       }
       await mutate();
     } catch {
       setUserRating(0);
-      setError("Failed to submit rating. Please try again.");
+      setError(ratingFailed);
       await mutate();
     } finally {
       setSubmitting(false);
@@ -127,7 +133,7 @@ export function StyleRating({ slug }: StyleRatingProps) {
               onMouseLeave={() => setHoveredStar(0)}
               disabled={submitting}
               className="p-0.5 transition-transform hover:scale-110 disabled:opacity-50"
-              aria-label={`Rate ${star} stars`}
+              aria-label={locale === "zh" ? `评 ${star} 星` : `Rate ${star} stars`}
             >
               <Star
                 className={`w-5 h-5 transition-colors ${
@@ -150,7 +156,7 @@ export function StyleRating({ slug }: StyleRatingProps) {
         )}
       </div>
       {error ? (
-        <p className="text-xs text-red-500">{error}</p>
+        <p role="alert" className="text-xs text-red-500">{error}</p>
       ) : (
         resolvedUserRating != null && (
           <p className="text-xs text-muted">{t("rating.saved")}</p>

@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { AnimationsContent } from "@/components/animations/animations-content";
 import { getAllAnimationsMeta } from "@/lib/animations/meta";
-import { interactionGroups } from "@/lib/animations/interaction-atlas";
 import { getRequestLocaleContext } from "@/lib/i18n/request";
 import { applyRequestMetadata } from "@/lib/i18n/metadata";
 
@@ -29,14 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AnimationsPage() {
   const allAnimations = getAllAnimationsMeta();
-  const interactionCount = interactionGroups.reduce((count, group) => count + group.items.length, 0);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
         <Suspense>
-          <AnimationsContent allAnimations={allAnimations} interactionCount={interactionCount} />
+          <AnimationsContent allAnimations={allAnimations} />
         </Suspense>
       </main>
       <Footer />

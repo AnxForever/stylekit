@@ -68,18 +68,17 @@ export function Shoreline({ tape = 0, position = 0.4 }: { tape?: number; positio
 }
 
 const preview = {
-  coverPreview: ({ locale } = {}) => (
-    <div className="relative flex h-full w-full items-center overflow-hidden bg-[#100b22] px-[8%] font-mono font-bold text-white [container-type:size] [text-shadow:1px_2px_#120a21]">
-      <Shoreline />
-      <div className="absolute inset-x-[8%] top-[9%] flex justify-between text-[11px] tracking-wider">
-        <span>STILL</span><span>SP &nbsp; A-01</span>
-      </div>
-      <span className="relative text-[min(12cqw,19cqh)] leading-[.94] font-black italic [text-shadow:-2px_0_#00ffff,2px_1px_#ff00ff,2px_3px_#140c23]">
-        {locale === "zh" ? <>午夜<br />公路</> : <>MIDNIGHT<br />DRIVE</>}
-      </span>
-      <div className="absolute inset-x-[8%] bottom-[9%] flex justify-between border-b-2 border-white/40 pb-1 text-[11px]">
-        <span>AUG 24 1989</span><span className="text-[#fff684]">00:53:47</span>
-        <span className="absolute -bottom-0.5 h-0.5 w-[40%] bg-[#fff684]" />
+  coverPreview: () => (
+    <div className="w-full h-full bg-[#12011f] flex items-center justify-center p-4">
+      <div className="w-full max-w-[210px] border border-[#ff00ff]/55 bg-[#1a0a2e] p-4 shadow-[0_0_20px_rgba(255,0,255,0.25)]">
+        <div className="text-[#00ffff] text-xs font-mono tracking-widest mb-2">VHS AESTHETIC</div>
+        <div className="h-px bg-gradient-to-r from-[#ff00ff]/20 via-[#00ffff]/40 to-[#ff00ff]/20 mb-3" />
+        <div className="space-y-1.5 mb-3">
+          <div className="h-1 bg-[#ff00ff]/45" />
+          <div className="h-1 bg-[#00ffff]/35" />
+          <div className="h-1 bg-[#ffff00]/30" />
+        </div>
+        <p className="text-[10px] text-[#00ffff]/70 font-mono">TRACKING // NOISE // RETRO TAPE</p>
       </div>
     </div>
   ),

@@ -86,7 +86,7 @@ describe("GET /api/auth/nodeloc/callback", () => {
     expect(mockedExchangeCodeForToken).not.toHaveBeenCalled();
   });
 
-  it("creates a Supabase session for a NodeLoc user", async () => {
+  it.each(["new", "existing"])("creates a Supabase session for a %s NodeLoc user", async (kind) => {
     const mockAccessToken = ["nodeloc", "access", "token"].join("-");
     mockedExchangeCodeForToken.mockResolvedValue({
       access_token: mockAccessToken,
@@ -102,16 +102,29 @@ describe("GET /api/auth/nodeloc/callback", () => {
       email: null,
     });
 
-    const createUser = vi.fn().mockResolvedValue({
-      data: { user: { id: "user_nodeloc_1" } },
-      error: null,
-    });
+    const createUser = vi.fn().mockResolvedValue(kind === "new"
+      ? { data: { user: { id: "user_nodeloc_1" } }, error: null }
+      : { data: { user: null }, error: { message: "already exists" } },
+    );
+    const listUsers = vi.fn()
+      .mockResolvedValueOnce({ data: { users: [{ id: "other" }], lastPage: 2 }, error: null })
+      .mockResolvedValueOnce({
+        data: {
+          users: [{
+            id: "user_nodeloc_1",
+            email: "nodeloc_42@OAUTH.NODELOC.COM",
+            user_metadata: { seq_id: 42 },
+          }],
+        },
+        error: null,
+      });
+    const updateUserById = vi.fn().mockResolvedValue({ error: null });
     const generateLink = vi.fn().mockResolvedValue({
       data: { properties: { hashed_token: "hashed-token" } },
       error: null,
     });
     mockedCreateClient.mockReturnValue({
-      auth: { admin: { createUser, generateLink } },
+      auth: { admin: { createUser, generateLink, listUsers, updateUserById } },
     } as unknown as ReturnType<typeof createClient>);
 
     const verifyOtp = vi.fn().mockResolvedValue({ error: null });
@@ -127,6 +140,14 @@ describe("GET /api/auth/nodeloc/callback", () => {
 
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toBe("https://www.stylekit.top/profile");
+    if (kind === "existing") {
+      expect(listUsers).toHaveBeenLastCalledWith({ page: 2, perPage: 1000 });
+      expect(updateUserById).toHaveBeenCalledWith("user_nodeloc_1", {
+        user_metadata: expect.objectContaining({ provider: "nodeloc", seq_id: 42 }),
+      });
+    } else {
+      expect(listUsers).not.toHaveBeenCalled();
+    }
     expect(mockedExchangeCodeForToken).toHaveBeenCalledWith(
       "code",
       `https://www.stylekit.top${NODELOC_CALLBACK_PATH}`,

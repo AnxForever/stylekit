@@ -6,6 +6,8 @@
 
 import type { DesignStyle } from "../styles";
 import { getStyleTokens } from "../styles/tokens-registry";
+import { contrastRatio } from "../color/contrast";
+import { hslToRgb } from "../color/convert";
 import {
   colorToHsl,
   hslLightness,
@@ -39,8 +41,7 @@ const FALLBACK = {
 
 /** A style is "natively dark" when its own surface is a dark color. */
 const DARK_THRESHOLD = 45;
-/** Minimum lightness gap for a foreground to be legible on its background. */
-const CONTRAST_GAP = 35;
+const TEXT_CONTRAST = 4.5;
 
 /** Resolve a value that may be a raw color (hex/rgba/oklch) OR a Tailwind class. */
 function anyColorToHsl(input?: string): string | null {
@@ -48,19 +49,36 @@ function anyColorToHsl(input?: string): string | null {
   return colorToHsl(input) ?? resolveTwColor(input);
 }
 
-/** Pick a readable near-black / near-white foreground for a given HSL background. */
-function readableForeground(hslBg: string): string {
-  const l = hslLightness(hslBg);
-  if (l === null) return "0 0% 98%";
-  return l >= 55 ? "0 0% 9%" : "0 0% 98%";
+function rgb(triplet: string) {
+  const [h, s, l] = triplet.split(" ").map(parseFloat);
+  return hslToRgb({ h, s, l });
 }
 
-/** Keep the style's foreground only if it contrasts with the surface; else flip. */
-function ensureContrast(fg: string, bg: string): string {
-  const lf = hslLightness(fg);
-  const lb = hslLightness(bg);
-  if (lf === null || lb === null) return fg;
-  return Math.abs(lf - lb) >= CONTRAST_GAP ? fg : readableForeground(bg);
+function readableForeground(bg: string, preferred?: string): string {
+  const surface = rgb(bg);
+  if (preferred && contrastRatio(surface, rgb(preferred)) >= TEXT_CONTRAST) return preferred;
+  return contrastRatio(surface, rgb("0 0% 0%")) > contrastRatio(surface, rgb("0 0% 100%"))
+    ? "0 0% 0%" : "0 0% 100%";
+}
+
+/** Muted text also appears directly on cards and the page background. */
+function mutedColors(bg: string, muted: string, preferred: string) {
+  const page = rgb(bg);
+  const surface = rgb(muted);
+  const candidates = [preferred, FALLBACK.lightMutedFg, FALLBACK.darkMutedFg, readableForeground(bg)];
+  const mutedFg = candidates.find((value) =>
+    contrastRatio(page, rgb(value)) >= TEXT_CONTRAST &&
+    contrastRatio(surface, rgb(value)) >= TEXT_CONTRAST,
+  );
+  if (mutedFg) return { muted, mutedFg };
+
+  // An inverted secondary surface can make a shared text color impossible.
+  const foreground = readableForeground(bg);
+  const tint = shiftLightness(bg, foreground === "0 0% 0%" ? -5 : 5);
+  return {
+    muted: contrastRatio(rgb(tint), rgb(foreground)) >= TEXT_CONTRAST ? tint : bg,
+    mutedFg: foreground,
+  };
 }
 
 /** Rotate an HSL triplet's hue by `deg` degrees (used to spread chart colors). */
@@ -142,6 +160,8 @@ function buildVars(s: Surface): Record<string, string> {
   // A border must be visible against the surface, even when the style's own
   // border color flattens to the same lightness as its background.
   const border = ensureVisible(s.border, s.bg, BORDER_MIN_GAP);
+  const { muted, mutedFg } = mutedColors(s.bg, s.muted, s.mutedFg);
+  const destructive = "0 72% 51%";
   return {
     background: s.bg,
     foreground: s.fg,
@@ -153,12 +173,12 @@ function buildVars(s: Surface): Record<string, string> {
     "primary-foreground": readableForeground(s.primary),
     secondary: s.secondary,
     "secondary-foreground": readableForeground(s.secondary),
-    muted: s.muted,
-    "muted-foreground": s.mutedFg,
+    muted,
+    "muted-foreground": mutedFg,
     accent: s.accent,
     "accent-foreground": readableForeground(s.accent),
-    destructive: "0 72% 51%",
-    "destructive-foreground": "0 0% 98%",
+    destructive,
+    "destructive-foreground": readableForeground(destructive),
     border,
     input: border,
     ring: s.primary,
@@ -183,18 +203,15 @@ export function generateShadcnTheme(style: DesignStyle): ShadcnTheme {
   const bg =
     (tokens && resolveTwColor(tokens.colors.background.primary)) ??
     FALLBACK.lightBg;
-  const fg = ensureContrast(
-    (tokens && resolveTwColor(tokens.colors.text.primary)) ?? FALLBACK.lightFg,
+  const fg = readableForeground(
     bg,
+    (tokens && resolveTwColor(tokens.colors.text.primary)) ?? FALLBACK.lightFg,
   );
   const muted =
     (tokens && resolveTwColor(tokens.colors.background.secondary)) ??
     FALLBACK.lightMuted;
-  const mutedFg = ensureContrast(
-    (tokens && resolveTwColor(tokens.colors.text.muted)) ??
-      FALLBACK.lightMutedFg,
-    muted,
-  );
+  const mutedFg =
+    (tokens && resolveTwColor(tokens.colors.text.muted)) ?? FALLBACK.lightMutedFg;
   const border =
     (tokens && resolveTwColor(tokens.border.color)) ?? FALLBACK.lightBorder;
   const radius =

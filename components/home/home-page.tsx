@@ -7,7 +7,7 @@ import { getAllStylesMeta } from "@/lib/styles/meta";
 import { buildHomeDiscovery } from "@/lib/home/discovery";
 import { getAllAnimationsMeta } from "@/lib/animations/meta";
 import { templateCatalog } from "@/lib/templates/catalog";
-import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
+import { CURATED_STYLE_COUNT, LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { HOME_SOCIAL_IMAGE } from "@/lib/seo/site-metadata";
 import { getPublishedThankYouContent } from "@/lib/support/acknowledgments";
 
@@ -41,19 +41,24 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const discovery = buildHomeDiscovery(getAllStylesMeta(), getAllAnimationsMeta());
+  const discovery = buildHomeDiscovery(getAllStylesMeta());
   const thankYouContent = await getPublishedThankYouContent();
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
+        <FriendPromoBanner placement="home" />
         <HomeContent
           discovery={discovery}
-          templateCount={templateCatalog.length}
+          stats={{
+            styles: CURATED_STYLE_COUNT,
+            animations: getAllAnimationsMeta().length,
+            templates: templateCatalog.length,
+          }}
           thankYouEntries={thankYouContent.entries}
+          allowAutomaticThankYou={thankYouContent.source !== "fallback"}
         />
-        <FriendPromoBanner placement="home" />
       </main>
       <Footer />
     </div>

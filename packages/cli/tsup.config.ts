@@ -10,8 +10,7 @@ export default defineConfig({
   noExternal: [/^stylekit-core/],
   esbuildOptions(options) {
     options.charset = "utf8";
-    options.minifyWhitespace = true;
-    options.minifySyntax = true;
+    options.minify = true;
   },
   clean: true,
 });

@@ -11,7 +11,7 @@ export const steampunk: DesignStyle = {
   cover: "/styles/steampunk.svg",
   styleType: "visual",
   tags: ["retro", "high-contrast"],
-  category: "expressive",
+  category: "retro",
   colors: {
     primary: "#b5a642",
     secondary: "#3d2b1f",

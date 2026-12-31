@@ -11,7 +11,7 @@ export const brutalistWeb: DesignStyle = {
   cover: "/styles/brutalist-web.svg",
   styleType: "visual",
   tags: ["retro"],
-  category: "retro",
+  category: "minimal",
   colors: {
     primary: "#000000",
     secondary: "#ffffff",

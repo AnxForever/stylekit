@@ -1,7 +1,10 @@
 import { describe, it, expect } from "vitest";
+import { getStyleTokens } from "@/lib/styles/tokens-registry";
+import { getStyleRecipes } from "@/lib/recipes";
 import {
   computeStyleHash,
   getVersionSnapshot,
+  loadVersionSnapshot,
   refreshVersions,
 } from "@/lib/versioning/version-data";
 import {
@@ -31,13 +34,27 @@ describe("computeStyleHash", () => {
     expect(hash1).toBe(hash2);
   });
 
-  it("returns a hash for different slugs", () => {
-    const hash1 = computeStyleHash("neo-brutalist");
-    const hash2 = computeStyleHash("glassmorphism");
-    // Both should produce valid hashes (they may be equal if tokens/recipes
-    // serialize identically, e.g. when both are resolved at runtime)
-    expect(typeof hash1).toBe("string");
-    expect(typeof hash2).toBe("string");
+  it("distinguishes different styles and nested token or recipe changes", () => {
+    const originalHash = computeStyleHash(VALID_SLUG);
+    expect(computeStyleHash("glassmorphism")).not.toBe(originalHash);
+    const tokens = getStyleTokens(VALID_SLUG)!;
+    const recipe = getStyleRecipes(VALID_SLUG)!.recipes.button;
+    const text = tokens.colors.text;
+    const baseClasses = recipe.skeleton.baseClasses;
+    try {
+      tokens.colors.text = { muted: text.muted, secondary: text.secondary, primary: text.primary };
+      expect(computeStyleHash(VALID_SLUG)).toBe(originalHash);
+      tokens.colors.text.primary = "text-[#abcd12]";
+      expect(computeStyleHash(VALID_SLUG)).not.toBe(originalHash);
+      tokens.colors.text = text;
+      recipe.skeleton.baseClasses = [...baseClasses, "px-7"];
+      expect(computeStyleHash(VALID_SLUG)).not.toBe(originalHash);
+      recipe.skeleton.baseClasses = [...baseClasses].reverse();
+      expect(computeStyleHash(VALID_SLUG)).not.toBe(originalHash);
+    } finally {
+      tokens.colors.text = text;
+      recipe.skeleton.baseClasses = baseClasses;
+    }
   });
 
   it("returns a hash even for a slug with no tokens/recipes", () => {
@@ -67,19 +84,25 @@ describe("getCurrentVersion", () => {
 // ---------------------------------------------------------------------------
 
 describe("getChangelog", () => {
-  it("returns an array of version entries for a valid slug", () => {
-    const log = getChangelog(VALID_SLUG);
-    expect(Array.isArray(log)).toBe(true);
-    expect(log.length).toBeGreaterThan(0);
+  it("does not present initialization or discovery as a release", () => {
+    expect(getChangelog(VALID_SLUG)).toEqual([]);
+    expect(loadVersionSnapshot({})[VALID_SLUG].versions).toEqual([]);
   });
 
-  it("each entry has version, date, and changes", () => {
-    const log = getChangelog(VALID_SLUG);
-    for (const entry of log) {
-      expect(entry).toHaveProperty("version");
-      expect(entry).toHaveProperty("date");
-      expect(entry).toHaveProperty("changes");
-      expect(Array.isArray(entry.changes)).toBe(true);
+  it("preserves documented releases without guessing dates or changes on a hash mismatch", () => {
+    const recorded = { version: "2.0.0", date: "2025-01-02", changes: ["Adjusted button spacing"] };
+    try {
+      const stored = {
+        [VALID_SLUG]: { current: recorded.version, contentHash: "previous", versions: [recorded] },
+      };
+      const current = loadVersionSnapshot(stored)[VALID_SLUG];
+      expect(current.contentHash).toBe(computeStyleHash(VALID_SLUG));
+      expect(current.current).not.toBe(recorded.version);
+      expect(getChangelog(VALID_SLUG)).toEqual([recorded]);
+      expect(refreshVersions()[VALID_SLUG]).toEqual(current);
+      expect(stored[VALID_SLUG].contentHash).toBe("previous");
+    } finally {
+      loadVersionSnapshot(null);
     }
   });
 

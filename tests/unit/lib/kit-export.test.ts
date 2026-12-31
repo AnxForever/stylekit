@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { normalizeKitItems } from "@/lib/kit/storage";
-import { buildKitFiles, resolveKitItems } from "@/lib/kit/export";
+import { buildKitFiles, buildKitZipBlob, resolveKitItems } from "@/lib/kit/export";
 import type { KitItem } from "@/lib/kit/types";
+import { animationsMeta } from "@/lib/animations/meta";
 import { backgrounds } from "@/lib/backgrounds";
 import { getBackgroundPatternPresentation } from "@/lib/backgrounds/presentation";
 
@@ -111,6 +112,29 @@ describe("buildKitFiles", () => {
 
   it("emits animation code files", () => {
     expect(paths.some((p) => p.startsWith("animations/fade-in-up."))).toBe(true);
+  });
+
+  it("keeps every snippet and the original paths and contents in the downloaded ZIP", async () => {
+    const allAnimations: KitItem[] = animationsMeta.map((animation) => ({
+      type: "animation",
+      slug: animation.slug,
+      addedAt: at,
+    }));
+    const { default: JSZip } = await import("jszip");
+    const blob = await buildKitZipBlob(allAnimations);
+    const zip = await JSZip.loadAsync(await blob.arrayBuffer());
+    const animations = resolveKitItems(allAnimations).animations;
+    expect(animations).toHaveLength(allAnimations.length);
+    for (const animation of animations) {
+      const prefix = `animations/${animation.slug}.`;
+      const entries = zip.filter((path) => path.startsWith(prefix));
+      const codes = await Promise.all(entries.map((entry) => entry.async("string")));
+      expect(codes.sort()).toEqual(animation.codeSnippets.map((snippet) => snippet.code).sort());
+      const legacy = new Map(animation.codeSnippets.map(({ language, code }) => [language, code]));
+      for (const [ext, expected] of legacy) {
+        expect(await zip.file(prefix + ext)?.async("string")).toBe(expected);
+      }
+    }
   });
 
   it("emits fonts.md only when a pairing is selected", () => {

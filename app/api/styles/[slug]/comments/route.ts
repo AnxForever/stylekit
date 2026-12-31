@@ -31,10 +31,10 @@ const styleErrors = {
 };
 const publishErrors = {
   ...styleErrors,
-  "daily-limit": { status: 429, error: "Comment limit reached. Try again later." },
+  "daily-limit": { status: 429, code: "COMMENT_DAILY_LIMIT", error: "Comment limit reached. Try again later." },
   "parent-unavailable": { status: 503, error: "Reply target could not be verified." },
-  "parent-not-found": { status: 404, error: "The original comment is no longer available." },
-  "parent-deleted": { status: 409, error: "The original comment is no longer available." },
+  "parent-not-found": { status: 404, code: "PARENT_UNAVAILABLE", error: "The original comment is no longer available." },
+  "parent-deleted": { status: 409, code: "PARENT_UNAVAILABLE", error: "The original comment is no longer available." },
   "replies-unsupported": {
     status: 503,
     code: "COMMUNITY_UPGRADE_REQUIRED",
@@ -82,7 +82,7 @@ export async function POST(
     });
     if (!rateLimit.allowed) {
       return NextResponse.json(
-        { success: false, error: "Too many comment requests. Please try again later." },
+        { success: false, code: "RATE_LIMITED", error: "Too many comment requests. Please try again later." },
         { status: 429, headers: createRateLimitHeaders(rateLimit) }
       );
     }

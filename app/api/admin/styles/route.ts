@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkAdminApiAccess } from "@/lib/auth/admin-api";
+import { readFavoriteCounts } from "@/lib/favorites/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { stylesMeta } from "@/lib/styles/meta";
 
@@ -41,7 +42,7 @@ export async function GET(request: Request) {
   const viewsMap = new Map<string, number>();
   const ratingsMap = new Map<string, { sum: number; count: number }>();
   const commentsMap = new Map<string, number>();
-  const favoritesMap = new Map<string, number>();
+  let favoritesMap: Map<string, number> | null = null;
 
   if (sb) {
     const [viewsRes, ratingsRes, commentsRes, favoritesRes] =
@@ -53,7 +54,7 @@ export async function GET(request: Request) {
           .limit(10000),
         sb.from("style_ratings").select("style_slug, rating").limit(10000),
         sb.from("style_comments").select("style_slug").limit(10000),
-        sb.from("style_favorites").select("style_slug").limit(10000),
+        readFavoriteCounts(sb),
       ]);
 
     // Group views by slug
@@ -84,13 +85,7 @@ export async function GET(request: Request) {
       }
     }
 
-    // Group favorites by slug
-    if (favoritesRes.data) {
-      for (const row of favoritesRes.data) {
-        const slug = row.style_slug as string;
-        favoritesMap.set(slug, (favoritesMap.get(slug) ?? 0) + 1);
-      }
-    }
+    favoritesMap = favoritesRes;
   }
 
   // Merge static metadata with dynamic stats
@@ -111,7 +106,7 @@ export async function GET(request: Request) {
             : 0,
         totalRatings: ratingData?.count ?? 0,
         totalComments: commentsMap.get(style.slug) ?? 0,
-        totalFavorites: favoritesMap.get(style.slug) ?? 0,
+        totalFavorites: favoritesMap?.get(style.slug) ?? 0,
       },
     };
   });

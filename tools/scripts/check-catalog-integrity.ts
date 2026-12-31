@@ -58,6 +58,7 @@ function validateCatalog(): Issue[] {
   const issues: Issue[] = [];
   const styleSlugs = styles.map((style) => style.slug);
   const metaSlugs = stylesMeta.map((style) => style.slug);
+  const bySlug = new Map(stylesMeta.map((style) => [style.slug, style]));
   const recipeSlugs = getStylesWithRecipes();
 
   for (const slug of uniqueDuplicates(styleSlugs)) {
@@ -94,6 +95,12 @@ function validateCatalog(): Issue[] {
   }
 
   for (const style of styles) {
+    const meta = bySlug.get(style.slug);
+    for (const key of ["name", "nameEn", "category", "styleType", "cover"] as const) {
+      if (meta && meta[key] !== style[key]) {
+        issues.push({ slug: style.slug, message: `Catalog ${key} differs from the style definition.` });
+      }
+    }
     if (!style.name || !style.nameEn) {
       issues.push({ slug: style.slug, message: "Missing display name." });
     }

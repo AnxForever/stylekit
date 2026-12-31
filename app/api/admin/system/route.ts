@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkAdminApiAccess } from "@/lib/auth/admin-api";
+import { FAVORITES_TABLE } from "@/lib/favorites/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -12,7 +13,7 @@ const TRACKED_TABLES = [
   "analytics_events",
   "style_comments",
   "style_ratings",
-  "style_favorites",
+  FAVORITES_TABLE,
   "style_submissions",
 ] as const;
 

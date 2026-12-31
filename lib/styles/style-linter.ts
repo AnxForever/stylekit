@@ -21,6 +21,9 @@
 import { getStyleLintRules } from "./lint-rules";
 import { getStyleTokens } from "./tokens-registry";
 import type { StyleTokens } from "./tokens";
+import { getStyleRecipes } from "../recipes/registry";
+import { mergeRecipeClasses, recipeColorSlot } from "../recipes/renderer";
+import type { ComponentRecipe } from "../recipes/types";
 
 export type StyleLintSeverity = "error" | "warning";
 export type StyleLintRuleSource = "curated" | "tokens";
@@ -452,6 +455,7 @@ export interface MergedRules {
     spacing?: string;
   };
   tokens?: StyleTokens;
+  recipes?: Record<string, ComponentRecipe>;
   sources: StyleLintRuleSource[];
   unsupportedRules?: string[];
 }
@@ -462,7 +466,9 @@ export interface MergedRules {
  * by check:recipe-lint. Curated precedence remains for compatibility.
  */
 export function mergeStyleRules(slug: string): MergedRules {
-  return mergeRulesFromParts(getStyleTokens(slug), getStyleLintRules(slug));
+  const rules = mergeRulesFromParts(getStyleTokens(slug), getStyleLintRules(slug));
+  rules.recipes = getStyleRecipes(slug)?.recipes;
+  return rules;
 }
 
 /**
@@ -581,6 +587,31 @@ function splitRequiredEntries(entries: string[] | undefined): string[] {
     }
   }
   return out;
+}
+
+/** A recipe variant can replace a required base color. Require its complete
+ * base and variant together, including all the replacement colors. */
+function matchesRecipeOverride(
+  recipe: ComponentRecipe | undefined,
+  missing: string[],
+  present: Set<string>,
+): boolean {
+  const base = recipe?.skeleton?.baseClasses;
+  if (!Array.isArray(base) || !recipe?.variants) return false;
+  const baseClasses = new Set(base.join(" ").split(/\s+/));
+  const slots = missing.map(recipeColorSlot);
+  if (missing.some((cls, i) => !slots[i] || !baseClasses.has(cls))) return false;
+
+  for (const variant of Object.values(recipe.variants)) {
+    if (!Array.isArray(variant?.classes)) continue;
+    for (const states of [[], ...Object.values(recipe.states ?? {})]) {
+      if (!Array.isArray(states)) continue;
+      const classes = mergeRecipeClasses({ base, variant: variant.classes, params: [], states }).split(" ");
+      if (classes.every((cls) => present.has(cls)) &&
+          slots.every((slot) => classes.some((cls) => recipeColorSlot(cls) === slot))) return true;
+    }
+  }
+  return false;
 }
 
 function compilePattern(pattern: string): RegExp | null {
@@ -727,7 +758,7 @@ export function lintCodeWithRules(
       const canon = canonicalRequiredClass(cls);
       return !presentCanon.has(canon) && !(cls === stripVariants(cls) && presentBaseCanon.has(canon));
     });
-    if (missing.length) {
+    if (missing.length && !matchesRecipeOverride(rules.recipes?.[component], missing, present)) {
       missingRequired.push({ component, missing, source: requirement.source });
     }
   }

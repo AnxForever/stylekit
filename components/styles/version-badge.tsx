@@ -11,11 +11,13 @@ interface VersionBadgeProps {
 export function VersionBadge({ version, changelog }: VersionBadgeProps) {
   const [expanded, setExpanded] = useState(false);
   const { t } = useI18n();
+  if (!changelog?.length) return null;
 
   return (
     <div className="relative inline-block">
       <button
         type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
         className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border border-border bg-zinc-50 text-muted hover:bg-zinc-100 hover:text-foreground transition-colors"
         title={t("version.tooltip")}
@@ -24,7 +26,7 @@ export function VersionBadge({ version, changelog }: VersionBadgeProps) {
         v{version}
       </button>
 
-      {expanded && changelog && changelog.length > 0 && (
+      {expanded && (
         <div className="absolute top-full left-0 mt-1 z-50 w-72 border border-border bg-white shadow-lg">
           <div className="px-3 py-2 border-b border-border">
             <p className="text-xs font-medium">{t("version.changelog")}</p>

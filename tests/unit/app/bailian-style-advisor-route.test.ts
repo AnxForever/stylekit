@@ -55,6 +55,19 @@ describe("/api/ai/style-advisor", () => {
     });
   });
 
+  it.each(["zh", "en"])("localizes the replay explanation and style summary in %s", async (locale) => {
+    const response = await POST(new Request("http://localhost/api/ai/style-advisor", {
+      method: "POST",
+      body: JSON.stringify({ request: "Dashboard", mode: "replay" }),
+      headers: { "content-type": "application/json", "accept-language": locale },
+    }));
+    const payload = await response.json();
+    expect(response.status).toBe(200);
+    for (const text of [payload.style.description, ...payload.intent.rationale]) {
+      expect(/\p{Script=Han}/u.test(text)).toBe(locale === "zh");
+    }
+  });
+
   it("rejects extra request fields", async () => {
     const response = await POST(
       new Request("http://localhost/api/ai/style-advisor", {

@@ -78,17 +78,17 @@ export function AnnouncementBanner({
     <div
       role="banner"
       data-site-announcement
-      className="flex h-10 items-center justify-center gap-3 bg-foreground px-3 text-sm font-medium text-background"
+      className="sticky top-0 z-50 flex items-center justify-center gap-3 px-4 py-2.5 text-sm font-medium bg-foreground text-background"
     >
-      <span className="hidden shrink-0 text-xs opacity-80 sm:inline">
+      <span className="hidden sm:inline text-xs tracking-widest uppercase opacity-60">
         {t("changelog.badge")}
       </span>
-      <span className="max-w-3xl truncate" title={announcement.title}>
+      <span className="truncate max-w-md">
         {announcement.title}
       </span>
       {announcement.body ? (
         <span
-          className={announcement.body.length > 72 ? "sr-only" : "hidden max-w-sm truncate text-sm font-normal opacity-80 lg:inline"}
+          className="hidden max-w-xl truncate text-xs font-normal opacity-70 md:inline"
           title={announcement.body}
         >
           {announcement.body}
@@ -105,7 +105,7 @@ export function AnnouncementBanner({
       <button
         type="button"
         onClick={dismiss}
-        className="grid size-9 shrink-0 place-items-center opacity-80 transition-opacity hover:opacity-100"
+        className="shrink-0 ml-2 opacity-60 hover:opacity-100 transition-opacity"
         aria-label={locale === "zh" ? "关闭公告" : "Dismiss announcement"}
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

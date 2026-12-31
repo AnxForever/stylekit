@@ -91,6 +91,7 @@ describe("styles rating route", () => {
     expect(response.status).toBe(429);
     await expect(response.json()).resolves.toEqual({
       success: false,
+      code: "RATE_LIMITED",
       error: "Too many rating requests. Please try again later.",
     });
   });

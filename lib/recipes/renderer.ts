@@ -1,5 +1,6 @@
 // Recipe Renderer - Generates code from recipe + parameters
 
+import { twMerge } from "tailwind-merge";
 import type {
   ComponentRecipe,
   RecipeRenderParams,
@@ -68,21 +69,32 @@ function isGatedStateClass(className: string): boolean {
   });
 }
 
-function uniqueClassTokens(classGroups: string[][]): string[] {
-  const classes: string[] = [];
-  const seen = new Set<string>();
+/** Match only paint utilities with the same modifiers and border side. */
+export function recipeColorSlot(className: string): string | undefined {
+  const modifiers = splitClassVariants(className);
+  const prefix = modifiers.length ? modifiers.join(":") + ":" : "";
+  const raw = className.slice(prefix.length);
+  const utility = raw.replace(/^!|!$/g, "");
+  const group = utility.match(/^(bg|text|border(?:-[xysetrbl])?)-/)?.[1];
+  // Ask Tailwind Merge to distinguish colors from arbitrary font sizes,
+  // background images, border widths, etc. with the same prefix.
+  // The catalog still uses the pre-v4 gradient direction aliases.
+  if (!group || utility.startsWith("bg-gradient-to-") || twMerge(`${group}-black`, utility) !== utility) return;
+  return prefix + (raw !== utility ? "!" : "") + group;
+}
 
-  for (const group of classGroups) {
-    for (const classEntry of group) {
-      for (const className of classEntry.split(/\s+/).filter(Boolean)) {
-        if (seen.has(className)) continue;
-        seen.add(className);
-        classes.push(className);
-      }
+export function mergeRecipeClasses(groups: RecipeRenderResult["classGroups"]): string {
+  const classes = new Map<string, string>();
+  for (const group of [groups.base, groups.variant, groups.params, groups.states]) {
+    for (const token of group.join(" ").split(/\s+/).filter(Boolean)) {
+      const slot = recipeColorSlot(token);
+      const key = slot ? `color:${slot}` : token;
+      // A shared hover/focus rule is a default. Keep a variant's own color.
+      if (slot && group === groups.states && isGatedStateClass(token) && classes.has(key)) continue;
+      classes.set(key, token);
     }
   }
-
-  return classes;
+  return [...classes.values()].join(" ");
 }
 
 function collectSelfGatedStateClasses(
@@ -152,19 +164,11 @@ export function renderRecipe(
   if (recipe.states && params.state && params.state !== "default") {
     const stateClasses = recipe.states[params.state];
     if (stateClasses) {
-      classGroups.states = uniqueClassTokens([classGroups.states, stateClasses]);
+      classGroups.states = [...new Set([...classGroups.states, ...stateClasses.join(" ").split(/\s+/).filter(Boolean)])];
     }
   }
 
-  // Combine all classes
-  const allClasses = uniqueClassTokens([
-    classGroups.base,
-    classGroups.variant,
-    classGroups.params,
-    classGroups.states,
-  ]);
-
-  const className = allClasses.join(" ");
+  const className = mergeRecipeClasses(classGroups);
 
   // Generate code
   const code = generateCode(recipe, params, className);

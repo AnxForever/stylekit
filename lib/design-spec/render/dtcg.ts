@@ -1,5 +1,6 @@
 import type { DesignSpec } from "../types";
 import { slugify } from "./shared";
+import { surfacePurpose } from "./surface-purpose";
 
 interface DtcgToken {
   $value: unknown;
@@ -86,7 +87,7 @@ export function renderDtcg(spec: DesignSpec): string {
         {
           $value: surface.value,
           $type: "color",
-          $description: `Level ${surface.level} — ${surface.purpose}`,
+          $description: `Level ${surface.level} — ${surfacePurpose(surface.purpose, "en")}`,
         },
       ]),
     ),

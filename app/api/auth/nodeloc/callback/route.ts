@@ -19,6 +19,7 @@ import {
   NODELOC_STATE_COOKIE,
 } from "@/lib/auth/nodeloc-cookies";
 import { getOrAssignSeqId } from "@/lib/auth/seq-id";
+import { findUserByEmail } from "@/lib/auth/find-user-by-email";
 import { sanitizeNextPath } from "@/lib/auth/next-path";
 
 function parseNextPath(value: string | null): string {
@@ -152,11 +153,7 @@ export async function GET(request: NextRequest) {
     let mergedMetadata: Record<string, unknown> = { ...userMetadata };
 
     if (createError) {
-      const { data: listData } = await adminClient.auth.admin.listUsers({
-        page: 1,
-        perPage: 1000,
-      });
-      const existing = listData?.users?.find((user) => user.email === email);
+      const existing = await findUserByEmail(adminClient.auth.admin, email);
       if (!existing) {
         throw new Error(createError.message);
       }

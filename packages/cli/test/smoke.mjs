@@ -14,9 +14,11 @@ function check(cond, label) {
   if (!cond) failures++;
 }
 
+const offline = new URL("../../../tools/scripts/offline-package-smoke.mjs", import.meta.url).href;
+
 function run(args, input) {
   try {
-    const stdout = execFileSync("node", ["dist/index.js", ...args], {
+    const stdout = execFileSync("node", ["--import", offline, "dist/index.js", ...args], {
       encoding: "utf8",
       input,
       stdio: ["pipe", "pipe", "pipe"],

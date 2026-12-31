@@ -213,7 +213,7 @@ export async function POST(
     });
     if (!rateLimit.allowed) {
       return NextResponse.json(
-        { success: false, error: "Too many rating requests. Please try again later." },
+        { success: false, code: "RATE_LIMITED", error: "Too many rating requests. Please try again later." },
         { status: 429, headers: createRateLimitHeaders(rateLimit) }
       );
     }

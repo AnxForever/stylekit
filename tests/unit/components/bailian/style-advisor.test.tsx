@@ -70,6 +70,26 @@ function payloadFor(slug: string, nameEn: string, source: "live" | "replay" = "l
 }
 
 describe("StyleAdvisor", () => {
+  it("keeps the English example, replay and selection in the page language", async () => {
+    const fetchMock = vi.fn<typeof fetch>((_input, init) =>
+      Promise.resolve(advisorResponse(init?.method === "POST" ? replayPayload : advisorStatus(false))),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { container } = render(<StyleAdvisorStandalone locale="en" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Choose a visual style");
+    const brief = screen.getByRole<HTMLTextAreaElement>("textbox", { name: /Project brief/ });
+    expect(brief.value).toContain("B2B");
+    fireEvent.click(screen.getByRole("button", { name: /Create a mobile-first portfolio/ }));
+    expect(brief.value).toContain("mobile-first portfolio");
+    fireEvent.click(screen.getByRole("button", { name: "Offline replay" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Choose this style" }));
+    expect(screen.getByText(/Your project is unchanged/)).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/\p{Script=Han}/u);
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
+    expect(new Headers(post?.[1]?.headers).get("accept-language")).toBe("en");
+  });
+
   it("offers offline replay, renders an explainable result, and applies the selected style", async () => {
     const fetchMock = vi.fn<typeof fetch>((input, init) => {
       if (String(input).endsWith("/api/ai/style-advisor") && (init?.method ?? "GET") === "GET") {
@@ -169,7 +189,8 @@ describe("StyleAdvisor", () => {
     render(<StyleAdvisor initialRequest="Retry this brief" onApplyStyle={vi.fn()} />);
     const replayButton = await screen.findByRole("button", { name: "离线回放" });
     fireEvent.click(replayButton);
-    expect(await screen.findByText("Temporary replay error")).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("风格分析失败，请稍后重试。");
+    expect(screen.queryByText("Temporary replay error")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "离线回放" }));
     expect(await screen.findByText("Glassmorphism")).toBeInTheDocument();
 

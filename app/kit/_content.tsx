@@ -46,7 +46,7 @@ const SECTION_LABELS: Record<KitItemType, { zh: string; en: string }> = {
 
 const BROWSE_LINKS: { type: KitItemType; href: string; zh: string; en: string }[] = [
   { type: "style", href: "/styles", zh: "浏览风格库", en: "Browse styles" },
-  { type: "layout", href: "/layouts", zh: "浏览布局库", en: "Browse layouts" },
+  { type: "layout", href: "/styles?type=layout", zh: "浏览布局", en: "Browse layouts" },
   { type: "animation", href: "/animations", zh: "浏览动效库", en: "Browse animations" },
   { type: "font-pairing", href: "/resources?tab=typography", zh: "浏览字体配对", en: "Browse font pairings" },
   { type: "gradient", href: "/resources?tab=gradients", zh: "浏览渐变库", en: "Browse gradients" },

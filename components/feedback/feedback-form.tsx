@@ -1,15 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { z } from "zod";
+import { feedbackSchema, feedbackValidationCode } from "@/lib/feedback";
 import { useI18n } from "@/lib/i18n/context";
 import { supporterContactCopy } from "@/lib/site/support";
-
-const clientSchema = z.object({
-  message: z.string().trim().min(1),
-  email: z.string().email().optional().or(z.literal("")),
-  contact: z.string().trim().max(200).optional(),
-});
 
 type Status = "idle" | "loading" | "success" | "error";
 type Variant = "feedback" | "supporter";
@@ -65,6 +59,24 @@ const COPY: Record<Variant, Record<LocaleKey, FormCopy>> = {
   supporter: supporterContactCopy,
 };
 
+function feedbackError(code: unknown, locale: LocaleKey, copy: FormCopy) {
+  const zh = locale === "zh";
+  switch (code) {
+    case "MESSAGE_REQUIRED":
+      return copy.errorEmpty;
+    case "INVALID_EMAIL":
+      return zh ? "请填写有效的邮箱地址，或留空。" : "Enter a valid email address or leave it blank.";
+    case "MESSAGE_TOO_LONG":
+      return zh ? "留言不能超过 5000 个字符。" : "Keep your message to 5,000 characters or fewer.";
+    case "CONTACT_TOO_LONG":
+      return zh ? "联系方式不能超过 200 个字符。" : "Keep your contact details to 200 characters or fewer.";
+    case "RATE_LIMITED":
+      return zh ? "发送次数过多，请稍后再试。" : "Too many messages. Please try again later.";
+    default:
+      return copy.errorGeneric;
+  }
+}
+
 export function FeedbackForm({ variant = "feedback" }: { variant?: Variant }) {
   const { locale } = useI18n();
   const isSupporter = variant === "supporter";
@@ -81,10 +93,13 @@ export function FeedbackForm({ variant = "feedback" }: { variant?: Variant }) {
     e.preventDefault();
     setErrorMsg("");
 
-    const result = clientSchema.safeParse({ message, email, contact });
+    const result = feedbackSchema.safeParse({
+      message, email: isSupporter ? "" : email, contact: isSupporter ? contact : undefined,
+      website, topic: variant,
+    });
     if (!result.success) {
       setStatus("error");
-      setErrorMsg(c.errorEmpty);
+      setErrorMsg(feedbackError(feedbackValidationCode(result.error), locale, c));
       return;
     }
     if (isSupporter && !result.data.contact) {
@@ -98,19 +113,13 @@ export function FeedbackForm({ variant = "feedback" }: { variant?: Variant }) {
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          email: isSupporter ? "" : email,
-          contact: isSupporter ? contact : undefined,
-          website,
-          topic: variant,
-        }),
+        body: JSON.stringify(result.data),
       });
       const data = await res.json();
 
       if (!res.ok) {
         setStatus("error");
-        setErrorMsg(data.error || c.errorGeneric);
+        setErrorMsg(feedbackError(res.status === 429 ? "RATE_LIMITED" : data?.code, locale, c));
         return;
       }
 

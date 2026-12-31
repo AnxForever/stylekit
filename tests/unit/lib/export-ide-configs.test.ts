@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { getStyleBySlug } from "@/lib/styles";
+import { generateSkillPack } from "@/lib/export/skill-pack";
+import { generateExample, getRecipe } from "@/lib/recipes";
 import {
   generateIdeConfig,
   generateCursorRules,
@@ -79,6 +81,19 @@ describe("generateIdeConfig", () => {
 // ---------------------------------------------------------------------------
 
 describe("generateCursorRules", () => {
+  it("exports the rendered variant without conflicting base colors in IDE rules and skills", () => {
+    const slug = "japanese-fresh";
+    const primary = generateExample(getRecipe(slug, "button")!, "primary").className;
+    expect(primary).toContain("bg-[#64b5f6]/90");
+    expect(primary).not.toContain("bg-transparent");
+    for (const output of [
+      generateCursorRules(slug),
+      generateSkillPack({ style: getStyleBySlug(slug)! }),
+    ]) {
+      expect(output).toContain(`- Primary: \`${primary}\``);
+    }
+  });
+
   it("includes style name and slug in output", () => {
     const result = generateCursorRules(VALID_SLUG)!;
     expect(result).toContain("neo-brutalist");

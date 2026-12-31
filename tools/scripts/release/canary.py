@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from retired_files import is_retired, retire_file
 
 APP = Path('/www/stylekit')
 ID = sys.argv[1]
@@ -17,6 +18,9 @@ assert STAGE.is_dir() and not CANARY.exists()
 CANARY.mkdir(mode=0o700)
 for name in ('app', 'components', 'lib', 'public'):
     shutil.copytree(APP / name, CANARY / name)
+for item in json.loads((STAGE / 'manifest.json').read_text())['files']:
+    if is_retired(item):
+        retire_file(CANARY, item)
 for name in ('package.json', 'pnpm-lock.yaml', 'next.config.ts', 'tsconfig.json', 'postcss.config.mjs'):
     if (APP / name).is_file(): shutil.copy2(APP / name, CANARY / name)
 for source in (STAGE / 'sources').rglob('*'):

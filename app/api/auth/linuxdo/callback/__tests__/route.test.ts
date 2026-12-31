@@ -223,12 +223,15 @@ describe("GET /api/auth/linuxdo/callback", () => {
       data: null,
       error: { message: "already exists" },
     });
-    const listUsers = vi.fn().mockResolvedValue({
+    const listUsers = vi.fn().mockResolvedValueOnce({
+      data: { users: [{ id: "other" }], nextPage: 2 },
+      error: null,
+    }).mockResolvedValueOnce({
       data: {
         users: [
           {
             id: "existing-user",
-            email: "linuxdo_88@connect.linux.do",
+            email: "LINUXDO_88@connect.linux.do",
             user_metadata: {
               seq_id: 9,
               custom_flag: true,
@@ -262,6 +265,7 @@ describe("GET /api/auth/linuxdo/callback", () => {
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toBe("https://www.stylekit.top/");
     expect(mockedGetOrAssignSeqId).not.toHaveBeenCalled();
+    expect(listUsers).toHaveBeenLastCalledWith({ page: 2, perPage: 1000 });
     expect(updateUserById).toHaveBeenCalledWith("existing-user", {
       user_metadata: {
         seq_id: 9,

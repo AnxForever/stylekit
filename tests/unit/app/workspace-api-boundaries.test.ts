@@ -43,6 +43,7 @@ import {
   POST as restoreRevision,
 } from "@/app/api/workspace/projects/[projectId]/restore/route";
 import {
+  GET as getExports,
   POST as createExport,
 } from "@/app/api/workspace/projects/[projectId]/exports/route";
 import {
@@ -378,6 +379,39 @@ describe("workspace API security and request boundaries", () => {
         revision_parent_number: 2,
       }),
     );
+  });
+
+  it("reads project export history even when the ZIP creation quota is exhausted", async () => {
+    mockedCheckRateLimit.mockReturnValue({ allowed: false, limit: 30, remaining: 0, resetAt: Date.now() + 60_000, retryAfterSec: 60 });
+    const limit = vi.fn().mockResolvedValue({ data: [{ id: EXPORT_ID }], error: null });
+    const order = vi.fn().mockReturnValue({ limit });
+    const eq = vi.fn().mockReturnValue({ order });
+    const select = vi.fn().mockReturnValue({ eq });
+    authenticated({ from: vi.fn().mockReturnValue({ select }) });
+
+    const response = await getExports(request("GET"), params("projectId", PROJECT_ID));
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ success: true, exports: [{ id: EXPORT_ID }] });
+    expect(eq).toHaveBeenCalledWith("project_id", PROJECT_ID);
+    expect(mockedCheckRateLimit).not.toHaveBeenCalled();
+  });
+
+  it("limits ZIP creation per authenticated user before reading the project", async () => {
+    mockedParseJsonBodyWithLimit.mockResolvedValue({ ok: true, data: { revisionNumber: 1 } });
+    mockedCheckRateLimit.mockReturnValue({ allowed: false, limit: 30, remaining: 0, resetAt: Date.now() + 60_000, retryAfterSec: 60 });
+    const from = vi.fn();
+    authenticated({ from });
+
+    const response = await createExport(request("POST"), params("projectId", PROJECT_ID));
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    await expect(response.json()).resolves.toMatchObject({ code: "RATE_LIMITED" });
+    expect(mockedCheckRateLimit).toHaveBeenCalledWith({
+      namespace: "workspace-export", key: "user-a", limit: 30, windowMs: 60 * 60 * 1000,
+    });
+    expect(from).not.toHaveBeenCalled();
   });
 
   it("returns 404 when RLS hides another user's project during export", async () => {

@@ -419,6 +419,7 @@ describe("styles comments route", () => {
           id: "c-1",
           content: "hello",
           author_name: "someone",
+          avatar_url: "https://img.example/old.jpg",
           user_id: userId,
           created_at: "2026-02-21T00:00:00.000Z",
         },
@@ -461,6 +462,7 @@ describe("styles comments route", () => {
         user: {
           user_metadata: {
             user_name: "someone",
+            display_name: "Current name",
             avatar_url: "https://img.example/u.png",
             provider: "github",
             seq_id: 50,
@@ -497,6 +499,8 @@ describe("styles comments route", () => {
 
     expect(response.status).toBe(200);
     const payload = await response.json();
+    expect(payload.comments[0].author_name).toBe("Current name");
+    expect(payload.comments[0].avatar_url).toBe("https://img.example/u.png");
     expect(payload.comments[0].author_title).toBe("VIP");
     expect(payload.comments[0].author_seq_id).toBe(11);
     expect(payload.comments[0].author_title_color).toBe("#ff5500");

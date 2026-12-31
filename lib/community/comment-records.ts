@@ -3,6 +3,7 @@ import {
   type UserTitleRule,
 } from "@/lib/auth/user-title-policy";
 import type { ReplyContext } from "@/lib/community/comment-threads";
+import { communityDisplayName, defaultAuthorName } from "./author-name";
 import {
   LEGACY_USER_SESSION_PREFIX,
   UUID_RE,
@@ -179,13 +180,6 @@ export function resolveRowUserId(row: TableRow): string | null {
   return null;
 }
 
-function defaultAuthorName(userId: string | null): string {
-  if (userId && UUID_RE.test(userId)) {
-    return `User ${userId.slice(0, 8)}`;
-  }
-  return "User";
-}
-
 export function buildIdentityFromAuthData(
   userId: string,
   userMetadataRaw: unknown,
@@ -196,11 +190,9 @@ export function buildIdentityFromAuthData(
 
   return {
     userId,
-    displayName:
-      asString(userMetadata.user_name) ??
-      asString(userMetadata.full_name) ??
-      asString(userMetadata.name),
-    avatarUrl: asString(userMetadata.avatar_url),
+    displayName: communityDisplayName(userMetadata),
+    // An empty URL means the owner explicitly removed the saved avatar.
+    avatarUrl: userMetadata.avatar_url === "" ? "" : asString(userMetadata.avatar_url),
     provider: normalizeProvider(userMetadata.provider ?? appMetadata.provider),
     seqId: asPositiveInt(userMetadata.seq_id),
     profileTitle: asString(userMetadata.user_title) ?? asString(userMetadata.title),
@@ -356,10 +348,10 @@ export function toCommentOutput(
     id: asString(row.id) ?? "",
     content: asString(row.content) ?? "",
     author_name:
-      asString(row.author_name) ??
       identity?.displayName ??
+      asString(row.author_name) ??
       defaultAuthorName(resolvedUserId),
-    avatar_url: asString(row.avatar_url) ?? identity?.avatarUrl ?? null,
+    avatar_url: (identity?.avatarUrl ?? asString(row.avatar_url)) || null,
     user_id: resolvedUserId,
     created_at: asString(row.created_at) ?? new Date(0).toISOString(),
     author_provider: identity?.provider ?? "unknown",

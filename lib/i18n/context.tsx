@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { usePathname } from "next/navigation";
-import { Locale, translations, TranslationKey } from "./translations";
+import type { Locale, TranslationKey } from "./translations";
 import {
   getLocaleFromPathname,
   LOCALE_COOKIE_NAME,
@@ -22,7 +22,14 @@ interface I18nContextType {
 
 const I18nContext = createContext<I18nContextType | null>(null);
 
-const DEFAULT_LOCALE: Locale = "en";
+type Messages = Record<TranslationKey, string>;
+
+async function loadMessages(locale: Locale): Promise<Messages> {
+  return locale === "zh"
+    ? (await import("./translations-zh")).zh
+    : (await import("./translations-en")).en;
+}
+
 const LOCALE_STORAGE_KEY = "stylekit-locale";
 
 function persistLocale(locale: Locale) {
@@ -71,14 +78,33 @@ function readPersistedLocale(): Locale | null {
 export function I18nProvider({
   children,
   initialLocale,
+  initialMessages,
 }: {
   children: ReactNode;
   initialLocale: Locale;
+  initialMessages: Messages;
 }) {
   const pathname = usePathname();
   const [preferredLocale, setPreferredLocale] = useState<Locale>(initialLocale);
   const pathnameLocale = pathname ? getLocaleFromPathname(pathname) : null;
-  const locale = pathnameLocale ?? preferredLocale ?? DEFAULT_LOCALE;
+  const requested = pathnameLocale ?? preferredLocale;
+  const [loaded, setLoaded] = useState<{ locale: Locale; messages: Messages } | null>(null);
+  const alternate = requested !== initialLocale && loaded?.locale === requested ? loaded : null;
+  const locale = alternate?.locale ?? initialLocale;
+  const messages = alternate?.messages ?? initialMessages;
+
+  // Static rewrites and in-place switches can change the language without
+  // remounting the server layout. Keep the current copy until its replacement arrives.
+  useEffect(() => {
+    if (requested === initialLocale || requested === loaded?.locale) return;
+    let cancelled = false;
+    void loadMessages(requested).then((next) => {
+      if (!cancelled) setLoaded({ locale: requested, messages: next });
+    }).catch((error) => {
+      if (!cancelled) console.error("Unable to load translations", error);
+    });
+    return () => { cancelled = true; };
+  }, [requested, initialLocale, loaded?.locale]);
 
   useEffect(() => {
     if (!pathnameLocale) {
@@ -93,9 +119,9 @@ export function I18nProvider({
       }
     }
 
-    persistLocale(locale);
+    persistLocale(requested);
     return undefined;
-  }, [locale, pathnameLocale, preferredLocale]);
+  }, [requested, pathnameLocale, preferredLocale]);
 
   const setLocale = (newLocale: Locale) => {
     setPreferredLocale(newLocale);
@@ -103,7 +129,7 @@ export function I18nProvider({
   };
 
   const t = (key: TranslationKey): string => {
-    return translations[locale][key] || key;
+    return messages[key] || key;
   };
 
   return (

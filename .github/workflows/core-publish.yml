@@ -33,11 +33,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
 
-      - name: Build and typecheck core
-        run: |
-          cd packages/core
-          ./node_modules/.bin/tsup
-          ./node_modules/.bin/tsc --noEmit
+      - name: Build and verify developer packages
+        run: pnpm run test:developer-packages
 
       - name: Pack release artifact
         run: pnpm --dir packages/core pack --out "$RUNNER_TEMP/stylekit-core.tgz"

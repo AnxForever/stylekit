@@ -8,7 +8,7 @@ export const wabiSabi: DesignStyle = {
     "日本侘寂美学的数字化呈现，崇尚不完美之美、自然衰老之雅和极致留白之禅，以墨色、茶色和纸张质感传递东方诗意。",
   descriptionEn:
     "A digital expression of Japanese Wabi-Sabi aesthetics, celebrating the beauty of imperfection, the elegance of natural aging, and the zen of extreme whitespace, conveyed through ink tones, tea hues, and paper textures.",
-  cover: "/styles/wabi-sabi.svg",
+  cover: "/styles/wabi-sabi.jpg",
   styleType: "visual",
   tags: [],
   category: "minimal",

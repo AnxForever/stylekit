@@ -34,6 +34,16 @@ function request(pathname: string, cookie?: string) {
   });
 }
 
+describe("retired style covers", () => {
+  it.each(["cyanotype-atlas", "transit-wayfinding", "record-sleeve", "crate-stencil", "marbled-paper", "woven-label"])(
+    "returns a genuine 404 for %s instead of streaming the style page",
+    async (slug) => {
+      const response = await proxy(request(`/styles/${slug}.svg`));
+      expect(response.status).toBe(404);
+    },
+  );
+});
+
 describe("proxy Supabase session refresh", () => {
   beforeEach(() => {
     vi.clearAllMocks();

@@ -2,7 +2,7 @@
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n/context";
-import type { Locale } from "@/lib/i18n/translations";
+import type { Locale, TranslationKey } from "@/lib/i18n/translations";
 import { HtmlLangUpdater } from "@/components/i18n/html-lang-updater";
 import { FavoritesProvider } from "@/lib/favorites/context";
 import { KitProvider } from "@/lib/kit/context";
@@ -14,6 +14,7 @@ import { AuthProvider } from "@/lib/auth/use-user";
 interface ClientProvidersProps {
   children: React.ReactNode;
   initialLocale: Locale;
+  initialMessages: Record<TranslationKey, string>;
 }
 
 /**
@@ -21,7 +22,7 @@ interface ClientProvidersProps {
  * 将所有需要客户端渲染的 Context Provider 集中管理
  * 这样可以让 RootLayout 的其他部分保持为 Server Component
  */
-export function ClientProviders({ children, initialLocale }: ClientProvidersProps) {
+export function ClientProviders({ children, initialLocale, initialMessages }: ClientProvidersProps) {
   return (
     <ThemeProvider
       attribute="class"
@@ -29,7 +30,7 @@ export function ClientProviders({ children, initialLocale }: ClientProvidersProp
       enableSystem
       disableTransitionOnChange
     >
-      <I18nProvider initialLocale={initialLocale}>
+      <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
         <HtmlLangUpdater />
         <SWRProvider>
           <AuthProvider>

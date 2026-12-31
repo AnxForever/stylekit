@@ -3,7 +3,7 @@
 
 import type { DesignStyle } from "../styles";
 import type { StyleTokens } from "../styles/tokens";
-import { getStyleRecipes } from "../recipes";
+import { generateExample, getStyleRecipes } from "../recipes";
 import { getArchetypesForStyle } from "../archetypes";
 
 export interface SkillPackConfig {
@@ -91,18 +91,11 @@ ${style.philosophy.split("\n\n")[0]}`);
 
       for (const [, recipe] of Object.entries(recipes.recipes)) {
         const variants = Object.entries(recipe.variants)
-          .map(([, v]) => `- ${v.label}: \`${v.classes.join(" ")}\``)
+          .map(([variant, v]) => `- ${v.label}: \`${generateExample(recipe, variant).className}\``)
           .join("\n");
 
-        const baseClasses = recipe.skeleton.baseClasses.join(" ");
-
         sections.push(`### ${recipe.name}
-- Base: \`${baseClasses}\`
-${variants}`);
-
-        if (recipe.states?.hover) {
-          sections.push(`- Hover: \`${recipe.states.hover.join(" ")}\``);
-        }
+${variants || `- Base: \`${generateExample(recipe).className}\``}`);
       }
     }
   }

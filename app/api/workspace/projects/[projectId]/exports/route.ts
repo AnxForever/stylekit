@@ -14,10 +14,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pro
   if (!z.uuid().safeParse(projectId).success) return NextResponse.json({ success: false, error: "项目 ID 无效。" }, { status: 400 });
   if (!user) return NextResponse.json({ success: false, error: "请先登录。" }, { status: 401 });
   if (!client) return NextResponse.json({ success: false, error: "项目存储尚未配置。" }, { status: 503 });
-  const rateLimit = checkRateLimit({ namespace: "workspace-export", key: user.id, limit: 30, windowMs: 60 * 60 * 1000 });
-  if (!rateLimit.allowed) {
-    return NextResponse.json({ success: false, error: "导出请求过于频繁，请稍后再试。", code: "RATE_LIMITED" }, { status: 429, headers: createRateLimitHeaders(rateLimit) });
-  }
   const { data, error } = await client.from("stylekit_project_exports").select("id,revision_number,format,artifact_sha256,file_count,status,verification,created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(100);
   if (error) return NextResponse.json({ success: false, error: "导出记录读取失败。" }, { status: 500 });
   return NextResponse.json({ success: true, exports: data ?? [] }, { headers: { "Cache-Control": "private, no-store" } });
@@ -34,6 +30,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ pro
   if (!z.uuid().safeParse(projectId).success) return NextResponse.json({ success: false, error: "项目 ID 无效。" }, { status: 400 });
   if (!user) return NextResponse.json({ success: false, error: "请先登录。" }, { status: 401 });
   if (!client) return NextResponse.json({ success: false, error: "项目存储尚未配置。" }, { status: 503 });
+  const rateLimit = checkRateLimit({ namespace: "workspace-export", key: user.id, limit: 30, windowMs: 60 * 60 * 1000 });
+  if (!rateLimit.allowed) {
+    return NextResponse.json({ success: false, error: "导出请求过于频繁，请稍后再试。", code: "RATE_LIMITED" }, { status: 429, headers: createRateLimitHeaders(rateLimit) });
+  }
   const [{ data: project, error: projectError }, { data: revision, error: revisionError }] = await Promise.all([
     client.from("stylekit_projects").select("name,status").eq("id", projectId).maybeSingle(),
     client.from("stylekit_project_revisions").select("snapshot,created_at").eq("project_id", projectId).eq("revision_number", parsed.data.revisionNumber).maybeSingle(),

@@ -34,18 +34,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
 
-      # Build via the tsup binary directly, NOT `pnpm run build`. pnpm 11 runs
-      # an implicit deps-status check before `pnpm run` that re-triggers the
-      # ignored-builds error (runDepsStatusCheck) and no config flag suppresses
-      # it. Calling the binary bypasses that check entirely.
-      - name: Build core (workspace dependency)
-        run: cd packages/core && ./node_modules/.bin/tsup
-
-      - name: Build mcp package
-        run: cd packages/mcp && ./node_modules/.bin/tsup
-
-      - name: Smoke test
-        run: cd packages/mcp && node scripts/smoke.mjs
+      - name: Build and verify developer packages
+        run: pnpm run test:developer-packages
 
       - name: Pack release artifact
         run: pnpm --dir packages/mcp pack --out "$RUNNER_TEMP/stylekit-mcp.tgz"
@@ -53,9 +43,7 @@ jobs:
       - name: Verify package (dry-run)
         run: pnpm publish "$RUNNER_TEMP/stylekit-mcp.tgz" --dry-run --no-git-checks --ignore-scripts
 
-      # --ignore-scripts: core+mcp are already built above; skip prepublishOnly
-      # (pnpm run clean && build), whose nested pnpm run would re-trigger the
-      # deps-status ignored-builds trap in CI.
+      # Publish the same build that passed the package tests above.
       # npm trusts this workflow filename via GitHub OIDC. Keep it in sync with the package settings.
       - name: Publish to npm via OIDC
         run: pnpm publish "$RUNNER_TEMP/stylekit-mcp.tgz" --provenance --access public --no-git-checks --ignore-scripts --registry=https://registry.npmjs.org
