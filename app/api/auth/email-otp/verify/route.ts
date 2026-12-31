@@ -10,6 +10,7 @@ import {
   verifyOtpChallenge,
 } from "@/lib/auth/email-otp";
 import { getOrAssignSeqId } from "@/lib/auth/seq-id";
+import { findUserByEmail } from "@/lib/auth/find-user-by-email";
 import {
   checkRateLimit,
   createRateLimitHeaders,
@@ -94,14 +95,8 @@ export async function POST(request: Request) {
     let userId = createData?.user?.id;
     let metadata: Record<string, unknown> = { ...userMetadata };
     if (createError) {
-      const { data: listData, error: listError } =
-        await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 });
-      const existing = listData?.users?.find(
-        (user) => typeof user.email === "string" && normalizeEmail(user.email) === email,
-      );
-      if (listError || !existing) {
-        throw new Error(listError?.message ?? createError.message);
-      }
+      const existing = await findUserByEmail(adminClient.auth.admin, email);
+      if (!existing) throw createError;
       userId = existing.id;
       const existingProvider =
         typeof existing.user_metadata?.provider === "string"

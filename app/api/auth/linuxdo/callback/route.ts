@@ -11,6 +11,7 @@ import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import { exchangeCodeForToken, getLinuxDoUser } from "@/lib/auth/linuxdo";
 import { getOrAssignSeqId } from "@/lib/auth/seq-id";
+import { findUserByEmail } from "@/lib/auth/find-user-by-email";
 import {
   LINUXDO_CALLBACK_PATH,
   LINUXDO_NEXT_COOKIE,
@@ -165,12 +166,7 @@ export async function GET(request: NextRequest) {
 
     if (createError) {
       // User likely already exists — find and update metadata
-      const { data: listData } = await adminClient.auth.admin.listUsers({
-        page: 1,
-        perPage: 1000,
-      });
-
-      const existing = listData?.users?.find((u) => u.email === email);
+      const existing = await findUserByEmail(adminClient.auth.admin, email);
       if (existing) {
         supabaseUserId = existing.id;
         mergedMetadata = {
