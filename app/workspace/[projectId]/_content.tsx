@@ -24,7 +24,14 @@ type Project = {
   selected_style_slug: string | null; status: "active" | "archived"; current_revision_number: number; updated_at: string;
 };
 type Revision = { id: string; revision_number: number; source: string; change_summary: string | null; created_at: string; content_sha256: string };
-type ExportRow = { id: string; revision_number: number; artifact_sha256: string; file_count: number; status: string; verification: { filename?: string; target?: string }; created_at: string };
+type ExportRow = { id: string; revision_number: number; artifact_sha256: string; file_count: number; status: string };
+
+function isExportRow(row: unknown): row is ExportRow {
+  if (!row || typeof row !== "object") return false;
+  const item = row as Partial<ExportRow>;
+  return typeof item.id === "string" && Number.isInteger(item.revision_number) &&
+    typeof item.artifact_sha256 === "string" && Number.isInteger(item.file_count) && typeof item.status === "string";
+}
 
 const stackOptions = [["nextjs","Next.js"],["react","React"],["typescript","TypeScript"],["tailwind","Tailwind CSS"],["shadcn","shadcn/ui"],["css-modules","CSS Modules"]] as const;
 const requiredStates = [["loading","加载"],["empty","空状态"],["error","错误"],["success","成功"],["disabled","禁用"]] as const;
@@ -39,7 +46,7 @@ type LoadOptions = {
 export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: { projectId: string; styles: StyleOption[]; supportedStyles: string[] }) {
   const [project, setProject] = useState<Project | null>(null);
   const [revisions, setRevisions] = useState<Revision[]>([]);
-  const [exports, setExports] = useState<ExportRow[]>([]);
+  const [exports, setExports] = useState<ExportRow[] | "loading" | "error">("loading");
   const [loading, setLoading] = useState(true);
   const [activeWrites, setActiveWrites] = useState<Map<string, WorkspaceWriteToken>>(() => new Map());
   const [message, setMessage] = useState<string | null>(null);
@@ -56,13 +63,37 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
   const projectIdRef = useRef(projectId);
   const loadRequestIdRef = useRef(0);
   const loadControllerRef = useRef<AbortController | null>(null);
+  const exportHistoryControllerRef = useRef<AbortController | null>(null);
   const initializedProjectIdRef = useRef<string | null>(null);
   const draftVersionRef = useRef(0);
   const draftDirtyRef = useRef(false);
   const draftBaseRevisionRef = useRef<number | null>(null);
   const remoteConflictRef = useRef(false);
-  const reconciliationRequiredRef = useRef(false);
+  const reconciliationRequiredRef = useRef<WorkspaceWriteKind | null>(null);
   const writeGateRef = useRef(createWorkspaceWriteGate());
+
+  const loadExportHistory = useCallback(async () => {
+    exportHistoryControllerRef.current?.abort();
+    const controller = new AbortController();
+    exportHistoryControllerRef.current = controller;
+    setExports("loading");
+    try {
+      const response = await fetch("/api/workspace/projects/" + projectId + "/exports", {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      const payload = await readWorkspaceResponse<{ exports?: unknown }>(response, "导出记录读取失败");
+      if (controller.signal.aborted) return false;
+      if (Array.isArray(payload.exports) && payload.exports.every(isExportRow)) {
+        setExports(payload.exports);
+        return true;
+      }
+    } catch {
+      if (controller.signal.aborted) return false;
+    }
+    setExports("error");
+    return false;
+  }, [projectId]);
 
   const load = useCallback(async (options: LoadOptions = {}) => {
     loadControllerRef.current?.abort();
@@ -79,15 +110,13 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
     if (options.showLoading !== false) setLoading(true);
     if (!options.preserveError) setError(null);
     try {
-      const [projectResponse, revisionsResponse, exportsResponse] = await Promise.all([
+      const [projectResponse, revisionsResponse] = await Promise.all([
         fetch("/api/workspace/projects/" + requestedProjectId, { cache: "no-store", signal: controller.signal }),
         fetch("/api/workspace/projects/" + requestedProjectId + "/revisions", { cache: "no-store", signal: controller.signal }),
-        fetch("/api/workspace/projects/" + requestedProjectId + "/exports", { cache: "no-store", signal: controller.signal }),
       ]);
-      const [projectPayload, revisionsPayload, exportsPayload] = await Promise.all([
+      const [projectPayload, revisionsPayload] = await Promise.all([
         readWorkspaceResponse<{ project?: unknown }>(projectResponse, "项目读取失败"),
         readWorkspaceResponse<{ revisions?: unknown }>(revisionsResponse, "版本读取失败"),
-        readWorkspaceResponse<{ exports?: unknown }>(exportsResponse, "导出记录读取失败"),
       ]);
       if (!isCurrent()) return false;
       const nextProject = projectPayload.project as Project | undefined;
@@ -97,7 +126,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
           code: "PROJECT_SCOPE_MISMATCH",
         });
       }
-      if (!Array.isArray(revisionsPayload.revisions) || !Array.isArray(exportsPayload.exports)) {
+      if (!Array.isArray(revisionsPayload.revisions)) {
         throw new WorkspaceRequestError("项目历史响应格式无效，请重新读取。", {
           outcome: "rejected",
           code: "INVALID_HISTORY_RESPONSE",
@@ -111,7 +140,6 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
       );
       setProject(nextProject);
       setRevisions(revisionsPayload.revisions as Revision[]);
-      setExports(exportsPayload.exports as ExportRow[]);
       if (mayApplyServerDraft) {
         if (isFirstReadForProject) draftVersionRef.current = 0;
         setSelectedStyleSlug(nextProject.selected_style_slug ?? null);
@@ -121,7 +149,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
         setDraftDirty(false);
         remoteConflictRef.current = false;
         setRemoteConflict(false);
-        reconciliationRequiredRef.current = false;
+        reconciliationRequiredRef.current = null;
         setReconciliationRequired(false);
         if (!isFirstReadForProject) setFormResetVersion((value) => value + 1);
         initializedProjectIdRef.current = requestedProjectId;
@@ -153,12 +181,14 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
     setMessage(null);
     setError(null);
     void load({ applyServerDraft: true, draftVersionAtStart: draftVersionRef.current });
+    void loadExportHistory();
     return () => {
       mountedRef.current = false;
       loadRequestIdRef.current += 1;
       loadControllerRef.current?.abort();
+      exportHistoryControllerRef.current?.abort();
     };
-  }, [load, projectId]);
+  }, [load, loadExportHistory, projectId]);
 
   function markDraftChanged() {
     draftVersionRef.current += 1;
@@ -195,15 +225,19 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
     }
   }
 
-  function markReconciliationRequired() {
-    reconciliationRequiredRef.current = true;
+  function markReconciliationRequired(kind: WorkspaceWriteKind) {
+    reconciliationRequiredRef.current = kind;
     setReconciliationRequired(true);
   }
 
   async function refreshAndResolve() {
-    const refreshed = await load({ showLoading: false, preserveError: true });
-    if (!refreshed || projectIdRef.current !== projectId) return;
-    reconciliationRequiredRef.current = false;
+    // Only an unconfirmed export needs its history before another write is safe.
+    const [refreshed, exportConfirmed] = await Promise.all([
+      load({ showLoading: false, preserveError: true }),
+      reconciliationRequiredRef.current === "export" ? loadExportHistory() : true,
+    ]);
+    if (!refreshed || !exportConfirmed || projectIdRef.current !== projectId) return;
+    reconciliationRequiredRef.current = null;
     setReconciliationRequired(false);
     setError(null);
     setMessage("项目状态已刷新。请查看版本历史或导出记录，再决定下一步操作。");
@@ -215,10 +249,10 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
     await load({ applyServerDraft: true, draftVersionAtStart: versionAtStart });
   }
 
-  function reportWriteFailure(writeError: unknown, fallback: string) {
+  function reportWriteFailure(writeError: unknown, fallback: string, kind: WorkspaceWriteKind) {
     const failure = workspaceTransportError(writeError, fallback, true);
     setError(failure.message);
-    if (failure.outcome === "unknown") markReconciliationRequired();
+    if (failure.outcome === "unknown") markReconciliationRequired(kind);
     if (failure.code === "PROJECT_REVISION_CONFLICT") {
       remoteConflictRef.current = true;
       setRemoteConflict(true);
@@ -307,7 +341,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
         preserveError: true,
       });
     } catch (writeError) {
-      if (ownsWrite(token)) reportWriteFailure(writeError, "版本保存失败");
+      if (ownsWrite(token)) reportWriteFailure(writeError, "版本保存失败", token.kind);
     } finally {
       finishWrite(token);
     }
@@ -348,7 +382,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
       setMessage("已生成 v" + generatedRevision + "：" + fileCount + " 个 Next.js 文件");
       await load({ showLoading: false, preserveError: true });
     } catch (writeError) {
-      if (ownsWrite(token)) reportWriteFailure(writeError, "生成失败");
+      if (ownsWrite(token)) reportWriteFailure(writeError, "生成失败", token.kind);
     } finally {
       finishWrite(token);
     }
@@ -395,7 +429,7 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
         preserveError: true,
       });
     } catch (writeError) {
-      if (ownsWrite(token)) reportWriteFailure(writeError, "恢复失败");
+      if (ownsWrite(token)) reportWriteFailure(writeError, "恢复失败", token.kind);
     } finally {
       finishWrite(token);
     }
@@ -430,10 +464,11 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
       if (!ownsWrite(token)) return;
 
       setMessage("ZIP 已生成并记录 SHA-256：" + payload.export.artifact_sha256);
+      void loadExportHistory();
       await load({ showLoading: false, preserveError: true });
       if (ownsWrite(token)) window.location.assign(payload.downloadUrl);
     } catch (writeError) {
-      if (ownsWrite(token)) reportWriteFailure(writeError, "导出失败");
+      if (ownsWrite(token)) reportWriteFailure(writeError, "导出失败", token.kind);
     } finally {
       finishWrite(token);
     }
@@ -485,7 +520,21 @@ export function WorkspaceProjectEditor({ projectId, styles, supportedStyles }: {
             <section className="border border-border p-5"><h2 className="font-medium">风格参考</h2>{selectedStyleSlug ? <><p className="mt-2 text-sm text-muted">项目引用原风格，不复制或修改 Showcase。</p><Link className="mt-4 inline-block text-sm underline underline-offset-4" href={`/styles/${selectedStyleSlug}`}>查看风格详情</Link><br/><Link className="mt-2 inline-block text-sm underline underline-offset-4" href={`/styles/${selectedStyleSlug}/showcase`}>查看原 Showcase</Link></> : <p className="mt-2 text-sm text-muted">保存前可以选择一个现有风格方向。</p>}</section>
             <section className="border border-border p-5"><h2 className="font-medium">真实生成</h2><p className="mt-2 text-sm text-muted">当前仅开放通过干净生产构建的 Next.js 数据后台与 4 个专用风格。</p><button type="button" onClick={() => void generate()} disabled={!canGenerate || writeBusy || remoteConflict || reconciliationRequired || project.current_revision_number === 0} className="mt-4 min-h-11 w-full border border-foreground px-3 text-sm font-medium disabled:opacity-40">{currentWrite?.kind === "generate" ? "正在生成…" : "生成 Next.js 工程"}</button>{!canGenerate ? <p className="mt-2 text-xs text-amber-700">当前项目类型或风格尚未通过工程验证，不会降级生成。</p> : null}{project.current_revision_number === 0 ? <p className="mt-2 text-xs text-muted">请先保存第一个项目版本。</p> : null}</section>
             <section className="border border-border p-5"><h2 className="font-medium">版本历史</h2>{revisions.length === 0 ? <p className="mt-2 text-sm text-muted">保存后会生成第一个不可变版本。</p> : <ol className="mt-3 grid gap-3">{revisions.map((revision) => <li key={revision.id} className="border-t border-border pt-3"><div className="flex justify-between text-sm"><strong>v{revision.revision_number}</strong><span className="text-muted">{new Date(revision.created_at).toLocaleString("zh-CN")}</span></div><p className="mt-1 text-xs text-muted">{revision.change_summary || sourceLabel(revision.source)}</p><div className="mt-2 flex gap-3"><button type="button" className="text-xs underline disabled:opacity-40" disabled={writeBusy || remoteConflict || reconciliationRequired || revision.revision_number === project.current_revision_number} onClick={() => void restore(revision.revision_number)}>{currentWrite?.kind === "restore" ? "恢复中…" : "恢复为新版本"}</button>{revision.source === "generation" ? <button type="button" className="text-xs underline disabled:opacity-40" disabled={writeBusy || remoteConflict || reconciliationRequired} onClick={() => void createExport(revision.revision_number)}>{currentWrite?.kind === "export" ? "导出中…" : "创建并下载 ZIP"}</button> : null}</div></li>)}</ol>}</section>
-            <section className="border border-border p-5"><h2 className="font-medium">导出记录</h2>{exports.length === 0 ? <p className="mt-2 text-sm text-muted">生成版本后才能创建可追溯导出。</p> : <ol className="mt-3 grid gap-3">{exports.map((item) => <li key={item.id} className="border-t border-border pt-3 text-xs"><div className="flex justify-between"><strong>v{item.revision_number} · {item.file_count} 文件</strong><span>{item.status}</span></div><code className="mt-1 block break-all text-muted">{item.artifact_sha256}</code><a className="mt-2 inline-block underline" href={`/api/workspace/exports/${item.id}/download`}>重新下载并校验</a></li>)}</ol>}</section>
+            <section className="border border-border p-5">
+              <h2 className="font-medium">导出记录</h2>
+              {exports === "loading" ? (
+                <p className="mt-2 text-sm text-muted">正在读取导出记录…</p>
+              ) : exports === "error" ? (
+                <div role="status" className="mt-2 text-sm">
+                  <p className="text-muted">暂时无法读取导出记录。</p>
+                  <button type="button" className="mt-2 underline" onClick={() => void loadExportHistory()}>重试读取导出记录</button>
+                </div>
+              ) : exports.length === 0 ? (
+                <p className="mt-2 text-sm text-muted">生成版本后才能创建可追溯导出。</p>
+              ) : (
+                <ol className="mt-3 grid gap-3">{exports.map((item) => <li key={item.id} className="border-t border-border pt-3 text-xs"><div className="flex justify-between"><strong>v{item.revision_number} · {item.file_count} 文件</strong><span>{item.status}</span></div><code className="mt-1 block break-all text-muted">{item.artifact_sha256}</code><a className="mt-2 inline-block underline" href={`/api/workspace/exports/${item.id}/download`}>重新下载并校验</a></li>)}</ol>
+              )}
+            </section>
           </aside>
         </div>
       </div>
