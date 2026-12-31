@@ -4,15 +4,11 @@ import { z } from "zod";
 import { getServerUser } from "@/lib/auth/supabase-server";
 import { isSupabaseConfigured } from "@/lib/submit/reviewer-supabase";
 import { verifyTrustedOrigin } from "@/lib/security/request-origin";
-import {
-  buildLegacyUserSessionId,
-  isMissingUserIdColumnError,
-  readErrorMessage,
-} from "@/lib/community/db-compat";
+import { buildLegacyUserSessionId, isMissingUserIdColumnError } from "@/lib/community/db-compat";
+import { FAVORITES_TABLE } from "@/lib/favorites/server";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const slugSchema = z.string().regex(SLUG_RE);
-const FAVORITES_TABLE_CANDIDATES = ["user_favorites", "style_favorites"] as const;
 
 export async function GET(request: Request) {
   return handleGetWithRequest(request);
@@ -38,31 +34,15 @@ async function handleGetWithRequest(request: Request) {
     { auth: { autoRefreshToken: false, persistSession: false } }
   );
 
-  const favorites = new Set<string>();
-
-  const results = await Promise.allSettled(
-    FAVORITES_TABLE_CANDIDATES.map((tableName) =>
-      readFavoriteSlugsForUser(sb, tableName, user.id)
-    )
-  );
-
-  for (const result of results) {
-    if (result.status === "rejected") {
-      return NextResponse.json(
-        { success: false, error: "Failed to load favorites" },
-        { status: 500 }
-      );
-    }
-    if (result.value === null) continue;
-    for (const slug of result.value) {
-      favorites.add(slug);
-    }
+  try {
+    const favorites = await readFavoriteSlugsForUser(sb, user.id);
+    return NextResponse.json({ success: true, favorites });
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Failed to load favorites" },
+      { status: 500 }
+    );
   }
-
-  return NextResponse.json({
-    success: true,
-    favorites: Array.from(favorites),
-  });
 }
 
 export async function POST(request: Request) {
@@ -100,15 +80,7 @@ export async function POST(request: Request) {
       { auth: { autoRefreshToken: false, persistSession: false } }
     );
 
-    const insertResults = await Promise.allSettled(
-      FAVORITES_TABLE_CANDIDATES.map((tableName) =>
-        insertFavoriteForUser(sb, tableName, user.id, slug)
-      )
-    );
-
-    const inserted = insertResults.some(
-      (r) => r.status === "fulfilled" && r.value
-    );
+    const inserted = await insertFavoriteForUser(sb, user.id, slug).catch(() => false);
 
     if (!inserted) {
       return NextResponse.json(
@@ -161,17 +133,8 @@ export async function DELETE(request: Request) {
       { auth: { autoRefreshToken: false, persistSession: false } }
     );
 
-    const deletes = await Promise.allSettled(
-      FAVORITES_TABLE_CANDIDATES.map((tableName) =>
-        deleteFavoriteForUser(sb, tableName, user.id, slug)
-      )
-    );
-
-    // The GET route merges both compatibility tables. A real failure in either
-    // readable store can leave a favorite visible, so deletion is confirmed
-    // only when every available store accepted it. Missing legacy schemas are
-    // represented as fulfilled false and keep the compatibility fallback.
-    if (deletes.some((result) => result.status === "rejected")) {
+    const deleted = await deleteFavoriteForUser(sb, user.id, slug).catch(() => false);
+    if (!deleted) {
       return NextResponse.json(
         { success: false, error: "Failed to remove favorite" },
         { status: 500 }
@@ -185,14 +148,6 @@ export async function DELETE(request: Request) {
       { status: 400 }
     );
   }
-}
-
-function readStyleSlug(row: unknown): string | null {
-  if (!row || typeof row !== "object") {
-    return null;
-  }
-  const value = (row as { style_slug?: unknown }).style_slug;
-  return typeof value === "string" ? value : null;
 }
 
 async function getRequestUser(request: Request) {
@@ -238,149 +193,67 @@ function getBearerToken(request: Request): string | null {
 
 async function readFavoriteSlugsForUser(
   sb: SupabaseClient,
-  tableName: string,
   userId: string
-): Promise<string[] | null> {
-  const userScoped = await sb
-    .from(tableName)
+): Promise<string[]> {
+  let result = await sb
+    .from(FAVORITES_TABLE)
     .select("style_slug")
     .eq("user_id", userId)
     .order("created_at", { ascending: false });
 
-  if (!userScoped.error) {
-    const userSlugs: Array<string | null> = (userScoped.data ?? []).map((row: unknown) =>
-      readStyleSlug(row)
-    );
-    return userSlugs.filter((slug): slug is string => typeof slug === "string");
-  }
-
-  if (isMissingUserIdColumnError(userScoped.error)) {
-    const legacyScoped = await sb
-      .from(tableName)
+  // Databases predating migration 042 used session_id in the same table.
+  if (isMissingUserIdColumnError(result.error)) {
+    result = await sb
+      .from(FAVORITES_TABLE)
       .select("style_slug")
       .in("session_id", [buildLegacyUserSessionId(userId), userId])
       .order("created_at", { ascending: false });
-
-    if (!legacyScoped.error) {
-      const legacySlugs: Array<string | null> = (legacyScoped.data ?? []).map(
-        (row: unknown) => readStyleSlug(row)
-      );
-      return legacySlugs.filter((slug): slug is string => typeof slug === "string");
-    }
-
-    if (isSkippableFavoritesSchemaError(legacyScoped.error)) {
-      return null;
-    }
-
-    throw legacyScoped.error;
   }
 
-  if (isSkippableFavoritesSchemaError(userScoped.error)) {
-    return null;
+  if (result.error) throw result.error;
+  const slugs = new Set<string>();
+  for (const row of result.data) {
+    if (typeof row.style_slug === "string") slugs.add(row.style_slug);
   }
-
-  throw userScoped.error;
+  return Array.from(slugs);
 }
 
 async function insertFavoriteForUser(
   sb: SupabaseClient,
-  tableName: string,
   userId: string,
   slug: string
 ): Promise<boolean> {
-  const directInsert = await sb
-    .from(tableName)
+  let { error } = await sb
+    .from(FAVORITES_TABLE)
     .insert({ user_id: userId, style_slug: slug });
 
-  if (!directInsert.error || directInsert.error.code === "23505") {
-    return true;
+  if (isMissingUserIdColumnError(error)) {
+    ({ error } = await sb
+      .from(FAVORITES_TABLE)
+      .insert({ session_id: buildLegacyUserSessionId(userId), style_slug: slug }));
   }
 
-  if (isMissingUserIdColumnError(directInsert.error)) {
-    const legacyInsert = await sb
-      .from(tableName)
-      .insert({ session_id: buildLegacyUserSessionId(userId), style_slug: slug });
-
-    if (!legacyInsert.error || legacyInsert.error.code === "23505") {
-      return true;
-    }
-
-    if (isSkippableFavoritesSchemaError(legacyInsert.error)) {
-      return false;
-    }
-
-    throw legacyInsert.error;
-  }
-
-  if (isSkippableFavoritesSchemaError(directInsert.error)) {
-    return false;
-  }
-
-  throw directInsert.error;
+  return !error || error.code === "23505";
 }
 
 async function deleteFavoriteForUser(
   sb: SupabaseClient,
-  tableName: string,
   userId: string,
   slug: string
 ): Promise<boolean> {
-  const directDelete = await sb
-    .from(tableName)
+  let { error } = await sb
+    .from(FAVORITES_TABLE)
     .delete()
     .eq("user_id", userId)
     .eq("style_slug", slug);
 
-  if (!directDelete.error) {
-    return true;
-  }
-
-  if (isMissingUserIdColumnError(directDelete.error)) {
-    const legacyDelete = await sb
-      .from(tableName)
+  if (isMissingUserIdColumnError(error)) {
+    ({ error } = await sb
+      .from(FAVORITES_TABLE)
       .delete()
       .in("session_id", [buildLegacyUserSessionId(userId), userId])
-      .eq("style_slug", slug);
-
-    if (!legacyDelete.error) {
-      return true;
-    }
-
-    if (isSkippableFavoritesSchemaError(legacyDelete.error)) {
-      return false;
-    }
-
-    throw legacyDelete.error;
+      .eq("style_slug", slug));
   }
 
-  if (isSkippableFavoritesSchemaError(directDelete.error)) {
-    return false;
-  }
-
-  throw directDelete.error;
-}
-
-function isSkippableFavoritesSchemaError(error: unknown): boolean {
-  if (!error || typeof error !== "object") {
-    return false;
-  }
-
-  const code = "code" in error && typeof error.code === "string" ? error.code : null;
-  if (
-    code === "42P01" ||
-    code === "PGRST205" ||
-    code === "PGRST204" ||
-    code === "42703" ||
-    code === "23502"
-  ) {
-    return true;
-  }
-
-  const message = readErrorMessage(error).toLowerCase();
-  return (
-    (message.includes("relation") && message.includes("does not exist")) ||
-    (message.includes("table") && message.includes("not found")) ||
-    (message.includes("column") && message.includes("does not exist")) ||
-    (message.includes("null value") && message.includes("session_id"))
-  );
+  return !error;
 }

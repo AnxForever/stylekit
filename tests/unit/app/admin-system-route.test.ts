@@ -49,7 +49,7 @@ const TRACKED_TABLES = [
   "analytics_events",
   "style_comments",
   "style_ratings",
-  "style_favorites",
+  "user_favorites",
   "style_submissions",
 ] as const;
 
@@ -144,7 +144,7 @@ describe("GET /api/admin/system", () => {
       analytics_events: { count: 12, error: null },
       style_comments: { count: null, error: new Error("query failed") },
       style_ratings: { count: 42, error: null },
-      style_favorites: { count: 7, error: null },
+      user_favorites: { count: 7, error: null },
       style_submissions: { count: 3, error: null },
     };
 
@@ -175,7 +175,7 @@ describe("GET /api/admin/system", () => {
         { name: "analytics_events", rowCount: 12 },
         { name: "style_comments", rowCount: -1 },
         { name: "style_ratings", rowCount: 42 },
-        { name: "style_favorites", rowCount: 7 },
+        { name: "user_favorites", rowCount: 7 },
         { name: "style_submissions", rowCount: 3 },
       ],
     });

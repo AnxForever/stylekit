@@ -29,10 +29,16 @@ interface TableResult {
   error: { code?: string; message?: string } | null;
 }
 
-/** Awaitable stand-in for a Supabase query builder that also exposes limit(). */
+/** Awaitable stand-in for summary reads and ordered pages of favorites. */
 function queryResult(result: TableResult) {
   return {
-    limit: () => Promise.resolve(result),
+    order: () => ({
+      range: (first: number, last: number) => Promise.resolve({
+        ...result,
+        data: result.data?.slice(first, last + 1) ?? null,
+        count: result.data?.length ?? null,
+      }),
+    }),
     then: (resolve: (value: TableResult) => unknown) =>
       Promise.resolve(result).then(resolve),
   };
@@ -119,7 +125,7 @@ describe("GET /api/styles/stats", () => {
     expect(mockedCreateClient).not.toHaveBeenCalled();
   });
 
-  it("aggregates favorite rows across candidate tables and merges rating summaries", async () => {
+  it("counts only canonical favorites and merges rating summaries", async () => {
     mockedIsSupabaseConfigured.mockReturnValue(true);
     mockedGetUsageStats.mockReturnValue(
       usage({ editorial: { pageViews: 10, apiCalls: 5 } })
@@ -156,7 +162,7 @@ describe("GET /api/styles/stats", () => {
     expect(body.stats.editorial).toMatchObject({
       views: 10,
       usage: 15,
-      favorites: 3,
+      favorites: 2,
       averageRating: 5,
       totalRatings: 2,
     });
@@ -164,6 +170,23 @@ describe("GET /api/styles/stats", () => {
     expect(body.stats.neumorphism?.favorites).toBe(1);
     // Rows without a slug are ignored rather than creating an empty bucket.
     expect(Object.keys(body.stats)).toEqual(["editorial", "neumorphism"]);
+  });
+
+  it("counts favorites past the Supabase row limit", async () => {
+    mockedIsSupabaseConfigured.mockReturnValue(true);
+    mockedCreateClient.mockReturnValue(supabaseStub({
+      user_favorites: {
+        data: [...Array.from({ length: 1000 }, () => ({ style_slug: "editorial" })),
+          { style_slug: "neumorphism" }],
+        error: null,
+      },
+      style_rating_summary: { data: [], error: null },
+    }) as never);
+
+    const { GET } = await loadRoute();
+    const body = (await (await GET()).json()) as StyleStatsPayload;
+    expect(body.stats.editorial.favorites).toBe(1000);
+    expect(body.stats.neumorphism.favorites).toBe(1);
   });
 
   it("degrades each signal independently when its query fails", async () => {

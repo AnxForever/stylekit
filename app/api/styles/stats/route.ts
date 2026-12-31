@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getUsageStats } from "@/lib/analytics";
+import { readFavoriteCounts } from "@/lib/favorites/server";
 import {
   emptyStyleStatsEntry,
   type StyleStatsEntry,
@@ -21,11 +22,6 @@ import { isSupabaseConfigured } from "@/lib/submit/reviewer-supabase";
 export const dynamic = "force-dynamic";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
-// Favorites are aggregated in JS because the row count is small (hundreds).
-// If it ever approaches this ceiling, move the group-by into a Postgres view
-// next to style_rating_summary instead of raising the limit.
-const MAX_FAVORITE_ROWS = 50_000;
-const FAVORITES_TABLE_CANDIDATES = ["user_favorites", "style_favorites"] as const;
 
 interface CacheEntry {
   payload: StyleStatsPayload;
@@ -43,31 +39,6 @@ function readUsageSignals(stats: Record<string, StyleStatsEntry>): void {
     target.usage = entry.total;
     stats[slug] = target;
   }
-}
-
-async function readFavoriteCounts(
-  sb: SupabaseClient,
-  tableName: string
-): Promise<Record<string, number> | null> {
-  const { data, error } = await sb
-    .from(tableName)
-    .select("style_slug")
-    .limit(MAX_FAVORITE_ROWS);
-
-  if (error) {
-    // A missing legacy table is expected on fresh databases; treat it as "no
-    // rows here" rather than failing the whole endpoint.
-    return null;
-  }
-
-  const counts: Record<string, number> = {};
-  for (const row of (data ?? []) as { style_slug?: string | null }[]) {
-    const slug = row.style_slug;
-    if (typeof slug !== "string" || slug.length === 0) continue;
-    counts[slug] = (counts[slug] ?? 0) + 1;
-  }
-
-  return counts;
 }
 
 async function readRatingSummaries(
@@ -118,25 +89,18 @@ async function buildStyleStats(): Promise<StyleStatsPayload> {
     { auth: { autoRefreshToken: false, persistSession: false } }
   );
 
-  const [favoriteResults, ratingRows] = await Promise.all([
-    Promise.all(
-      FAVORITES_TABLE_CANDIDATES.map((tableName) =>
-        readFavoriteCounts(sb, tableName)
-      )
-    ),
+  const [favoriteCounts, ratingRows] = await Promise.all([
+    readFavoriteCounts(sb),
     readRatingSummaries(sb),
   ]);
 
-  if (favoriteResults.every((result) => result === null)) {
+  if (favoriteCounts === null) {
     degraded.push("favorites");
   } else {
-    for (const counts of favoriteResults) {
-      if (!counts) continue;
-      for (const [slug, count] of Object.entries(counts)) {
-        const target = stats[slug] ?? emptyStyleStatsEntry();
-        target.favorites += count;
-        stats[slug] = target;
-      }
+    for (const [slug, count] of favoriteCounts) {
+      const target = stats[slug] ?? emptyStyleStatsEntry();
+      target.favorites = count;
+      stats[slug] = target;
     }
   }
 

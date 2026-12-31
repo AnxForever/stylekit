@@ -4,10 +4,10 @@ import { z } from "zod";
 import { getServerUser } from "@/lib/auth/supabase-server";
 import { isSupabaseConfigured } from "@/lib/submit/reviewer-supabase";
 import { verifyTrustedOrigin } from "@/lib/security/request-origin";
+import { buildLegacyUserSessionId, isMissingUserIdColumnError } from "@/lib/community/db-compat";
+import { FAVORITES_TABLE } from "@/lib/favorites/server";
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const FAVORITES_TABLE_CANDIDATES = ["user_favorites", "style_favorites"] as const;
-const LEGACY_USER_SESSION_PREFIX = "user:";
 
 const mergeSchema = z.object({
   slugs: z.array(z.string().regex(SLUG_RE)).max(200),
@@ -47,7 +47,8 @@ export async function POST(request: Request) {
       );
     }
 
-    if (parsed.data.slugs.length === 0) {
+    const slugs = [...new Set(parsed.data.slugs)];
+    if (!slugs.length) {
       return NextResponse.json({ success: true, merged: 0 });
     }
 
@@ -58,15 +59,7 @@ export async function POST(request: Request) {
       { auth: { autoRefreshToken: false, persistSession: false } }
     );
 
-    const mergeResults = await Promise.allSettled(
-      FAVORITES_TABLE_CANDIDATES.map((tableName) =>
-        upsertFavoritesForUser(sb, tableName, user.id, parsed.data.slugs)
-      )
-    );
-
-    const merged = mergeResults.some(
-      (r) => r.status === "fulfilled" && r.value
-    );
+    const merged = await upsertFavoritesForUser(sb, user.id, slugs).catch(() => false);
 
     if (!merged) {
       return NextResponse.json(
@@ -75,17 +68,13 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ success: true, merged: parsed.data.slugs.length });
+    return NextResponse.json({ success: true, merged: slugs.length });
   } catch {
     return NextResponse.json(
       { success: false, error: "Invalid request" },
       { status: 400 }
     );
   }
-}
-
-function buildLegacyUserSessionId(userId: string): string {
-  return `${LEGACY_USER_SESSION_PREFIX}${userId}`;
 }
 
 async function getRequestUser(request: Request) {
@@ -129,7 +118,6 @@ function getBearerToken(request: Request): string | null {
 
 async function upsertFavoritesForUser(
   sb: SupabaseClient,
-  tableName: string,
   userId: string,
   slugs: string[]
 ): Promise<boolean> {
@@ -138,92 +126,17 @@ async function upsertFavoritesForUser(
     style_slug: slug,
   }));
 
-  const userScopedUpsert = await sb
-    .from(tableName)
+  const { error } = await sb
+    .from(FAVORITES_TABLE)
     .upsert(userRows, { onConflict: "user_id,style_slug", ignoreDuplicates: true });
+  if (!isMissingUserIdColumnError(error)) return !error;
 
-  if (!userScopedUpsert.error) {
-    return true;
-  }
-
-  if (isMissingUserIdColumnError(userScopedUpsert.error)) {
-    const sessionRows = slugs.map((slug) => ({
-      session_id: buildLegacyUserSessionId(userId),
-      style_slug: slug,
-    }));
-
-    const legacyScopedUpsert = await sb
-      .from(tableName)
-      .upsert(sessionRows, { onConflict: "session_id,style_slug", ignoreDuplicates: true });
-
-    if (!legacyScopedUpsert.error) {
-      return true;
-    }
-
-    if (isSkippableFavoritesSchemaError(legacyScopedUpsert.error)) {
-      return false;
-    }
-
-    throw legacyScopedUpsert.error;
-  }
-
-  if (isSkippableFavoritesSchemaError(userScopedUpsert.error)) {
-    return false;
-  }
-
-  throw userScopedUpsert.error;
-}
-
-function isMissingUserIdColumnError(error: unknown): boolean {
-  if (!error || typeof error !== "object") {
-    return false;
-  }
-
-  const code = "code" in error && typeof error.code === "string" ? error.code : null;
-  if (code !== "42703" && code !== "PGRST204") {
-    return false;
-  }
-
-  const message = readErrorMessage(error).toLowerCase();
-  return message.includes("user_id");
-}
-
-function isSkippableFavoritesSchemaError(error: unknown): boolean {
-  if (!error || typeof error !== "object") {
-    return false;
-  }
-
-  const code = "code" in error && typeof error.code === "string" ? error.code : null;
-  if (
-    code === "42P01" ||
-    code === "PGRST205" ||
-    code === "PGRST204" ||
-    code === "42703" ||
-    code === "23502"
-  ) {
-    return true;
-  }
-
-  const message = readErrorMessage(error).toLowerCase();
-  return (
-    (message.includes("relation") && message.includes("does not exist")) ||
-    (message.includes("table") && message.includes("not found")) ||
-    (message.includes("column") && message.includes("does not exist")) ||
-    (message.includes("null value") && message.includes("session_id"))
-  );
-}
-
-function readErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message) {
-    return error.message;
-  }
-  if (error && typeof error === "object") {
-    if ("message" in error && typeof error.message === "string") {
-      return error.message;
-    }
-  }
-  if (typeof error === "string") {
-    return error;
-  }
-  return "Unknown error";
+  const sessionRows = slugs.map((slug) => ({
+    session_id: buildLegacyUserSessionId(userId),
+    style_slug: slug,
+  }));
+  const legacy = await sb
+    .from(FAVORITES_TABLE)
+    .upsert(sessionRows, { onConflict: "session_id,style_slug", ignoreDuplicates: true });
+  return !legacy.error;
 }
