@@ -9,7 +9,6 @@ import { useTheme } from "next-themes";
 import { useUser } from "@/lib/auth/use-user";
 import { useI18n } from "@/lib/i18n/context";
 import { localizeHref } from "@/lib/i18n/routing";
-import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import {
   Github,
   Mail,
@@ -57,7 +56,7 @@ type EmailStage = "idle" | "code";
 type AuthMode = "login" | "register";
 type EmailMethod = "password" | "otp";
 
-export function LoginContent() {
+export function LoginContent({ curatedStyleCount }: { curatedStyleCount: number }) {
   const {
     user,
     loading: authLoading,
@@ -461,7 +460,7 @@ export function LoginContent() {
           StyleKit
         </span>
         <span className={`${typography.caption} rounded-full border border-zinc-900/10 bg-white/40 px-3 py-1 text-zinc-600 backdrop-blur-sm`}>
-          {CURATED_STYLE_COUNT}+ {t("auth.curatedStyles")}
+          {curatedStyleCount}+ {t("auth.curatedStyles")}
         </span>
       </div>
 
@@ -503,7 +502,7 @@ export function LoginContent() {
   const formFooter = (
     <div className="flex flex-col gap-2 border-t border-border pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
       <span className={typography.caption}>
-        StyleKit — {CURATED_STYLE_COUNT}+ {t("auth.curatedStyles")}
+        StyleKit — {curatedStyleCount}+ {t("auth.curatedStyles")}
       </span>
       <div className="flex items-center gap-4">
         <Link

@@ -133,7 +133,7 @@ describe("LoginContent authentication modes", () => {
   });
 
   it("starts with the standard email and password sign-in form", () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     expect(screen.getByRole("heading", { name: "Sign in to StyleKit" })).toBeInTheDocument();
     expect(screen.getByLabelText(/Email address/)).toHaveAttribute("autocomplete", "email");
@@ -142,14 +142,14 @@ describe("LoginContent authentication modes", () => {
   });
 
   it("shows NodeLoc in place of Google in the social sign-in row", () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     expect(screen.getByRole("button", { name: "Sign in with NodeLoc" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Sign in with Google" })).not.toBeInTheDocument();
   });
 
   it("switches the login page locale and preserves the current route", () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     fireEvent.click(screen.getByRole("button", { name: "切换到中文" }));
 
@@ -157,7 +157,7 @@ describe("LoginContent authentication modes", () => {
   });
 
   it("validates registration before calling Supabase", async () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     fireEvent.click(screen.getByRole("button", { name: /^Create account$/ }));
     fireEvent.change(screen.getByLabelText(/Email address/), {
@@ -178,7 +178,7 @@ describe("LoginContent authentication modes", () => {
   });
 
   it("submits a valid registration and shows the confirmation state", async () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     fireEvent.click(screen.getByRole("button", { name: /^Create account$/ }));
     fireEvent.change(screen.getByLabelText(/Email address/), {
@@ -203,7 +203,7 @@ describe("LoginContent authentication modes", () => {
   });
 
   it("keeps the existing SMTP code flow available as an alternate method", async () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     fireEvent.click(screen.getByRole("button", { name: /email code instead/i }));
     fireEvent.change(screen.getByLabelText(/Email address/), {
@@ -219,7 +219,7 @@ describe("LoginContent authentication modes", () => {
   });
 
   it("exposes the social sign-in actions below the email methods", () => {
-    render(<LoginContent />);
+    render(<LoginContent curatedStyleCount={123} />);
 
     expect(screen.getByRole("button", { name: "Sign in with GitHub" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sign in with Linux DO" })).toBeInTheDocument();

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { LoginContent } from "./_content";
+import { CURATED_STYLE_COUNT } from "@/lib/product/catalog-facts";
 
 export const metadata: Metadata = {
   title: "Sign in - StyleKit",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <Suspense>
-      <LoginContent />
+      <LoginContent curatedStyleCount={CURATED_STYLE_COUNT} />
     </Suspense>
   );
 }

@@ -28,7 +28,7 @@ import { ShowcaseBackBar } from "@/components/showcase/showcase-back-bar";
 import { getSiteAnnouncement } from "@/lib/site-announcements";
 import { buildAnnouncementBootstrapScript } from "@/lib/site-announcement-dismissal";
 import "@/app/globals.css";
-import type { Locale } from "@/lib/i18n/translations";
+import { translations, type Locale } from "@/lib/i18n/translations";
 
 const publicSans = Albert_Sans({
   subsets: ["latin", "latin-ext"],
@@ -338,7 +338,7 @@ export default async function SiteDocument({
         data-product-font={isProductSurface ? "true" : undefined}
         style={routeFontVariables}
       >
-        <ClientProviders initialLocale={locale}>
+        <ClientProviders initialLocale={locale} initialMessages={translations[locale]}>
           <LazyShowcaseTypographyRuntime />
           <AnnouncementBanner
             key={activeAnnouncement?.id ?? `no-announcement-${locale}`}
