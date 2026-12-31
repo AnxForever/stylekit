@@ -1,9 +1,7 @@
-import type { AnimationMeta } from "@/lib/animations/types";
 import type { StyleMeta } from "@/lib/styles/meta";
 import { getStyleScenarios, type StyleScenario } from "@/lib/styles/scenarios";
 
-export type PreviewItem = Pick<StyleMeta, "slug" | "name" | "nameEn">;
-export type TrendingStyleItem = PreviewItem & Pick<StyleMeta, "colors" | "category">;
+export type TrendingStyleItem = Pick<StyleMeta, "slug" | "name" | "nameEn" | "colors" | "category">;
 
 // The carousel and catalog share the published order, including the Bento layout.
 const homeStyleSlugs = [
@@ -28,63 +26,25 @@ const homeDescriptions: Partial<Record<string, Pick<StyleMeta, "description" | "
   },
 };
 
-// Pick the examples deliberately. Registry order also serves tools and is not
-// an editorial order. Each row is a usable combination of three real assets.
-const combinations = [
-  ["portfolio", "immersive-photo", "morphing-dialog", "bento-grid"],
-  ["dashboard", "corporate-clean", "image-compare", "dashboard-layout"],
-  ["saas", "linear-style", "segmented-control", "card-stack"],
-  ["blog", "editorial", "text-roll", "magazine-grid"],
-  ["ecommerce", "natural-organic", "card-spread", "masonry-flow"],
-  ["marketing", "swiss-poster", "animated-timeline", "split-screen"],
-] as const satisfies readonly [StyleScenario, string, string, string][];
+const homeScenarios = [
+  "saas", "dashboard", "portfolio", "blog", "marketing", "creative",
+] as const satisfies readonly StyleScenario[];
 
-function toPreview({ slug, name, nameEn }: PreviewItem): PreviewItem {
-  return { slug, name, nameEn };
-}
-
-function toTrendingStyle({ slug, name, nameEn, colors, category }: StyleMeta): TrendingStyleItem {
-  return { slug, name, nameEn, colors, category };
-}
-
-function pick<T extends PreviewItem>(items: T[], slugs: readonly string[]): T[] {
-  const bySlug = new Map(items.map((item) => [item.slug, item]));
-  return slugs.flatMap((slug) => bySlug.get(slug) ?? []);
-}
-
-export function buildHomeDiscovery(styles: StyleMeta[], animations: AnimationMeta[]) {
-  const visual = styles.filter((item) => item.styleType === "visual");
-  const layouts = styles.filter((item) => item.styleType === "layout");
-  const scenarios = combinations.flatMap(([scenario, styleSlug, motionSlug, layoutSlug]) => {
-    const style = visual.find((item) => item.slug === styleSlug);
-    const motion = animations.find((item) => item.slug === motionSlug);
-    const layout = layouts.find((item) => item.slug === layoutSlug);
-    if (!style || !motion || !layout) return [];
-    return [{
-      scenario,
-      style: toPreview(style),
-      motion: toPreview(motion),
-      layout: toPreview(layout),
-      // /styles?scenario=… defaults to visual styles only.
-      count: visual.filter((item) => getStyleScenarios(item).includes(scenario)).length,
-    }];
-  });
-
+export function buildHomeDiscovery(styles: StyleMeta[]) {
+  const bySlug = new Map(styles.map((style) => [style.slug, style]));
+  const visual = styles.filter((style) => style.styleType === "visual");
   return {
-    counts: {
-      "/styles": visual.length,
-      "/animations": animations.length,
-      "/layouts": layouts.length,
-    },
-    styles: pick(styles, homeStyleSlugs).map((style) => ({ ...style, ...homeDescriptions[style.slug] })),
-    animations: pick(animations, [
-      "morphing-dialog", "image-compare", "segmented-control", "animated-timeline",
-    ]).map(toPreview),
-    layouts: pick(layouts, [
-      "bento-grid", "dashboard-layout", "masonry-flow", "split-screen",
-    ]).map(toPreview),
-    scenarios,
-    trending: visual.map(toTrendingStyle),
+    styles: homeStyleSlugs.flatMap((slug) => {
+      const style = bySlug.get(slug);
+      return style ? [{ ...style, ...homeDescriptions[slug] }] : [];
+    }),
+    // The scenario links open the visual catalog with its default type filter.
+    scenarios: homeScenarios.map((scenario) => ({
+      scenario,
+      count: visual.filter((style) => getStyleScenarios(style).includes(scenario)).length,
+    })).filter(({ count }) => count > 0),
+    trending: visual.map(({ slug, name, nameEn, colors, category }) =>
+      ({ slug, name, nameEn, colors, category })),
   };
 }
 

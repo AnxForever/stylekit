@@ -264,10 +264,17 @@ function getUsageIndex(): Map<string, StyleColorUsage[]> {
 
 let swatchList: string[] | null = null;
 
-/** Every unique swatch across the style library, normalized "#rrggbb". */
+// These reference pages were published before their source palettes retired.
+// Keep their indexed URLs without attributing usage to a removed style.
+const publishedSwatches = [
+  "#007555", "#082b55", "#083e78", "#101d32", "#155cca", "#161510", "#a5d2e1",
+  "#cf302b", "#d6e9e8", "#f3f1de", "#f6edcf", "#f8f7ee", "#ff5026", "#ffda39",
+];
+
+/** Every published detail swatch, normalized "#rrggbb". */
 export function getAllDetailSwatches(): string[] {
   if (swatchList) return swatchList;
-  swatchList = Array.from(getUsageIndex().keys()).sort();
+  swatchList = [...new Set([...getUsageIndex().keys(), ...publishedSwatches])].sort();
   return swatchList;
 }
 

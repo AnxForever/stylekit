@@ -7,13 +7,12 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import type { InteractionId } from "@/lib/animations/interaction-atlas";
 import { AnimationPreview } from "./animation-preview";
 import { BoxDemo, InlineEditDemo, ReorderDemo, ResizerDemo, type DemoProps } from "./workspace-demos";
-import { GrasslandCover } from "./grassland-cover";
 
 const button = "inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-background px-3 text-sm hover:border-foreground disabled:opacity-35";
 const prints = [
-  { zh: "潮间带", en: "Intertidal", slug: "cyanotype-atlas" },
-  { zh: "换乘站", en: "Interchange", slug: "transit-wayfinding" },
-  { zh: "唱片 B 面", en: "Side B", slug: "record-sleeve" },
+  { zh: "新野兽派", en: "Neo-Brutalist", slug: "neo-brutalist" },
+  { zh: "编辑杂志", en: "Editorial", slug: "editorial" },
+  { zh: "便当网格", en: "Bento Grid", slug: "bento-grid" },
 ];
 
 function Print({ index, zh }: DemoProps & { index: number }) {
@@ -44,56 +43,11 @@ function ExpandCard({ zh }: DemoProps) {
   return (
     <div className="w-full max-w-sm self-start border border-border bg-background">
       <button className="flex w-full items-center justify-between p-5 text-left" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span>{zh ? "样张 · 蓝晒" : "Proof · Cyanotype"}</span><ChevronDown size={17} className={open ? "rotate-180" : ""} />
+        <span>{zh ? "样张 · 新野兽派" : "Proof · Neo-Brutalist"}</span><ChevronDown size={17} className={open ? "rotate-180" : ""} />
       </button>
       <div id={id} aria-hidden={!open} className={`grid transition-[grid-template-rows] duration-200 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="overflow-hidden"><Print index={0} zh={zh} /></div>
       </div>
-    </div>
-  );
-}
-
-function OnboardingCard({ zh }: DemoProps) {
-  const [ready, setReady] = useState(false);
-
-  return (
-    <div className="relative grid min-h-[420px] w-full place-items-center overflow-hidden rounded-2xl bg-[#f3f4ef] px-4 py-8 sm:px-8">
-      <div aria-hidden="true" className="absolute inset-x-8 top-12 bottom-10 space-y-5 opacity-35 sm:inset-x-12">
-        <div className="h-3 w-2/5 rounded-full bg-stone-500" />
-        <div className="h-3 w-[86%] rounded-full bg-stone-400" />
-        <div className="h-3 w-[74%] rounded-full bg-stone-400" />
-        <div className="mt-8 h-3 w-[92%] rounded-full bg-stone-400" />
-        <div className="h-3 w-[68%] rounded-full bg-stone-400" />
-        <div className="h-3 w-[81%] rounded-full bg-stone-400" />
-      </div>
-
-      <article aria-label={zh ? "首次使用欢迎卡片" : "Onboarding welcome card"} className="relative z-10 w-full max-w-[22.5rem] overflow-hidden rounded-[2.25rem] bg-[#f7f7f5] text-zinc-950 shadow-[0_12px_40px_rgba(24,34,21,0.16)]">
-        <GrasslandCover zh={zh} />
-        <div className="px-6 pb-5 pt-2 text-center">
-          <span className="inline-flex bg-[#8be298] px-1 py-0.5 text-sm font-semibold">Welcome</span>
-          <div aria-live="polite" className="mt-1 min-h-28">
-            <h3 className="font-sans text-sm font-semibold leading-5">
-              {ready
-                ? (zh ? "一切就绪，开始探索吧" : "You're ready to explore")
-                : (zh ? "欢迎使用！划选英文单词，即可自动朗读" : "Welcome! Select a word to hear it aloud.")}
-            </h3>
-            <p className="mx-auto mt-3 max-w-64 text-xs leading-5 text-zinc-600">
-              {ready
-                ? (zh ? "现在打开任意网页，选择一个英文单词试试看。" : "Open a page and select any English word to try it.")
-                : (zh ? "选中英文单词即可查看释义并听到发音。" : "Highlight an English word to see its meaning and hear the pronunciation.")}
-            </p>
-            <p className="mt-1 text-xs leading-5 text-zinc-600">
-              {ready
-                ? (zh ? "你可以随时从扩展菜单返回调整偏好。" : "You can update your preferences from the extension menu.")
-                : (zh ? "语速与声音可随时调整。" : "Change the voice and speed anytime.")}
-            </p>
-          </div>
-          <button type="button" onClick={() => setReady((value) => !value)} className="mx-auto mt-3 flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-zinc-800 motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transition-none">
-            <span>{ready ? (zh ? "返回介绍" : "Back to welcome") : (zh ? "立即开始" : "Start now")}</span>
-            {ready ? <ArrowLeft size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
-          </button>
-        </div>
-      </article>
     </div>
   );
 }
@@ -174,7 +128,7 @@ function Markers({ zh }: DemoProps) {
         <Popover key={pos}>
           <PopoverTrigger className={`absolute ${pos} size-11 rounded-full bg-white font-mono text-black ring-1 ring-black`}>{i + 1}</PopoverTrigger>
           <PopoverContent align={i ? "end" : "start"} collisionPadding={12} sideOffset={8} className="w-44 text-sm">
-            {i ? (zh ? "站台号对应上车位置。" : "The platform identifies where to board.") : (zh ? "线路用字母和颜色区分。" : "Lines use both letters and color.")}
+            {i ? (zh ? "分栏之间用细线分隔。" : "Fine rules separate the columns.") : (zh ? "大号衬线标题确定层级。" : "The large serif headline sets the hierarchy.")}
           </PopoverContent>
         </Popover>
       ))}
@@ -201,7 +155,7 @@ function SharedPrint({ zh }: DemoProps) {
   return (
     <button aria-expanded={large} className="relative aspect-[1200/630] w-full max-w-sm overflow-hidden bg-background text-left" onClick={() => setLarge(!large)}>
       <span className={`absolute inset-0 z-10 block origin-top-left transition-transform duration-[250ms] motion-reduce:transition-none ${large ? "scale-100" : "scale-[.42]"}`}><Print index={2} zh={zh} /></span>
-      <span className={`absolute left-0 top-1/2 font-serif text-xl transition-opacity ${large ? "opacity-0" : ""}`}>{zh ? "唱片内页 · 查看大图" : "Liner notes · Enlarge"}</span>
+      <span className={`absolute left-0 top-1/2 font-serif text-xl transition-opacity ${large ? "opacity-0" : ""}`}>{zh ? "便当网格 · 查看大图" : "Bento Grid · Enlarge"}</span>
     </button>
   );
 }
@@ -243,7 +197,6 @@ export function InteractionDemo({ id, zh }: DemoProps & { id: InteractionId }) {
   switch (id) {
     case "floating-nav": return <FloatingNav zh={zh} />;
     case "expandable-card": return <ExpandCard zh={zh} />;
-    case "onboarding-card": return <OnboardingCard zh={zh} />;
     case "command-palette": return <Commands zh={zh} />;
     case "context-menu": return <ContextActions zh={zh} />;
     case "smart-popover": return <Markers zh={zh} />;

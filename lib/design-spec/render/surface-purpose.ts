@@ -1,4 +1,4 @@
-import type { LocalizedText, SpecLocale } from "../types";
+import type { SpecLocale } from "../types";
 
 // SurfaceToken.purpose is also sent to JSON consumers. Keep that contract
 // stable and share translations across specs that use the same phrase.
@@ -231,46 +231,21 @@ const en: Record<string, string> = {
 };
 
 const zh: Record<string, string> = {
-  "Active direction and selection.": "当前方向和选中状态。",
-  "Active side and paper fan.": "当前唱片面与剪纸扇形。",
-  "Buttons, header, footer and selected choices.": "按钮、页头、页脚和选中项。",
-  "Care labels with small printed detail.": "印有小字的洗护标签。",
-  "Case sides, large and small.": "大小箱体的侧面。",
   "Computed from lamp angle, never a static RGB fill.": "根据光源角度计算，避免使用固定的 RGB 填色。",
   "Content cards use a 10% white hairline.": "内容卡片采用不透明度为 10% 的白色细边框。",
-  "Covers, linings and parcels. Always the shared --sheet image, never text ground.": "封面、衬纸和包裹。统一使用 --sheet 图像，文字另设底色。",
-  "Dockets, lists and stencil plates that lie on top.": "叠放在上层的单据、清单和镂空字模。",
   "Floating controls on a rich, darker scene": "深色复杂场景上的浮动控件",
-  "Full-width section ground. One dyed cloth per section.": "通栏区块底色，每个区块使用一种染色布料。",
-  "Full-width section ground: paper, navy bookcloth, ochre or green morocco.": "通栏区块底色，可选纸张、藏蓝书布、赭色或绿色摩洛哥皮革。",
   "Grey metal under a spectrum blended with screen.": "灰色金属底上以滤色模式叠加光谱。",
   "Grouped list rows, static cards and table cells.": "分组列表行、静态卡片和表格单元格。",
-  "Header, footer, the type bench and selected handling marks.": "页头、页脚、排字台和选中的装卸标志。",
-  "Header, spines, corners and buttons.": "页头、书脊、包角和按钮。",
-  "Jacket, page and insert.": "唱片封套、内页和插页。",
   "Light metal uses overlay to preserve ink contrast.": "浅色金属使用叠加混合模式保持油墨对比度。",
   "Long-form copy, data, and controls requiring steady contrast": "需要稳定对比度的长文、数据和控件",
   "Menus and short labels over a bright or detailed scene": "明亮或细节丰富的场景上的菜单与短标签",
   "Near-black page ground supporting the foil.": "衬托箔面的近黑色页面背景。",
-  "Network diagram and lookup.": "线路图和查询区。",
   "Page background, long-form reading surface.": "页面背景和长文阅读区。",
-  "Page ground. Section titles are painted straight onto it.": "页面底色，区块标题直接绘制在底色上。",
-  "Plain paper pasted over the marbling to carry words.": "贴在大理石纹纸上承载文字的素纸。",
   "Pressed state, chart marker and secondary rule, with a text or shape cue.": "按下状态、图表标记和次级分隔线，配合文字或形状提示。",
   "Stable reading and content surface": "用于阅读和展示内容的稳定底色",
-  "Station identity and timetable.": "站点标识和时刻表。",
-  "Tickets and hang tags that carry a form or an item code.": "承载表单或货号的票据和吊牌。",
-  "Vinyl and reversed slips.": "黑胶唱片和反色纸条。",
-};
-
-const bilingual: Record<string, LocalizedText> = {
-  "Current entry / 当前条目": { en: "Current entry", zh: "当前条目" },
-  "Negative impression / 标本负像": { en: "Negative impression", zh: "标本负像" },
-  "Register and margins / 索引与页边": { en: "Register and margins", zh: "索引与页边" },
 };
 
 export function surfacePurpose(purpose: string, locale: SpecLocale): string {
-  if (Object.hasOwn(bilingual, purpose)) return bilingual[purpose][locale];
   const translations = locale === "zh" ? zh : en;
   return Object.hasOwn(translations, purpose) ? translations[purpose] : purpose;
 }

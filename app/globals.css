@@ -248,58 +248,15 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-mono-active);
 }
 
-/* Size the unbroken English title against its column, including narrow tablets. */
+/* English homepage: the same refined serif voice used by Editorial previews.
+   Functional copy remains on the body face to preserve scanning clarity. */
 .home-hero-title-en {
   font-family: var(--font-public-display), "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: min(11.2cqi, 3rem);
   font-weight: 500;
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
   letter-spacing: -0.012em;
   line-height: 1;
-}
-
-@media (min-width: 768px) {
-  .home-hero-title-en {
-    font-size: min(11.2cqi, 4.2rem);
-  }
-}
-
-/* The editor's red pen under the headline's payoff word. The SVG stretches
-   to the word (preserveAspectRatio="none"); a 6-unit stroke on a box 24
-   units and 0.34em tall keeps the line weight proportional to the type. It
-   draws once on load and sits behind the glyphs like ink under print. */
-.home-hero-mark {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-
-.home-hero-mark-stroke {
-  position: absolute;
-  left: -0.06em;
-  bottom: -0.2em;
-  z-index: -1;
-  width: calc(100% + 0.14em);
-  height: 0.34em;
-  overflow: visible;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  animation: home-hero-mark-draw 1100ms var(--ease-sk-out) 450ms both;
-}
-
-@keyframes home-hero-mark-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-mark-stroke {
-    animation: none;
-  }
 }
 
 .home-hero-editorial-line-en {
@@ -700,6 +657,27 @@ html.theme-transition::view-transition-new(root) {
   to { opacity: 1; }
 }
 
+@keyframes dropdown-enter {
+  from { opacity: 0; transform: scale(0.97) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes home-segment-pulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes home-quick-jump-pop {
+  0% { transform: translateY(-4px) scale(0.995); opacity: 0.78; }
+  70% { transform: translateY(0) scale(1.002); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes home-support-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
 @theme inline {
   --animate-home-reveal-up-strong: home-reveal-up-strong 620ms var(--ease-sk-out) both;
   --animate-home-reveal-up: home-reveal-up 520ms var(--ease-sk-out) both;
@@ -707,6 +685,10 @@ html.theme-transition::view-transition-new(root) {
   --animate-home-reveal-soft: home-reveal-soft 360ms ease-out both;
   --animate-home-feature-swap: home-reveal-up-subtle 320ms var(--ease-sk-out) both;
   --animate-home-feature-swap-soft: home-reveal-soft 240ms var(--ease-sk-out) both;
+  --animate-dropdown-enter: dropdown-enter 160ms var(--ease-sk-out) both;
+  --animate-home-segment-pulse: home-segment-pulse 1.8s ease-in-out infinite;
+  --animate-home-quick-jump-pop: home-quick-jump-pop 320ms var(--ease-sk-out) both;
+  --animate-home-support-float: home-support-float 5.2s ease-in-out infinite;
 }
 
 @media (max-width: 767px) {
@@ -867,89 +849,6 @@ input[type="range"] { cursor: pointer; }
 .specimen-action:focus-visible {
   outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
   outline-offset: 2px;
-}
-
-/* Composed style + layout preview. Motion packs change the entrance and
-   emphasis inside the canvas; the global reduced-motion rule below disables
-   all of it in one place. */
-.stack-preview [data-reveal] {
-  animation-fill-mode: both;
-}
-
-.stack-preview[data-motion="restrained"] [data-reveal] {
-  animation-name: stack-preview-rise;
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stack-preview[data-motion="editorial"] [data-reveal] {
-  animation-name: stack-preview-editorial;
-  animation-duration: 680ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.stack-preview[data-motion="expressive"] [data-reveal] {
-  animation-name: stack-preview-pop;
-  animation-duration: 520ms;
-  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.stack-preview[data-motion="expressive"] [data-layout="parallax"] [data-reveal],
-.stack-preview[data-motion="editorial"] [data-layout="parallax"] [data-reveal] {
-  animation-name: stack-preview-editorial, stack-preview-float;
-  animation-duration: 680ms, 7s;
-  animation-delay: 0ms, 700ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-in-out;
-  animation-iteration-count: 1, infinite;
-}
-
-@keyframes stack-preview-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes stack-preview-editorial {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes stack-preview-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.965) translateY(8px);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.006) translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes stack-preview-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
 }
 
 /* Respect reduced motion preferences */

@@ -77,7 +77,6 @@ export const LOCALE_ROUTE_POLICY = [
       "/guide",
       "/landing-page-prompts",
       "/learn",
-      "/layouts",
       "/liquid-glass",
       "/launch",
       "/mobile",

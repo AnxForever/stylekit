@@ -1,28 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { getAllAnimationsMeta } from "@/lib/animations/meta";
 import { buildHomeDiscovery } from "@/lib/home/discovery";
-import { LAYOUT_PATTERN_COUNT, VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
-import { getCatalogSearchItems } from "@/lib/search/catalog-items";
+import { VISUAL_STYLE_COUNT } from "@/lib/product/catalog-facts";
 import { getAllStylesMeta } from "@/lib/styles/meta";
 import { getStyleScenarios } from "@/lib/styles/scenarios";
 
 const styles = getAllStylesMeta();
-const animations = getAllAnimationsMeta();
-const discovery = buildHomeDiscovery(styles, animations);
+const discovery = buildHomeDiscovery(styles);
 
-describe("homepage discovery", () => {
-  it("keeps counts aligned with the default lists and samples distinct", () => {
-    expect(discovery.counts).toEqual({
-      "/styles": VISUAL_STYLE_COUNT,
-      "/layouts": LAYOUT_PATTERN_COUNT,
-      "/animations": animations.length,
-    });
-    expect(VISUAL_STYLE_COUNT + LAYOUT_PATTERN_COUNT).toBe(styles.length);
-    expect(discovery.trending).toHaveLength(VISUAL_STYLE_COUNT);
-    for (const list of [discovery.animations, discovery.layouts]) {
-      expect(new Set(list.map(({ slug }) => slug)).size).toBe(4);
+describe("published homepage discovery", () => {
+  it("keeps the published carousel and style catalog in the same order when the registry changes", () => {
+    const reordered = buildHomeDiscovery([...styles].reverse());
+    expect(reordered.styles.map(({ slug }) => slug)).toEqual([
+      "neo-brutalist", "editorial", "neumorphism", "bento-grid",
+      "corporate-clean", "minimalist-flat", "soft-ui", "natural-organic",
+    ]);
+    expect(reordered.styles).toEqual(discovery.styles);
+  });
+
+  it("keeps full descriptions on featured cards and sends only ranking fields for visual styles", () => {
+    for (const style of discovery.styles) {
+      expect(style.description).toBeTruthy();
+      expect(style.descriptionEn).toBeTruthy();
     }
-    expect(discovery.animations[0]).not.toHaveProperty("codeSnippets");
+    expect(discovery.trending).toHaveLength(VISUAL_STYLE_COUNT);
+    expect(discovery.trending.map((item) => item.slug)).not.toContain("bento-grid");
     expect(discovery.trending[0]).not.toHaveProperty("description");
     expect(discovery.trending[0]).toMatchObject({
       colors: expect.objectContaining({ primary: expect.any(String), secondary: expect.any(String) }),
@@ -30,37 +31,23 @@ describe("homepage discovery", () => {
     });
   });
 
-  it("keeps the published carousel and style catalog in the same order when the registry changes", () => {
-    const reordered = buildHomeDiscovery([...styles].reverse(), animations);
-    expect(reordered.styles.map(({ slug }) => slug)).toEqual([
-      "neo-brutalist", "editorial", "neumorphism", "bento-grid",
-      "corporate-clean", "minimalist-flat", "soft-ui", "natural-organic",
+  it("keeps the published scenario order and counts only matching visual styles", () => {
+    expect(discovery.scenarios.map(({ scenario }) => scenario)).toEqual([
+      "saas", "dashboard", "portfolio", "blog", "marketing", "creative",
     ]);
-  });
-
-  it("links each combination to live entries and counts only visual styles for its use case", () => {
-    expect(new Set(discovery.scenarios.map((entry) => entry.scenario)).size).toBe(6);
-    for (const { scenario, style, motion, layout, count } of discovery.scenarios) {
-      expect(getStyleScenarios(style)).toContain(scenario);
-      expect(getStyleScenarios(layout)).toContain(scenario);
-      expect(animations.some(({ slug }) => slug === motion.slug)).toBe(true);
+    for (const { scenario, count } of discovery.scenarios) {
       const matching = styles.filter((item) => item.styleType === "visual" && getStyleScenarios(item).includes(scenario));
-      expect(matching.some((item) => item.slug === style.slug)).toBe(true);
       expect(count).toBe(matching.length);
     }
   });
 
-  it("never includes a broken combination when a referenced item is missing", () => {
-    const withoutMotion = buildHomeDiscovery(styles, []);
-    expect(withoutMotion.scenarios).toEqual([]);
-    expect(withoutMotion.animations).toEqual([]);
-  });
-
-  it.each(["zh", "en"] as const)("indexes each destination once in %s", (locale) => {
-    const items = getCatalogSearchItems(locale);
-    expect(new Set(items.map(({ id }) => id)).size).toBe(styles.length + animations.length);
-    expect(new Set(items.map(({ href }) => href)).size).toBe(items.length);
-    expect(items.filter((item) => item.type === "layout")).toHaveLength(LAYOUT_PATTERN_COUNT);
-    expect(items.filter((item) => item.type === "animation")).toHaveLength(animations.length);
+  it("omits unavailable styles and scenarios instead of emitting broken links", () => {
+    const subset = buildHomeDiscovery(styles.filter(({ slug }) => slug === "editorial"));
+    expect(subset.styles.map(({ slug }) => slug)).toEqual(["editorial"]);
+    expect(subset.scenarios).toEqual([
+      { scenario: "portfolio", count: 1 },
+      { scenario: "blog", count: 1 },
+    ]);
+    expect(buildHomeDiscovery([])).toEqual({ styles: [], scenarios: [], trending: [] });
   });
 });

@@ -1,25 +1,18 @@
 import type { StylePreviewComponents } from "../types";
 
 const preview = {
-  coverPreview: ({ locale } = {}) => (
-    <svg
-      viewBox="0 0 600 315"
-      role="img"
-      aria-label={locale === "zh" ? "图版三：山茶花、花苞与叶片" : "Plate III. Japanese camellia in flower and bud"}
-      className="h-full w-full bg-[#faf5ef] font-serif"
-    >
-      <path stroke="#8b6914" fill="none" d="M20 16H580M20 20H580M20 295H580M20 299H580" />
-      <use href="/styles/victorian-botanical.svg#plate" transform="translate(19 18) scale(.45)" />
-      <g textAnchor="middle" fill="#2d4a2d">
-        <text x="431" y="72" fontSize="18" letterSpacing="4" fill="#8b6914">PL. III.</text>
-        <text x="431" y="130" fontSize="49" fontStyle="italic">Camellia</text>
-        <text x="431" y="178" fontSize="49" fontStyle="italic">japonica<tspan fontStyle="normal" fontSize="20"> L.</tspan></text>
-        <use href="/styles/victorian-botanical.svg#sprig" transform="translate(409 198) scale(.7)" />
-        <text x="431" y="248" fontSize="19" fill="#6b3a3a" letterSpacing="2">
-          {locale === "zh" ? "山茶科" : "THEACEAE"}
-        </text>
-      </g>
-    </svg>
+  coverPreview: () => (
+    <div className="w-full h-full bg-[#faf5ef] flex items-center justify-center p-4">
+      <div className="w-full max-w-[200px] border-2 border-[#2d4a2d]/30 bg-white p-4 rounded">
+        <div className="text-[#2d4a2d] text-sm font-serif mb-2">Victorian Botanical</div>
+        <div className="h-px bg-[#8b6914]/30 mb-3" />
+        <p className="text-[#2d4a2d]/60 text-xs font-serif mb-3">Ornate natural beauty</p>
+        <div className="flex gap-1">
+          <div className="w-3 h-3 rounded-full bg-[#2d4a2d]/20" />
+          <div className="w-3 h-3 rounded-full bg-[#8b6914]/20" />
+        </div>
+      </div>
+    </div>
   ),
   button: ({ locale } = {}) => (
     <details className="text-center font-serif">

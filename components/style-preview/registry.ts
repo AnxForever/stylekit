@@ -151,12 +151,6 @@ import softUtilityPreview from "./styles/soft-utility";
 import quantizedLineFieldPreview from "./styles/quantized-line-field";
 import diffractionFoilPreview from "./styles/diffraction-foil";
 import preview144 from "./styles/e-ink";
-import cyanotypeAtlasPreview from "./styles/cyanotype-atlas";
-import transitWayfindingPreview from "./styles/transit-wayfinding";
-import recordSleevePreview from "./styles/record-sleeve";
-import crateStencilPreview from "./styles/crate-stencil";
-import marbledPaperPreview from "./styles/marbled-paper";
-import wovenLabelPreview from "./styles/woven-label";
 
 
 
@@ -317,10 +311,4 @@ export const styleComponents: Record<string, StylePreviewComponents> = {
   "soft-utility": softUtilityPreview,
   "quantized-line-field": quantizedLineFieldPreview,
   "diffraction-foil": diffractionFoilPreview,
-  "cyanotype-atlas": cyanotypeAtlasPreview,
-  "transit-wayfinding": transitWayfindingPreview,
-  "record-sleeve": recordSleevePreview,
-  "crate-stencil": crateStencilPreview,
-  "marbled-paper": marbledPaperPreview,
-  "woven-label": wovenLabelPreview,
 };

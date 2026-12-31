@@ -37,7 +37,7 @@ describe("server-rendered style catalog", () => {
   it("puts the first catalog page in the initial HTML without URL hooks", () => {
     const html = renderToStaticMarkup(<StylesContent allStyles={getAllStylesMeta()} />);
     expect(html.match(/data-style-slug=/g)).toHaveLength(24);
-    expect(html).toContain("Cyanotype Atlas");
+    expect(html).toContain("Quantized Line Field");
     expect(html).toContain('href="/styles/');
   });
 });
