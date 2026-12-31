@@ -91,6 +91,22 @@ describe("style discussion participation", () => {
     expect(screen.queryByText(/No comments yet/)).not.toBeInTheDocument();
   });
 
+  it("renders localized daily limits without discarding the draft", async () => {
+    mocks.user.mockReturnValue({ user: { id: "owner", user_metadata: { display_name: "小明" } } });
+    mocks.locale.mockReturnValue("zh");
+    vi.mocked(fetch).mockResolvedValue(Response.json(
+      { success: false, code: "COMMENT_DAILY_LIMIT", error: "Comment limit reached." },
+      { status: 429 },
+    ));
+    render(<StyleComments slug="aurora" />);
+    expect(screen.getByText("小明")).toBeInTheDocument();
+    const input = screen.getByRole("textbox", { name: "你的评论" });
+    fireEvent.change(input, { target: { value: "我的评论" } });
+    fireEvent.click(screen.getByRole("button", { name: "发布评论" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("24 小时内最多发布 5 条评论");
+    expect(input).toHaveValue("我的评论");
+  });
+
   it("keeps a multiline draft after a failed mutation and rejects blank input", async () => {
     signIn();
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ success: false, error: "Try later" }), { status: 429 }));

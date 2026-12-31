@@ -30,6 +30,27 @@ beforeEach(() => {
 });
 
 describe("reply publication boundary", () => {
+  it.each([
+    { metadata: { display_name: " 小明 ", user_name: "github-handle" }, name: "小明" },
+    { metadata: { display_name: "明".repeat(60) }, name: "明".repeat(50) },
+    { metadata: { display_name: " " }, name: "User 11111111" },
+  ])("saves community author $name for new comments", async ({ metadata, name }) => {
+    const db = store();
+    mocks.user.mockResolvedValue({ id: actorId, user_metadata: metadata });
+    const response = await POST(request({ content: "A comment" }), params);
+    expect(response.status).toBe(200);
+    expect(db.insert).toHaveBeenCalledWith(expect.objectContaining({ author_name: name }));
+  });
+
+  it("distinguishes a daily comment limit from a generic request limit", async () => {
+    const db = store();
+    db.gte.mockResolvedValue({ count: 5, error: null });
+    const response = await POST(request({ content: "A comment" }), params);
+    expect(response.status).toBe(429);
+    expect(await response.json()).toMatchObject({ code: "COMMENT_DAILY_LIMIT" });
+    expect(db.insert).not.toHaveBeenCalled();
+  });
+
   it("publishes a validated same-style parent reference using the authenticated actor", async () => {
     const db = store();
     const response = await POST(request({ content: " A reply ", replyToId: parentId, recipientId: "attacker" }), params);

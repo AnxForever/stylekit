@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import nodemailer from "nodemailer";
+import { feedbackSchema, feedbackValidationCode } from "@/lib/feedback";
 import {
   checkRateLimit,
   createRateLimitHeaders,
@@ -10,20 +11,6 @@ import {
 // nodemailer needs Node APIs (net/tls), so this route must run on the Node
 // runtime, not the edge.
 export const runtime = "nodejs";
-
-const feedbackSchema = z.object({
-  message: z.string().trim().min(1).max(5000),
-  // Optional reply-to address. Either a valid email or an empty string.
-  email: z.string().email().optional().or(z.literal("")),
-  // Free-form contact a supporter leaves behind so they can be answered
-  // somewhere other than the site. It may be an email address or a WeChat
-  // handle, so it is not validated as an address; an email is also used as the
-  // reply-to header below.
-  contact: z.string().trim().max(200).optional(),
-  // Honeypot — real users never see or fill this.
-  website: z.string().optional(),
-  topic: z.enum(["feedback", "supporter"]).optional(),
-});
 
 export async function POST(request: Request) {
   try {
@@ -36,17 +23,17 @@ export async function POST(request: Request) {
 
     if (!rateLimit.allowed) {
       return NextResponse.json(
-        { success: false, error: "Too many requests. Try again later." },
+        { success: false, code: "RATE_LIMITED", error: "Too many requests. Try again later." },
         { status: 429, headers: createRateLimitHeaders(rateLimit) }
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const parsed = feedbackSchema.safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: "Invalid feedback" },
+        { success: false, code: feedbackValidationCode(parsed.error), error: "Invalid feedback" },
         { status: 400, headers: createRateLimitHeaders(rateLimit) }
       );
     }
@@ -78,7 +65,7 @@ export async function POST(request: Request) {
 
     if (!host || !port || !user || !pass || !to) {
       return NextResponse.json(
-        { success: false, error: "Feedback service not configured" },
+        { success: false, code: "NOT_CONFIGURED", error: "Feedback service not configured" },
         { status: 503, headers: createRateLimitHeaders(rateLimit) }
       );
     }
@@ -107,7 +94,7 @@ export async function POST(request: Request) {
     );
   } catch {
     return NextResponse.json(
-      { success: false, error: "Failed to send feedback" },
+      { success: false, code: "SEND_FAILED", error: "Failed to send feedback" },
       { status: 500 }
     );
   }

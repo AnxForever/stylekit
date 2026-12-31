@@ -21,6 +21,28 @@ describe("FeedbackForm", () => {
     vi.restoreAllMocks();
   });
 
+  it("identifies the invalid email instead of asking for a message", async () => {
+    const fetchMock = mockFetch();
+    render(<FeedbackForm />);
+    fireEvent.change(screen.getByLabelText("你的想法"), { target: { value: "一条反馈" } });
+    fireEvent.change(screen.getByLabelText("邮箱（可选）"), { target: { value: "me@qq" } });
+    fireEvent.click(screen.getByRole("button", { name: "发送反馈" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("有效的邮箱地址");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { status: 429, code: "RATE_LIMITED", message: "发送次数过多" },
+    { status: 500, code: "SEND_FAILED", message: "出了点问题" },
+  ])("localizes $code while retaining the draft", async ({ status, code, message }) => {
+    mockFetch().mockResolvedValue(Response.json({ code, error: "Try again later." }, { status }));
+    render(<FeedbackForm />);
+    fireEvent.change(screen.getByLabelText("你的想法"), { target: { value: "一条反馈" } });
+    fireEvent.click(screen.getByRole("button", { name: "发送反馈" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(message);
+    expect(screen.getByLabelText("你的想法")).toHaveValue("一条反馈");
+  });
+
   it("refuses a supporter note that leaves no way to reply", async () => {
     const fetchMock = mockFetch();
     render(<FeedbackForm variant="supporter" />);

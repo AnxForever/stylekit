@@ -10,6 +10,7 @@ import { COMMENT_MAX_LENGTH, COMMENTS_PAGE_SIZE, getStyleFeedbackLoginHref, getS
 import { Check, CornerDownRight, MessageSquare, Pencil, Reply, Send, Trash2, X } from "lucide-react";
 import { useStyleComments, type Comment } from "@/lib/swr";
 import { useUser } from "@/lib/auth/use-user";
+import { communityDisplayName, defaultAuthorName } from "@/lib/community/author-name";
 import { getAvatarImageSrc } from "@/lib/avatar";
 import { useI18n } from "@/lib/i18n/context";
 import {
@@ -30,6 +31,9 @@ const COPY = {
     emptyPage: "No comments on this page. Go back to see earlier results.",
     next: "Next comments", previous: "Previous comments", pagination: "Comment pages",
     posted: "Comment posted.", updated: "Comment updated.", deleted: "Comment deleted.",
+    dailyLimit: "You can post up to 5 comments on this style in 24 hours. Please try again later.",
+    rateLimited: "Too many comment requests. Please try again later.",
+    signIn: "Please sign in again to comment.",
     editLabel: "Edit your comment",
     reply: "Reply", replyAction: "Post reply", replying: "Replying to", cancelReply: "Cancel reply",
     removed: "The original comment was removed.", viewAll: "View all comments", linked: "Linked comment",
@@ -42,6 +46,9 @@ const COPY = {
     emptyPage: "这一页暂无评论，返回上一页继续查看。",
     next: "下一页评论", previous: "上一页评论", pagination: "评论分页",
     posted: "评论已发布。", updated: "评论已更新。", deleted: "评论已删除。",
+    dailyLimit: "同一风格下 24 小时内最多发布 5 条评论，请稍后再试。",
+    rateLimited: "评论操作过于频繁，请稍后再试。",
+    signIn: "请重新登录后再操作。",
     editLabel: "编辑你的评论",
     reply: "回复", replyAction: "发布回复", replying: "正在回复", cancelReply: "取消回复",
     removed: "原评论已被删除。", viewAll: "查看全部评论", linked: "链接指向的评论",
@@ -186,7 +193,7 @@ export function StyleComments({ slug }: StyleCommentsProps) {
     }
   }, [data?.comments, focusedCommentId]);
 
-  const userName = user?.user_metadata?.user_name ?? user?.user_metadata?.full_name ?? "";
+  const userName = user ? communityDisplayName(user.user_metadata ?? {}) ?? defaultAuthorName(user.id) : "";
   const userAvatar = user?.user_metadata?.avatar_url ?? "";
   const userAvatarSrc = getAvatarImageSrc(userAvatar);
   const loginHref = getStyleFeedbackLoginHref(pathname, slug, locale, focusedCommentId);
@@ -265,6 +272,19 @@ export function StyleComments({ slug }: StyleCommentsProps) {
     }
   }
 
+  function commentError(
+    status: number,
+    payload: { code?: string; error?: string } | null,
+    fallback: string,
+  ) {
+    if (payload?.code === "COMMUNITY_UPGRADE_REQUIRED") return copy.upgrade;
+    if (payload?.code === "COMMENT_DAILY_LIMIT") return copy.dailyLimit;
+    if (payload?.code === "PARENT_UNAVAILABLE") return copy.removed;
+    if (payload?.code === "RATE_LIMITED" || (status === 429 && locale === "zh")) return copy.rateLimited;
+    if (status === 401) return copy.signIn;
+    return locale === "en" && payload?.error ? payload.error : fallback;
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!content.trim() || busy || editingCommentId !== null || !user) return;
@@ -301,7 +321,7 @@ export function StyleComments({ slug }: StyleCommentsProps) {
           showAllComments();
         }
       } else {
-        setError(responseData.code === "COMMUNITY_UPGRADE_REQUIRED" ? copy.upgrade : responseData.error || t("styleComments.postFailed"));
+        setError(commentError(res.status, responseData, t("styleComments.postFailed")));
       }
     } catch {
       setError(t("styleComments.networkError"));
@@ -342,7 +362,7 @@ export function StyleComments({ slug }: StyleCommentsProps) {
       });
       const payload = await res.json().catch(() => null);
       if (!res.ok || !payload?.success) {
-        setError(payload?.error ?? t("styleComments.updateFailed"));
+        setError(commentError(res.status, payload, t("styleComments.updateFailed")));
         return;
       }
 
@@ -389,7 +409,7 @@ export function StyleComments({ slug }: StyleCommentsProps) {
       });
       const payload = await res.json().catch(() => null);
       if (!res.ok || !payload?.success) {
-        setError(payload?.error ?? t("styleComments.deleteFailed"));
+        setError(commentError(res.status, payload, t("styleComments.deleteFailed")));
         return;
       }
 
