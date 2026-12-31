@@ -1,5 +1,5 @@
 {
-  "baselineCommit": "197208e8",
+  "baselineCommit": "56518015",
   "algorithm": "sha256",
   "count": 296,
   "files": {
@@ -291,8 +291,8 @@
     "watercolor-art-cover-mobile-chrome-linux.png": "bfd5f1202ed518284e82c5535c20dae94495ba596e33461a18bbdb2e1afe8986",
     "watercolor-style-cover-chromium-linux.png": "1d3af3e0eeef3299aa9cd6886c77b49be0992ea8883699de1604b8ee53112b33",
     "watercolor-style-cover-mobile-chrome-linux.png": "a911951314d71a551ca3f0dfe661559ed517e7dfef8e249a12a6593351feba4b",
-    "witchcore-cover-chromium-linux.png": "46f5681919388b2d7feac0034fd04c1f444c025508520f49aef881ca40e41cbd",
-    "witchcore-cover-mobile-chrome-linux.png": "5f80fcaf40a298586513c64f9060d55b4192899764456214dc259580c105fa38",
+    "witchcore-cover-chromium-linux.png": "6962bcefe54cc192fe4dd21ee50a656561fb5184d3c0f4c512c4d75c51a7ef05",
+    "witchcore-cover-mobile-chrome-linux.png": "1f04eac8c815130effb5dd1071746c4dc24a3abae82b405cd1b6186946f92f33",
     "y2k-cover-chromium-linux.png": "fc02313c0f488a833546d6fa0f9a98b1d169cea592e7a8009155336789daa687",
     "y2k-cover-mobile-chrome-linux.png": "0f65a673532c482d593a8006a9acd78bb4d86d8e7d5262bd411eaff500bf086e",
     "z-pattern-layout-cover-chromium-linux.png": "12569a1dcc99c3a113640ee9d940f4a0ad4af9e8bb062508a92527acc5e2bd1e",
