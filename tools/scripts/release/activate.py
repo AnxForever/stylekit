@@ -11,6 +11,7 @@ import sys
 import tarfile
 import time
 import urllib.request
+from color_map import restore_color_map, sync_color_map
 
 APP = Path('/www/stylekit')
 ID = sys.argv[2]
@@ -19,6 +20,7 @@ STAGE = Path('/www/stylekit-release-stage') / ID
 BACKUP = Path('/www/stylekit-backups') / ID
 ARCHIVE = Path('/tmp/stylekit-' + ID + '.tar.gz')
 MARKERS = ['.release-commit', '.release-build-commit']
+STATE_FILES = MARKERS + ['.release-receipt.json']
 changed = False
 had_timer = False
 manifest = None
@@ -119,9 +121,10 @@ def restore():
             if target.is_file(): target.unlink()
         else:
             shutil.copy2(BACKUP / 'sources' / item['path'], target)
-    for name in MARKERS:
+    for name in STATE_FILES:
         saved = BACKUP / 'markers' / name
         if saved.exists(): shutil.copy2(saved, APP / name)
+        elif (APP / name).exists(): (APP / name).unlink()
     run('systemctl', 'start', 'stylekit.service')
     health()
     assert (APP / '.next/BUILD_ID').read_text().strip() == manifest['previousBuildId']
@@ -172,7 +175,7 @@ for source in old_static.rglob('*'):
         shutil.copy2(source, target)
 BACKUP.mkdir(parents=True, mode=0o700)
 (BACKUP / 'markers').mkdir()
-for name in MARKERS:
+for name in STATE_FILES:
     if (APP / name).exists(): shutil.copy2(APP / name, BACKUP / 'markers' / name)
 for item in manifest['files']:
     if item['beforeSha256'] is not None:
@@ -202,7 +205,9 @@ try:
     for route in ('/en', '/zh', '/robots.txt', '/sitemap.xml', '/llms.txt'):
         with urllib.request.urlopen('http://127.0.0.1:13000' + route, timeout=15) as response:
             assert response.status == 200, 'Route failed: ' + route
+    color_map = sync_color_map(BACKUP)
     receipt = {'commit': manifest['commit'], 'buildId': manifest['buildId'],
+               'colorMap': color_map,
                'previousBuildId': manifest['previousBuildId'], 'backup': str(BACKUP),
                'archiveSha256': expected_archive_hash, 'releasedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                'health': report.get('status'), 'mcpPidPreserved': True}
@@ -213,7 +218,11 @@ try:
     (BACKUP / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     log(receipt)
 except BaseException:
-    if changed: restore()
+    if changed:
+        try:
+            restore()
+        finally:
+            restore_color_map(BACKUP)
     raise
 finally:
     if had_timer: run('systemctl', 'start', 'stylekit-healthcheck.timer')
