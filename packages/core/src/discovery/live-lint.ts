@@ -85,6 +85,7 @@ export function rulesFromBrief(brief: ImplementationBrief): MergedRules | null {
     required,
     exempt: new Set(rawExempt as string[]),
     ...(brief.tokens ? { tokens: brief.tokens } : {}),
+    recipes: brief.recipes,
     ...(rawRecommended ? { recommended: rawRecommended as MergedRules["recommended"] } : {}),
     sources: rawSources,
     unsupportedRules,

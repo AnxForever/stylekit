@@ -139,7 +139,7 @@ export const darkModeRecipes = createStyleRecipes("dark-mode", "Dark Mode", {
           label: "Elevated",
           labelZh: "悬浮",
           classes: [
-            "bg-gray-750 shadow-xl shadow-black/30",
+            "shadow-xl shadow-black/30",
           ],
         },
       },

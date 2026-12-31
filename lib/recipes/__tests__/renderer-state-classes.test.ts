@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ComponentRecipe } from "../types";
 import { renderRecipe } from "../renderer";
+import { getRecipe } from "../registry";
 
 const recipe: ComponentRecipe = {
   id: "button",
@@ -39,6 +40,53 @@ const interactiveParameter = {
 };
 
 describe("renderRecipe interaction state classes", () => {
+  it("keeps the working base surface for the elevated dark card", () => {
+    const result = renderRecipe(getRecipe("dark-mode", "card")!, { ...params, variant: "elevated" });
+    expect(result.className).toContain("bg-gray-800");
+    expect(result.className).not.toContain("bg-gray-750");
+    expect(result.className).toContain("shadow-xl");
+  });
+
+  it("resolves colors within the same modifier without dropping unrelated utilities", () => {
+    const result = renderRecipe({
+      ...recipe,
+      skeleton: { element: "button", baseClasses: [
+        "bg-transparent text-black border-[#aaa] border-2 border-l-red-500",
+        "text-[13px] text-center bg-cover bg-[url(/pattern.png)] dark:bg-black",
+        "before:bg-gradient-to-r before:bg-blue-500",
+        "[&:focus]:bg-red-500",
+      ] },
+      variants: {
+        primary: {
+          ...recipe.variants.primary,
+          classes: [
+            "bg-[#64b5f6]/90 text-white border-blue-500 hover:bg-blue-800",
+            "[&:focus]:bg-green-500",
+          ],
+        },
+      },
+    }, params);
+    for (const value of [result.className, result.preview, result.code]) {
+      expect(value).not.toMatch(/bg-transparent|text-black|border-\[#aaa\]|hover:bg-blue-700|bg-red-500/);
+      for (const token of ["bg-[#64b5f6]/90", "text-white", "border-blue-500", "border-2",
+        "border-l-red-500", "text-[13px]", "text-center", "bg-cover", "bg-[url(/pattern.png)]",
+        "before:bg-gradient-to-r", "before:bg-blue-500", "dark:bg-black", "hover:bg-blue-800",
+        "[&:focus]:bg-green-500"]) {
+        expect(value).toContain(token);
+      }
+    }
+  });
+
+  it("honors the final parameter even if it repeats a base color", () => {
+    const result = renderRecipe({
+      ...recipe,
+      skeleton: { element: "button", baseClasses: ["bg-transparent"] },
+      parameters: [{ ...interactiveParameter, default: true, trueClasses: "bg-transparent" }],
+    }, params);
+    expect(result.className).toContain("bg-transparent");
+    expect(result.className).not.toContain("bg-blue-600");
+  });
+
   it("includes self-gated state utilities by default and leaves simulations opt-in", () => {
     const result = renderRecipe(recipe, params);
     const classes = result.className.split(/\s+/);

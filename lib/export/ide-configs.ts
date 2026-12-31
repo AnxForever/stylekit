@@ -5,7 +5,7 @@ import type { DesignStyle } from "../styles";
 import type { StyleTokens } from "../styles/tokens";
 import { getStyleBySlug } from "../styles";
 import { getStyleTokens } from "../styles/tokens-registry";
-import { getStyleRecipes } from "../recipes";
+import { generateExample, getStyleRecipes } from "../recipes";
 import { localizedList, localizedString } from "../styles/locale-content";
 
 export type IdeConfigFormat =
@@ -114,21 +114,17 @@ function formatRecipeSummary(slug: string): string {
 
   const lines: string[] = [];
   for (const [id, recipe] of Object.entries(recipes.recipes)) {
-    const baseClasses = recipe.skeleton.baseClasses.join(" ");
     lines.push(`### ${recipe.name}`);
     lines.push(`- ID: ${id}`);
-    lines.push(`- Base classes: \`${baseClasses}\``);
 
     const variantEntries = Object.entries(recipe.variants);
     if (variantEntries.length > 0) {
-      lines.push("- Variants:");
-      for (const [, v] of variantEntries.slice(0, 5)) {
-        lines.push(`  - ${v.label}: \`${v.classes.join(" ")}\``);
+      lines.push("- Variants (complete classes, choose one):");
+      for (const [variant, v] of variantEntries.slice(0, 5)) {
+        lines.push(`  - ${v.label}: \`${generateExample(recipe, variant).className}\``);
       }
-    }
-
-    if (recipe.states?.hover) {
-      lines.push(`- Hover: \`${recipe.states.hover.join(" ")}\``);
+    } else {
+      lines.push(`- Base classes: \`${generateExample(recipe).className}\``);
     }
     lines.push("");
   }
