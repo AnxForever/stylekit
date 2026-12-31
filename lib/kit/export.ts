@@ -410,13 +410,21 @@ function buildSurfacesFile(kit: ResolvedKit): string {
   return lines.join("\n");
 }
 
-/** An animation can have several snippets in one language, so the label is part of the name. */
-function animationFilePath(slug: string, snippet: AnimationCodeSnippet): string {
+function animationFilePath(slug: string, snippet: AnimationCodeSnippet, used: Set<string>): string {
+  // Allocate in reverse order so the file that previously survived a ZIP
+  // overwrite keeps both its original path and its contents.
+  const legacy = `animations/${slug}.${snippet.language}`;
+  if (!used.has(legacy)) return legacy;
   const label = snippet.label
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return `animations/${slug}.${label}.${snippet.language}`;
+    .replace(/^-+|-+$/g, "") || "snippet";
+  const stem = `animations/${slug}.${label}`;
+  let path = `${stem}.${snippet.language}`;
+  for (let suffix = 2; used.has(path); suffix++) {
+    path = `${stem}-${suffix}.${snippet.language}`;
+  }
+  return path;
 }
 
 function buildFontsFile(pairings: FontPairing[]): string {
@@ -474,12 +482,12 @@ export function buildKitFiles(items: KitItem[], options?: BuildKitOptions): KitF
     });
   }
 
+  const animationPaths = new Set<string>();
   for (const animation of kit.animations) {
-    for (const snippet of animation.codeSnippets) {
-      files.push({
-        path: animationFilePath(animation.slug, snippet),
-        content: snippet.code,
-      });
+    for (const snippet of [...animation.codeSnippets].reverse()) {
+      const path = animationFilePath(animation.slug, snippet, animationPaths);
+      animationPaths.add(path);
+      files.push({ path, content: snippet.code });
     }
   }
 
