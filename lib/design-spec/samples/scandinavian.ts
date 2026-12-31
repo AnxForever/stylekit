@@ -4,7 +4,7 @@ export const scandinavianSpec: DesignSpec = {
   slug: "scandinavian",
   name: "北欧极简风",
   nameEn: "Scandinavian",
-  cover: "/styles/scandinavian.svg",
+  cover: "/styles/scandinavian.jpg",
   theme: "light",
   northStar: {
     zh: "暖灰白、细线条、极慢的过渡：把「安静」做成可测量的参数。",

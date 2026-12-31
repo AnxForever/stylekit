@@ -11,7 +11,7 @@ export const impressionistOil: DesignStyle = {
   cover: "/styles/impressionist-oil.svg",
   styleType: "visual",
   tags: ["retro"],
-  category: "expressive",
+  category: "retro",
   colors: {
     primary: "#e8a87c",
     secondary: "#f5f0e1",

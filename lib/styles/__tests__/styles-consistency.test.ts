@@ -19,5 +19,12 @@ describe("styles registry consistency", () => {
     expect(onlyMeta).toEqual([]);
     expect(onlyStyles).toEqual([]);
   });
+
+  it("uses the same identity, classification and cover in the catalog and detail pages", () => {
+    const bySlug = new Map(stylesMeta.map((style) => [style.slug, style]));
+    for (const { slug, name, nameEn, category, styleType, cover } of styles) {
+      expect(bySlug.get(slug), slug).toMatchObject({ name, nameEn, category, styleType, cover });
+    }
+  });
 });
 

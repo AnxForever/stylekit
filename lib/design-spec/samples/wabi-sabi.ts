@@ -4,7 +4,7 @@ export const wabiSabiSpec: DesignSpec = {
   slug: "wabi-sabi",
   name: "侘寂风",
   nameEn: "Wabi-Sabi",
-  cover: "/styles/wabi-sabi.svg",
+  cover: "/styles/wabi-sabi.jpg",
   theme: "light",
   northStar: {
     zh: "不完美、不恒常、不完整：让材质和时间替设计说话。",

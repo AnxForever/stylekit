@@ -8,7 +8,7 @@ export const scandinavian: DesignStyle = {
     "源自北欧的温暖极简设计，强调自然材质、舒适留白、木质色调和Hygge生活美学，营造宁静温馨的视觉体验。",
   descriptionEn:
     "Warm minimalist design rooted in Scandinavian tradition, emphasizing natural materials, generous whitespace, wood tones, and Hygge living aesthetics for a serene, cozy visual experience.",
-  cover: "/styles/scandinavian.svg",
+  cover: "/styles/scandinavian.jpg",
   styleType: "visual",
   tags: [],
   category: "minimal",
