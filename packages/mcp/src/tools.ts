@@ -60,6 +60,26 @@ function publicApiUrl(baseUrl: string | undefined, path: string): string | null 
 }
 
 // Shared output shapes (so clients get typed structuredContent).
+const SOURCE = z.enum(["live", "bundled"]);
+const SOURCED_SHAPE = {
+  source: SOURCE,
+  origin: SOURCE.describe("Deprecated alias of source"),
+  fallbackReason: z.string().optional(),
+} as const;
+
+function provenanceFields({ origin, fallbackReason }: { origin: "live" | "bundled"; fallbackReason?: string }) {
+  return { source: origin, origin, ...(fallbackReason ? { fallbackReason } : {}) };
+}
+
+const PAGE_SHAPE = {
+  hasMore: z.boolean(),
+  nextOffset: z.number().int().nonnegative().optional(),
+} as const;
+
+function pagination(offset: number, count: number, more: boolean) {
+  return more && count > 0 ? { hasMore: true, nextOffset: offset + count } : { hasMore: false };
+}
+
 const SUMMARY_SHAPE = {
   slug: z.string(),
   name: z.string(),
@@ -99,8 +119,7 @@ const DETAIL_SHAPE = {
     accessibilityScore: z.number().nullable(),
     flags: z.array(z.string()),
   }),
-  origin: z.enum(["live", "bundled"]),
-  fallbackReason: z.string().optional(),
+  ...SOURCED_SHAPE,
 } as const;
 
 const STYLE_TOKENS_SHAPE = z.object({
@@ -263,6 +282,28 @@ const ASSET_DETAIL_SHAPE = z.object({
   capabilities: z.array(z.string()),
 }).passthrough();
 
+function isTemplatePath(path: string) {
+  return path.length > 0 && path.length <= 500 && !path.startsWith("/") &&
+    !path.includes("\\") && !path.includes("\0") &&
+    path.split("/").every((part) => part !== "" && part !== "." && part !== "..");
+}
+
+const TEMPLATE_FILE_ENTRY = z.strictObject({
+  path: z.string().refine(isTemplatePath),
+  size: z.number().int().nonnegative(),
+  binary: z.boolean(),
+});
+
+// A server running an older API may ignore listFiles. Never forward an
+// unexpected file map, source or base64 content in response to this mode.
+const TEMPLATE_MANIFEST = z.object({
+  sourceFilesIncluded: z.literal(false),
+  files: z.array(TEMPLATE_FILE_ENTRY).min(1),
+  totalFiles: z.number().int().positive(),
+  dependencies: z.record(z.string(), z.string()).optional(),
+  devDependencies: z.record(z.string(), z.string()).optional(),
+}).refine(({ files, totalFiles }) => files.length === totalFiles);
+
 function assetDetailForOutput(detail: PublicAssetDetail, selectedFile?: string): PublicAssetDetail {
   const restricted = detail.metadata.availability === "restricted" ||
     detail.metadata.contentLevel === "restricted";
@@ -377,7 +418,7 @@ Args:
   - limit (number 1-50, default 15): page size.
   - offset (number >=0, default 0): results to skip (for paging).
 
-Returns structured JSON with total, count, offset, has_more, source, optional fallbackReason, and results. A valid query with no matches returns an empty results array, not a tool error.
+Returns total, count, offset, hasMore, nextOffset when more results exist, source, optional fallbackReason, and results. A valid query with no matches returns an empty results array.
 
 Examples:
   - "find a glassy frosted style" -> query: "glass"
@@ -407,9 +448,10 @@ Examples:
         total: z.number(),
         count: z.number(),
         offset: z.number(),
-        has_more: z.boolean(),
+        ...PAGE_SHAPE,
+        has_more: z.boolean().describe("Deprecated alias of hasMore"),
         ranking: z.enum(["exact", "hybrid", "keyword", "local"]).optional(),
-        source: z.enum(["live", "bundled"]),
+        source: SOURCE,
         fallbackReason: z.string().optional(),
         results: z.array(z.object(SUMMARY_SHAPE)),
       },
@@ -422,7 +464,7 @@ Examples:
       }, remoteOptions);
       const { total, results: all } = search.data;
       const page = all.slice(offset, offset + limit);
-      const hasMore = offset + page.length < total;
+      const cursor = pagination(offset, page.length, offset + page.length < total);
       const sourceLabel = search.origin === "live" ? "live catalogue" : "bundled snapshot";
       const lines = [
         `# StyleKit styles${query ? ` matching "${query}"` : ""}`,
@@ -435,13 +477,14 @@ Examples:
                 `- **${r.nameEn}** (\`${r.slug}\`) — ${r.category} · ${r.tags.join(", ")}\n  ${r.description}`,
             )
           : [`No styles match${query ? ` "${query}"` : ""}${category ? ` in category "${category}"` : ""}${offset ? ` at offset ${offset}` : ""}. Try a broader query, drop the category filter, or lower the offset.`]),
-        ...(hasMore ? ["", `…more available — call again with offset: ${offset + page.length}.`] : []),
+        ...(cursor.hasMore ? ["", `…more available — call again with offset: ${cursor.nextOffset}.`] : []),
       ];
       return toolResult(lines.join("\n"), {
         total,
         count: page.length,
         offset,
-        has_more: hasMore,
+        ...cursor,
+        has_more: cursor.hasMore,
         ...(search.ranking ? { ranking: search.ranking } : {}),
         source: search.origin,
         ...(search.fallbackReason ? { fallbackReason: search.fallbackReason } : {}),
@@ -476,9 +519,9 @@ Returns the full JSON page, including availability, contentLevel, license, attri
         total: z.number(),
         offset: z.number(),
         limit: z.number(),
-        hasMore: z.boolean(),
+        ...PAGE_SHAPE,
         kindCounts: z.record(z.string(), z.number()),
-        source: z.enum(["live", "bundled"]),
+        source: SOURCE,
         fallbackReason: z.string().optional(),
       },
       annotations: READ_ONLY,
@@ -493,6 +536,7 @@ Returns the full JSON page, including availability, contentLevel, license, attri
       });
       const structured = {
         ...page.data,
+        ...pagination(page.data.offset, page.data.assets.length, page.data.hasMore),
         source: page.origin,
         ...(page.fallbackReason ? { fallbackReason: page.fallbackReason } : {}),
       };
@@ -506,11 +550,12 @@ Returns the full JSON page, including availability, contentLevel, license, attri
       title: "Get a public StyleKit asset",
       description: `Retrieve one public asset by its exact kind and id. Source is returned only where the asset's contentLevel and license permit it. External references expose curated platform, scenario, license, attribution, and source-link metadata without copying upstream code. Restricted assets never expose their source.
 
-Remote templates return the actual project files when the live response fits the catalog limit. For larger projects, select one project-relative file with file and fetch bounded chunks using fileOffset from fileSelection.nextOffset. Text files use UTF-8; binary files use base64. Each chunk is capped at 20,000 characters.
+For hosted templates, start with listFiles: true to discover paths without downloading source. Then pass file alone and follow data.fileSelection.nextOffset as fileOffset. Omitting both options requests the entire project. Each chunk is capped at 20,000 characters.
 
 Args:
   - kind: the namespace returned by stylekit_list_assets.
   - id: the exact identifier within that namespace.
+  - listFiles (optional): return paths, byte sizes, binary flags and dependencies only. Do not combine with file, fileOffset or fileLimit.
   - file (optional): safe project-relative file path; supported for StyleKit-hosted templates.
   - fileOffset (optional, default 0): offset returned by the prior chunk; text uses UTF-16 code units and binary base64 uses ASCII characters.
   - fileLimit (optional, default 12,000): chunk length from 4 to 20,000, in multiples of four.
@@ -519,28 +564,31 @@ Returns complete structured JSON and JSON text for ordinary assets. File selecti
       inputSchema: {
         kind: z.enum(ASSET_KINDS).describe("Public asset namespace"),
         id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,127}$/).describe("Exact asset id within the namespace"),
+        listFiles: z.boolean().optional().describe("List hosted template paths and sizes without file contents"),
         file: z.string().min(1).max(500).optional().describe("Project-relative template file path"),
         fileOffset: z.number().int().min(0).optional().describe("Character offset from the previous fileSelection.nextOffset"),
         fileLimit: z.number().int().min(4).max(20_000).multipleOf(4).optional().describe("Chunk size, multiple of four"),
       },
       outputSchema: {
         ...ASSET_DETAIL_SHAPE.shape,
-        source: z.enum(["live", "bundled"]),
+        source: SOURCE,
         fallbackReason: z.string().optional(),
       },
       annotations: READ_ONLY,
     },
-    async ({ kind, id, file, fileOffset, fileLimit }) => {
+    async ({ kind, id, listFiles, file, fileOffset, fileLimit }) => {
+      if (listFiles && (kind !== "template" || file !== undefined || fileOffset !== undefined || fileLimit !== undefined)) {
+        return errorResult('Use "listFiles" only with a template and without "file", "fileOffset" or "fileLimit".');
+      }
       if (file === undefined && (fileOffset !== undefined || fileLimit !== undefined)) {
         return errorResult('Pass "file" when using "fileOffset" or "fileLimit".');
       }
-      if (file !== undefined && (kind !== "template" || file.length > 500 || file.startsWith("/") ||
-          file.includes("\\") || file.includes("\0") ||
-          file.split("/").some((segment) => segment === "" || segment === "." || segment === ".."))) {
+      if (file !== undefined && (kind !== "template" || !isTemplatePath(file))) {
         return errorResult('Use a safe project-relative file path with a template asset.');
       }
       const source = await getPublicAssetLive(kind as AssetKind, id, {
         ...remoteOptions,
+        ...(listFiles ? { listFiles: true } : {}),
         ...(file !== undefined ? { file, fileOffset, fileLimit } : {}),
       });
       const detail = source.data;
@@ -551,12 +599,31 @@ Returns complete structured JSON and JSON text for ordinary assets. File selecti
       if (!detail || source.failureKind === "not-found" ||
           (source.failureKind === "unsupported" && source.origin === "live") ||
           hasUnavailableRemoteSource) {
-        return assetFailure(kind as AssetKind, id, source, detail ?? undefined);
+        return assetFailure(kind as AssetKind, id, source, listFiles ? undefined : detail ?? undefined);
+      }
+      if (listFiles) {
+        const manifest = TEMPLATE_MANIFEST.safeParse(detail.data);
+        if (!manifest.success || detail.metadata.kind !== "template" ||
+            detail.metadata.availability !== "remote" || detail.metadata.contentLevel !== "remote") {
+          return errorResult("This template does not provide a file manifest. Check the id and the live API version.");
+        }
+        const structured = {
+          ...assetDetailForOutput(detail),
+          data: manifest.data,
+          dependencies: detail.dependencies,
+          source: source.origin,
+        };
+        return toolResult(JSON.stringify(structured), structured, true);
       }
       if (file !== undefined) {
         const selection = getTemplateFileSelection(detail);
         if (selection?.available === false) {
-          return errorResult(`Template file "${file}" was not found in "${id}". Use stylekit_list_assets to confirm the template id, then request a path from its project files.`);
+          const files = isRecord(detail.data) && Array.isArray(detail.data.files)
+            ? detail.data.files.slice(0, 20) : [];
+          const suggestions = z.array(TEMPLATE_FILE_ENTRY).safeParse(files);
+          const hint = suggestions.success && suggestions.data.length
+            ? " Available files: " + JSON.stringify(suggestions.data) : "";
+          return errorResult(`Template file "${file}" was not found in "${id}". Call stylekit_get_asset with the same kind and id and listFiles: true for all paths.${hint}`);
         }
       }
       if (!hasCompleteTemplateFiles(detail, file)) {
@@ -605,14 +672,15 @@ Returns complete structured JSON and JSON text for ordinary assets. File selecti
         locale: z.enum(["en", "zh"]),
         methods: z.array(z.object({ kind: focus, id: z.string(), name: z.string().optional(), assetKind: z.enum(["style", "animation"]).optional() })),
         total: z.number().optional(),
-        nextOffset: z.number().optional(),
+        ...PAGE_SHAPE,
         prompt: z.string(),
       },
       annotations: { ...READ_ONLY, openWorldHint: false },
     },
     (input) => {
       const result = buildDesignPrompt({ ...input, query: input.query ?? "" });
-      return "error" in result ? errorResult(result.error) : toolResult(result.prompt, result);
+      if ("error" in result) return errorResult(result.error);
+      return toolResult(result.prompt, { ...result, hasMore: result.nextOffset !== undefined });
     },
   );
 
@@ -623,7 +691,7 @@ Returns complete structured JSON and JSON text for ordinary assets. File selecti
       title: "Get StyleKit style detail",
       description: `Get one style's profile and, optionally, its design tokens, one component recipe, and the full implementation brief. Everything ships through this single tool so the server stays small: pass include: ["tokens"], ["recipe"], ["brief"] or a combination.
 
-Style data is read from the live catalogue with a five-minute cache; when live data is unavailable, a bundled snapshot may be returned and marked with origin and fallbackReason.
+Style data is read from the live catalogue with a five-minute cache. Each section reports source and an optional fallbackReason when using a bundled snapshot.
 
 Args:
   - slug (string): style identifier, e.g. "glassmorphism", "neo-brutalist".
@@ -651,8 +719,7 @@ Examples:
       outputSchema: {
         ...DETAIL_SHAPE,
         tokens: STYLE_TOKENS_SHAPE.extend({
-          origin: z.enum(["live", "bundled"]),
-          fallbackReason: z.string().optional(),
+          ...SOURCED_SHAPE,
         }).optional(),
         recipe: z
           .object({
@@ -660,8 +727,7 @@ Examples:
             component: z.string(),
             className: z.string(),
             code: z.string(),
-            origin: z.enum(["live", "bundled"]),
-            fallbackReason: z.string().optional(),
+            ...SOURCED_SHAPE,
           })
           .optional(),
         brief: z.record(z.string(), z.unknown()).optional(),
@@ -674,8 +740,7 @@ Examples:
       if (!detail) return styleLookupFailure(slug, detailSource);
       const structured: Record<string, unknown> = {
         ...detail,
-        origin: detailSource.origin,
-        ...(detailSource.fallbackReason ? { fallbackReason: detailSource.fallbackReason } : {}),
+        ...provenanceFields(detailSource),
       };
       const lines = [
         `# ${detail.nameEn} (${detail.name}) — \`${detail.slug}\``,
@@ -712,8 +777,7 @@ Examples:
         }
         structured.tokens = {
           ...(tokens as unknown as Record<string, unknown>),
-          origin: tokensSource.origin,
-          ...(tokensSource.fallbackReason ? { fallbackReason: tokensSource.fallbackReason } : {}),
+          ...provenanceFields(tokensSource),
         };
         selectedSectionLines.push(
           "",
@@ -739,8 +803,7 @@ Examples:
         }
         structured.recipe = {
           ...recipe,
-          origin: recipeSource.origin,
-          ...(recipeSource.fallbackReason ? { fallbackReason: recipeSource.fallbackReason } : {}),
+          ...provenanceFields(recipeSource),
         };
         selectedSectionLines.push(
           "",
@@ -766,8 +829,7 @@ Examples:
         }
         structured.brief = {
           ...briefSource.data,
-          origin: briefSource.origin,
-          ...(briefSource.fallbackReason ? { fallbackReason: briefSource.fallbackReason } : {}),
+          ...provenanceFields(briefSource),
         };
         const briefData: Record<string, unknown> = isRecord(briefSource.data) ? briefSource.data : {};
         const provenance: Record<string, unknown> = isRecord(briefData["provenance"]) ? briefData["provenance"] : {};
@@ -951,7 +1013,7 @@ Args:
   - code (string): the source to check. JSX/TSX, HTML, or a bare class string.
   - checkRequired (array of component ids, optional): also report required classes the code is missing. Ids are recipe names such as 'button', 'card', 'input', 'nav', 'badge', 'heading', or a style-specific component. Only pass components the code is supposed to contain.
 
-Returns JSON: { slug, ok, violations: [{ className, baseClassName, line, severity, source, rule, reason, fix }], missingRequired, checkedClasses, ruleSources, origin, contentSource, fallbackReason? }. Lint rules come from the same live implementation brief used for generation; its five-minute cache and any bundled fallback are reported separately from content provenance.
+Returns JSON: { slug, ok, violations: [{ className, baseClassName, line, severity, source, rule, reason, fix }], missingRequired, checkedClasses, ruleSources, source, contentSource, fallbackReason? }. The top-level source reports how the rules were retrieved. contentSource identifies the original content in the implementation brief.
 
 Examples:
   - "does this button match neo-brutalist?" -> slug: "neo-brutalist", code: "<button className=...>", checkRequired: ["button"]
@@ -997,9 +1059,8 @@ Examples:
         ),
         checkedClasses: z.number(),
         ruleSources: z.array(z.string()),
-        origin: z.enum(["live", "bundled"]),
+        ...SOURCED_SHAPE,
         contentSource: z.enum(["bundled", "static", "community"]),
-        fallbackReason: z.string().optional(),
       },
       annotations: READ_ONLY,
     },
@@ -1025,9 +1086,8 @@ Examples:
       });
       const structured = {
         ...report,
-        origin: briefSource.origin,
+        ...provenanceFields(briefSource),
         contentSource: brief.provenance.source,
-        ...(briefSource.fallbackReason ? { fallbackReason: briefSource.fallbackReason } : {}),
       };
 
       const lines = [

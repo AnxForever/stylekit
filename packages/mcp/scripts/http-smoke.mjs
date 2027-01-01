@@ -65,6 +65,8 @@ await client.connect(
   }),
 );
 
+check(client.getInstructions()?.includes("stylekit_get_asset") && client.getInstructions()?.includes("nextOffset"),
+  "HTTP initialization explains asset discovery and paging");
 const { tools } = await client.listTools();
 check(tools.some(({ name }) => name === "stylekit_design_prompt"), "HTTP clients can discover design prompts");
 
@@ -107,6 +109,18 @@ if (process.env.STYLEKIT_MCP_BASE_URL) {
     arguments: { kind: "template", limit: 100 },
   });
   const remoteTemplate = templates.structuredContent?.assets?.find((asset) => asset.availability === "remote");
+  const manifest = remoteTemplate && await client.callTool({
+    name: "stylekit_get_asset",
+    arguments: { kind: "template", id: remoteTemplate.id, listFiles: true },
+  });
+  const index = manifest?.structuredContent?.data;
+  check(
+    manifest?.isError !== true && index?.sourceFilesIncluded === false &&
+      Array.isArray(index.files) && index.files.length === index.totalFiles &&
+      index.files.some((file) => file.path === "app/page.tsx" && !file.binary && file.size > 0) &&
+      index.files.every((file) => !("content" in file)) && !manifest.structuredContent.code,
+    "HTTP template manifests provide paths and byte sizes without file bodies",
+  );
   const templateChunk = remoteTemplate
     ? await client.callTool({
         name: "stylekit_get_asset",

@@ -16,6 +16,13 @@ function check(cond, label) {
 
 await client.connect(transport);
 
+const instructions = client.getInstructions();
+check(
+  ["stylekit_search_styles", "stylekit_get_style", "stylekit_get_asset", "listFiles", "nextOffset"]
+    .every((phrase) => instructions?.includes(phrase)),
+  "stdio initialization explains discovery and paging",
+);
+
 const { tools } = await client.listTools();
 const names = tools.map((t) => t.name);
 check(
@@ -44,7 +51,7 @@ check(
 const catalog = await client.callTool({
   name: "stylekit_design_prompt", arguments: { browse: true, focus: "interaction", locale: "zh", limit: 2 },
 });
-check(catalog.structuredContent?.nextOffset === 2 && catalog.structuredContent.methods.every((m) => m.kind === "interaction" && m.name),
+check(catalog.structuredContent?.hasMore === true && catalog.structuredContent.nextOffset === 2 && catalog.structuredContent.methods.every((m) => m.kind === "interaction" && m.name),
   "MCP can discover interactions by name without fetching all instructions");
 const noMethod = await client.callTool({ name: "stylekit_design_prompt", arguments: { query: "no-such-method" } });
 check(noMethod.isError && noMethod.content[0].text.includes("split screen"), "unknown methods return actionable guidance");
@@ -58,7 +65,7 @@ check(
     assetPage.structuredContent?.schemaVersion === "1" &&
     Array.isArray(assetPage.structuredContent?.assets) &&
     typeof assetPage.structuredContent?.total === "number" &&
-    typeof assetPage.structuredContent?.hasMore === "boolean" &&
+    assetPage.structuredContent?.hasMore === true && assetPage.structuredContent.nextOffset === 2 &&
     typeof assetPage.structuredContent?.source === "string" &&
     assetPage.structuredContent.assets.every((asset) => asset.kind === "component-pattern"),
   "list_assets returns a namespaced, sourced page",
@@ -107,8 +114,9 @@ check(
 );
 check(
   typeof search.structuredContent?.has_more === "boolean" &&
+    search.structuredContent.hasMore === search.structuredContent.has_more &&
     search.structuredContent?.offset === 0,
-  "search returns pagination (offset + has_more)",
+  "search keeps the legacy has_more flag aligned with hasMore",
 );
 
 const exactSearch = await client.callTool({
@@ -131,6 +139,7 @@ const emptyPage = await client.callTool({
 });
 check(
   emptyPage.isError !== true &&
+    emptyPage.structuredContent?.hasMore === false && !("nextOffset" in emptyPage.structuredContent) &&
     emptyPage.structuredContent?.count === 0 &&
     Array.isArray(emptyPage.structuredContent?.results) &&
     emptyPage.structuredContent.results.length === 0 &&
@@ -244,6 +253,11 @@ check(
 );
 
 const brief = await client.callTool({ name: "stylekit_get_style", arguments: { slug: "neo-brutalist", include: ["brief"] } });
+check(
+  [detail.structuredContent, tokens.structuredContent?.tokens, recipe.structuredContent?.recipe, brief.structuredContent?.brief, lintBad.structuredContent]
+    .every((data) => data?.source === "bundled" && data.origin === data.source),
+  "style, recipe, brief and lint results expose source and the compatible origin alias",
+);
 check(brief.structuredContent?.brief?.schemaVersion === "stylekit-brief-v1" &&
   brief.structuredContent?.brief?.components?.button?.code?.includes("className") &&
   brief.structuredContent?.brief?.recipes?.button?.skeleton?.baseClasses?.length > 0 &&

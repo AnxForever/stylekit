@@ -82,9 +82,18 @@ describe("public asset MCP tools", () => {
     const result = await browse({ browse: true, focus: "animation", locale: "zh", limit: 2 });
     expect(result.structuredContent).toMatchObject({
       locale: "zh",
+      source: "bundled",
+      hasMore: true,
       nextOffset: 2,
       methods: [{ kind: "animation" }, { kind: "animation" }],
     });
+  });
+
+  it("stops browsing after the last page without returning a stale cursor", async () => {
+    const browse = registeredHandler("stylekit_design_prompt");
+    const result = await browse({ browse: true, focus: "animation", offset: 10000 });
+    expect(result.structuredContent).toMatchObject({ hasMore: false, methods: [] });
+    expect(result.structuredContent).not.toHaveProperty("nextOffset");
   });
 
   it("omits explicitly excluded effects from the instructions sent to the agent", async () => {
@@ -120,8 +129,56 @@ describe("public asset MCP tools", () => {
     });
     expect(result.isError).toBeUndefined();
     expect(result.structuredContent).toMatchObject({ total: 12, assets: [], offset: 200, source: "live" });
+    expect(result.structuredContent).not.toHaveProperty("nextOffset");
     expect(JSON.parse(result.content?.[0]?.text ?? "{}")).toEqual(result.structuredContent);
   });
+
+  it("advances asset pagination by the number of assets actually returned", async () => {
+    mocks.listPublicAssetsLive.mockResolvedValue({
+      data: { schemaVersion: "1", assets: [metadata], total: 9, offset: 3, limit: 4, hasMore: true, kindCounts: {} },
+      origin: "bundled",
+    });
+    const result = await registeredHandler("stylekit_list_assets")({ offset: 3, limit: 4 });
+    expect(result.structuredContent).toMatchObject({ source: "bundled", hasMore: true, nextOffset: 4 });
+  });
+
+  it("lists template paths and dependencies without sending project contents", async () => {
+    const files = [{ path: "app/page.tsx", size: 1257, binary: false }, { path: "public/logo.png", size: 319, binary: true }];
+    const manifest = {
+      ...detail,
+      metadata: { ...metadata, kind: "template", id: "starter", availability: "remote", contentLevel: "remote" },
+      data: { sourceFilesIncluded: false, files, totalFiles: 2, dependencies: { react: "19" }, devDependencies: {} },
+      dependencies: ["react@19"], code: undefined, codeLanguage: undefined,
+    };
+    mocks.getPublicAssetLive.mockResolvedValue({ data: manifest, origin: "live" });
+    const handler = registeredHandler("stylekit_get_asset");
+    const result = await handler({ kind: "template", id: "starter", listFiles: true });
+    expect(mocks.getPublicAssetLive).toHaveBeenCalledWith("template", "starter", { listFiles: true });
+    expect(result.isError).toBeUndefined();
+    expect(result.structuredContent).toMatchObject({
+      source: "live", data: manifest.data, dependencies: ["react@19"],
+    });
+    expect(JSON.parse(result.content![0].text)).toEqual(result.structuredContent);
+    // An older server can ignore the new query flag and return the entire project.
+    mocks.getPublicAssetLive.mockResolvedValue({
+      data: { ...manifest, data: { sourceFilesIncluded: true, files: { "app/page.tsx": "unexpected source" } } },
+      origin: "live",
+    });
+    const incompatible = await handler({ kind: "template", id: "starter", listFiles: true });
+    expect(incompatible.isError).toBe(true);
+    expect(JSON.stringify(incompatible)).not.toContain("unexpected source");
+  });
+
+  it.each([{ kind: "style" }, { file: "app/page.tsx" }, { fileOffset: 0 }, { fileLimit: 4 }])(
+    "rejects incompatible listFiles inputs before requesting a project: %j",
+    async (invalid) => {
+      const result = await registeredHandler("stylekit_get_asset")({
+        kind: "template", id: "starter", listFiles: true, ...invalid,
+      });
+      expect(result.isError).toBe(true);
+      expect(mocks.getPublicAssetLive).not.toHaveBeenCalled();
+    },
+  );
 
   it("returns permitted component-pattern source with a namespaced metadata identity", async () => {
     mocks.getPublicAssetLive.mockResolvedValue({ data: detail, origin: "live" });
@@ -248,6 +305,8 @@ describe("public asset MCP tools", () => {
       data: {
         sourceFilesIncluded: false,
         fileSelection: { path: "missing.tsx", available: false, offset: 0, limit: 12_000, totalLength: 0, nextOffset: null, hasMore: false, encoding: null },
+        files: [{ path: "app/page.tsx", size: 1240, binary: false }],
+        totalFiles: 1,
         selectedFile: null,
       },
       code: undefined,
@@ -260,6 +319,8 @@ describe("public asset MCP tools", () => {
 
     expect(result.isError).toBe(true);
     expect(result.content?.[0]?.text).toContain("was not found");
+    expect(result.content?.[0]?.text).toContain("listFiles");
+    expect(result.content?.[0]?.text).toContain("app/page.tsx");
   });
 
   it("keeps the bundled snapshot usable when the live asset detail API is unsupported", async () => {
