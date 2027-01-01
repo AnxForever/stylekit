@@ -291,6 +291,35 @@ function localFallback(
   };
 }
 
+function isTemplatePath(path: unknown): path is string {
+  return typeof path === "string" && path.length > 0 && path.length <= 500 &&
+    !path.startsWith("/") && !/^[A-Za-z]:/.test(path) && !path.includes("\\") && !path.includes("\0") &&
+    path.split("/").every((segment) => segment !== "" && segment !== "." && segment !== "..");
+}
+
+function hasTemplateFileEntries(files: unknown, total: unknown, partial = false): boolean {
+  if (!Array.isArray(files) || !files.length || typeof total !== "number" ||
+      !Number.isSafeInteger(total) || (partial ? total < files.length : total !== files.length)) return false;
+  const paths = new Set<string>();
+  for (const entry of files) {
+    if (!isRecord(entry) || Object.keys(entry).length !== 3 ||
+        !isTemplatePath(entry.path) || paths.has(entry.path) || typeof entry.binary !== "boolean" ||
+        typeof entry.size !== "number" || !Number.isSafeInteger(entry.size) || entry.size < 0) {
+      return false;
+    }
+    paths.add(entry.path);
+  }
+  return true;
+}
+
+function hasTemplateManifest(asset: PublicAssetDetail): boolean {
+  const { data } = asset;
+  return asset.metadata.availability === "remote" && asset.metadata.contentLevel === "remote" &&
+    asset.code === undefined && isRecord(data) && data.sourceFilesIncluded === false &&
+    data.selectedFile === undefined && data.fileSelection === undefined && data.source === undefined &&
+    hasTemplateFileEntries(data.files, data.totalFiles);
+}
+
 function hasTemplateFileSelection(
   value: unknown,
   file: string,
@@ -306,10 +335,11 @@ function hasTemplateFileSelection(
       typeof selection.available !== "boolean" || typeof selection.hasMore !== "boolean") return false;
   if (!selection.available) {
     return selection.totalLength === 0 && selection.offset === 0 && selection.hasMore === false &&
-      selection.nextOffset === null && selection.encoding === null && data.selectedFile === null;
+      selection.nextOffset === null && selection.encoding === null && data.selectedFile === null &&
+      (data.files === undefined || hasTemplateFileEntries(data.files, data.totalFiles, true));
   }
   const selected = data.selectedFile;
-  if (!isRecord(selected) || selected.path !== file || typeof selected.content !== "string") return false;
+  if (data.files !== undefined || !isRecord(selected) || selected.path !== file || typeof selected.content !== "string") return false;
   if (selected.encoding !== "utf-8" && selected.encoding !== "base64") return false;
   const normalizedOffset = Math.min(requestedOffset, selection.totalLength);
   if (selection.offset !== normalizedOffset || selected.encoding !== selection.encoding ||
@@ -366,8 +396,8 @@ export async function listPublicAssetsLive(
 }
 
 /**
- * Fetches a namespaced asset detail. Remote templates are only returned when
- * the API supplies real files; external/restricted assets remain metadata-only.
+ * Fetches a namespaced asset detail. Remote templates return either project
+ * files, a requested file chunk or an explicit metadata-only file manifest.
  */
 export async function getPublicAssetLive(
   kind: AssetKind,
@@ -381,10 +411,18 @@ export async function getPublicAssetLive(
   const file = options.file;
   const fileOffset = options.fileOffset ?? 0;
   const fileLimit = options.fileLimit ?? 12_000;
+  if ((options.listFiles !== undefined && typeof options.listFiles !== "boolean") ||
+      (options.listFiles && (kind !== "template" || file !== undefined ||
+        options.fileOffset !== undefined || options.fileLimit !== undefined))) {
+    return {
+      data: bundled ? metadataOnly(bundled) : null,
+      origin: "bundled",
+      fallbackReason: "listFiles requires a template without file, fileOffset or fileLimit",
+      failureKind: "unsupported",
+    };
+  }
   if ((file === undefined && (options.fileOffset !== undefined || options.fileLimit !== undefined)) ||
-      (file !== undefined && (kind !== "template" || file.length === 0 || file.length > 500 ||
-        file.startsWith("/") || file.includes("\\") || file.includes("\0") ||
-        file.split("/").some((segment) => segment === "" || segment === "." || segment === "..") ||
+      (file !== undefined && (kind !== "template" || !isTemplatePath(file) ||
         !Number.isSafeInteger(fileOffset) || fileOffset < 0 || !Number.isSafeInteger(fileLimit) ||
         fileLimit < 4 || fileLimit > 20_000 || fileLimit % 4 !== 0))) {
     return {
@@ -395,12 +433,14 @@ export async function getPublicAssetLive(
     };
   }
   const query = new URLSearchParams();
+  if (options.listFiles) query.set("listFiles", "true");
   if (file !== undefined) {
     query.set("file", file);
     query.set("offset", String(fileOffset));
     query.set("limit", String(fileLimit));
   }
-  const path = `/api/assets/${encodeURIComponent(kind)}/${encodeURIComponent(id)}${file !== undefined ? `?${query.toString()}` : ""}`;
+  const params = query.toString();
+  const path = `/api/assets/${encodeURIComponent(kind)}/${encodeURIComponent(id)}${params ? `?${params}` : ""}`;
   const response = await fetchJson<unknown>(path, options, "not-found");
 
   if ("error" in response) {
@@ -436,6 +476,12 @@ export async function getPublicAssetLive(
 
   if (!isPublicAssetDetail(response.value, kind, id)) {
     return localFallback(bundled, "live asset detail did not match the requested kind/id or schema", "unavailable");
+  }
+  if (options.listFiles) {
+    if (!hasTemplateManifest(response.value)) {
+      return localFallback(bundled, "remote template did not return a metadata-only file manifest", "unavailable");
+    }
+    return { data: metadataOnly(response.value), origin: "live" };
   }
   if (file !== undefined) {
     if (!hasTemplateFileSelection(response.value, file, fileOffset, fileLimit)) {

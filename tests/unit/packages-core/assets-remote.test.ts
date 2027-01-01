@@ -168,6 +168,86 @@ describe("live public asset access", () => {
     });
   });
 
+  it("requests a template manifest without falling back to the full detail response", async () => {
+    const asset = getPublicAsset("template", "brutal-landing")!;
+    const files = [
+      { path: "app/page.tsx", size: 3, binary: false },
+      { path: "public/icon.png", size: 12, binary: true },
+    ];
+    const manifest = {
+      ...asset,
+      data: { sourceFilesIncluded: false, totalFiles: files.length, files, dependencies: { react: "^19" } },
+    };
+    const fetchMock = vi.fn().mockResolvedValue(response(manifest));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await getPublicAssetLive("template", "brutal-landing", {
+      baseUrl: "https://assets.test", listFiles: true,
+    });
+    expect(result).toMatchObject({ origin: "live", data: manifest });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe("https://assets.test/api/assets/template/brutal-landing?listFiles=true");
+  });
+
+  it("never forwards malformed entries, duplicate paths or source from an older endpoint in list mode", async () => {
+    const asset = getPublicAsset("template", "brutal-landing")!;
+    const file = { path: "app/page.tsx", size: 1, binary: false };
+    for (const patch of [
+      { files: [{ ...file, path: "../bad.tsx" }] },
+      { files: [{ ...file, path: "C:/image.png" }] },
+      { files: [{ ...file, size: -1 }] },
+      { files: [{ ...file, binary: "no" }] },
+      { files: [{ ...file, content: "no source" }] },
+      { files: [file, file], totalFiles: 2 },
+      { files: [file], totalFiles: 2 },
+      { files: [file], selectedFile: { content: "no source" } },
+      { files: { "app/page.tsx": "no source", "app/globals.css": "", "package.json": "{}" }, sourceFilesIncluded: true },
+    ]) {
+      const fetchMock = vi.fn().mockResolvedValue(response({
+        ...asset,
+        data: { sourceFilesIncluded: false, totalFiles: 1, ...patch },
+      }));
+      vi.stubGlobal("fetch", fetchMock);
+      const result = await getPublicAssetLive("template", "brutal-landing", { listFiles: true });
+      expect(result, JSON.stringify(patch)).toMatchObject({ origin: "bundled", failureKind: "unavailable" });
+      expect(JSON.stringify(result)).not.toContain("no source");
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it("rejects conflicting manifest selectors before making a network request", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    for (const options of [{ file: "app/page.tsx" }, { fileLimit: 4 }, { fileOffset: 0 }]) {
+      const result = await getPublicAssetLive("template", "brutal-landing", { ...options, listFiles: true });
+      expect(result.failureKind).toBe("unsupported");
+    }
+    expect((await getPublicAssetLive("style", "neo-brutalist", { listFiles: true })).failureKind).toBe("unsupported");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("accepts missing-file suggestions and refuses complete source payloads in their place", async () => {
+    const asset = getPublicAsset("template", "brutal-landing")!;
+    const missing = {
+      sourceFilesIncluded: false,
+      totalFiles: 25,
+      selectedFile: null,
+      fileSelection: {
+        path: "missing.tsx", available: false, totalLength: 0, limit: 12000,
+        offset: 0, nextOffset: null, hasMore: false, encoding: null,
+      },
+    };
+    const files = [{ path: "app/page.tsx", size: 3, binary: false }];
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(response({ ...asset, data: { ...missing, files } }))
+      .mockResolvedValueOnce(response({ ...asset, data: missing }))
+      .mockResolvedValueOnce(response({ ...asset, data: { ...missing, files: { "app/page.tsx": "source" } } }));
+    vi.stubGlobal("fetch", fetchMock);
+    const read = () => getPublicAssetLive("template", "brutal-landing", { file: "missing.tsx" });
+    expect(await read()).toMatchObject({ origin: "live", data: { data: { files, totalFiles: 25 } } });
+    expect(await read()).toMatchObject({ origin: "live", data: { data: missing } });
+    expect(await read()).toMatchObject({ origin: "bundled", failureKind: "unavailable" });
+  });
+
   it("fetches bounded template file chunks without returning the project file map", async () => {
     const template = listPublicAssets({ kind: "template", offset: 0, limit: 100 }).assets
       .find((asset) => asset.availability === "remote");

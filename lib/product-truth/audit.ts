@@ -269,7 +269,10 @@ async function auditTemplateDownloadClaim(rootDir: string): Promise<ProductTruth
       /zip\.file\s*\(/.test(routeContent) &&
       /binaryFiles\.has\(filePath\)/.test(routeContent);
     const helperBuildsProject =
-      /collectSourceFiles\(templateRoot\)/.test(helperContent) &&
+      // The download path still collects complete files. Only an explicit
+      // manifest request may skip reading binary bodies.
+      /const listFiles = options\?\.listFiles === true;/.test(helperContent) &&
+      /collectSourceFiles\(templateRoot,\s*listFiles\)/.test(helperContent) &&
       // The helper can augment the base metadata with optional guide settings.
       /buildScaffoldFiles\(\s*(?:projectMeta\(entry,\s*slug\)|\{\s*\.\.\.projectMeta\(entry,\s*slug\),[\s\S]*?\})\s*\)/.test(helperContent) &&
       /withDependencies\(scaffold,\s*dependencies\)/.test(helperContent) &&

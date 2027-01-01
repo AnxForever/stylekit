@@ -34,6 +34,18 @@ describe("stripSiteOnlyCode", () => {
     expect(stripped).toContain("<h1>Hello</h1>");
   });
 
+  it("converts localized links to plain Next links in standalone projects", () => {
+    const source = [
+      'import { LocalizedLink as Link } from "@/components/i18n/localized-link";',
+      'export function Navigation() { return <Link href="/templates/brutal-landing" prefetch={false}>Home</Link>; }',
+    ].join("\n");
+    const exported = stripSiteOnlyCode(source);
+    expect(exported).toContain('import Link from "next/link";');
+    expect(exported).toContain(source.split("\n")[1]);
+    expect(exported).not.toContain("@/components/i18n/localized-link");
+    expect(stripSiteOnlyCode(exported)).toBe(exported);
+  });
+
   it("leaves templates without the back button untouched", () => {
     const source = "export default function Page() {\n  return null;\n}\n";
     expect(stripSiteOnlyCode(source)).toBe(source);
@@ -231,6 +243,23 @@ describe("getTemplateProject", () => {
           ).toBeDefined();
         }
       }
+    }
+  });
+
+  it("lists the exact exported paths and byte sizes across the catalog", async () => {
+    for (const entry of localTemplates) {
+      const project = await getTemplateProject(entry.id);
+      const manifest = await getTemplateProject(entry.id, { listFiles: true });
+      expect(project, entry.id).not.toBeNull();
+      if (!project) continue;
+      expect(manifest, entry.id).toEqual({
+        dependencies: project.dependencies,
+        devDependencies: project.devDependencies,
+        files: Object.entries(project.files).map(([path, content]) => {
+          const binary = project.binaryFiles.includes(path);
+          return { path, size: Buffer.byteLength(content, binary ? "base64" : "utf8"), binary };
+        }),
+      });
     }
   });
 

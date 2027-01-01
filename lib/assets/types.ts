@@ -129,6 +129,8 @@ export interface ListPublicAssetsOptions {
 }
 
 export type GetPublicAssetOptions = RemoteOptions & {
+  /** List a hosted template's project-relative paths and byte sizes without file contents. */
+  listFiles?: boolean;
   /** One project-relative template file to retrieve without fetching the full project. */
   file?: string;
   /** UTF-16 code-unit offset (text), or base64-character offset (binary). */

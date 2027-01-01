@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPublicAsset, isAssetKind } from "@/lib/assets";
-import { getTemplateProject, type TemplateProject } from "@/lib/templates/project";
+import { getTemplateProject, type TemplateProject, type TemplateProjectManifest } from "@/lib/templates/project";
 
 export const runtime = "nodejs";
 
@@ -8,6 +8,7 @@ const HEADERS = { "Cache-Control": "public, max-age=60, s-maxage=300" };
 const MAX_FILE_PATH_LENGTH = 500;
 const MAX_FILE_CHUNK_LENGTH = 20_000;
 const DEFAULT_FILE_CHUNK_LENGTH = 12_000;
+const MAX_FILE_SUGGESTIONS = 20;
 
 function integer(value: string | null, fallback: number, min: number, max: number): number | null {
   if (value === null) return fallback;
@@ -18,7 +19,7 @@ function integer(value: string | null, fallback: number, min: number, max: numbe
 
 function isSafeTemplateFilePath(value: string): boolean {
   return value.length > 0 && value.length <= MAX_FILE_PATH_LENGTH &&
-    !value.startsWith("/") && !value.includes("\\") && !value.includes("\0") &&
+    !value.startsWith("/") && !/^[A-Za-z]:/.test(value) && !value.includes("\\") && !value.includes("\0") &&
     value.split("/").every((segment) => segment !== "" && segment !== "." && segment !== "..");
 }
 
@@ -28,6 +29,10 @@ function isHighSurrogate(value: number): boolean {
 
 function isLowSurrogate(value: number): boolean {
   return value >= 0xdc00 && value <= 0xdfff;
+}
+
+function isManifest(project: TemplateProject | TemplateProjectManifest): project is TemplateProjectManifest {
+  return Array.isArray(project.files);
 }
 
 let cachedProductionTemplate: { id: string; project: Promise<TemplateProject | null> } | null = null;
@@ -53,6 +58,14 @@ export async function GET(
     return NextResponse.json({ error: "Invalid asset kind or id" }, { status: 400 });
   }
   const query = new URL(request.url).searchParams;
+  const listValues = query.getAll("listFiles");
+  if (listValues.length > 1 || listValues.some((value) => value !== "true" && value !== "false")) {
+    return NextResponse.json({ error: "listFiles must be a single boolean" }, { status: 400 });
+  }
+  const listFiles = listValues[0] === "true";
+  if (listFiles && (kind !== "template" || query.has("file") || query.has("offset") || query.has("limit"))) {
+    return NextResponse.json({ error: "Use listFiles=true on a template without file, offset or limit" }, { status: 400 });
+  }
   const fileValues = query.getAll("file");
   const hasFile = fileValues.length === 1;
   if (fileValues.length > 1) {
@@ -79,19 +92,37 @@ export async function GET(
   if (!asset) {
     return NextResponse.json({ error: "Asset not found" }, { status: 404 });
   }
-  if (file !== undefined && asset.metadata.availability !== "remote") {
+  if ((listFiles || file !== undefined) && asset.metadata.availability !== "remote") {
     return NextResponse.json({ error: "This template does not expose bundled project files" }, { status: 400 });
   }
   if (kind === "template" && asset.metadata.availability === "remote") {
     try {
-      const project = await getTemplateProjectForRequest(id);
-      if (!project) {
+      const project = listFiles
+        ? await getTemplateProject(id, { listFiles: true })
+        : await getTemplateProjectForRequest(id);
+      if (!project || listFiles !== isManifest(project)) {
         return NextResponse.json({ error: "Template source unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
       }
       const catalogData = asset.data && typeof asset.data === "object" && !Array.isArray(asset.data) ? asset.data : {};
+      const dependencies = Object.entries(project.dependencies).map(([name, version]) => `${name}@${version}`);
+      if (isManifest(project)) {
+        return NextResponse.json({
+          ...asset,
+          data: {
+            ...catalogData,
+            sourceFilesIncluded: false,
+            files: project.files,
+            totalFiles: project.files.length,
+            dependencies: project.dependencies,
+            devDependencies: project.devDependencies,
+          },
+          dependencies,
+        }, { headers: HEADERS });
+      }
       if (file !== undefined) {
-        const content = project.files[file];
-        if (content === undefined) {
+        if (!Object.hasOwn(project.files, file)) {
+          const paths = Object.keys(project.files);
+          const binaryFiles = new Set(project.binaryFiles);
           return NextResponse.json({
             ...asset,
             data: {
@@ -99,12 +130,17 @@ export async function GET(
               sourceFilesIncluded: false,
               fileSelection: { path: file, available: false, offset: 0, limit, totalLength: 0, nextOffset: null, hasMore: false, encoding: null },
               selectedFile: null,
-              totalFiles: Object.keys(project.files).length,
+              totalFiles: paths.length,
+              files: paths.slice(0, MAX_FILE_SUGGESTIONS).map((path) => {
+                const binary = binaryFiles.has(path);
+                return { path, size: Buffer.byteLength(project.files[path], binary ? "base64" : "utf8"), binary };
+              }),
             },
-            dependencies: Object.entries(project.dependencies).map(([name, version]) => `${name}@${version}`),
+            dependencies,
           }, { headers: HEADERS });
         }
 
+        const content = project.files[file];
         const binary = project.binaryFiles.includes(file);
         if (binary && offset % 4 !== 0) {
           return NextResponse.json({ error: "Base64 file offsets must be multiples of four" }, { status: 400 });
@@ -136,7 +172,7 @@ export async function GET(
             selectedFile: { path: file, encoding, content: chunk },
             totalFiles: Object.keys(project.files).length,
           },
-          dependencies: Object.entries(project.dependencies).map(([name, version]) => `${name}@${version}`),
+          dependencies,
         }, { headers: HEADERS });
       }
       return NextResponse.json({
@@ -151,7 +187,7 @@ export async function GET(
           dependencies: project.dependencies,
           devDependencies: project.devDependencies,
         },
-        dependencies: Object.entries(project.dependencies).map(([name, version]) => `${name}@${version}`),
+        dependencies,
       }, { headers: HEADERS });
     } catch {
       return NextResponse.json({ error: "Template source unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
