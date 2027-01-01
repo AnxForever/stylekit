@@ -97,6 +97,21 @@ afterEach(() => {
 });
 
 describe("SubmitConsole input-bound gate reports", () => {
+  it("waits for IME composition to finish before extracting a URL on Enter", async () => {
+    const fetchMock = vi.fn(() => jsonResponse({ success: false }, 400));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<SubmitConsole locale="en" signedIn masterPrompt="prompt" checklist={[]} />);
+    const input = screen.getByLabelText("Start from a live site");
+    fireEvent.change(input, { target: { value: "https://example.com" } });
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 229 });
+    expect(fetchMock).not.toHaveBeenCalled();
+    await act(async () => {
+      fireEvent.keyDown(input, { key: "Enter" });
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("ignores a check response after form edits and keeps the newest retry when responses arrive out of order", async () => {
     const firstCheck = deferred<Response>();
     const secondCheck = deferred<Response>();
