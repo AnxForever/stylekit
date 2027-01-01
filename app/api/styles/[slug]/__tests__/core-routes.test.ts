@@ -32,6 +32,7 @@ import { GET as getVersions } from "@/app/api/styles/[slug]/versions/route";
 import { resolveStyleBySlug } from "@/lib/styles/community-runtime";
 import { resolveStyleDelivery } from "@/lib/style-delivery";
 import type { DesignStyle } from "@/lib/styles";
+import { getStyleMetaBySlug } from "@/lib/styles/meta";
 
 const params = (slug: string) => Promise.resolve({ slug });
 const mockedResolveStyleBySlug = vi.mocked(resolveStyleBySlug);
@@ -63,6 +64,16 @@ function makeCommunityStyle(): DesignStyle {
 }
 
 describe("styles [slug] core routes", () => {
+  it.each(["apple-style", "horizontal-gallery"])("publishes catalog identity and filter tags for %s", async (slug) => {
+    const response = await getStyleDetail(new Request(`https://stylekit.top/api/styles/${slug}`), {
+      params: params(slug),
+    });
+    const body = await response.json();
+    const { name, nameEn, category, styleType, cover, tags, compatibleWith } = getStyleMetaBySlug(slug)!;
+    expect(body).toMatchObject({ slug, name, nameEn, category, styleType, cover, tags });
+    expect(body.compatibleWith).toEqual(compatibleWith);
+  });
+
   it("style detail returns 404 for missing slug", async () => {
     const response = await getStyleDetail(
       new Request("https://stylekit.top/api/styles/not-exist"),

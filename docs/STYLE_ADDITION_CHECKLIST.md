@@ -121,17 +121,33 @@ publication never invents a generic preview.
 
 - [ ] `lib/styles/registry.ts`
   - Add import statement: `import { styleName } from "./{slug}";`
-  - Add to `styles` array: `styleName,`
+  - Add to the `rawStyles` array (`styleName,`). The public `styles` array applies rule normalization and the catalog tags.
 
 ### 2.2 Style Metadata Registry
 
 - [ ] `lib/styles/meta-registry.ts`
   - Add entry to `stylesMeta` array with:
-    - `slug`, `name`, `nameEn`, `description`
+    - `slug`, `name`, `nameEn`, `description`, `descriptionEn`
     - `cover`: `/styles/{slug}.svg`
     - `styleType`, `tags`, `category`
     - `colors`: primary, secondary, accent[]
     - `keywords`: Chinese search terms
+    - `compatibleWith` when the layout declares compatible styles
+
+Use the same metadata in both records for new styles. The publication tool
+generates both from a single input. Identity, classification, cover and
+compatibility must match exactly. Catalog tags drive both discovery and
+detail pages and include every tag in the authored definition.
+
+Some older cards have shorter descriptions, additional filter tags, distinct
+search terms or a reduced palette. Full definitions retain their original
+colors for exports and accessibility scoring. Run
+`pnpm run check:catalog --metadata=apple-style` with the affected slug to
+inspect both sides. Fix unintentional drift at its source. For an intentional
+display difference, review the values and update only that slug's field list
+and digests in `tests/fixtures/style-metadata-differences.json`. Remove the
+entry if both records now match. Run `pnpm run check:catalog` to verify the
+complete library.
 
 ### 2.3 Token Registry
 

@@ -3,8 +3,9 @@
 import type { StyleMeta } from "./meta-types";
 
 /**
- * Static metadata for all styles
- * Extracted from individual style files to avoid bundling full definitions
+ * Lightweight catalog entries own the public filter tags and gallery order.
+ * Display copy, search terms and swatches may be curated separately from the
+ * full definitions. check:catalog verifies the exact differences on both sides.
  */
 export const stylesMeta: StyleMeta[] = [
   {
@@ -2250,6 +2251,7 @@ export const stylesMeta: StyleMeta[] = [
     cover: "/styles/horizontal-gallery.svg",
     styleType: "layout",
     tags: ["responsive"],
+    compatibleWith: ["editorial", "minimalist-flat", "swiss-style", "luxury-retail", "wabi-sabi"],
     category: "minimal",
     colors: {
       primary: "#1A1A1A",

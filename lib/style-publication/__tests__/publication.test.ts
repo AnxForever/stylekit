@@ -85,6 +85,24 @@ describe("style publication public interface", () => {
     await rm(rootDir, { recursive: true, force: true });
   });
 
+  it("generates consistent localized metadata, keywords and compatible layouts from one input", async () => {
+    const plan = await createStylePublicationPlan({
+      ...input,
+      description: "  用于测试新风格发布的一致性。 ",
+      descriptionEn: " A bilingual release. ",
+      compatibleWith: [" editorial ", "minimalist-flat"],
+      keywords: [" ", " test "],
+    }, rootDir);
+    const source = plan.writes.find((write) => write.relativePath === `lib/styles/${input.slug}.ts`)!.content;
+    const catalog = plan.writes.find((write) => write.relativePath === STYLE_PUBLICATION_REGISTRIES.meta)!.content;
+    for (const text of [source, catalog]) {
+      expect(text).toContain('"用于测试新风格发布的一致性。"');
+      expect(text).toMatch(/"?descriptionEn"?: "A bilingual release\."/);
+      expect(text).toMatch(/"?compatibleWith"?: \[\s*"editorial",\s*"minimalist-flat"\s*\]/);
+      expect(text).toMatch(/"?keywords"?: \[\s*"test"\s*\]/);
+    }
+  });
+
   it("plans all generated files and registry projections without filesystem side effects", async () => {
     const before = await snapshotRegistries(rootDir);
     const plan = await createStylePublicationPlan(input, rootDir);
