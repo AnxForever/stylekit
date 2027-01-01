@@ -72,13 +72,15 @@ function planResponse(
   });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const provider = resolveProvider();
   const config = providerConfig(provider);
   return NextResponse.json({
     provider,
     model: process.env[config.modelEnv] ?? config.defaultModel,
-    liveAvailable: Boolean(process.env[config.apiKeyEnv]?.trim()),
+    liveAvailable:
+      Boolean(process.env[config.apiKeyEnv]?.trim()) &&
+      getRequestClientKey(request) !== "ip:unknown",
     replayAvailable: true,
     actions: [...AGENT_ACTIONS],
   });
@@ -90,19 +92,6 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: originCheck.error },
       { status: originCheck.status ?? 403 }
-    );
-  }
-
-  const rateLimit = checkRateLimit({
-    namespace: "api:ai-agent-plan",
-    key: getRequestClientKey(request),
-    limit: 20,
-    windowMs: 10 * 60 * 1000,
-  });
-  if (!rateLimit.allowed) {
-    return NextResponse.json(
-      { error: "Too many agent plan requests. Please try again later." },
-      { status: 429, headers: createRateLimitHeaders(rateLimit) }
     );
   }
 
@@ -130,6 +119,31 @@ export async function POST(request: Request) {
   }
 
   const { goal, snapshot, mode } = parsedBody.data;
+
+  const clientKey = getRequestClientKey(request);
+  if (mode === "live" && clientKey === "ip:unknown") {
+    return NextResponse.json(
+      {
+        error: "Trusted client IP is unavailable. Configure TRUSTED_CLIENT_IP_HEADER or use replay mode.",
+        code: "CONFIGURATION_ERROR",
+      },
+      { status: 503 }
+    );
+  }
+
+  // A local replay must not consume a user's live model budget.
+  const rateLimit = checkRateLimit({
+    namespace: mode === "live" ? "api:ai-agent-plan" : "api:ai-agent-plan:replay",
+    key: clientKey,
+    limit: 20,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many agent plan requests. Please try again later." },
+      { status: 429, headers: createRateLimitHeaders(rateLimit) }
+    );
+  }
 
   if (mode === "replay") {
     return planResponse("replay", "fixture", replayPlan, snapshot);

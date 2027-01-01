@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   AGENT_PLAN_SYSTEM_PROMPT,
   agentPlanSchema,
+  agentPlanComponentSchema,
   buildAgentPlanPrompt,
   findPlanComponent,
   validateAgentPlan,
   type AgentPlanComponent,
+  type AgentPlanStep,
 } from "@/lib/agent/plan";
 
 const snapshot: AgentPlanComponent[] = [
@@ -114,6 +116,103 @@ describe("agent plan validation", () => {
     if (!validation.ok) expect(validation.error).toContain("setValue");
   });
 
+  it.each([
+    ["setValue", []],
+    ["setValue", ["Active", "extra"]],
+    ["setValue", [false]],
+    ["setChecked", []],
+    ["setChecked", ["true"]],
+    ["setChecked", [true, false]],
+    ["setOpen", ["false"]],
+    ["setOpen", [true, false]],
+    ["setQuery", [12]],
+    ["setQuery", ["a", "b"]],
+    ["press", [true]],
+    ["press", ["Save", "extra"]],
+    ["clear", ["extra"]],
+  ] satisfies Array<[AgentPlanStep["action"], AgentPlanStep["args"]]>)(
+    "rejects invalid %s arguments %j",
+    (action, args) => {
+      const result = validateAgentPlan({ steps: [{ ref: "field", action, args }] }, [
+        { ref: "field", component: "select", value: "All", actions: [action] },
+      ]);
+      expect(result.ok).toBe(false);
+    }
+  );
+
+  it.each([
+    ["switch", true, true],
+    ["switch", "indeterminate", false],
+    ["checkbox", "indeterminate", true],
+    ["checkbox", false, true],
+    ["checkbox", "mixed", false],
+  ] as const)("validates %s setChecked(%j) using the installed contract", (component, value, ok) => {
+    expect(validateAgentPlan({
+      steps: [{ ref: "toggle", action: "setChecked", args: [value] }],
+    }, [{ ref: "toggle", component, actions: ["setChecked"] }]).ok).toBe(ok);
+  });
+
+  it.each(["options", "items"] as const)("enforces %s values and disabled choices", (key) => {
+    const entries: AgentPlanComponent[] = [{
+      ref: "status",
+      component: "select",
+      actions: ["setValue"],
+      [key]: ["Active", { value: "Suspended", label: "Paused", disabled: true }],
+    }];
+    for (const [value, ok] of [["Active", true], ["Missing", false], ["Suspended", false], ["Paused", false]] as const) {
+      expect(validateAgentPlan({
+        steps: [{ ref: "status", action: "setValue", args: [value] }],
+      }, entries).ok).toBe(ok);
+    }
+  });
+
+  it("allows clearing a required select just as the SDK imperative API does", () => {
+    const entries: AgentPlanComponent[] = [{
+      ref: "status", component: "select", value: "Active", required: true,
+      options: ["Active"], actions: ["setValue", "clear"],
+    }];
+    expect(validateAgentPlan({ steps: [{ ref: "status", action: "setValue", args: [null] }] }, entries).ok).toBe(true);
+    expect(validateAgentPlan({ steps: [{ ref: "status", action: "clear", args: [] }] }, entries).ok).toBe(true);
+  });
+
+  it("enforces numeric types and range constraints", () => {
+    const entries: AgentPlanComponent[] = [{
+      ref: "amount", component: "number-input", actions: ["setValue"], min: 0, max: 100,
+    }];
+    for (const [value, ok] of [[0, true], [100, true], [null, true], [-1, false], [101, false], ["50", false]] as const) {
+      expect(validateAgentPlan({
+        steps: [{ ref: "amount", action: "setValue", args: [value] }],
+      }, entries).ok).toBe(ok);
+    }
+  });
+
+  it("enforces text values and refuses unsupported scalar setters", () => {
+    for (const [component, value, ok] of [["input", "text", true], ["input", 1, false], ["input", null, false], ["unknown", "text", false]] as const) {
+      expect(validateAgentPlan({
+        steps: [{ ref: "field", action: "setValue", args: [value] }],
+      }, [{ ref: "field", component, actions: ["setValue"] }]).ok).toBe(ok);
+    }
+  });
+
+  it("validates named button presses and disabled components", () => {
+    const entry: AgentPlanComponent = {
+      ref: "save", component: "button", actions: ["press"], buttons: ["Save"],
+    };
+    expect(validateAgentPlan({ steps: [{ ref: "save", action: "press", args: [] }] }, [entry]).ok).toBe(true);
+    expect(validateAgentPlan({ steps: [{ ref: "save", action: "press", args: ["Save"] }] }, [entry]).ok).toBe(true);
+    expect(validateAgentPlan({ steps: [{ ref: "save", action: "press", args: ["Delete"] }] }, [entry]).ok).toBe(false);
+    expect(validateAgentPlan({ steps: [{ ref: "save", action: "press", args: [] }] }, [{ ...entry, disabled: true }]).ok).toBe(false);
+  });
+
+  it("refuses the entire plan when a later step has invalid arguments", () => {
+    const result = validateAgentPlan({ steps: [
+      { ref: "Filter by status", action: "setValue", args: ["Active"] },
+      { ref: "Notify on change", action: "setChecked", args: ["true"] },
+    ] }, snapshot);
+    expect(result).toEqual({ ok: false, error: expect.stringContaining("第 2 步") });
+    expect(result).not.toHaveProperty("steps");
+  });
+
   it("stops at the first bad step and names it", () => {
     const validation = validateAgentPlan(
       {
@@ -130,7 +229,36 @@ describe("agent plan validation", () => {
   });
 });
 
+describe("agent snapshot constraints", () => {
+  it("accepts optional constraints without breaking old snapshots", () => {
+    expect(agentPlanComponentSchema.safeParse(snapshot[0]).success).toBe(true);
+    expect(agentPlanComponentSchema.safeParse({
+      ref: "field", component: "checkbox", actions: ["setChecked"], checked: "indeterminate",
+      options: ["Active", { value: "Paused", label: "Paused", disabled: true }],
+      items: [{ value: "Active", label: "Active" }], disabled: false, min: 0, max: 100,
+      buttons: ["Save"],
+    }).success).toBe(true);
+  });
+
+  it("rejects malformed constraints and unknown fields", () => {
+    for (const constraints of [{ options: [{}] }, { items: ["x".repeat(201)] }, { min: "0" }, { disabled: "yes" }, { arbitrary: true }]) {
+      expect(agentPlanComponentSchema.safeParse({ ...snapshot[0], ...constraints }).success).toBe(false);
+    }
+  });
+});
+
 describe("agent plan prompt", () => {
+  it("includes option, button and numeric constraints as data", () => {
+    const prompt = buildAgentPlanPrompt("goal", [{
+      ...snapshot[0], options: ["Active"], items: [{ value: "Active", label: "Enabled" }],
+      min: 0, max: 100, disabled: false, buttons: ["Save"],
+    }]);
+    expect(prompt).toContain('options=["Active"]');
+    expect(prompt).toContain('items=[{"value":"Active","label":"Enabled"}]');
+    expect(prompt).toContain("min=0 max=100");
+    expect(prompt).toContain('buttons=["Save"]');
+  });
+
   it("lists every component ref and its allowed actions", () => {
     const prompt = buildAgentPlanPrompt("筛选挂起用户", snapshot);
 
