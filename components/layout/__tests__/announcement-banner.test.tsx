@@ -114,6 +114,23 @@ describe("AnnouncementBanner", () => {
     expect(screen.queryByRole("banner")).not.toBeInTheDocument();
   });
 
+  it.each(["", "/en", "/zh"])("does not overlay isolated demo controls under %s/templates", (prefix) => {
+    const banner = () => <AnnouncementBanner announcements={{ en: enAnnouncement, zh: zhAnnouncement }} />;
+    usePathnameMock.mockReturnValue(`${prefix}/templates/yohaku-blog`);
+    const { rerender } = render(banner());
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+    for (const path of ["/templates/brutal-landing", "/templates/chat-messaging/", "/templates/technical-profile/notes/example"]) {
+      usePathnameMock.mockReturnValue(prefix + path);
+      rerender(banner());
+      expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+    }
+    for (const path of ["/templates", "/templates/", "/templates/saas-landing", "/templates/yohaku-blog-extra"]) {
+      usePathnameMock.mockReturnValue(prefix + path);
+      rerender(banner());
+      expect(screen.getByRole("banner")).toBeInTheDocument();
+    }
+  });
+
   it("shows changed content after the visitor dismissed the previous revision", async () => {
     dismissAnnouncement(zhAnnouncement);
     const updated = { ...zhAnnouncement, id: "site-announcement:zh-CN:revision-2", title: "重要公告" };

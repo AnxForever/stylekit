@@ -3,7 +3,7 @@
 export const dynamic = "force-static";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/components/i18n/localized-link";
 import { ChevronDown, Menu, Palette, Shield, Tag, X, Zap } from "lucide-react";
 import {
   BrutalButton,
@@ -136,7 +136,7 @@ export default function BrutalLandingTemplate() {
 
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
-        <div className="fixed top-0 left-0 right-0 z-50 bg-[#ccff00] border-b-4 border-black shadow-[0_8px_0px_0px_rgba(0,0,0,1)]">
+        <div className="fixed top-0 left-0 right-0 z-[51] bg-[#ccff00] border-b-4 border-black shadow-[0_8px_0px_0px_rgba(0,0,0,1)]">
           <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b-2 border-black">
             <Link
               href="/templates/brutal-landing"
@@ -568,7 +568,7 @@ export default function BrutalLandingTemplate() {
           </div>
         </div>
       </footer>
-      <TemplateBackButton variant="brutal" />
+      <TemplateBackButton variant="brutal" position="bottom-left" />
     </div>
   );
 }

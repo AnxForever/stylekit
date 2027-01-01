@@ -170,6 +170,15 @@ const chats: Chat[] = [
 ];
 
 export default function ChatMessagingTemplate() {
+  return (
+    <div className="flex h-dvh flex-col overflow-hidden bg-gray-100">
+      <TemplateBackButton variant="dark" position="inline" />
+      <ChatPanel />
+    </div>
+  );
+}
+
+function ChatPanel() {
   const [activeChatId, setActiveChatId] = useState(1);
   const [inputValue, setInputValue] = useState("");
   const [chatData, setChatData] = useState<Chat[]>(chats);
@@ -183,7 +192,7 @@ export default function ChatMessagingTemplate() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [activeChat?.messages.length]);
+  }, [activeChatId, activeChat?.messages.length]);
 
   const sendMessage = () => {
     if (!inputValue.trim() || !activeChat) return;
@@ -209,7 +218,7 @@ export default function ChatMessagingTemplate() {
   );
 
   return (
-    <div className="h-screen flex bg-gray-100 overflow-hidden">
+    <div className="relative flex min-h-0 flex-1 overflow-hidden">
       {/* Chat List Sidebar */}
       <aside
         className={`${
@@ -281,6 +290,7 @@ export default function ChatMessagingTemplate() {
             <button
               key={chat.id}
               onClick={() => {
+                if (chat.id !== activeChatId) setInputValue("");
                 setActiveChatId(chat.id);
                 setShowSidebar(false);
               }}
@@ -471,19 +481,20 @@ export default function ChatMessagingTemplate() {
                 <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full shrink-0">
                   <Plus className="w-5 h-5" />
                 </button>
-                <div className="flex-1 bg-gray-100 rounded-2xl px-4 py-2 flex items-end gap-2">
+                <div className="min-w-0 flex-1 bg-gray-100 rounded-2xl px-4 py-2 flex items-end gap-2">
                   <textarea
+                    aria-label="Message"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
+                      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
                         e.preventDefault();
                         sendMessage();
                       }
                     }}
                     placeholder="Type a message..."
                     rows={1}
-                    className="flex-1 bg-transparent outline-none text-sm resize-none max-h-24"
+                    className="min-w-0 flex-1 bg-transparent outline-none text-sm resize-none max-h-24"
                   />
                   <button className="p-1 text-gray-400 hover:text-gray-600">
                     <Smile className="w-5 h-5" />
@@ -495,6 +506,7 @@ export default function ChatMessagingTemplate() {
                 {inputValue.trim() ? (
                   <button
                     onClick={sendMessage}
+                    aria-label="Send message"
                     className="p-2.5 bg-indigo-500 text-white rounded-full hover:bg-indigo-600 transition-colors shrink-0"
                   >
                     <Send className="w-4 h-4" />
@@ -615,7 +627,6 @@ export default function ChatMessagingTemplate() {
           </div>
         </div>
       )}
-      <TemplateBackButton variant="dark" />
     </div>
   );
 }
