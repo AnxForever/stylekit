@@ -1,3 +1,4 @@
+import { getPublicAvatarUrl } from "@/lib/avatar";
 import {
   resolveUserTitle,
   type UserTitleRule,
@@ -351,7 +352,7 @@ export function toCommentOutput(
       identity?.displayName ??
       asString(row.author_name) ??
       defaultAuthorName(resolvedUserId),
-    avatar_url: (identity?.avatarUrl ?? asString(row.avatar_url)) || null,
+    avatar_url: getPublicAvatarUrl(identity?.avatarUrl ?? row.avatar_url),
     user_id: resolvedUserId,
     created_at: asString(row.created_at) ?? new Date(0).toISOString(),
     author_provider: identity?.provider ?? "unknown",

@@ -77,6 +77,7 @@ export async function putR2Object(options: {
   body: Buffer | Uint8Array | Readable;
   contentType: string;
   cacheControl: string;
+  onlyIfAbsent?: boolean;
 }): Promise<string> {
   const config = getR2Config();
   if (!config) {
@@ -90,6 +91,7 @@ export async function putR2Object(options: {
       Body: options.body,
       ContentType: options.contentType,
       CacheControl: options.cacheControl,
+      ...(options.onlyIfAbsent ? { IfNoneMatch: "*" } : {}),
     })
   );
 

@@ -1,5 +1,5 @@
 import type { GeneratedFile } from "@/lib/generator/types";
-import type { StyleCategory, StyleTag, StyleType } from "@/lib/styles/meta";
+import type { StyleCategory, StyleMeta, StyleTag, StyleType } from "@/lib/styles/meta";
 import type { StyleScenario } from "@/lib/styles/scenarios";
 
 export interface StyleScaffoldInput {
@@ -7,6 +7,8 @@ export interface StyleScaffoldInput {
   nameEn: string;
   slug: string;
   description: string;
+  descriptionEn?: string;
+  compatibleWith?: string[];
   category: StyleCategory;
   styleType: StyleType;
   tags: StyleTag[];
@@ -63,19 +65,22 @@ export function generateStyleScaffoldFiles(
   ];
 }
 
-function generateStyleFile(input: StyleScaffoldInput, exportName: string): string {
+function scaffoldMetadata(input: StyleScaffoldInput): StyleMeta {
   const slug = input.slug.trim();
   const name = input.name.trim() || input.nameEn.trim() || slug;
   const nameEn = input.nameEn.trim() || input.name.trim() || slug;
 
-  const styleObject = {
+  const description = input.description.trim();
+  return {
     slug,
     name,
     nameEn,
-    description: input.description.trim(),
+    description,
+    descriptionEn: input.descriptionEn?.trim() || (/\p{Script=Han}/u.test(description) ? nameEn : description),
     cover: `/styles/${slug}.svg`,
     styleType: input.styleType,
     tags: input.tags,
+    ...(input.compatibleWith ? { compatibleWith: input.compatibleWith.map((slug) => slug.trim()).filter(Boolean) } : {}),
     category: input.category,
     colors: {
       primary: input.primaryColor.trim(),
@@ -83,6 +88,17 @@ function generateStyleFile(input: StyleScaffoldInput, exportName: string): strin
       accent: input.accentColors.map((c) => c.trim()).filter(Boolean),
     },
     keywords: input.keywords.map((k) => k.trim()).filter(Boolean),
+  };
+}
+
+export function generateStyleMetaEntry(input: StyleScaffoldInput): string {
+  const fields = Object.entries(scaffoldMetadata(input)).map(([key, value]) => `  ${key}: ${JSON.stringify(value)},`);
+  return ["{", ...fields, "},"].join("\n");
+}
+
+function generateStyleFile(input: StyleScaffoldInput, exportName: string): string {
+  const styleObject = {
+    ...scaffoldMetadata(input),
     philosophy: "__STYLEKIT_TPL_PHILOSOPHY__",
     doList: input.doList.map((item) => item.trim()).filter(Boolean),
     dontList: input.dontList.map((item) => item.trim()).filter(Boolean),
@@ -319,29 +335,14 @@ function generateRegisterGuideMarkdown(
     `import { ${names.exportName} } from "./${slug}";`,
     "```",
     ``,
-    `Add \`${names.exportName}\` into the exported \`styles\` array (keep ordering consistent with existing groups).`,
+    `Add \`${names.exportName}\` into the exported \`rawStyles\` array (keep ordering consistent with existing groups).`,
     ``,
     `### 2) Register Lightweight Metadata`,
     ``,
     `File: \`lib/styles/meta-registry.ts\``,
     ``,
     "```ts",
-    `{`,
-    `  slug: "${slug}",`,
-    `  name: ${JSON.stringify(input.name.trim() || input.nameEn.trim() || slug)},`,
-    `  nameEn: ${JSON.stringify(input.nameEn.trim() || input.name.trim() || slug)},`,
-    `  description: ${JSON.stringify(input.description.trim())},`,
-    `  cover: "${coverPath}",`,
-    `  category: "${input.category}",`,
-    `  styleType: "${input.styleType}",`,
-    `  tags: ${JSON.stringify(input.tags)},`,
-    `  colors: {`,
-    `    primary: "${input.primaryColor.trim()}",`,
-    `    secondary: "${input.secondaryColor.trim()}",`,
-    `    accent: ${JSON.stringify(input.accentColors.map((c) => c.trim()).filter(Boolean))},`,
-    `  },`,
-    `  keywords: ${JSON.stringify(input.keywords.map((k) => k.trim()).filter(Boolean))},`,
-    `},`,
+    generateStyleMetaEntry(input),
     "```",
     ``,
     `### 3) Register Tokens`,

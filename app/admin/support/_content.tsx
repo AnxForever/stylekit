@@ -25,6 +25,7 @@ import {
   AdminSection,
   AdminSelect,
 } from "@/components/admin/admin-ui";
+import { supportImageSrc } from "@/lib/storage/media-url";
 
 interface Acknowledgment {
   id: string;
@@ -422,7 +423,7 @@ export function SponsorAcknowledgmentsContent() {
                 <div className="relative aspect-[4/3] bg-white">
                   {/* Public Storage URLs may belong to a configured or legacy project host. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.receipt_path} alt={item.receipt_alt ?? `${item.donor_label} 的赞助截图`} className="h-full w-full object-contain" />
+                  <img src={supportImageSrc(item.receipt_path)} alt={item.receipt_alt ?? `${item.donor_label} 的赞助截图`} className="h-full w-full object-contain" />
                   <div className="absolute left-3 top-3">
                     <AdminBadge tone={item.published ? "success" : "warning"}>
                       {item.published ? "公开展示" : "已隐藏"}

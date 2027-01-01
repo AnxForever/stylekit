@@ -13,11 +13,10 @@
 import { createRequire } from "node:module";
 import { parseArgs } from "node:util";
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 
 import { startHttpServer } from "./http.js";
-import { registerStyleKitTools } from "./tools.js";
+import { createStyleKitServer } from "./server.js";
 
 const { version } = createRequire(import.meta.url)("../package.json") as {
   version: string;
@@ -40,12 +39,7 @@ function listFromEnv(name: string): string[] | undefined {
 }
 
 async function serveStdio(): Promise<void> {
-  const server = new McpServer({
-    name: "stylekit-mcp-server",
-    version,
-  });
-
-  registerStyleKitTools(server, {
+  const server = createStyleKitServer(version, {
     baseUrl: process.env.STYLEKIT_MCP_BASE_URL || undefined,
   });
 

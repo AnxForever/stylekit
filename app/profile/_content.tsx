@@ -231,9 +231,11 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
   const [editSubmissionDescription, setEditSubmissionDescription] = useState("");
   const [submissionActionBusyId, setSubmissionActionBusyId] = useState<string | null>(null);
   const [submissionActionError, setSubmissionActionError] = useState<string | null>(null);
-  const [editingProfile, setEditingProfile] = useState(false);
+  const [profileBeforeEdit, setProfileBeforeEdit] = useState<{
+    userId: string;
+    displayName: string;
+  } | null>(null);
   const [profileNameDraft, setProfileNameDraft] = useState("");
-  const [profileAvatarDraft, setProfileAvatarDraft] = useState("");
   const [profileAvatarFile, setProfileAvatarFile] = useState<File | null>(null);
   const [profileAvatarPreview, setProfileAvatarPreview] = useState<string | null>(null);
   const [profileAvatarRemoved, setProfileAvatarRemoved] = useState(false);
@@ -368,8 +370,7 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
 
   const userName = user.user_metadata?.user_name ?? "";
   const fullName = user.user_metadata?.full_name ?? "";
-  const avatarUrl = user.user_metadata?.avatar_url ?? "";
-  const avatarSrc = getAvatarImageSrc(avatarUrl);
+  const avatarSrc = getAvatarImageSrc(user.user_metadata?.avatar_url);
   const email = user.email ?? "";
   const customDisplayName =
     typeof user.user_metadata?.display_name === "string"
@@ -455,56 +456,53 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
     asPositiveInt(user.user_metadata?.seq_id);
 
   const beginProfileEdit = () => {
-    setProfileNameDraft(
-      typeof user.user_metadata?.display_name === "string"
-        ? user.user_metadata.display_name
-        : "",
-    );
-    setProfileAvatarDraft(typeof avatarUrl === "string" ? avatarUrl : "");
+    setProfileBeforeEdit({
+      userId: user.id,
+      displayName: customDisplayName,
+    });
+    setProfileNameDraft(customDisplayName);
     setProfileAvatarFile(null);
     setProfileAvatarPreview(null);
     setProfileAvatarRemoved(false);
     setProfileSaveError(null);
     setProfileSaveState("idle");
-    setEditingProfile(true);
   };
 
   const saveProfile = async () => {
+    if (profileBeforeEdit?.userId !== user.id || profileSaveState === "saving") return;
     setProfileSaveState("saving");
     setProfileSaveError(null);
     try {
-      let nextAvatarUrl = profileAvatarDraft;
+      let nextAvatarUrl: string | undefined;
       if (profileAvatarFile) {
         const formData = new FormData();
         formData.append("file", profileAvatarFile);
         const response = await fetch("/api/profile/avatar", {
           method: "POST",
+          headers: { "x-stylekit-expected-user": user.id },
           body: formData,
         });
-        const body = (await response.json().catch(() => null)) as { avatarUrl?: string; error?: string } | null;
+        const body = (await response.json().catch(() => null)) as { avatarUrl?: string } | null;
         if (!response.ok || !body?.avatarUrl) {
-          throw new Error(body?.error ?? t("profile.avatarUploadFailed"));
+          if (response.status === 413) throw new Error(t("profile.avatarFileTooLarge"));
+          if (response.status === 415) throw new Error(t("profile.avatarFileTypeInvalid"));
+          throw new Error(t("profile.avatarUploadFailed"));
         }
         nextAvatarUrl = body.avatarUrl;
       } else if (profileAvatarRemoved) {
         nextAvatarUrl = "";
       }
 
+      // Submissions may still display the previous image. Only update the profile.
       await updateProfile({
-        displayName: profileNameDraft,
-        avatarUrl: nextAvatarUrl,
+        ...(profileNameDraft !== profileBeforeEdit.displayName ? { displayName: profileNameDraft } : {}),
+        ...(nextAvatarUrl !== undefined ? { avatarUrl: nextAvatarUrl } : {}),
       });
-      if (profileAvatarRemoved || (profileAvatarFile && avatarUrl)) {
-        // The profile is already saved. A storage cleanup failure must not
-        // turn a successful change into an apparent failed save.
-        void fetch("/api/profile/avatar?stale=1", { method: "DELETE" }).catch(() => {});
-      }
-      setProfileAvatarDraft(nextAvatarUrl);
       setProfileAvatarFile(null);
       setProfileAvatarPreview(null);
       setProfileAvatarRemoved(false);
       setProfileSaveState("saved");
-      setEditingProfile(false);
+      setProfileBeforeEdit(null);
     } catch (error) {
       setProfileSaveState("error");
       setProfileSaveError(error instanceof Error ? error.message : t("profile.saveFailed"));
@@ -793,12 +791,12 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
               </div>
             </div>
 
-            {editingProfile ? (
+            {profileBeforeEdit?.userId === user.id ? (
               <Modal
-                open={editingProfile}
+                open
                 onOpenChange={(open) => {
-                  if (profileSaveState !== "saving") {
-                    setEditingProfile(open);
+                  if (!open && profileSaveState !== "saving") {
+                    setProfileBeforeEdit(null);
                   }
                 }}
               >
@@ -875,7 +873,6 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
                             onClick={() => {
                               setProfileAvatarFile(null);
                               setProfileAvatarRemoved(true);
-                              setProfileAvatarDraft("");
                               setProfileSaveError(null);
                             }}
                             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs text-muted transition-colors hover:border-foreground hover:text-foreground"
@@ -897,7 +894,7 @@ export function ProfileContent({ allStyles }: ProfileContentProps) {
                   <ModalFooter className="-mx-6 -mb-6 mt-2 gap-2 border-t border-border bg-muted/5 px-6 py-4 sm:-mx-8 sm:-mb-6 sm:px-8">
                     <button
                       type="button"
-                      onClick={() => setEditingProfile(false)}
+                      onClick={() => setProfileBeforeEdit(null)}
                       disabled={profileSaveState === "saving"}
                       className="min-h-10 rounded-lg border border-border px-4 py-2 text-sm text-muted transition-colors hover:border-foreground hover:text-foreground disabled:opacity-50"
                     >

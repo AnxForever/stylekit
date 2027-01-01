@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
+import { isIsolatedTemplateDemo } from "@/lib/mobile-navigation";
 import type { SiteAnnouncement } from "@/lib/site-announcements";
 import { getAnnouncementDismissalKeys, hasAnnouncementDismissal } from "@/lib/site-announcement-dismissal";
 
@@ -34,6 +35,7 @@ export function AnnouncementBanner({
       : announcements.en
     : null;
   const isIsolatedSurface =
+    isIsolatedTemplateDemo(pathname) ||
     /\/styles\/[^/]+\/showcase\/?$/.test(pathname) ||
     pathname.includes("/admin") ||
     pathname.startsWith("/validation/") ||

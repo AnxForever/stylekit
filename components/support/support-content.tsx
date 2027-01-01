@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Heart, Mail, QrCode, Server } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { localizeHref } from "@/lib/i18n/routing";
+import { supportImageSrc } from "@/lib/storage/media-url";
 import {
   supportMethods,
   supportLinks,
@@ -161,7 +162,7 @@ export function SupportContent({ thankYouEntries }: { thankYouEntries: ThankYouE
                     <div className="mx-auto mt-5 w-full max-w-[300px] border border-border bg-white p-2.5">
                       <div className="relative aspect-square bg-white">
                         <Image
-                          src={method.imageSrc}
+                          src={supportImageSrc(method.imageSrc)}
                           alt={method.imageAlt[locale]}
                           fill
                           className="object-contain"

@@ -40,6 +40,7 @@ export async function uploadPublicObject(options: {
       body,
       contentType: options.contentType,
       cacheControl: options.cacheControl,
+      onlyIfAbsent: !options.upsert,
     });
   }
 

@@ -12,6 +12,7 @@ vi.mock("@/lib/submit/reviewer-supabase", () => ({
 }));
 
 import {
+  getCommunityAttribution,
   listCommunityStylesMeta,
   listPromotedCommunityStyles,
   mapSubmissionToStyle,
@@ -183,6 +184,23 @@ afterEach(() => {
 });
 
 describe("community runtime styles", () => {
+  it("maps the public byline avatar without rewriting the stored submission", async () => {
+    const key = "avatars/11111111-1111-4111-8111-111111111111/avatar.jpg";
+    const source = `https://assets.anxforever.cn/${key}`;
+    const author = { handle: "Anx", avatarUrl: source };
+    mockedIsSupabaseConfigured.mockReturnValue(false);
+    mockedGetLatestApprovedSubmissionBySlug.mockResolvedValue({
+      ...communitySubmission,
+      formData: { ...communitySubmission.formData, __author: author },
+    });
+
+    await expect(getCommunityAttribution(communitySubmission.slug)).resolves.toMatchObject({
+      authorName: "Anx",
+      avatarUrl: `/api/media/r2/${key}`,
+    });
+    expect(author.avatarUrl).toBe(source);
+  });
+
   it("resolves built-in style from static registry", async () => {
     mockedIsSupabaseConfigured.mockReturnValue(false);
 

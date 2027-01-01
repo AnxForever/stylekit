@@ -480,7 +480,7 @@ function PostView({
   onNavigate,
 }: {
   postId: string;
-  onNavigate: (v: View) => void;
+  onNavigate: (v: View, postId?: string) => void;
 }) {
   const post = posts.find((p) => p.id === postId);
   const [activeHeading, setActiveHeading] = useState("");
@@ -647,7 +647,7 @@ function PostView({
                   <div>
                     {prevPost && (
                       <button
-                        onClick={() => onNavigate("post" as View)}
+                        onClick={() => onNavigate("post", prevPost.id)}
                         className="text-left group"
                       >
                         <p className="text-[11px] text-[var(--yh-muted)] mb-1">Previous</p>
@@ -660,7 +660,7 @@ function PostView({
                   <div>
                     {nextPost && (
                       <button
-                        onClick={() => onNavigate("post" as View)}
+                        onClick={() => onNavigate("post", nextPost.id)}
                         className="text-right group"
                       >
                         <p className="text-[11px] text-[var(--yh-muted)] mb-1">Next</p>
@@ -730,7 +730,7 @@ export default function YohakuBlogTemplate() {
         )}
       </div>
 
-      <TemplateBackButton variant="minimalist" />
+      <TemplateBackButton variant="minimalist" position="bottom-left" />
 
       {/* Keyframe animation */}
       <style>{`

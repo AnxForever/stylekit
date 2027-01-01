@@ -57,20 +57,27 @@ const variantStyles: Record<TemplateBackButtonVariant, string> = {
 
 interface TemplateBackButtonProps {
   variant?: TemplateBackButtonVariant;
+  position?: "top-right" | "bottom-left" | "inline";
 }
 
 export function TemplateBackButton({
   variant = "default",
+  position = "top-right",
 }: TemplateBackButtonProps) {
   const { t } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
   const style = variantStyles[variant];
+  const placement = position === "inline"
+    ? "shrink-0 justify-end px-4 py-2"
+    : position === "bottom-left"
+      ? "fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 z-[9999]"
+      : "fixed top-3 right-4 z-[9999]";
   // Template pages live at /templates/<slug> (locale prefix possible).
   const slug = pathname?.match(/\/templates\/([a-z0-9-]+)/)?.[1];
 
   return (
-    <div className="fixed top-3 right-4 z-[9999] flex items-center gap-2">
+    <div className={`flex items-center gap-2 ${placement}`}>
       {slug ? (
         <a
           href={`/api/templates/${slug}/download`}

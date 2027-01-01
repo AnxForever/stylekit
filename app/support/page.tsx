@@ -7,6 +7,7 @@ import { getRequestLocaleContext } from "@/lib/i18n/request";
 import { localizeMetadata } from "@/lib/i18n/metadata";
 import { ThankYouList } from "@/components/support/thank-you-list";
 import { getPublishedThankYouEntries } from "@/lib/support/acknowledgments";
+import { supportImageSrc } from "@/lib/storage/media-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getRequestLocaleContext();
@@ -102,7 +103,7 @@ export default async function SupportPage() {
               {qrCodes.map((qr) => (
                 <figure key={qr.src} className="border border-border p-4 text-center">
                   <Image
-                    src={qr.src}
+                    src={supportImageSrc(qr.src)}
                     alt={qr.title}
                     width={800}
                     height={800}

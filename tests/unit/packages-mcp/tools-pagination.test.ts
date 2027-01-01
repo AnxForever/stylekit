@@ -174,6 +174,16 @@ beforeEach(() => {
 });
 
 describe("stylekit_search_styles pagination", () => {
+  it("exposes a forward cursor and preserves the old pagination flag", async () => {
+    const search = registeredSearchHandler();
+    const page = await search({ limit: 2, offset: 0 });
+    expect(page.structuredContent).toMatchObject({
+      source: "bundled", hasMore: true, has_more: true, nextOffset: 2,
+    });
+    const last = await search({ limit: 2, offset: 2 });
+    expect(last.structuredContent).toMatchObject({ hasMore: false, has_more: false });
+    expect(last.structuredContent).not.toHaveProperty("nextOffset");
+  });
   it("returns the requested offset page and reports whether another page exists", async () => {
     const handler = registeredSearchHandler();
 

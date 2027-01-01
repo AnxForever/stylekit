@@ -1,3 +1,5 @@
+import { migratedAvatarSrc } from "@/lib/storage/media-url";
+
 const EXACT_ALLOWED_AVATAR_HOSTS = new Set([
   "avatars.githubusercontent.com",
   "gravatar.com",
@@ -34,12 +36,14 @@ export function shouldProxyAvatarHostname(hostname: string): boolean {
   );
 }
 
-export function getAvatarImageSrc(value: string | null | undefined): string | null {
-  if (!value) {
-    return null;
-  }
+/** For public responses only. Profile, comment and submission writes keep the source URL. */
+export function getPublicAvatarUrl(value: unknown): string | null {
+  const url = typeof value === "string" ? value.trim() : "";
+  return url ? migratedAvatarSrc(url) : null;
+}
 
-  const trimmed = value.trim();
+export function getAvatarImageSrc(value: string | null | undefined): string | null {
+  const trimmed = getPublicAvatarUrl(value);
   if (!trimmed) {
     return null;
   }

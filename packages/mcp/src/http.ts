@@ -18,11 +18,10 @@ import { once } from "node:events";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { RemoteOptions } from "stylekit-core/discovery";
 
-import { registerStyleKitTools } from "./tools.js";
+import { createStyleKitServer } from "./server.js";
 
 const DEFAULT_HOST = "127.0.0.1";
 const DEFAULT_PATH = "/mcp";
@@ -222,8 +221,7 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
       return;
     }
 
-    const server = new McpServer({ name: "stylekit-mcp-server", version: options.version });
-    registerStyleKitTools(server, remoteOptions);
+    const server = createStyleKitServer(options.version, remoteOptions);
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,

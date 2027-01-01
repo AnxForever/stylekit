@@ -1,6 +1,7 @@
 // Style Registry - Central registration for all design styles
 
 import type { DesignStyle } from "./types";
+import { getStyleMetaBySlug } from "./meta";
 // 导入所有风格
 import { neoBrutalist } from "./neo-brutalist";
 import { editorial } from "./editorial";
@@ -366,7 +367,12 @@ export const rawStyles: DesignStyle[] = [
   eInk,
 ];
 
-export const styles: DesignStyle[] = rawStyles.map((style) => normalizeStyleRules(style));
+// Filtering and related-style ranking must use the same public tags. Keep
+// the authored palettes and long-form copy intact for export and scoring.
+export const styles: DesignStyle[] = rawStyles.map((style) => {
+  const tags = getStyleMetaBySlug(style.slug)?.tags ?? style.tags;
+  return { ...normalizeStyleRules(style), tags: [...tags] };
+});
 
 // 根据 slug 获取风格
 export function getStyleBySlug(slug: string): DesignStyle | undefined {

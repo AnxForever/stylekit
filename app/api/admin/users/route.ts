@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getPublicAvatarUrl } from "@/lib/avatar";
 import { checkAdminApiAccess } from "@/lib/auth/admin-api";
 import { getAdminUserIds } from "@/lib/auth/admin-policy";
 import {
@@ -165,7 +166,7 @@ function enrichRow(
   return {
     userId: row.user_id,
     authorName,
-    avatarUrl: row.avatar_url,
+    avatarUrl: getPublicAvatarUrl(row.avatar_url),
     commentCount: row.comment_count,
     ratingCount: row.rating_count,
     favoriteCount: row.favorite_count,

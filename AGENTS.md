@@ -40,8 +40,8 @@ Concrete loop for work that ships from `dev`:
    worktree, then rebase locally.
 5. Release: the owner merges `dev` into `main` (fast-forward or PR) and deploys
    `main`. `main` takes no direct commits and is never force-pushed.
-6. PRs to `main` run the 7 required status checks; pushes to `dev` do not
-   deploy.
+6. PRs to `main` require eight status checks, including `Developer packages`.
+   Pushes to `dev` do not deploy.
 7. `.impeccable/` is local tool state: ignored, never committed.
 8. `dev` is covered by the `protect-dev` ruleset: it takes updates through a
    pull request with the required checks. Repository-owner pushes bypass the

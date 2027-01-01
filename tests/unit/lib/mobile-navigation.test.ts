@@ -26,4 +26,13 @@ describe("mobile bottom navigation visibility", () => {
     expect(isMobileBottomNavVisible("/workspaces")).toBe(true);
     expect(isMobileBottomNavVisible("/experiment-gallery")).toBe(true);
   });
+
+  it.each(["", "/en", "/zh"])("leaves the %s directory and unrelated demos alone", (prefix) => {
+    for (const slug of ["yohaku-blog", "brutal-landing", "technical-profile", "chat-messaging"]) {
+      expect(isMobileBottomNavVisible(`${prefix}/templates/${slug}/`)).toBe(false);
+    }
+    expect(isMobileBottomNavVisible(`${prefix}/templates/technical-profile/notes/example`)).toBe(false);
+    expect(isMobileBottomNavVisible(`${prefix}/templates/`)).toBe(true);
+    expect(isMobileBottomNavVisible(`${prefix}/templates/chat-messaging-extra`)).toBe(true);
+  });
 });

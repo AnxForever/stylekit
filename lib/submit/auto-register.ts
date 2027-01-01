@@ -57,6 +57,8 @@ function buildScaffoldInput(submission: SubmissionRecord): StyleScaffoldInput {
     nameEn,
     slug,
     description,
+    descriptionEn: typeof fd.descriptionEn === "string" ? fd.descriptionEn : undefined,
+    compatibleWith: Array.isArray(fd.compatibleWith) ? fd.compatibleWith.map(String) : undefined,
     category,
     styleType,
     tags,

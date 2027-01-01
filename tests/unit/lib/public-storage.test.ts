@@ -87,6 +87,7 @@ describe("public storage adapter", () => {
       body: expect.any(Buffer),
       contentType: "image/png",
       cacheControl: "31536000",
+      onlyIfAbsent: false,
     });
     expect(mocks.getSupabaseAdmin).not.toHaveBeenCalled();
   });

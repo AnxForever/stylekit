@@ -3,6 +3,7 @@ import path from "node:path";
 import ts from "typescript";
 import { isStyleScenarioList } from "@/lib/styles/scenarios";
 import {
+  generateStyleMetaEntry,
   generateStyleScaffoldFiles,
   slugToExportName,
   type StyleScaffoldInput,
@@ -411,26 +412,8 @@ function patchStylesRegistry(content: string, slug: string, exportName: string):
 function patchMetaRegistry(content: string, input: StyleScaffoldInput): string {
   const label = STYLE_PUBLICATION_REGISTRIES.meta;
   assertSlugAbsent(content, input.slug, label);
-  const entry = [
-    "",
-    "  {",
-    `    slug: "${input.slug}",`,
-    `    name: ${JSON.stringify(input.name)},`,
-    `    nameEn: ${JSON.stringify(input.nameEn)},`,
-    `    description: ${JSON.stringify(input.description)},`,
-    `    cover: "/styles/${input.slug}.svg",`,
-    `    styleType: "${input.styleType}",`,
-    `    tags: ${JSON.stringify(input.tags)},`,
-    `    category: "${input.category}",`,
-    "    colors: {",
-    `      primary: ${JSON.stringify(input.primaryColor)},`,
-    `      secondary: ${JSON.stringify(input.secondaryColor)},`,
-    `      accent: ${JSON.stringify(input.accentColors)},`,
-    "    },",
-    `    keywords: ${JSON.stringify(input.keywords)},`,
-    "  },",
-  ].join("\n");
-  return insertRegistryEntry(content, "stylesMeta", entry.trimStart(), label);
+  const entry = generateStyleMetaEntry(input).replace(/^/gm, "  ");
+  return insertRegistryEntry(content, "stylesMeta", entry, label);
 }
 
 function patchTokensRegistry(

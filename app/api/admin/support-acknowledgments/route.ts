@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { checkAdminApiAccess } from "@/lib/auth/admin-api";
 import { recordAdminAuditEvent } from "@/lib/admin/audit-log";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
-import { deletePublicObjects, uploadPublicObject } from "@/lib/storage/public-storage";
+import { deletePublicObjects, isR2StorageConfigured, uploadPublicObject } from "@/lib/storage/public-storage";
 import { toAdminItem, type SupportAcknowledgmentRow } from "@/lib/support/acknowledgments";
 
 export const runtime = "nodejs";
@@ -53,6 +53,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: access.error }, { status: access.status ?? 403 });
   }
 
+  if (!isR2StorageConfigured()) {
+    return NextResponse.json({ error: "R2 未配置，无法上传赞助截图。" }, { status: 503 });
+  }
+
   const admin = getSupabaseAdmin();
   if (!admin) {
     return NextResponse.json({ error: "Supabase 未配置，无法上传赞助截图。" }, { status: 503 });
@@ -74,7 +78,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "请先选择一张收款截图。" }, { status: 400 });
   }
 
-  const extension = MIME_TO_EXTENSION[file.type];
+  const extension = Object.hasOwn(MIME_TO_EXTENSION, file.type) && MIME_TO_EXTENSION[file.type];
   if (!extension) {
     return NextResponse.json({ error: "仅支持 JPG、PNG 或 WebP 图片。" }, { status: 415 });
   }
@@ -105,7 +109,7 @@ export async function POST(request: Request) {
       key: path,
       body: file,
       contentType: file.type,
-      cacheControl: "31536000",
+      cacheControl: "public, max-age=86400",
       upsert: false,
     });
   } catch {

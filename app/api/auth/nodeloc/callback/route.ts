@@ -20,6 +20,7 @@ import {
 } from "@/lib/auth/nodeloc-cookies";
 import { getOrAssignSeqId } from "@/lib/auth/seq-id";
 import { findUserByEmail } from "@/lib/auth/find-user-by-email";
+import { mergeProviderMetadata } from "@/lib/auth/provider-metadata";
 import { sanitizeNextPath } from "@/lib/auth/next-path";
 
 function parseNextPath(value: string | null): string {
@@ -75,13 +76,6 @@ function clearOAuthCookies(response: NextResponse): NextResponse {
   response.cookies.set(NODELOC_STATE_COOKIE, "", options);
   response.cookies.set(NODELOC_NEXT_COOKIE, "", options);
   return response;
-}
-
-function parseMetadata(value: unknown): Record<string, unknown> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return {};
-  }
-  return value as Record<string, unknown>;
 }
 
 function normalizeAvatarUrl(value: string | null | undefined): string {
@@ -159,10 +153,7 @@ export async function GET(request: NextRequest) {
       }
 
       supabaseUserId = existing.id;
-      mergedMetadata = {
-        ...parseMetadata(existing.user_metadata),
-        ...userMetadata,
-      };
+      mergedMetadata = mergeProviderMetadata(existing.user_metadata, userMetadata);
       await adminClient.auth.admin.updateUserById(existing.id, {
         user_metadata: mergedMetadata,
       });

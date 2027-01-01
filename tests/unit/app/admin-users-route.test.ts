@@ -71,7 +71,7 @@ describe("GET /api/admin/users", () => {
             user_id: USER_TWO_ID,
             email: "early@example.com",
             author_name: "Early Bird",
-            avatar_url: null,
+            avatar_url: `https://assets.anxforever.cn/avatars/${USER_TWO_ID}/avatar.png`,
             comment_count: 0,
             rating_count: 2,
             favorite_count: 0,
@@ -129,6 +129,7 @@ describe("GET /api/admin/users", () => {
 
     // A low seq id earns the early-user badge without any manual title.
     expect(payload.users[1].seqId).toBe(7);
+    expect(payload.users[1].avatarUrl).toBe(`/api/media/r2/avatars/${USER_TWO_ID}/avatar.png`);
     expect(payload.users[1].resolvedTitle).toBe(EARLY_USER_TITLE_TOKEN);
 
     // Sorted by last activity, so the row that never acted lands last and still

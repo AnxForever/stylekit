@@ -64,6 +64,23 @@ To run a locally built copy instead, point your client at the absolute path:
 
 Set `STYLEKIT_MCP_BASE_URL` in the MCP server environment to target a local or self-hosted StyleKit API. The override applies to stdio and HTTP modes; without it, tools use `https://www.stylekit.top`.
 
+## Paging and data sources
+
+On both stdio and HTTP, initialization includes tool selection instructions.
+Use `stylekit_search_styles` to find slugs and `stylekit_get_style` for a style's
+tokens, recipes or implementation brief. For assets, use a kind and ID from
+`stylekit_list_assets`.
+
+Search, asset lists and design prompt browsing return `hasMore`. When it is
+true, pass `nextOffset` as the new `offset` with the same filters. The last
+page omits `nextOffset`. Search retains `has_more` as a deprecated alias.
+
+All six tools report `source` as `live` or `bundled`. Style sections can have
+different sources, so check their own `source` and optional `fallbackReason`.
+The previous `origin` field remains a deprecated alias. A brief's
+`provenance.source` and a lint report's `contentSource` identify the original
+content, independently of how the server retrieved it.
+
 ## Public assets
 
 `stylekit_list_assets` accepts optional `kind` and `query` filters plus
@@ -83,8 +100,17 @@ references preserve their license, attribution, platform and source URLs without
 mirroring upstream code. Brand file records return canonical URLs and media
 types; they do not grant trademark rights.
 
-Remote templates include their complete file map when it fits the public API
-response limit. For larger projects, request one path at a time:
+For hosted templates, discover paths before requesting code.
+
+```json
+{"kind":"template","id":"brutal-landing","listFiles":true}
+```
+
+`data.files` lists each `path`, its `size` in bytes and a `binary` flag.
+The manifest includes dependencies and the total file count without source
+text or base64 content. Use `listFiles` alone, then request one of those paths
+in a separate call. Omitting both options retains the full-project response
+when it fits the public API limit.
 
 ```json
 {"kind":"template","id":"brutal-landing","file":"app/page.tsx"}

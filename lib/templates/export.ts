@@ -24,7 +24,12 @@ export function stripSiteOnlyCode(source: string): string {
         !line.includes("components/templates/template-agent-bridge") &&
         !line.includes("<TemplateAgentBridge")
     )
-    .join("\n");
+    .join("\n")
+    // Exported projects have no site locale provider or locale-prefixed routes.
+    .replace(
+      /^import\s*\{\s*LocalizedLink(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*\}\s*from\s*["']@\/components\/i18n\/localized-link["'];?/gm,
+      (_import, alias: string | undefined) => `import ${alias ?? "LocalizedLink"} from "next/link";`
+    );
 }
 
 function packageJson(meta: TemplateProjectMeta): string {

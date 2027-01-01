@@ -1,6 +1,7 @@
 import { getStyleBySlug as getStaticStyleBySlug } from "./registry";
 import type { ComponentTemplate, DesignStyle, ExamplePrompt } from "./types";
 import { cache } from "react";
+import { getPublicAvatarUrl } from "@/lib/avatar";
 import { parsePreviewAssets } from "@/lib/style-preview/preview-assets";
 import {
   getAllStylesMeta,
@@ -493,7 +494,7 @@ export const getCommunityAttribution = cache(async function getCommunityAttribut
   const author = asRecord(asRecord(submission.formData).__author);
   return {
     authorName: asString(author.handle) ?? submission.authorName ?? null,
-    avatarUrl: asString(author.avatarUrl),
+    avatarUrl: getPublicAvatarUrl(author.avatarUrl),
     userId: submission.userId ?? null,
   };
 });

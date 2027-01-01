@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Heart } from "lucide-react";
 import { trackEvent } from "@/lib/analytics/events";
+import { supportImageSrc } from "@/lib/storage/media-url";
 import { cn } from "@/lib/utils";
 
 export interface SupportPreviewItem {
@@ -86,7 +87,7 @@ export function HomeSupportCard({
               >
                 <div className="relative aspect-square overflow-hidden rounded-[16px] border border-border bg-white">
                   <Image
-                    src={item.src}
+                    src={supportImageSrc(item.src)}
                     alt={item.title}
                     fill
                     className="object-contain"
@@ -175,7 +176,7 @@ export function HomeSupportCard({
             <div className="mt-4 rounded-[22px] border border-border bg-background/90 p-3">
               <div className="relative aspect-square overflow-hidden rounded-[16px] border border-border bg-white">
                 <Image
-                  src={activeMobileItem.src}
+                  src={supportImageSrc(activeMobileItem.src)}
                   alt={activeMobileItem.title}
                   fill
                   className="object-contain"

@@ -470,18 +470,27 @@ ${kpiCards}
 `;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 /**
  * Generate HTML for dashboard charts section
  */
 export function generateDashboardChartsHtml(content: Record<string, string>): string {
-  const chartTitle = content.chartTitle || "Revenue trend";
+  const chartTitle = escapeHtml(content.chartTitle || "Revenue trend");
   const rawChartType = (content.chartType || "bar").trim().toLowerCase();
   const chartType = rawChartType === "line" || rawChartType === "pie" ? rawChartType : "bar";
-  const chartSummary = content.chartSummary || "Track momentum and compare execution against plan.";
+  const chartSummary = escapeHtml(content.chartSummary || "Track momentum and compare execution against plan.");
 
-  const labels = splitCommaList(content.chartLabels || "", ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]);
-  const primarySeriesLabel = content.primarySeriesLabel || "Current";
-  const secondarySeriesLabel = content.secondarySeriesLabel || "Target";
+  const labels = splitCommaList(content.chartLabels || "", ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]).map(escapeHtml);
+  const primarySeriesLabel = escapeHtml(content.primarySeriesLabel || "Current");
+  const secondarySeriesLabel = escapeHtml(content.secondarySeriesLabel || "Target");
 
   const primarySeries = normalizeSeriesLength(
     parseSeriesValues(content.primarySeriesValues || "", [42, 54, 61, 58, 72, 81]),

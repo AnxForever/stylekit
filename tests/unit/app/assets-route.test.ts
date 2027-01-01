@@ -39,11 +39,56 @@ describe("public assets API", () => {
 
   it("delivers the same runnable template files as the ZIP exporter", async () => {
     const files = { "app/page.tsx": "export default function Page() { return <main>Hello</main>; }", "package.json": "{}" };
-    getTemplateProject.mockResolvedValue({ files, dependencies: { react: "^19" }, devDependencies: { typescript: "^5" } });
-    const response = await get("template", "brutal-landing");
-    expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ metadata: { id: "brutal-landing" }, data: { files, dependencies: { react: "^19" } } });
+    getTemplateProject.mockResolvedValue({ files, binaryFiles: [], dependencies: { react: "^19" }, devDependencies: { typescript: "^5" } });
+    for (const query of ["", "?listFiles=false"]) {
+      const response = await get("template", "brutal-landing", query);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({
+        metadata: { id: "brutal-landing" }, data: { files, sourceFilesIncluded: true, dependencies: { react: "^19" } },
+      });
+    }
     expect(getTemplateProject).toHaveBeenCalledWith("brutal-landing");
+  });
+
+  it("lists template metadata and dependencies without returning source", async () => {
+    const files = [
+      { path: "app/page.tsx", size: 120, binary: false },
+      { path: "public/icon.png", size: 10, binary: true },
+    ];
+    getTemplateProject.mockResolvedValue({
+      files, dependencies: { react: "^19" }, devDependencies: { typescript: "^5" },
+    });
+    const response = await get("template", "brutal-landing", "?listFiles=true");
+    expect(response.status).toBe(200);
+    expect(getTemplateProject).toHaveBeenCalledWith("brutal-landing", { listFiles: true });
+    const payload = await response.json();
+    expect(payload.dependencies).toEqual(["react@^19"]);
+    expect(payload.data).toMatchObject({
+      files, totalFiles: files.length, sourceFilesIncluded: false,
+      dependencies: { react: "^19" }, devDependencies: { typescript: "^5" },
+    });
+    expect(payload.data).not.toHaveProperty("selectedFile");
+    expect(payload.data).not.toHaveProperty("binaryFiles");
+  });
+
+  it("rejects malformed or incompatible listing requests before loading a project", async () => {
+    for (const query of [
+      "?listFiles=true&file=app/page.tsx", "?listFiles=true&offset=0",
+      "?listFiles=true&limit=4", "?listFiles=true&listFiles=false", "?listFiles=invalid",
+    ]) {
+      expect((await get("template", "brutal-landing", query)).status).toBe(400);
+    }
+    expect((await get("template", "nextdevtpl", "?listFiles=true")).status).toBe(400);
+    expect((await get("style", "neo-brutalist", "?listFiles=true")).status).toBe(400);
+    expect(getTemplateProject).not.toHaveBeenCalled();
+  });
+
+  it("fails closed if the listing unexpectedly resolves to a complete project", async () => {
+    getTemplateProject.mockResolvedValue({ files: { "app/page.tsx": "full source" }, binaryFiles: [] });
+    const response = await get("template", "brutal-landing", "?listFiles=true");
+    expect(response.status).toBe(503);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.text()).not.toContain("full source");
   });
 
   it("returns safe, bounded text and binary file chunks for remote templates", async () => {
@@ -96,12 +141,29 @@ describe("public assets API", () => {
     expect(missing.status).toBe(200);
     expect((await missing.json()).data).toMatchObject({
       fileSelection: { path: "missing.tsx", available: false, totalLength: 0 },
+      files: [
+        { path: "app/page.tsx", size: 47, binary: false },
+        { path: "public/icon.png", size: 8, binary: true },
+      ],
+      totalFiles: 2,
       selectedFile: null,
     });
+    const inherited = await get("template", "brutal-landing", "?file=constructor");
+    expect((await inherited.json()).data.fileSelection.available).toBe(false);
     expect((await get("template", "brutal-landing", "?file=..%2Fsecret&limit=4")).status).toBe(400);
     expect((await get("template", "brutal-landing", "?file=app%2Fpage.tsx&limit=3")).status).toBe(400);
     expect((await get("template", "brutal-landing", "?file=app%2Fpage.tsx&file=README.md")).status).toBe(400);
     expect((await get("template", "brutal-landing", "?file=public%2Ficon.png&offset=2&limit=4")).status).toBe(400);
+  });
+
+  it("limits suggestions on missing paths and reports the full count", async () => {
+    const files = Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`app/${i}.tsx`, "private source"]));
+    getTemplateProject.mockResolvedValue({ files, binaryFiles: [], dependencies: {} });
+    const response = await get("template", "brutal-landing", "?file=missing.tsx");
+    const { data } = await response.json();
+    expect(data.totalFiles).toBe(25);
+    expect(data.files).toHaveLength(20);
+    expect(JSON.stringify(data)).not.toContain("private source");
   });
 
   it("keeps external templates as references without fetching arbitrary source", async () => {

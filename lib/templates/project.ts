@@ -38,7 +38,11 @@ export type TemplateProject = {
   license: TemplateLicense;
 };
 
-type SourceFile = { relativePath: string; content: Buffer };
+export type TemplateProjectManifest = Pick<TemplateProject, "dependencies" | "devDependencies"> & {
+  files: { path: string; size: number; binary: boolean }[];
+};
+
+type SourceFile = { relativePath: string } & ({ content: Buffer } | { binarySize: number });
 
 const TEMPLATE_LICENSE: Omit<TemplateLicense, "terms"> = {
   name: "MIT License",
@@ -80,6 +84,7 @@ async function readRegularFile(filePath: string): Promise<Buffer> {
 
 async function collectSourceFiles(
   sourceRoot: string,
+  listFiles: boolean,
   directory = sourceRoot,
   prefix = ""
 ): Promise<SourceFile[]> {
@@ -98,7 +103,7 @@ async function collectSourceFiles(
     if (metadata.isSymbolicLink()) throw new Error("Template symlinks are not exported");
 
     if (metadata.isDirectory()) {
-      files.push(...await collectSourceFiles(sourceRoot, absolutePath, relativePath));
+      files.push(...await collectSourceFiles(sourceRoot, listFiles, absolutePath, relativePath));
       continue;
     }
     if (!metadata.isFile()) continue;
@@ -107,7 +112,14 @@ async function collectSourceFiles(
     if (!isInside(sourceRoot, resolvedPath)) {
       throw new Error("Template file resolves outside its source directory");
     }
-    files.push({ relativePath, content: await readRegularFile(absolutePath) });
+    if (metadata.size > MAX_FILE_BYTES) throw new Error("Unsupported template file");
+    // Text may be rewritten by the exporter. Binary files keep their original
+    // byte size and need neither an open nor base64 encoding for a listing.
+    if (listFiles && !TEXT_EXTENSIONS.has(path.extname(relativePath).toLowerCase())) {
+      files.push({ relativePath, binarySize: metadata.size });
+    } else {
+      files.push({ relativePath, content: await readRegularFile(absolutePath) });
+    }
   }
   return files;
 }
@@ -180,20 +192,20 @@ function licenseFromSource(
   const readme = sources.find((file) =>
     /^readme(?:\.|$)/i.test(path.basename(file.relativePath))
   );
-  if (readme) {
+  if (readme && "content" in readme) {
     license.attribution += "\n\n" + readme.content.toString("utf8");
   }
   return license;
 }
 
 
-async function collectBrutalUiFiles(): Promise<SourceFile[]> {
+async function collectBrutalUiFiles(listFiles: boolean): Promise<SourceFile[]> {
   const root = path.resolve(process.cwd(), "components", "ui", "brutal");
   const metadata = await lstat(root);
   if (!metadata.isDirectory() || metadata.isSymbolicLink() || await realpath(root) !== root) {
     throw new Error("Brutal UI source directory is unavailable");
   }
-  const files = await collectSourceFiles(root);
+  const files = await collectSourceFiles(root, listFiles);
   return files.map((file) => ({
     ...file,
     relativePath: `components/ui/brutal/${file.relativePath}`,
@@ -221,9 +233,12 @@ async function collectReliefMarkFiles(): Promise<SourceFile[]> {
 }
 
 /** Returns a complete standalone project for local catalog entries only. */
+export function getTemplateProject(slug: string): Promise<TemplateProject | null>;
+export function getTemplateProject(slug: string, options: { listFiles: true }): Promise<TemplateProjectManifest | null>;
 export async function getTemplateProject(
-  slug: string
-): Promise<TemplateProject | null> {
+  slug: string,
+  options?: { listFiles: true },
+): Promise<TemplateProject | TemplateProjectManifest | null> {
   if (!TEMPLATE_SLUG.test(slug)) return null;
 
   const entry = templateCatalog.find((candidate) => candidate.id === slug);
@@ -241,10 +256,11 @@ export async function getTemplateProject(
     if (!rootMetadata.isDirectory() || rootMetadata.isSymbolicLink()) return null;
     if (await realpath(templateRoot) !== templateRoot) return null;
 
-    const sourceFiles = await collectSourceFiles(templateRoot);
+    const listFiles = options?.listFiles === true;
+    const sourceFiles = await collectSourceFiles(templateRoot, listFiles);
     const mainPage = sourceFiles.find((file) => file.relativePath === "page.tsx");
-    if (!mainPage) return null;
-    if (sourceFiles.reduce((total, file) => total + file.content.byteLength, 0) >
+    if (!mainPage || !("content" in mainPage)) return null;
+    if (sourceFiles.reduce((total, file) => total + ("content" in file ? file.content.byteLength : file.binarySize), 0) >
         MAX_PROJECT_BYTES) return null;
 
     const dependencies = packageDependencies(slug);
@@ -257,18 +273,23 @@ export async function getTemplateProject(
 
     const exportedSources = [...sourceFiles];
     if (slug === "brutal-landing") {
-      exportedSources.push(...await collectBrutalUiFiles(), await readSharedUtils());
+      exportedSources.push(...await collectBrutalUiFiles(listFiles), await readSharedUtils());
     }
     if (slug === "technical-profile") {
       exportedSources.push(...await collectReliefMarkFiles());
     }
 
+    const binarySizes = new Map<string, number>();
     for (const file of exportedSources) {
       const projectPath = file.relativePath === "CUSTOMIZE.md" ||
         file.relativePath.startsWith("components/") ||
         file.relativePath.startsWith("lib/")
         ? file.relativePath
         : `app/templates/${slug}/${file.relativePath}`;
+      if ("binarySize" in file) {
+        binarySizes.set(projectPath, file.binarySize);
+        continue;
+      }
       const extension = path.extname(file.relativePath).toLowerCase();
       const isBinary = !TEXT_EXTENSIONS.has(extension);
       let content = isBinary
@@ -282,7 +303,6 @@ export async function getTemplateProject(
       if (isBinary) binaryFiles.push(projectPath);
     }
 
-    const source = stripSiteOnlyCode(mainPage.content.toString("utf8"));
     files["app/page.tsx"] =
       `import { redirect } from "next/navigation";\n\nexport default function Home() {\n  redirect("/templates/${slug}");\n}\n`;
 
@@ -295,14 +315,26 @@ export async function getTemplateProject(
       license.attribution +
       "\n";
 
+    const devDependencies = getDevDependencies(scaffold);
+    if (listFiles) {
+      return {
+        files: [
+          ...Object.entries(files).map(([path, content]) => ({ path, size: Buffer.byteLength(content), binary: false })),
+          ...Array.from(binarySizes, ([path, size]) => ({ path, size, binary: true })),
+        ],
+        dependencies,
+        devDependencies,
+      };
+    }
+
     return {
       slug,
       filename: `${slug}.tsx`,
-      source,
+      source: files[`app/templates/${slug}/page.tsx`],
       files,
       binaryFiles,
       dependencies,
-      devDependencies: getDevDependencies(scaffold),
+      devDependencies,
       license,
     };
   } catch {

@@ -6,6 +6,9 @@ import os from "node:os";
 import path from "node:path";
 import { getStylesWithRecipes, getStyleRecipes } from "../../lib/recipes";
 import { styles, stylesMeta } from "../../lib/styles";
+import { rawStyles } from "../../lib/styles/registry";
+import reviewed from "../../tests/fixtures/style-metadata-differences.json";
+import { auditMetadata } from "./style-metadata";
 import { hasStyleTokens } from "../../lib/styles/tokens-registry";
 import { getStyleQuality } from "../../lib/styles/quality";
 import { listDesignSpecs } from "../../lib/design-spec/registry";
@@ -58,7 +61,8 @@ function validateCatalog(): Issue[] {
   const issues: Issue[] = [];
   const styleSlugs = styles.map((style) => style.slug);
   const metaSlugs = stylesMeta.map((style) => style.slug);
-  const bySlug = new Map(stylesMeta.map((style) => [style.slug, style]));
+  const metadata = auditMetadata(rawStyles, stylesMeta, styles, reviewed);
+  issues.push(...metadata.issues);
   const recipeSlugs = getStylesWithRecipes();
 
   for (const slug of uniqueDuplicates(styleSlugs)) {
@@ -95,12 +99,6 @@ function validateCatalog(): Issue[] {
   }
 
   for (const style of styles) {
-    const meta = bySlug.get(style.slug);
-    for (const key of ["name", "nameEn", "category", "styleType", "cover"] as const) {
-      if (meta && meta[key] !== style[key]) {
-        issues.push({ slug: style.slug, message: `Catalog ${key} differs from the style definition.` });
-      }
-    }
     if (!style.name || !style.nameEn) {
       issues.push({ slug: style.slug, message: "Missing display name." });
     }
@@ -224,6 +222,20 @@ async function validatePublicationInterface(): Promise<Issue[]> {
 }
 
 async function main(): Promise<void> {
+  const inspect = process.argv.find((arg) => arg.startsWith("--metadata="));
+  if (inspect) {
+    const slug = inspect.slice("--metadata=".length);
+    const definition = rawStyles.find((style) => style.slug === slug);
+    const card = stylesMeta.find((style) => style.slug === slug);
+    if (!definition || !card) throw new Error(`Unknown catalog entry: ${slug}`);
+    const { differences } = auditMetadata(rawStyles, stylesMeta, styles, reviewed);
+    const fields = differences[slug]?.fields ?? [];
+    for (const field of fields as (keyof typeof card)[]) {
+      console.log(field, { definition: definition[field], catalog: card[field] });
+    }
+    console.log(JSON.stringify({ [slug]: differences[slug] ?? null }));
+    return;
+  }
   const issues = [...validateCatalog(), ...(await validatePublicationInterface())];
 
   if (issues.length === 0) {

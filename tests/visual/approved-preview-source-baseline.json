@@ -160,7 +160,7 @@
     "components/style-preview/types.ts": "38a0dd83e6f52a5e903d1c2f5735bf2bdbb843b65d6ba8ee42aafd1509b41348",
     "lib/liquid-glass/index.ts": "e4520792bc831fe121b4386a728ba910fe92e1119ce2accd1de95f0349cab9aa",
     "lib/liquid-glass/optics.ts": "fef453f0bd71dd45826e586b764551060f3be7581657fa784856742ddce8a200",
-    "lib/styles/meta-registry.ts": "f68edc6fb5c37816b8856cfc297ff24f031e4258333c0303003e9e771245574c",
+    "lib/styles/meta-registry.ts": "eb1ac72a41987e1d481891b47c1a834ee2da04a79a1bcd80e385260e4e9dec10",
     "public/styles/liquid-glass/glacier.webp": "e7d34c4c4e35fc9a2d7bc6e818f4c7d05c605dac262364a4635c48028b5d646f"
   }
 }
