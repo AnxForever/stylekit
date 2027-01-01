@@ -86,7 +86,15 @@ describe("GET /api/auth/nodeloc/callback", () => {
     expect(mockedExchangeCodeForToken).not.toHaveBeenCalled();
   });
 
-  it.each(["new", "existing"])("creates a Supabase session for a %s NodeLoc user", async (kind) => {
+  const key = "avatars/11111111-1111-4111-8111-111111111111";
+  const upload = `https://assets.anxforever.cn/${key}/avatar-22222222-2222-4222-8222-222222222222.webp`;
+  const providerAvatar = "https://www.nodeloc.com/avatars/user.png";
+  it.each([
+    { kind: "new", stored: undefined, expected: providerAvatar },
+    { kind: "existing", stored: undefined, expected: providerAvatar },
+    { kind: "existing", stored: upload, expected: upload },
+    { kind: "existing", stored: "", expected: "" },
+  ])("creates a session for a $kind NodeLoc user with avatar $stored", async ({ kind, stored, expected }) => {
     const mockAccessToken = ["nodeloc", "access", "token"].join("-");
     mockedExchangeCodeForToken.mockResolvedValue({
       access_token: mockAccessToken,
@@ -113,7 +121,7 @@ describe("GET /api/auth/nodeloc/callback", () => {
           users: [{
             id: "user_nodeloc_1",
             email: "nodeloc_42@OAUTH.NODELOC.COM",
-            user_metadata: { seq_id: 42 },
+            user_metadata: { seq_id: 42, avatar_url: stored },
           }],
         },
         error: null,
@@ -143,7 +151,7 @@ describe("GET /api/auth/nodeloc/callback", () => {
     if (kind === "existing") {
       expect(listUsers).toHaveBeenLastCalledWith({ page: 2, perPage: 1000 });
       expect(updateUserById).toHaveBeenCalledWith("user_nodeloc_1", {
-        user_metadata: expect.objectContaining({ provider: "nodeloc", seq_id: 42 }),
+        user_metadata: expect.objectContaining({ provider: "nodeloc", seq_id: 42, avatar_url: expected }),
       });
     } else {
       expect(listUsers).not.toHaveBeenCalled();
@@ -158,6 +166,7 @@ describe("GET /api/auth/nodeloc/callback", () => {
         user_metadata: expect.objectContaining({
           provider: "nodeloc",
           nodeloc_id: 42,
+          avatar_url: providerAvatar,
         }),
       }),
     );

@@ -9,6 +9,7 @@
  * two render side by side.
  */
 
+import { getPublicAvatarUrl } from "@/lib/avatar";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 const UUID_RE =
@@ -282,10 +283,7 @@ export async function getContributorBySeqId(
     userId,
     seqId,
     displayName: row?.author_name?.trim() || "Contributor",
-    avatarUrl:
-      typeof author.avatarUrl === "string" && author.avatarUrl.trim()
-        ? author.avatarUrl
-        : null,
+    avatarUrl: getPublicAvatarUrl(author.avatarUrl),
     stats,
     tier: resolveContributorTier(stats),
   };

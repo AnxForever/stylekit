@@ -1,192 +1,201 @@
+// Run in the web app's working directory. Default mode only lists metadata.
+// No Auth or database writes and no overwrites/deletes in either object store.
+import { randomUUID } from "node:crypto";
+import { link, lstat, mkdir, readFile, readdir, realpath, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { GetObjectCommand, ListObjectsV2Command, type ListObjectsV2CommandOutput } from "@aws-sdk/client-s3";
 import { createClient } from "@supabase/supabase-js";
-import { getR2Config, getR2PublicUrl, putR2Object } from "../../lib/storage/r2";
+import { mediaId, readReceipt, receiptPath, type ImageReceipt } from "../../lib/storage/media-index";
+import { MAX_MEDIA_BYTES, migrateImage, type SourceImage } from "../../lib/storage/media-migration";
+import { legacyMediaSource, MEDIA_BASE, SUPABASE_ORIGIN } from "../../lib/storage/media-url";
+import { getR2Client, getR2Config, putR2Object } from "../../lib/storage/r2";
 
-const APPLY = process.argv.includes("--apply");
-const BUCKETS = ["avatars", "support-acknowledgments"] as const;
+const flags = process.argv.slice(2);
+const apply = flags.includes("--apply");
+const bucket = getR2Config()?.bucket;
+const types: Record<string, string> = { ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", ".gif": "gif" };
+const mime = (key: string) => "image/" + types[path.extname(key)];
+const stats = { migrated: 0, verified: 0, failed: 0, deferred: 0, sourceBytes: 0, thumbnailBytes: 0 };
+class QuotaExceeded extends Error {}
 
-type StorageFile = {
-  id?: string | null;
-  name: string;
-  metadata?: { mimetype?: string; cacheControl?: string } | null;
-};
-
-async function listStorageFiles(storage: ReturnType<ReturnType<typeof createClient>["storage"]["from"]>, prefix = ""): Promise<StorageFile[]> {
-  const files: StorageFile[] = [];
-  let offset = 0;
-  const pageSize = 100;
-
-  while (true) {
-    const { data, error } = await storage.list(prefix, {
-      limit: pageSize,
-      offset,
-      sortBy: { column: "name", order: "asc" },
-    });
-    if (error) throw new Error(error.message);
-
-    const items = (data ?? []) as StorageFile[];
-    for (const item of items) {
-      if (item.id) {
-        files.push({ ...item, name: `${prefix}${item.name}` });
-      } else {
-        files.push(...await listStorageFiles(storage, `${prefix}${item.name}/`));
+async function supabaseFiles() {
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "") !== SUPABASE_ORIGIN) throw new Error();
+  const sb = createClient(SUPABASE_ORIGIN, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  const files: SourceImage[] = [];
+  for (const name of ["avatars", "support-acknowledgments"]) {
+    const access = await sb.storage.getBucket(name);
+    if (access.error || access.data?.public !== true) throw new Error();
+    const storage = sb.storage.from(name);
+    async function list(prefix: string) {
+      for (let offset = 0; ; offset += 100) {
+        const { data, error } = await storage.list(prefix, {
+          offset, limit: 100, sortBy: { column: "name", order: "asc" },
+        });
+        if (error || !data) throw new Error();
+        for (const item of data) {
+          if (!item.id) {
+            if (!prefix && /^(?:[a-f0-9-]{36}|acknowledgments)$/.test(item.name)) await list(item.name + "/");
+            continue;
+          }
+          const ref = "supabase/" + name + "/" + prefix + item.name;
+          if (!legacyMediaSource(ref)) continue;
+          const { size, mimetype, eTag } = item.metadata ?? {};
+          if (typeof size !== "number" || mimetype !== mime(ref) || !eTag || !/^"?[a-f0-9]{32}"?$/.test(eTag)) {
+            throw new Error();
+          }
+          files.push({ ref, size, mime: mimetype, etag: eTag });
+        }
+        if (data.length < 100) break;
       }
     }
-
-    offset += items.length;
-    if (items.length < pageSize) break;
+    await list("");
   }
-
   return files;
 }
 
-function contentTypeFor(path: string, mimeType?: string): string {
-  if (mimeType) return mimeType;
-  const extension = path.split(".").pop()?.toLowerCase();
-  switch (extension) {
-    case "jpg":
-    case "jpeg":
-      return "image/jpeg";
-    case "png":
-      return "image/png";
-    case "webp":
-      return "image/webp";
-    case "gif":
-      return "image/gif";
-    default:
-      return "application/octet-stream";
+async function existingFiles() {
+  const files: SourceImage[] = [];
+  for (const dir of ["support", "support/receipts", "support/acknowledgments", "support/thank-you"]) {
+    const folder = path.resolve("public", dir);
+    if (await realpath(folder).catch(() => null) !== folder) continue;
+    for (const entry of await readdir(folder, { withFileTypes: true })) {
+      const ref = "local/" + dir + "/" + entry.name;
+      if (!entry.isFile() || !legacyMediaSource(ref)) continue;
+      const { size } = await lstat(path.join(folder, entry.name));
+      files.push({ ref, size, mime: mime(ref) });
+    }
   }
+  let token: string | undefined;
+  do {
+    const page: ListObjectsV2CommandOutput = await getR2Client().send(new ListObjectsV2Command({
+      Bucket: bucket, Prefix: "avatars/", ContinuationToken: token,
+    }));
+    for (const entry of page.Contents ?? []) {
+      const ref = "r2/" + entry.Key;
+      if (legacyMediaSource(ref)) files.push({ ref, size: entry.Size!, mime: mime(ref) });
+    }
+    token = page.NextContinuationToken;
+  } while (token);
+  return files;
 }
 
-function normalizeUrl(url: string): string {
-  return url.split("?")[0] ?? url;
+async function getR2(key: string) {
+  const result = await getR2Client().send(new GetObjectCommand({ Bucket: bucket, Key: key }));
+  if (!result.Body || !result.ContentLength || result.ContentLength > MAX_MEDIA_BYTES) throw new Error();
+  return Buffer.from(await result.Body.transformToByteArray());
 }
 
-async function main() {
-  const r2Config = getR2Config();
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!r2Config) throw new Error("R2 storage is not configured.");
-  if (!supabaseUrl || !serviceRoleKey) throw new Error("Supabase admin credentials are not configured.");
-
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
+async function getImage(url: string) {
+  const response = await fetch(url, {
+    redirect: "error", signal: AbortSignal.timeout(30_000),
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; StyleKit-Media/1.0)", Referer: "https://www.stylekit.top/" },
   });
-  const urlMap = new Map<string, string>();
-  let objectCount = 0;
-
-  for (const bucket of BUCKETS) {
-    const storage = supabase.storage.from(bucket);
-    const files = await listStorageFiles(storage);
-
-    for (const file of files) {
-      const { data: downloaded, error: downloadError } = await storage.download(file.name);
-      if (downloadError || !downloaded) {
-        throw new Error(`[${bucket}/${file.name}] ${downloadError?.message ?? "download failed"}`);
-      }
-
-      const key = `${bucket}/${file.name}`;
-      const body = Buffer.from(await downloaded.arrayBuffer());
-      if (APPLY) {
-        await putR2Object({
-          key,
-          body,
-          contentType: contentTypeFor(file.name, file.metadata?.mimetype),
-          cacheControl: file.metadata?.cacheControl ?? "31536000",
-        });
-      }
-
-      const { data: legacy } = storage.getPublicUrl(file.name);
-      urlMap.set(normalizeUrl(legacy.publicUrl), getR2PublicUrl(key));
-      objectCount += 1;
-    }
+  if (response.status === 402 && url.startsWith(SUPABASE_ORIGIN + "/")) throw new QuotaExceeded();
+  if (response.status !== 200 || !response.body || response.headers.get("content-type")?.split(";")[0] !== mime(url)) {
+    throw new Error();
   }
-
-  let supportRowsUpdated = 0;
-  const { data: supportRows, error: supportError } = await supabase
-    .from("support_acknowledgments")
-    .select("id, receipt_path, celebration_path");
-  if (supportError) throw new Error(`[support_acknowledgments] ${supportError.message}`);
-
-  for (const row of supportRows ?? []) {
-    const receiptPath = typeof row.receipt_path === "string" ? row.receipt_path : "";
-    const celebrationPath = typeof row.celebration_path === "string" ? row.celebration_path : "";
-    const nextReceiptPath = urlMap.get(normalizeUrl(receiptPath));
-    const nextCelebrationPath = urlMap.get(normalizeUrl(celebrationPath));
-    if (!nextReceiptPath && !nextCelebrationPath) continue;
-
-    if (APPLY) {
-      const { error } = await supabase
-        .from("support_acknowledgments")
-        .update({
-          ...(nextReceiptPath ? { receipt_path: nextReceiptPath } : {}),
-          ...(nextCelebrationPath ? { celebration_path: nextCelebrationPath } : {}),
-        })
-        .eq("id", row.id);
-      if (error) throw new Error(`[support_acknowledgments/${row.id}] ${error.message}`);
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = response.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > MAX_MEDIA_BYTES) {
+      await reader.cancel();
+      throw new Error();
     }
-    supportRowsUpdated += 1;
+    chunks.push(value);
   }
-
-  let commentRowsUpdated = 0;
-  const { data: commentRows, error: commentError } = await supabase
-    .from("style_comments")
-    .select("id, avatar_url")
-    .not("avatar_url", "is", null);
-  if (commentError) throw new Error(`[style_comments] ${commentError.message}`);
-
-  for (const row of commentRows ?? []) {
-    const avatarUrl = typeof row.avatar_url === "string" ? row.avatar_url : "";
-    const nextAvatarUrl = urlMap.get(normalizeUrl(avatarUrl));
-    if (!nextAvatarUrl) continue;
-
-    if (APPLY) {
-      const { error } = await supabase
-        .from("style_comments")
-        .update({ avatar_url: nextAvatarUrl })
-        .eq("id", row.id);
-      if (error) throw new Error(`[style_comments/${row.id}] ${error.message}`);
-    }
-    commentRowsUpdated += 1;
-  }
-
-  let usersUpdated = 0;
-  let page = 1;
-  while (true) {
-    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 100 });
-    if (error) throw new Error(`[auth.users] ${error.message}`);
-    const users = data.users ?? [];
-    if (users.length === 0) break;
-
-    for (const user of users) {
-      const avatarUrl = typeof user.user_metadata?.avatar_url === "string"
-        ? user.user_metadata.avatar_url
-        : "";
-      const nextAvatarUrl = urlMap.get(normalizeUrl(avatarUrl));
-      if (!nextAvatarUrl) continue;
-
-      if (APPLY) {
-        const { error: updateError } = await supabase.auth.admin.updateUserById(user.id, {
-          user_metadata: { ...user.user_metadata, avatar_url: nextAvatarUrl },
-        });
-        if (updateError) throw new Error(`[auth.users/${user.id}] ${updateError.message}`);
-      }
-      usersUpdated += 1;
-    }
-
-    if (users.length < 100) break;
-    page += 1;
-  }
-
-  console.log(JSON.stringify({
-    mode: APPLY ? "apply" : "dry-run",
-    objects: objectCount,
-    supportRowsUpdated,
-    commentRowsUpdated,
-    usersUpdated,
-  }, null, 2));
+  return Buffer.concat(chunks);
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+async function publish(ref: string, receipt: ImageReceipt) {
+  const target = receiptPath(ref);
+  const temp = target + "." + randomUUID();
+  await writeFile(temp, JSON.stringify(receipt), { mode: 0o600, flag: "wx" });
+  try {
+    // Never replace a prior receipt, even on concurrent runs.
+    await link(temp, target);
+  } finally {
+    await unlink(temp);
+  }
+}
+
+async function run() {
+  if (!bucket || getR2Config()?.publicBaseUrl + "/" !== MEDIA_BASE) throw new Error();
+  if (flags.some(f => !["--apply", "--supabase-only", "--existing-only"].includes(f) &&
+    !/^--inventory=[a-f0-9]{64}$/.test(f))) throw new Error();
+  if (flags.includes("--existing-only") && flags.includes("--supabase-only")) throw new Error();
+  const files = [
+    ...flags.includes("--supabase-only") ? [] : await existingFiles(),
+    ...flags.includes("--existing-only") ? [] : await supabaseFiles(),
+  ];
+  files.sort((a, b) => a.ref < b.ref ? -1 : a.ref > b.ref ? 1 : 0);
+  const inventory = mediaId(JSON.stringify(files));
+  const summary = Object.fromEntries(["local/support", "r2/avatars", "supabase/avatars", "supabase/support-acknowledgments"]
+    .map(group => [group, files.filter(f => f.ref.startsWith(group + "/")).length]));
+  console.log(JSON.stringify({ apply, inventory, summary }));
+  if (flags.some(f => f.startsWith("--inventory=") && f !== "--inventory=" + inventory)) throw new Error();
+  if (!apply || !files.length) return;
+  const directory = path.dirname(receiptPath(""));
+  for (const dir of [path.dirname(directory), directory]) {
+    await mkdir(dir, { mode: 0o700 }).catch((err) => { if (err.code !== "EEXIST") throw err; });
+    if (await realpath(dir) !== dir || !(await lstat(dir)).isDirectory()) throw new Error();
+  }
+  for (const [index, file] of files.entries()) {
+    const { ref } = file;
+    let step = "receipt";
+    try {
+      const result = await migrateImage(file, {
+        load: () => readReceipt(ref).catch((err) => { if (err.code === "ENOENT") return null; throw err; }),
+        async readSource() {
+          step = "source";
+          if (ref.startsWith("r2/")) return getR2(ref.slice(3));
+          if (ref.startsWith("local/")) {
+            const local = path.resolve("public", ref.slice(6));
+            if (await realpath(local) !== local) throw new Error();
+            return readFile(local);
+          }
+          return getImage(legacyMediaSource(ref)!);
+        },
+        async readR2(key) {
+          step = "verify-r2";
+          const body = await getR2(key);
+          if (key.endsWith(".thumb.webp")) stats.thumbnailBytes += body.length;
+          return body;
+        },
+        readPublic(key) {
+          step = "verify-cdn";
+          return getImage(MEDIA_BASE + key);
+        },
+        async create(key, body, contentType) {
+          step = "create";
+          await putR2Object({ key, body, contentType, onlyIfAbsent: true, cacheControl: "public, max-age=31536000, immutable" });
+        },
+        publish(receipt) {
+          step = "publish";
+          return publish(ref, receipt);
+        },
+      });
+      stats[result]++;
+      stats.sourceBytes += file.size;
+    } catch (error) {
+      if (error instanceof QuotaExceeded) {
+        stats.deferred = files.length - index;
+        break;
+      }
+      console.error("Image migration failed at", step);
+      stats.failed++;
+    }
+  }
+  console.log(JSON.stringify(stats));
+  if (stats.failed || stats.deferred) process.exitCode = stats.failed ? 1 : 2;
+}
+
+run().catch(() => {
+  console.error("Migration stopped. Check configuration, permissions and inventory.");
   process.exitCode = 1;
 });

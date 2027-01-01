@@ -201,7 +201,14 @@ describe("GET /api/auth/linuxdo/callback", () => {
     );
   });
 
-  it("merges existing metadata when LinuxDO account already exists", async () => {
+  const upload = "https://ktconteogvofbwetnmlz.supabase.co/storage/v1/object/public/avatars/11111111-1111-4111-8111-111111111111/avatar.jpg?v=42";
+  const providerAvatar = "https://linux.do/avatar/288/img.png";
+  it.each([
+    [undefined, providerAvatar],
+    ["https://linux.do/avatar/288/old.png", providerAvatar],
+    [upload, upload],
+    ["", ""],
+  ] as const)("merges LinuxDO metadata with stored avatar %s", async (stored, expected) => {
     mockedExchangeCodeForToken.mockResolvedValue({
       access_token: "example_linuxdo_access_token",
       token_type: "bearer",
@@ -235,6 +242,7 @@ describe("GET /api/auth/linuxdo/callback", () => {
             user_metadata: {
               seq_id: 9,
               custom_flag: true,
+              avatar_url: stored,
             },
           },
         ],
@@ -272,7 +280,7 @@ describe("GET /api/auth/linuxdo/callback", () => {
         custom_flag: true,
         user_name: "anx",
         full_name: "AnxForever",
-        avatar_url: "https://linux.do/avatar/288/img.png",
+        avatar_url: expected,
         provider: "linuxdo",
         linuxdo_id: 88,
         linuxdo_trust_level: 5,

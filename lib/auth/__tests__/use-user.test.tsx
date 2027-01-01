@@ -66,6 +66,33 @@ describe("AuthProvider", () => {
     expect(mocks.getAuthClient).not.toHaveBeenCalled();
   });
 
+  it("sends only edited profile fields and never rewrites an existing avatar for a nickname change", async () => {
+    const avatar = "https://cdn.example/avatars/user-1/avatar.png";
+    const existing = { ...user, user_metadata: { ...user.user_metadata, display_name: "Old", avatar_url: avatar } };
+    const updateUser = vi.fn(async ({ data }) => ({
+      data: { user: { ...existing, user_metadata: { ...existing.user_metadata, ...data } } }, error: null,
+    }));
+    const getSession = vi.fn().mockResolvedValue({ data: { session: { user: existing } }, error: null });
+    mocks.getAuthClient.mockReturnValue({
+      auth: {
+        getSession,
+        getUser: async () => ({ data: { user: existing }, error: null }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: vi.fn() } } }),
+        updateUser,
+      },
+    });
+    let state: AuthState;
+    render(<AuthProvider><AuthActions onReady={(current) => { state = current; }} /></AuthProvider>);
+    await waitFor(() => expect(state?.user?.id).toBe(existing.id));
+    await act(async () => { await state.updateProfile({ displayName: "New" }); });
+    expect(updateUser).toHaveBeenLastCalledWith({ data: { display_name: "New" } });
+    await act(async () => { await state.updateProfile({ displayName: "New", avatarUrl: "" }); });
+    expect(updateUser).toHaveBeenLastCalledWith({ data: { avatar_url: "" } });
+    getSession.mockResolvedValueOnce({ data: { session: { user: { id: "changed-account" } } }, error: null });
+    await expect(state!.updateProfile({ displayName: "Other" })).rejects.toThrow(/account/i);
+    expect(updateUser).toHaveBeenCalledTimes(2);
+  });
+
   it("initializes one auth session for multiple consumers", async () => {
     const getSession = vi.fn().mockResolvedValue({
       data: { session: { user } },

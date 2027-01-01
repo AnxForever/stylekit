@@ -117,7 +117,11 @@ describe("styles comments route", () => {
     });
   });
 
-  it("POST inserts comment for authenticated users", async () => {
+  const key = "avatars/11111111-1111-4111-8111-111111111111/avatar.png?v=1";
+  it.each([
+    ["https://img.example/avatar.png", "https://img.example/avatar.png"],
+    [`https://assets.anxforever.cn/${key}`, `/api/media/r2/${key}`],
+  ])("POST stores the source avatar and returns the display URL for %s", async (source, display) => {
     mockedVerifyTrustedOrigin.mockReturnValue({ ok: true });
     mockedGetRequestClientKey.mockReturnValue("ip:2");
     mockedCheckRateLimit.mockReturnValue({
@@ -135,7 +139,7 @@ describe("styles comments route", () => {
     mockedIsSupabaseConfigured.mockReturnValue(true);
     mockedGetServerUser.mockResolvedValue({
       id: "user-1",
-      user_metadata: { user_name: "anx", avatar_url: "https://img.example/avatar.png" },
+      user_metadata: { user_name: "anx", avatar_url: source },
     } as never);
 
     const countQuery = {
@@ -151,7 +155,7 @@ describe("styles comments route", () => {
         id: "c1",
         content: "Great style",
         author_name: "anx",
-        avatar_url: "https://img.example/avatar.png",
+        avatar_url: source,
         user_id: "user-1",
         created_at: "2026-01-01",
       },
@@ -174,7 +178,7 @@ describe("styles comments route", () => {
     );
 
     expect(response.status).toBe(200);
-    expect(insert).toHaveBeenCalled();
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ avatar_url: source }));
     await expect(response.json()).resolves.toEqual({
       success: true,
       comment: {
@@ -183,7 +187,7 @@ describe("styles comments route", () => {
         id: "c1",
         content: "Great style",
         author_name: "anx",
-        avatar_url: "https://img.example/avatar.png",
+        avatar_url: display,
         user_id: "user-1",
         created_at: "2026-01-01",
         author_provider: "unknown",

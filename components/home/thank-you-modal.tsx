@@ -6,6 +6,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { localizeHref } from "@/lib/i18n/routing";
+import { supportImageSrc } from "@/lib/storage/media-url";
 import { getThankYouContentVersion, parseThankYouCookie, serializeThankYouCookie, withoutThankYouRequest } from "@/lib/support/thank-you-state";
 import {
   thankYouEntries as legacyThankYouEntries,
@@ -192,7 +193,7 @@ export function ThankYouModal({
           {celebrationEntry?.celebrationImage ? (
             <div className="shrink-0">
               <Image
-                src={celebrationEntry.celebrationImage}
+                src={supportImageSrc(celebrationEntry.celebrationImage)}
                 alt={celebrationEntry.celebrationAlt?.[locale] || "Thank you"}
                 width={200}
                 height={200}
@@ -213,32 +214,35 @@ export function ThankYouModal({
 
         <div className="mt-5 min-h-0 overflow-y-auto overscroll-contain">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {latestReceiptEntries.map((entry) => (
-              <figure
-                key={entry.id}
-                className="min-w-0 overflow-hidden rounded-2xl border border-border bg-background"
-              >
-                <a
-                  href={entry.receiptImage!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${entry.receiptAlt?.[locale] || "Receipt"} (${entry.date})`}
-                  className="relative block aspect-[4/5] overflow-hidden bg-muted/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground/30"
+            {latestReceiptEntries.map((entry) => {
+              const receiptSrc = supportImageSrc(entry.receiptImage!);
+              return (
+                <figure
+                  key={entry.id}
+                  className="min-w-0 overflow-hidden rounded-2xl border border-border bg-background"
                 >
-                  <Image
-                    src={entry.receiptImage!}
-                    alt={entry.receiptAlt?.[locale] || "Receipt"}
-                    fill
-                    className="object-contain"
-                    sizes="(max-width: 640px) calc((100vw - 88px) / 2), 168px"
-                    unoptimized
-                  />
-                </a>
-                <figcaption className="border-t border-border px-3 py-2 text-center text-xs text-muted">
-                  {entry.date}
-                </figcaption>
-              </figure>
-            ))}
+                  <a
+                    href={receiptSrc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${entry.receiptAlt?.[locale] || "Receipt"} (${entry.date})`}
+                    className="relative block aspect-[4/5] overflow-hidden bg-muted/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground/30"
+                  >
+                    <Image
+                      src={receiptSrc}
+                      alt={entry.receiptAlt?.[locale] || "Receipt"}
+                      fill
+                      className="object-contain"
+                      sizes="(max-width: 640px) calc((100vw - 88px) / 2), 168px"
+                      unoptimized
+                    />
+                  </a>
+                  <figcaption className="border-t border-border px-3 py-2 text-center text-xs text-muted">
+                    {entry.date}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </div>
         <p className="mt-3 shrink-0 text-center text-xs text-muted">

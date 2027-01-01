@@ -2,7 +2,8 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, act, within } from "@testing-library/react";
-import type { ThankYouEntry } from "@/lib/site/support";
+import { thankYouModalConfig, type ThankYouEntry } from "@/lib/site/support";
+import { getThankYouContentVersion } from "@/lib/support/thank-you-state";
 
 const { useI18nMock } = vi.hoisted(() => ({
   useI18nMock: vi.fn(),
@@ -66,6 +67,26 @@ describe("ThankYouModal", () => {
           link.getAttribute("rel") === "noopener noreferrer",
       ),
     ).toBe(true);
+  });
+
+  it("routes old images and originals through media without changing the saved dismissal", async () => {
+    const receipt = "support-acknowledgments/acknowledgments/11111111-1111-4111-8111-111111111111.png";
+    const entry = {
+      ...makeEntry("test-receipt", "2026-11-05"),
+      receiptImage: `https://ktconteogvofbwetnmlz.supabase.co/storage/v1/object/public/${receipt}`,
+      celebrationImage: "/support/thank-you/celebration.gif",
+    };
+    const originalVersion = getThankYouContentVersion([entry], thankYouModalConfig, entry);
+    window.history.replaceState({}, "", "/zh?preview");
+    render(<ThankYouModal entries={[entry]} />);
+    await screen.findByRole("dialog");
+
+    const link = within(screen.getByRole("figure")).getByRole("link");
+    expect(link).toHaveAttribute("href", `/api/media/supabase/${receipt}`);
+    expect(within(link).getByRole("img")).toHaveAttribute("src", `/api/media/supabase/${receipt}`);
+    expect(screen.getByAltText("Thank you")).toHaveAttribute("src", "/api/media/local/support/thank-you/celebration.gif");
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }));
+    expect(window.localStorage.getItem("stylekit-thank-you-dismissed-version")).toBe(originalVersion);
   });
 
   it("keeps the newest six receipts when the oldest is over a week old", async () => {

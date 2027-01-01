@@ -12,6 +12,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { exchangeCodeForToken, getLinuxDoUser } from "@/lib/auth/linuxdo";
 import { getOrAssignSeqId } from "@/lib/auth/seq-id";
 import { findUserByEmail } from "@/lib/auth/find-user-by-email";
+import { mergeProviderMetadata } from "@/lib/auth/provider-metadata";
 import {
   LINUXDO_CALLBACK_PATH,
   LINUXDO_NEXT_COOKIE,
@@ -37,13 +38,6 @@ function buildLoginErrorUrl(origin: string, next: string): string {
   loginUrl.searchParams.set("auth_error", "linuxdo");
   if (next !== "/") loginUrl.searchParams.set("next", next);
   return loginUrl.toString();
-}
-
-function parseMetadata(value: unknown): Record<string, unknown> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return {};
-  }
-  return value as Record<string, unknown>;
 }
 
 function clearOAuthCookies(response: NextResponse): NextResponse {
@@ -169,10 +163,7 @@ export async function GET(request: NextRequest) {
       const existing = await findUserByEmail(adminClient.auth.admin, email);
       if (existing) {
         supabaseUserId = existing.id;
-        mergedMetadata = {
-          ...parseMetadata(existing.user_metadata),
-          ...userMetadata,
-        };
+        mergedMetadata = mergeProviderMetadata(existing.user_metadata, userMetadata);
         await adminClient.auth.admin.updateUserById(existing.id, {
           user_metadata: mergedMetadata,
         });

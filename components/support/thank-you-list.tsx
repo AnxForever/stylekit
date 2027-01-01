@@ -5,6 +5,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import type { ThankYouEntry } from "@/lib/site/support";
+import { supportImageSrc } from "@/lib/storage/media-url";
 
 export function ThankYouList({ entries }: { entries: ThankYouEntry[] }) {
   const { locale } = useI18n();
@@ -43,7 +44,7 @@ export function ThankYouList({ entries }: { entries: ThankYouEntry[] }) {
                 className="relative aspect-square w-full overflow-hidden bg-muted/5 transition-opacity hover:opacity-95"
               >
                 <Image
-                  src={entry.receiptImage}
+                  src={supportImageSrc(entry.receiptImage)}
                   alt={entry.receiptAlt?.[locale] || "Receipt"}
                   fill
                   className="object-contain"
@@ -71,7 +72,7 @@ export function ThankYouList({ entries }: { entries: ThankYouEntry[] }) {
           </button>
           <div className="relative max-w-4xl max-h-[90vh] w-full h-full">
             <Image
-              src={lightboxImage}
+              src={supportImageSrc(lightboxImage)}
               alt="Receipt detail"
               fill
               className="object-contain"

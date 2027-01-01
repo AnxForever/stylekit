@@ -46,7 +46,7 @@ export interface AuthState {
   signInWithEmailOtp: (email: string) => Promise<void>;
   /** Verify the emailed OTP for `email` and establish a session. */
   verifyEmailOtp: (email: string, token: string) => Promise<void>;
-  updateProfile: (profile: { displayName: string; avatarUrl: string }) => Promise<User>;
+  updateProfile: (profile: { displayName?: string; avatarUrl?: string }) => Promise<User>;
   signOut: () => Promise<void>;
 }
 
@@ -291,20 +291,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateProfile = useCallback(async ({ displayName, avatarUrl }: {
-    displayName: string;
-    avatarUrl: string;
+    displayName?: string;
+    avatarUrl?: string;
   }) => {
     const client = await loadAuthClient();
     if (!client || !user) {
       throw new Error("Auth is not configured");
     }
 
-    const normalizedName = displayName.trim();
-    if (normalizedName.length > 60) {
+    const normalizedName = displayName?.trim();
+    if (normalizedName && normalizedName.length > 60) {
       throw new Error("Display name is too long");
     }
 
-    const normalizedAvatarUrl = avatarUrl.trim();
+    const normalizedAvatarUrl = avatarUrl?.trim();
     if (normalizedAvatarUrl) {
       let parsedAvatarUrl: URL;
       try {
@@ -317,13 +317,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    const { data, error } = await client.auth.updateUser({
-      data: {
-        ...(user.user_metadata ?? {}),
-        display_name: normalizedName,
-        avatar_url: normalizedAvatarUrl,
-      },
-    });
+    // Submit the edited fields only. A metadata snapshot can predate a
+    // migration or an unrelated change made in another tab.
+    const changes: { display_name?: string; avatar_url?: string } = {};
+    if (normalizedName !== undefined && normalizedName !== (user.user_metadata?.display_name ?? "")) {
+      changes.display_name = normalizedName;
+    }
+    if (normalizedAvatarUrl !== undefined && normalizedAvatarUrl !== user.user_metadata?.avatar_url) {
+      changes.avatar_url = normalizedAvatarUrl;
+    }
+    if (Object.keys(changes).length === 0) return user;
+    const session = await client.auth.getSession();
+    if (session.error || session.data.session?.user.id !== user.id) {
+      throw new Error("The signed-in account has changed. Reload your profile.");
+    }
+    const { data, error } = await client.auth.updateUser({ data: changes });
     if (error || !data.user) {
       throw error ?? new Error("Could not update profile");
     }
